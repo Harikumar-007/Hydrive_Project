@@ -1,0 +1,62 @@
+@startuml
+start
+
+if (STATE == LEARNING_STATE?) then (yes)
+  :ParseMasterCycle;
+  :ParseSignals;
+  :SignalCount = 0;
+  :CycleCompleted = false;
+  :BufferIndex = 0;
+
+  while (STATE == LEARNING_STATE or STATE == RUNNING_STATE)
+    :SignalRepatCount = 0;
+
+    while (SignalRepatCount < wPatternRepeatCount[SignalCount])
+      :Cycle = 0;
+
+      while (Cycle < subCycleMax)
+        if (release_one?) then (yes)
+          :Clear Buffers 0;
+          :ParseJsonUpdateBuffer(0);
+          :Cycle++;
+          :BufVal = 0;
+          :release_one = false;
+
+          if (Cycle == subCycleMax?) then (yes)
+            :release_one = false;
+            :release_two = false;
+            :STATE = RUNNING_STATE;
+            break
+          endif
+        else if (release_two?) then (yes)
+          :Clear Buffers 1;
+          :ParseJsonUpdateBuffer(1);
+          :Cycle++;
+          :BufVal = 1;
+          :release_two = false;
+        endif
+
+        if (firsttime?) then (yes)
+          :STATE = RUNNING_STATE;
+          :firsttime = false;
+        endif
+
+        :sleep 100µs;
+      endwhile
+
+      :SignalRepatCount++;
+    endwhile
+
+  endwhile
+
+  :FinalBufIndex = BufVal;
+  while (not CycleCompleted)
+  endwhile
+
+endif
+
+:Reset firsttime = true;
+
+stop
+@enduml
+

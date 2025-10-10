@@ -1,0 +1,38 @@
+@startuml
+title Flowchart: HeartBeatSender()
+
+start
+
+:Check if start_heart_beat is true;
+if (start_heart_beat?) then (yes)
+    :Get current time (current_hb);
+    if ((current_hb - start_hb) > 1 sec?) then (yes)
+        :Create JSON {"Heart-beat": "Alive"};
+        :Publish to topic "Heart-beat";
+        :Update start_hb;
+    endif
+endif
+
+:Get current time (current_h);
+if ((current_h - start_h) > 1 sec?) then (yes)
+    :device_status();
+    :Update start_h;
+endif
+
+:running_status();
+:button_feedback();
+
+if (concat_data is true?) then (yes)
+    if (STATE == JOG_STATE?) then (yes)
+        :// Create JOG data;
+    else if (STATE == RUNNING_STATE?) then (yes)
+        :running_mode_data_parse();
+        :Publish live data to "topic/liveData";
+    endif
+    :Set concat_data = false;
+endif
+
+:Sleep 100µs;
+end
+@enduml
+

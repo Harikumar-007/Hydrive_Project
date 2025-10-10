@@ -1,0 +1,7 @@
+{ 
+    "Type": "EPS Steering Pattern", 
+	"PatternID": 1,
+	"subCycleMax": 10,
+    "subCycleGId": [1,2,3,4,5,6,7,8,9,10],
+	"subCycleRepatCount" : [5,10,15,20,25,25,20,15,10,5]
+} 

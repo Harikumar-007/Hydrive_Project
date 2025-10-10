@@ -1,0 +1,591 @@
+#include "Mqttsendrecv.h"
+
+
+const std::string client_id2 = "mqtt_cpp2";
+const std::string publish_topic2 = "topic/heartbeat-status";
+const std::string subscribe_topic2 = "topic/action-control";
+
+bool prev_COUNTER_START = false;
+
+int prev_RUN_COUNTER_DATA	=0;
+int prev_LIMT_COUNTER_DATA	=0;
+int prev_FINAL_COUNT_DATA	=0;
+int prev_LIMIT_COUNT		=0;
+
+
+#if 0
+static std::map<std::string, std::string> convertJsonToKeyValue(const std::string& jsonString) {
+	std::map<std::string, std::string> keyValuePairs;
+	size_t pos = 0;
+	while (pos < jsonString.length()) {
+		size_t keyStart = jsonString.find('"', pos) + 1;
+		if (keyStart == std::string::npos || keyStart == 0) break; // Check if find failed or reached end
+		size_t keyEnd = jsonString.find('"', keyStart);
+		if (keyEnd == std::string::npos) break;
+
+		// Find the position of the value
+		size_t valueStart = jsonString.find(':', keyEnd) + 2; // Start after the colon and the opening quote
+		if (valueStart == std::string::npos || jsonString[valueStart - 1] != '"') break;
+		size_t valueEnd = jsonString.find('"', valueStart);
+		if (valueEnd == std::string::npos) break;
+
+		// Extract the key and value
+		std::string key = jsonString.substr(keyStart, keyEnd - keyStart);
+		std::string value = jsonString.substr(valueStart, valueEnd - valueStart);
+
+		// Insert into map
+		keyValuePairs[key] = value;
+
+
+		// Move to the next position
+		pos = valueEnd + 1;
+	}
+
+	return keyValuePairs;
+}
+#endif
+
+static std::map<std::string, std::string> convertJsonToKeyValue(const std::string& jsonString) {
+	std::map<std::string, std::string> keyValuePairs;
+	size_t pos = 0;
+
+	while (pos < jsonString.length()) {
+		size_t keyStart = jsonString.find('"', pos);
+		if (keyStart == std::string::npos) break;
+		size_t keyEnd = jsonString.find('"', keyStart + 1);
+		if (keyEnd == std::string::npos) break;
+
+		std::string key = jsonString.substr(keyStart + 1, keyEnd - keyStart - 1);
+
+		size_t colonPos = jsonString.find(':', keyEnd);
+		if (colonPos == std::string::npos) break;
+
+
+		size_t valueStart = colonPos + 1;
+		while (valueStart < jsonString.length() && std::isspace(jsonString[valueStart])) {
+			valueStart++;
+		}
+
+		if (jsonString[valueStart] != '"') break;
+		size_t valueEnd = jsonString.find('"', valueStart + 1);
+		if (valueEnd == std::string::npos) break;
+
+		std::string value = jsonString.substr(valueStart + 1, valueEnd - valueStart - 1);
+		keyValuePairs[key] = value;
+
+		pos = valueEnd + 1;
+	}
+	return keyValuePairs;
+}
+
+std::string getCurrentDateTimeWithNanoseconds() {
+	auto now = std::chrono::system_clock::now();
+	std::time_t now_c = std::chrono::system_clock::to_time_t(now);
+	std::tm now_tm = *std::localtime(&now_c);
+
+	auto nano = std::chrono::duration_cast<std::chrono::nanoseconds>(now.time_since_epoch()).count() % 1000;
+
+	std::ostringstream oss;
+	oss << std::put_time(&now_tm, "%Y-%m-%dT%H:%M:%S") << '.' << std::setw(3) << nano ;
+	return oss.str();
+}
+
+
+std::string button_feedback_str(){
+	switch(CONTROL_feedback){
+		case POWER_OFF_C:
+			return "POWER_OFF";
+		case IDLE_C:
+			return "IDLE";
+		case RESET_C:
+			return "RESET";
+		case EMR_SW_C:
+			return "EMR_SW";
+		case EMR_STOP_C:
+			return "EMR_STOP";
+		case STOP_C:
+			return "STOP";
+		default:
+			return "0";
+	}
+}
+
+
+void Mqttsendrecv::button_feedback(){ 
+	if(prev_ctrl_str != button_feedback_str()){
+		std::string feedback = "{\"Feedback\": \"" + button_feedback_str() + "\"}";
+		prev_ctrl_str = button_feedback_str();
+
+		// Publish control feedback to the  MQTT topic
+		client_.publish("button-feedback", feedback);
+	}
+
+}
+
+std::string Mqttsendrecv::isAllPatternCompleted(){
+	if(!pattern_over){
+		return "\"STOP\"";
+
+	}
+	else{
+		return "\"RUNNING\"";
+	}
+}
+
+std::string machine_to_str(MACHINE_t mch)
+{
+	switch(mch)
+	{
+		case ON_M:
+			return "ON";
+		case OFF_M:
+			return "OFF";
+	}
+	return "";
+}
+
+std::string ethercat_to_str(EtherCAT_t ethcat)
+{
+	switch(ethcat)
+	{
+		case SAFE_OP:
+			return "SAFE_OP";
+		case OPERATIONAL:
+			return "OPERATIONAL";
+		case RUNNING:
+			return "RUNNING";
+	}
+	return "";
+
+}
+
+std::string emr_updater(){
+	if(STATE == EMR_STATE)
+	{
+		return "ON";
+	}
+	else
+	{
+		return "OFF";
+	}
+}
+
+
+std::string reset_updater(){
+	if(STATE == EMR_STATE)
+	{
+		return "OFF";
+	}
+	else
+	{
+		return "ON";
+	}
+}
+
+
+std::string SIM_MODE_DECIDER()
+{
+	if(RUNNING_MODE == PLANT_MODEL)
+	{
+		return "ON";
+	}
+	else
+	{
+		return "OFF";
+	}
+}
+
+std::string REAL_MODE_DECIDER()
+{
+	if(RUNNING_MODE == LVDT_MODE)
+	{
+		return "ON";
+	}
+	else
+	{
+		return "OFF";
+	}
+}
+
+std::string Limiter_ck()
+{
+	if(LIMITER_IP == ON_M){
+		return "True";
+	}else{
+		return "False";
+	}
+}
+
+void Mqttsendrecv::device_status(){
+	std::string devicestatus ="{\"Motor\":\""+machine_to_str(Motor)+
+		"\",\"Pressure\":\""+machine_to_str(Pressure)+
+		"\",\"LVDT\":\""+SIM_MODE_DECIDER()+
+		"\",\"Encoder\":\""+machine_to_str(Encoder)+
+		"\",\"Load-Cell\":\""+machine_to_str(Load_Cell)+
+		"\",\"Actuator\":\""+machine_to_str(Actuator)+
+		"\",\"Oil-Filter\":\""+machine_to_str(Oil_Filter)+
+		"\",\"Oil-Level\":\""+machine_to_str(Oil_Level)+
+		"\",\"Oil-Temperature\":\""+machine_to_str(Oil_Temperature)+
+		"\",\"Oil-Current\":\""+machine_to_str(Oil_Current)+
+		"\",\"Alarm\":\""+emr_updater()+"\",\"EMR\":\""+ emr_updater()
+		+"\",\"Reset\":\""+reset_updater()+
+		"\",\"Error-Input\":\""+machine_to_str(Error_SW)+
+		"\",\"Power-Input\":\"ON\",\"Limiter-Input\":\""+Limiter_ck()+
+		"\",\"Over-Current\":\""+machine_to_str(Oil_Current)+"\","+
+		"\"LVDT-REAL\":\"" + REAL_MODE_DECIDER() + "\"}";
+	// Publish the device status to MQTT
+	client_.publish("sensors/status", devicestatus);
+}
+
+std::string Mqttsendrecv::Pattern_Repeat_Status(){
+	if(pattern_running){
+		return "\"RUNNING\"";
+	}
+	else{
+		return "\"COMPLETED\"";
+	}
+}
+std::string Mqttsendrecv::SubCycle_Repeat_Status(){
+	if(subcycle_running){
+		return "\"RUNNING\"";
+	}
+	else{
+		return "\"COMPLETED\"";
+	}
+}
+
+//("Running":"true","Count_Start":"true","Limit_Count":10,"PV_Count":"10")
+
+std::string CountStart(bool state){
+	if(state){
+		return "true";
+	}else{
+		return "false";
+	}
+}
+
+std::string running_state(){
+	if(STATE == RUNNING_STATE){
+		return "true";
+	}else{
+		return "false";
+	}
+}
+
+std::string prev_data,data;
+
+void Mqttsendrecv::running_status() {
+	if(COUNTER_START != prev_COUNTER_START || LIMT_COUNTER_DATA != prev_LIMT_COUNTER_DATA || RUN_COUNTER_DATA != prev_RUN_COUNTER_DATA ||(PREV_STATE != STATE && STATE == RUNNING_STATE))
+	{
+		prev_COUNTER_START = COUNTER_START;
+		prev_LIMT_COUNTER_DATA = LIMT_COUNTER_DATA; 
+		prev_RUN_COUNTER_DATA = RUN_COUNTER_DATA;
+
+		data="{\"Running\":\""+running_state()+"\",\"Count_Start\":\"" + CountStart(COUNTER_START)+"\",\"Limit_Count\":\""+ std::to_string(LIMT_COUNTER_DATA)+"\",\"PV_Count\":\"" +std::to_string(RUN_COUNTER_DATA)+"\"}";
+		if(data != prev_data)
+		{
+			std::cout<<"=====================================\n\n\n";
+		std::cout<<"Running Status" << data<<std::endl;
+		client_.publish("Running-status", data);
+		prev_data = data;
+		}
+	}
+}
+
+
+
+//{"test_status": "stop", "feedback": "Distance"}
+//
+void MyCallback::action_parser(std::string json_val){
+	std::cout<<"Message is ::"<<json_val<<"\n";
+	std::map<std::string, std::string> keyValuePairs = convertJsonToKeyValue(json_val);
+	for (const auto& pair : keyValuePairs)
+	{
+		std::cout << "Key: " << pair.first << ", Value: " << pair.second << std::endl;
+		if(pair.first == "test_status")
+		{
+			if(pair.second == "start")
+			{
+				STATE = LEARNING_STATE;
+			}
+			if(pair.second == "stop" && STATE != EMR_STATE)
+			{
+				STATE = STOP_STATE;
+			}
+		}
+		if(pair.first == "feedback")
+		{
+			if(pair.second != "")
+			{
+				feedback_file = pair.second;
+			}
+		}
+		if(pair.first == "limit_count")
+		{
+			if(pair.second != "")
+			{
+				LIMIT_COUNT = std::stoi(pair.second);
+			}
+		}
+		if(pair.first == "limiter_status")
+		{
+			if(pair.second != "")
+			{
+				std::cout<<"Inside Limiter\n";
+				if(pair.second == "True")
+				{
+					std::cout<<"Limiter true\n";
+					LIMITER = true;
+				}
+				if(pair.second == "False")
+				{
+					std::cout<<"Limiter false\n";
+					LIMITER = false;
+				}
+			}
+		}
+		if(pair.first == "lvdt_data")
+		{
+			printf("Print 0 set \n");
+			LVDT_ZERO	=	true;
+		}
+		if(pair.first == "stop_mode")
+		{
+			if(pair.second != "")
+			{
+				if(pair.second == "Pressure Release")
+				{
+					PRESSURE = false;
+				}
+				if(pair.second == "Pressure Hold")
+				{
+					PRESSURE = true;
+				}
+			}
+		}
+		if(pair.first == "stop_preset")
+		{
+			//feedback_file = pair.second;
+		}
+		if(pair.first == "set_count")
+		{
+			if(pair.second != "")
+			{
+				FINAL_COUNT_DATA = std::stoi(pair.second);
+				prev_FINAL_COUNT_DATA = std::stoi(pair.second);
+			}
+		}
+	}
+	if(json_val == "counter" || json_val == "\"counter\"")
+	{
+		COUNTER_START = true;
+	}
+	if(json_val == "start" || json_val == "\"start\"")
+	{
+		STATE = LEARNING_STATE;
+	}
+	if(json_val == "stop"|| json_val == "\"stop\"")
+	{
+		STATE = STOP_STATE;
+	}
+	/*
+	   std::map<std::string, std::string> keyValuePairs = convertJsonToKeyValue(json_val);
+	   for (const auto& pair : keyValuePairs) {
+	   std::cout << "Key: " << pair.first << ", Value: " << pair.second << std::endl;
+	   }
+	   for (const auto& pair : keyValuePairs) {
+	   std::cout << "Key: " << pair.first << ", Value: " << pair.second << std::endl;
+	   std::string Value = pair.second;
+	   if(pair.first == ACTION_CONTROL)
+	   {
+	   std::cout<<"The recived Action control value is ::"<<pair.second<<"\n";
+	   if (Value == "Start") {
+	   STATE = LEARNING_STATE;
+	   std::cout<<"Learning State Strting \n";
+	// Handle Start
+	} else if (Value == "Stop") {
+	STATE = STOP_STATE;
+	// Handle Stop
+	} else if (Value == "Emr_Stop") {
+	STATE = EMR_STATE;
+	// Handle Emr_Stop
+	} else if (Value == "Pause") {
+	STATE = PAUSE_STATE;
+	// Handle Pause
+	} else if (Value == "Reset") {
+	STATE = IDLE_STATE;
+	// Handle Reset
+	} else if (Value == "JOG") {
+	STATE = JOG_STATE;
+	// Handle JOG
+	}else{
+	std::cout<<"No Answer\n";
+	}
+
+	}
+	if(pair.first == "TABLE")
+	{
+	if (Value == "Start") {
+	// Handle TABLE Start
+	} else if (Value == "Stop") {
+	// Handle TABLE Stop
+	}
+	}
+	}
+	*/
+}
+
+
+Mqttsendrecv::Mqttsendrecv(const std::string& serverURI, const std::string& clientId,const std::string& _subscribe_topic)
+	: client_(serverURI, clientId),subscribe_topic(_subscribe_topic)//,_client_("tcp://localhost:1884", "mqtt_cpp")
+{
+
+	if(initialization()){
+		client_.set_callback(my_callback);
+	}
+	one_sec.tv_sec = 1;
+	one_sec.tv_nsec = 0;
+
+	ten_sec.tv_sec = 10;
+	ten_sec.tv_nsec = 0;
+
+}
+
+Mqttsendrecv::~Mqttsendrecv()
+{
+	client_.unsubscribe(subscribe_topic)->wait();
+	client_.stop_consuming();
+	client_.disconnect()->wait();
+}
+
+bool Mqttsendrecv::initialization(){
+	try {
+		mqtt::connect_options conn_opts;
+		conn_opts.set_keep_alive_interval(10);
+		conn_opts.set_clean_session(true);
+
+		client_.connect(conn_opts)->wait();
+		client_.subscribe(subscribe_topic, 1)->wait();
+		std::cout << "Subscribed to topic: " << subscribe_topic << std::endl;
+		return true;
+
+	} catch (const mqtt::exception& e) {
+		std::cerr << "Error: " << e.what() << std::endl;
+		return false;
+	}
+	printf("Mqttsendrecv Initialization\n");
+	return true;
+}
+
+void Mqttsendrecv::running_mode_data_parse(){
+	std::stringstream angle,stream_time,sv,torque;
+	for(int i =0;i<count;i++)
+	{
+		if(i == (count-1))
+		{
+			sv << std::to_string(Angle[buffer][i]);
+			stream_time << std::to_string(Time[buffer][i]);
+			angle << std::to_string(Displacement[buffer][i]);
+			torque << std::to_string(Force[buffer][i]);
+		}
+		else
+		{
+			sv << std::to_string(Angle[buffer][i])<<",";
+			stream_time << std::to_string(Time[buffer][i])<<",";
+			angle << std::to_string(Displacement[buffer][i])<<",";
+			torque << std::to_string(Force[buffer][i])<<",";
+		}
+	}
+	clock_gettime(CLOCK_MONOTONIC,&live_data_tm);
+	std::string ANGLE = angle.str();
+	std::string string_time = stream_time.str();
+	std::string SV = sv.str();
+	std::string Torque = torque.str();
+	std::string str_pub = "{\"time\":[" + string_time + "]"+
+		",\"wave_1\":[" + SV  		+"]"+
+		",\"wave_2\":[" + Torque	+"]"+
+		",\"wave_3\":[" + ANGLE 	+"]}";
+	//std::cout << str_pub<<"\n";
+	mqtt::message_ptr pubmsg = mqtt::make_message( "wave/data", str_pub);
+	client_.publish(pubmsg)->wait();
+}
+
+
+void Mqttsendrecv::HeartBeatSender(){
+	try
+	{
+		if(start_heart_beat){
+			try {
+				clock_gettime(CLOCK_MONOTONIC, &current_hb);
+				if((current_hb.tv_sec -  start_hb.tv_sec) > 1){
+					const std::string message_to_publish = "{\"Heart-beat\":\"Alive\"}";
+					mqtt::message_ptr pubmsg = mqtt::make_message( "Heart-beat", message_to_publish);
+					client_.publish(pubmsg)->wait();
+					clock_gettime(CLOCK_MONOTONIC, &start_hb);
+				}
+			} catch (const mqtt::exception& e) {
+				std::cerr << "Error: " << e.what() << std::endl;
+			}catch(...){
+				std::cout<<"UNKNOWN SEND ERROR"<<std::endl;
+				printf(" UNKNOWN SEND ERROR\n");
+			}
+		}
+
+		clock_gettime(CLOCK_MONOTONIC, &current_h);
+		if((current_h.tv_sec -  start_h.tv_sec) > 1)
+		{
+			device_status();
+			clock_gettime(CLOCK_MONOTONIC, &start_h);
+		}
+		running_status();
+		button_feedback();
+		if(STATE == IDLE_STATE)
+		{
+			if(PREV_JOG_VALUE != JOG_VALUE && ((JOG_VALUE - PREV_JOG_VALUE)) > -65500 && ((JOG_VALUE - PREV_JOG_VALUE)) < 65500 )
+			{
+				Encoder		=	ON_M;
+				const std::string message_to_publish = "{\"knob_pu+\":\""+ std::to_string((float)(JOG_VALUE - PREV_JOG_VALUE)/100)+ "\"}";
+				//std::cout<<message_to_publish<<"\n";
+				mqtt::message_ptr pubmsg = mqtt::make_message( "encoder_data", message_to_publish);
+				client_.publish(pubmsg)->wait();
+				PREV_JOG_VALUE = JOG_VALUE;
+			}
+			else if(PREV_JOG_VALUE != JOG_VALUE)	PREV_JOG_VALUE = JOG_VALUE;
+		}
+
+		if(concat_data)
+		{
+			running_mode_data_parse();
+			concat_data=false;
+		}
+	}
+	catch(const std::exception& e)
+	{
+		std::cout<<e.what();
+		printf("Mqtt thread\n");
+	}
+}
+
+bool Mqttsendrecv::send_heartbeat(bool start)
+{
+	start_heart_beat = start;
+	return true;
+}
+
+void Mqttsendrecv::message_publish(std::string data_recv)
+{
+	data_to_send = true;
+	string_to_send = data_recv;
+}
+
+
+void Mqttsendrecv::firing(bool now){
+	pattern_over= now;
+}
+
+void Mqttsendrecv::recv_values(int _buffer,int _count){
+	concat_data = true;
+	count = _count;
+	buffer = _buffer;
+}
+

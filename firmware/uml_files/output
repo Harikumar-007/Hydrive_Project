@@ -1,0 +1,192 @@
+<h1 id="system-state-flow-documentation">🚦 System State Flow
+Documentation</h1>
+<h2 id="overview">📋 Overview</h2>
+<p>This document explains the high-level flow of the embedded system and
+its state-based transitions.</p>
+<p>At startup, the system enters an initialization phase
+(<code>INIT</code>). Then it transitions through several states based on
+incoming events like MQTT commands, power loss, or user actions.</p>
+<hr />
+<h2 id="state-transition-flow-mermaid-diagram">🔄 State Transition Flow
+(Mermaid Diagram)</h2>
+<blockquote>
+<p>✅ You can view this diagram using a Mermaid-enabled Markdown
+renderer like <strong>VS Code</strong>, <strong>Typora</strong>, or
+<strong>Obsidian</strong>.</p>
+</blockquote>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; INIT
+    INIT --&gt; IDLE : Init Complete
+    IDLE --&gt; LEARNING : MQTT Start Command
+    LEARNING --&gt; RUN : Learning Complete
+    RUN --&gt; STOPPED : MQTT Stop Command
+    STOPPED --&gt; IDLE : Reset Done
+    RUN --&gt; POWER_FAIL : Power Cut
+    POWER_FAIL --&gt; SHUTDOWN : &gt; 1 min timeout
+    POWER_FAIL --&gt; LOCK : Power Restored &lt; 1 min
+    LOCK --&gt; IDLE : User Power On
+    EMR --&gt; LOCK : EMR Triggered
+
+    state RUN {
+        PLANT_MODE --&gt; SHOW_MODE : User Select
+        SHOW_MODE --&gt; PLANT_MODE : User Select
+    }
+
+    LEARNING --&gt; RUN : Data Sync
+    RUN --&gt; LEARNING : Data Feedback</code></pre>
+<hr />
+<h2 id="system-flow-description">🔁 System Flow Description</h2>
+<h3 id="init-idle">🔹 INIT → IDLE</h3>
+<ul>
+<li><p>The system starts in the <code>INIT</code> state.</p></li>
+<li><p>Performs all hardware/software initialization.</p></li>
+<li><p>Transitions to <code>IDLE</code> when setup is complete.</p></li>
+</ul>
+<hr />
+<h3 id="idle-learning-run">🔹 IDLE → LEARNING → RUN</h3>
+<ul>
+<li><p>Triggered by an MQTT <code>Start</code> command.</p></li>
+<li><p>System enters a <strong>LEARNING</strong> state to calibrate and
+collect data.</p></li>
+<li><p>Once learning completes, it transitions to the <code>RUN</code>
+state.</p></li>
+</ul>
+<hr />
+<h3 id="learning-run">🔹 LEARNING &lt;–&gt; RUN</h3>
+<ul>
+<li><p>While the system is in <code>RUN</code>, the
+<code>LEARNING</code> module continues in parallel.</p></li>
+<li><p>Learning state dynamically refines system parameters during
+operation.</p></li>
+<li><p>Bidirectional communication between learning and runtime
+control.</p></li>
+</ul>
+<hr />
+<h3 id="run-state">🔹 RUN State</h3>
+<p>In the <code>RUN</code> state, the system actively controls the
+machine using a <strong>Cascaded Control System</strong>.</p>
+<p><strong>Modes:</strong></p>
+<ul>
+<li><p><strong>Plant Mode</strong>:</p>
+<ul>
+<li><p>Implements transfer function with <strong>PID control</strong> to
+minimize error.</p></li>
+<li><p>Used for real-time plant-level operations.</p></li>
+</ul></li>
+<li><p><strong>Show Mode</strong>:</p>
+<ul>
+<li><p>Demonstrates actuator and transducer integration.</p></li>
+<li><p>Visual/test mode without affecting plant control.</p></li>
+</ul></li>
+</ul>
+<hr />
+<h3 id="run-stopped-idle">🔹 RUN → STOPPED → IDLE</h3>
+<ul>
+<li><p>A <code>Stop</code> command via MQTT moves the system to
+<code>STOPPED</code>.</p></li>
+<li><p>After reset, it transitions back to <code>IDLE</code>.</p></li>
+</ul>
+<hr />
+<h3 id="run-power_fail-lock-or-shutdown">🔹 RUN → POWER_FAIL → LOCK or
+SHUTDOWN</h3>
+<ul>
+<li><p>If power is cut:</p>
+<ul>
+<li><p>Data is stored automatically.</p></li>
+<li><p>Waits for <strong>1 minute</strong>.</p>
+<ul>
+<li><p>If power resumes → enters <code>LOCK</code> state (awaits manual
+restart).</p></li>
+<li><p>If timeout occurs → enters <code>SHUTDOWN</code>.</p></li>
+</ul></li>
+</ul></li>
+</ul>
+<hr />
+<h3 id="lock-idle">🔹 LOCK → IDLE</h3>
+<ul>
+<li><p><code>LOCK</code> state protects the system post-EMR or power
+loss.</p></li>
+<li><p>Manual user input is required to resume.</p></li>
+</ul>
+<hr />
+<h2 id="state-event-transition-table">📊 State &amp; Event Transition
+Table</h2>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 25%" />
+<col style="width: 13%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Current State</th>
+<th>Event</th>
+<th>Next State</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>INIT</td>
+<td>Init Complete</td>
+<td>IDLE</td>
+<td>Initialization complete</td>
+</tr>
+<tr class="even">
+<td>IDLE</td>
+<td>MQTT Start Command</td>
+<td>LEARNING</td>
+<td>Begin learning/calibration</td>
+</tr>
+<tr class="odd">
+<td>LEARNING</td>
+<td>Learning Complete</td>
+<td>RUN</td>
+<td>Enter control mode</td>
+</tr>
+<tr class="even">
+<td>RUN</td>
+<td>MQTT Stop Command</td>
+<td>STOPPED</td>
+<td>Stop all operations</td>
+</tr>
+<tr class="odd">
+<td>STOPPED</td>
+<td>Reset Complete</td>
+<td>IDLE</td>
+<td>Reset system state</td>
+</tr>
+<tr class="even">
+<td>RUN</td>
+<td>Power Cut</td>
+<td>POWER_FAIL</td>
+<td>Save data, wait for power</td>
+</tr>
+<tr class="odd">
+<td>POWER_FAIL</td>
+<td>Power Resumed &lt; 1 min</td>
+<td>LOCK</td>
+<td>Await user power-on</td>
+</tr>
+<tr class="even">
+<td>POWER_FAIL</td>
+<td>Timeout &gt; 1 min</td>
+<td>SHUTDOWN</td>
+<td>System shutdown</td>
+</tr>
+<tr class="odd">
+<td>LOCK</td>
+<td>User Power On</td>
+<td>IDLE</td>
+<td>Resume normal operation</td>
+</tr>
+<tr class="even">
+<td>RUN</td>
+<td>EMR Triggered</td>
+<td>LOCK</td>
+<td>Emergency triggered, enter safe state</td>
+</tr>
+</tbody>
+</table>
+<hr />

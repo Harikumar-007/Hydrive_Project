@@ -1,0 +1,51 @@
+@startuml
+start
+
+:Print "STARTING STEERING TEST BENCH";
+
+:Install signal handlers;
+note right
+  signal(SIGTERM, signal_handler)
+  signal(SIGINT, signal_handler)
+end note
+
+:Create GUI_task thread;
+:Create CS_task thread;
+:Create MQTT_task thread;
+
+fork
+    :GUIThread();
+    note right
+        while(EXECUTE):
+          GUI_RUN_MAIN()
+          sleep 1ms
+    end note
+fork again
+    :CSThread();
+    note right
+        while(EXECUTE):
+          CS_RUN_MAIN()
+          sleep 1ms
+    end note
+fork again
+    :MQTTThread();
+    note right
+        while(EXECUTE):
+          _mqtt.HeartBeatSender()
+          sleep 100µs
+    end note
+end fork
+
+:Main Loop;
+while (EXECUTE)
+    if (STATE != PREV_STATE?) then (yes)
+        :Update PREV_STATE;
+        :STEERING_STATE_MACHINE();
+    endif
+    :emr_checker();
+    :sleep 250ms;
+endwhile
+
+stop
+@enduml
+

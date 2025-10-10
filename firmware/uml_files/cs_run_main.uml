@@ -1,0 +1,59 @@
+@startuml
+start
+
+:Check if STATE == RUNNING_STATE;
+if (STATE == RUNNING_STATE) then (yes)
+
+  :Initialize mqtt_buf = 0;
+  while (not CycleCompleted)
+    if (STATE != RUNNING_STATE) then (break)
+      stop
+    endif
+
+    :Print CycleRepeatCount and initial data;
+    :clock_gettime(CLOCK_MONOTONIC);
+
+    :Initialize CyFireCount = 0;
+    :Initialize no_count = 0;
+
+    while (CyFireCount <= CycleDuration[BufferIndex])
+      if (STATE != RUNNING_STATE) then (break)
+        stop
+      endif
+
+      :Call CS_LOGIC_10MS(CyFireCount);
+
+      if (CyFireCount % 100 == 0) then (yes)
+        :Store CV_Angle into Angle[mqtt_buf][no_count];
+        :Call _mqtt.recv_values(mqtt_buf, 100);
+        :Reset no_count to 0;
+        :Toggle mqtt_buf;
+      else (no)
+        :Store CV_Angle into Angle[mqtt_buf][no_count];
+        :Increment no_count;
+      endif
+
+      :Increment CyFireCount;
+    endwhile
+
+    :Call _mqtt.recv_values(mqtt_buf, no_count);
+    :Toggle mqtt_buf;
+
+    if (BufferIndex == 0) then (yes)
+      :Set release_one = true;
+    else
+      :Set release_two = true;
+    endif
+
+    :Toggle BufferIndex;
+    if (FinalBufIndex == BufferIndex) then (yes)
+      :Set CycleCompleted = true;
+      :Set STATE = IDLE_STATE;
+    endif
+  endwhile
+
+endif
+
+stop
+@enduml
+
