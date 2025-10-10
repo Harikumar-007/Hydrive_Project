@@ -1,0 +1,51 @@
+\hypertarget{structec__pdo__info__t}{}\doxysection{ec\+\_\+pdo\+\_\+info\+\_\+t Struct Reference}
+\label{structec__pdo__info__t}\index{ec\_pdo\_info\_t@{ec\_pdo\_info\_t}}
+
+
+{\ttfamily \#include $<$ecrt.\+h$>$}
+
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{structec__pdo__info__t_a90f9554694041aefded6f069e0b003d3}{index}}
+\item 
+unsigned int \mbox{\hyperlink{structec__pdo__info__t_a64eb03ac59c0d0cb771b6c32bf52de74}{n\+\_\+entries}}
+\item 
+\mbox{\hyperlink{structec__pdo__entry__info__t}{ec\+\_\+pdo\+\_\+entry\+\_\+info\+\_\+t}} const  $\ast$ \mbox{\hyperlink{structec__pdo__info__t_af3840361aae855f28eac72b40d2e2b7a}{entries}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+PDO configuration information.
+
+This is the data type of the {\itshape pdos} field in \mbox{\hyperlink{structec__sync__info__t}{ec\+\_\+sync\+\_\+info\+\_\+t}}.
+
+\begin{DoxySeeAlso}{See also}
+\mbox{\hyperlink{group__ApplicationInterface_ga004f84f54a2d27f4074d1d7ca2524a3f}{ecrt\+\_\+slave\+\_\+config\+\_\+pdos()}}. 
+\end{DoxySeeAlso}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structec__pdo__info__t_af3840361aae855f28eac72b40d2e2b7a}\label{structec__pdo__info__t_af3840361aae855f28eac72b40d2e2b7a}} 
+\index{ec\_pdo\_info\_t@{ec\_pdo\_info\_t}!entries@{entries}}
+\index{entries@{entries}!ec\_pdo\_info\_t@{ec\_pdo\_info\_t}}
+\doxysubsubsection{\texorpdfstring{entries}{entries}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structec__pdo__entry__info__t}{ec\+\_\+pdo\+\_\+entry\+\_\+info\+\_\+t}} const$\ast$ ec\+\_\+pdo\+\_\+info\+\_\+t\+::entries}
+
+Array of PDO entries to map. Can either be {\itshape NULL}, or must contain at least {\itshape n\+\_\+entries} values. \mbox{\Hypertarget{structec__pdo__info__t_a90f9554694041aefded6f069e0b003d3}\label{structec__pdo__info__t_a90f9554694041aefded6f069e0b003d3}} 
+\index{ec\_pdo\_info\_t@{ec\_pdo\_info\_t}!index@{index}}
+\index{index@{index}!ec\_pdo\_info\_t@{ec\_pdo\_info\_t}}
+\doxysubsubsection{\texorpdfstring{index}{index}}
+{\footnotesize\ttfamily uint16\+\_\+t ec\+\_\+pdo\+\_\+info\+\_\+t\+::index}
+
+PDO index. \mbox{\Hypertarget{structec__pdo__info__t_a64eb03ac59c0d0cb771b6c32bf52de74}\label{structec__pdo__info__t_a64eb03ac59c0d0cb771b6c32bf52de74}} 
+\index{ec\_pdo\_info\_t@{ec\_pdo\_info\_t}!n\_entries@{n\_entries}}
+\index{n\_entries@{n\_entries}!ec\_pdo\_info\_t@{ec\_pdo\_info\_t}}
+\doxysubsubsection{\texorpdfstring{n\_entries}{n\_entries}}
+{\footnotesize\ttfamily unsigned int ec\+\_\+pdo\+\_\+info\+\_\+t\+::n\+\_\+entries}
+
+Number of PDO entries in {\itshape entries} to map. Zero means, that the default mapping shall be used (this can only be done if the slave is present at configuration time). 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{ecrt_8h}{ecrt.\+h}}\end{DoxyCompactItemize}

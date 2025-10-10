@@ -1,0 +1,8 @@
+<map id="internal::Double::Sign" name="internal::Double::Sign">
+<area shape="rect" id="node1" title=" " alt="" coords="672,60,835,87"/>
+<area shape="rect" id="node2" href="$d5/d40/namespaceinternal.html#a38ffd2dab9bb216948f828f3a36c801f" title=" " alt="" coords="461,31,570,57"/>
+<area shape="rect" id="node6" href="$d0/d92/classinternal_1_1Double.html#a6ffee23d82d9c606b1a53ed87e393e90" title=" " alt="" coords="407,82,624,123"/>
+<area shape="rect" id="node3" href="$d0/d88/classWriter.html#ae7a0fc4740681d845d92c1213bd25aa1" title=" " alt="" coords="208,31,359,57"/>
+<area shape="rect" id="node4" href="$de/d4f/classPrettyWriter.html#ad9d592e86b985da666665926e87db415" title=" " alt="" coords="5,5,160,32"/>
+<area shape="rect" id="node5" href="$d0/d88/classWriter.html#a22a43e8a7193105deec6b808736f7a1a" title="Writes the given double value to the stream." alt="" coords="25,56,141,83"/>
+</map>

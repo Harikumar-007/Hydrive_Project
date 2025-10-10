@@ -1,0 +1,8 @@
+<map id="GenericReader&lt; SourceEncoding, TargetEncoding, StackAllocator &gt;::ClearStackOnExit" name="GenericReader&lt; SourceEncoding, TargetEncoding, StackAllocator &gt;::ClearStackOnExit">
+<area shape="rect" id="node1" title=" " alt="" coords="170,303,410,359"/>
+<area shape="rect" id="node2" href="$dc/d9e/classGenericReader.html" title="SAX&#45;style JSON parser. Use Reader for UTF8 encoding and default allocator." alt="" coords="169,199,411,240"/>
+<area shape="rect" id="node3" title=" " alt="" coords="287,5,347,32"/>
+<area shape="rect" id="node4" href="$d3/dab/classinternal_1_1Stack.html" title=" " alt="" coords="5,109,228,136"/>
+<area shape="rect" id="node6" href="$dc/dbb/structParseResult.html" title="Result of parsing (wraps ParseErrorCode)" alt="" coords="253,109,351,136"/>
+<area shape="rect" id="node5" href="$d5/d8d/classCrtAllocator.html" title="C&#45;runtime library allocator." alt="" coords="7,5,106,32"/>
+</map>

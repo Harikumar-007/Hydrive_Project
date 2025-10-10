@@ -1,0 +1,263 @@
+\hypertarget{diyfp_8h_source}{}\doxysection{diyfp.\+h}
+\label{diyfp_8h_source}\index{diyfp.h@{diyfp.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// Tencent is pleased to support the open source community by making RapidJSON available.}}
+\DoxyCodeLine{2 \textcolor{comment}{//}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.}}
+\DoxyCodeLine{4 \textcolor{comment}{//}}
+\DoxyCodeLine{5 \textcolor{comment}{// Licensed under the MIT License (the "{}License"{}); you may not use this file except}}
+\DoxyCodeLine{6 \textcolor{comment}{// in compliance with the License. You may obtain a copy of the License at}}
+\DoxyCodeLine{7 \textcolor{comment}{//}}
+\DoxyCodeLine{8 \textcolor{comment}{// http://opensource.org/licenses/MIT}}
+\DoxyCodeLine{9 \textcolor{comment}{//}}
+\DoxyCodeLine{10 \textcolor{comment}{// Unless required by applicable law or agreed to in writing, software distributed}}
+\DoxyCodeLine{11 \textcolor{comment}{// under the License is distributed on an "{}AS IS"{} BASIS, WITHOUT WARRANTIES OR}}
+\DoxyCodeLine{12 \textcolor{comment}{// CONDITIONS OF ANY KIND, either express or implied. See the License for the}}
+\DoxyCodeLine{13 \textcolor{comment}{// specific language governing permissions and limitations under the License.}}
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 \textcolor{comment}{// This is a C++ header-\/only implementation of Grisu2 algorithm from the publication:}}
+\DoxyCodeLine{16 \textcolor{comment}{// Loitsch, Florian. "{}Printing floating-\/point numbers quickly and accurately with}}
+\DoxyCodeLine{17 \textcolor{comment}{// integers."{} ACM Sigplan Notices 45.6 (2010): 233-\/243.}}
+\DoxyCodeLine{18 }
+\DoxyCodeLine{19 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_DIYFP\_H\_}}
+\DoxyCodeLine{20 \textcolor{preprocessor}{\#define RAPIDJSON\_DIYFP\_H\_}}
+\DoxyCodeLine{21 }
+\DoxyCodeLine{22 \textcolor{preprocessor}{\#include "{}../rapidjson.h"{}}}
+\DoxyCodeLine{23 \textcolor{preprocessor}{\#include "{}clzll.h"{}}}
+\DoxyCodeLine{24 \textcolor{preprocessor}{\#include <limits>}}
+\DoxyCodeLine{25 }
+\DoxyCodeLine{26 \textcolor{preprocessor}{\#if defined(\_MSC\_VER) \&\& defined(\_M\_AMD64) \&\& !defined(\_\_INTEL\_COMPILER)}}
+\DoxyCodeLine{27 \textcolor{preprocessor}{\#include <intrin.h>}}
+\DoxyCodeLine{28 \textcolor{preprocessor}{\#pragma intrinsic(\_umul128)}}
+\DoxyCodeLine{29 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{30 }
+\DoxyCodeLine{31 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gad3806c8251fdc7da9618b7e922674ffc}{RAPIDJSON\_NAMESPACE\_BEGIN}}}
+\DoxyCodeLine{32 \textcolor{keyword}{namespace }internal \{}
+\DoxyCodeLine{33 }
+\DoxyCodeLine{34 \textcolor{preprocessor}{\#ifdef \_\_GNUC\_\_}}
+\DoxyCodeLine{35 RAPIDJSON\_DIAG\_PUSH}
+\DoxyCodeLine{36 RAPIDJSON\_DIAG\_OFF(effc++)}
+\DoxyCodeLine{37 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{38 }
+\DoxyCodeLine{39 \textcolor{preprocessor}{\#ifdef \_\_clang\_\_}}
+\DoxyCodeLine{40 RAPIDJSON\_DIAG\_PUSH}
+\DoxyCodeLine{41 RAPIDJSON\_DIAG\_OFF(padded)}
+\DoxyCodeLine{42 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{43 }
+\DoxyCodeLine{44 \textcolor{keyword}{struct }\mbox{\hyperlink{structinternal_1_1DiyFp}{DiyFp}} \{}
+\DoxyCodeLine{45     \mbox{\hyperlink{structinternal_1_1DiyFp}{DiyFp}}() : f(), e() \{\}}
+\DoxyCodeLine{46 }
+\DoxyCodeLine{47     \mbox{\hyperlink{structinternal_1_1DiyFp}{DiyFp}}(uint64\_t fp, \textcolor{keywordtype}{int} exp) : f(fp), e(exp) \{\}}
+\DoxyCodeLine{48 }
+\DoxyCodeLine{49     \textcolor{keyword}{explicit} \mbox{\hyperlink{structinternal_1_1DiyFp}{DiyFp}}(\textcolor{keywordtype}{double} d) \{}
+\DoxyCodeLine{50         \textcolor{keyword}{union }\{}
+\DoxyCodeLine{51             \textcolor{keywordtype}{double} d;}
+\DoxyCodeLine{52             uint64\_t u64;}
+\DoxyCodeLine{53         \} u = \{ d \};}
+\DoxyCodeLine{54 }
+\DoxyCodeLine{55         \textcolor{keywordtype}{int} biased\_e = \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}((u.u64 \& kDpExponentMask) >> kDpSignificandSize);}
+\DoxyCodeLine{56         uint64\_t significand = (u.u64 \& kDpSignificandMask);}
+\DoxyCodeLine{57         \textcolor{keywordflow}{if} (biased\_e != 0) \{}
+\DoxyCodeLine{58             f = significand + kDpHiddenBit;}
+\DoxyCodeLine{59             e = biased\_e -\/ kDpExponentBias;}
+\DoxyCodeLine{60         \}}
+\DoxyCodeLine{61         \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{62             f = significand;}
+\DoxyCodeLine{63             e = kDpMinExponent + 1;}
+\DoxyCodeLine{64         \}}
+\DoxyCodeLine{65     \}}
+\DoxyCodeLine{66 }
+\DoxyCodeLine{67     \mbox{\hyperlink{structinternal_1_1DiyFp}{DiyFp}} operator-\/(\textcolor{keyword}{const} \mbox{\hyperlink{structinternal_1_1DiyFp}{DiyFp}}\& rhs)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{68         \textcolor{keywordflow}{return} \mbox{\hyperlink{structinternal_1_1DiyFp}{DiyFp}}(f -\/ rhs.f, e);}
+\DoxyCodeLine{69     \}}
+\DoxyCodeLine{70 }
+\DoxyCodeLine{71     \mbox{\hyperlink{structinternal_1_1DiyFp}{DiyFp}} \mbox{\hyperlink{structinternal_1_1DiyFp_a9868841f824924cc385ad5163c9c85b3}{operator*}}(\textcolor{keyword}{const} \mbox{\hyperlink{structinternal_1_1DiyFp}{DiyFp}}\& rhs)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{72 \textcolor{preprocessor}{\#if defined(\_MSC\_VER) \&\& defined(\_M\_AMD64)}}
+\DoxyCodeLine{73         uint64\_t h;}
+\DoxyCodeLine{74         uint64\_t l = \_umul128(f, rhs.f, \&h);}
+\DoxyCodeLine{75         \textcolor{keywordflow}{if} (l \& (uint64\_t(1) << 63)) \textcolor{comment}{// rounding}}
+\DoxyCodeLine{76             h++;}
+\DoxyCodeLine{77         \textcolor{keywordflow}{return} \mbox{\hyperlink{structinternal_1_1DiyFp}{DiyFp}}(h, e + rhs.e + 64);}
+\DoxyCodeLine{78 \textcolor{preprocessor}{\#elif (\_\_GNUC\_\_ > 4 || (\_\_GNUC\_\_ == 4 \&\& \_\_GNUC\_MINOR\_\_ >= 6)) \&\& defined(\_\_x86\_64\_\_)}}
+\DoxyCodeLine{79         \_\_extension\_\_ \textcolor{keyword}{typedef} \textcolor{keywordtype}{unsigned} \_\_int128 uint128;}
+\DoxyCodeLine{80         uint128 p = \textcolor{keyword}{static\_cast<}uint128\textcolor{keyword}{>}(f) * \textcolor{keyword}{static\_cast<}uint128\textcolor{keyword}{>}(rhs.f);}
+\DoxyCodeLine{81         uint64\_t h = \textcolor{keyword}{static\_cast<}uint64\_t\textcolor{keyword}{>}(p >> 64);}
+\DoxyCodeLine{82         uint64\_t l = \textcolor{keyword}{static\_cast<}uint64\_t\textcolor{keyword}{>}(p);}
+\DoxyCodeLine{83         \textcolor{keywordflow}{if} (l \& (uint64\_t(1) << 63)) \textcolor{comment}{// rounding}}
+\DoxyCodeLine{84             h++;}
+\DoxyCodeLine{85         \textcolor{keywordflow}{return} \mbox{\hyperlink{structinternal_1_1DiyFp}{DiyFp}}(h, e + rhs.e + 64);}
+\DoxyCodeLine{86 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{87         \textcolor{keyword}{const} uint64\_t M32 = 0xFFFFFFFF;}
+\DoxyCodeLine{88         \textcolor{keyword}{const} uint64\_t a = f >> 32;}
+\DoxyCodeLine{89         \textcolor{keyword}{const} uint64\_t b = f \& M32;}
+\DoxyCodeLine{90         \textcolor{keyword}{const} uint64\_t c = rhs.f >> 32;}
+\DoxyCodeLine{91         \textcolor{keyword}{const} uint64\_t d = rhs.f \& M32;}
+\DoxyCodeLine{92         \textcolor{keyword}{const} uint64\_t ac = a * c;}
+\DoxyCodeLine{93         \textcolor{keyword}{const} uint64\_t bc = b * c;}
+\DoxyCodeLine{94         \textcolor{keyword}{const} uint64\_t ad = a * d;}
+\DoxyCodeLine{95         \textcolor{keyword}{const} uint64\_t bd = b * d;}
+\DoxyCodeLine{96         uint64\_t tmp = (bd >> 32) + (ad \& M32) + (bc \& M32);}
+\DoxyCodeLine{97         tmp += 1U << 31;  }
+\DoxyCodeLine{98         \textcolor{keywordflow}{return} \mbox{\hyperlink{structinternal_1_1DiyFp}{DiyFp}}(ac + (ad >> 32) + (bc >> 32) + (tmp >> 32), e + rhs.e + 64);}
+\DoxyCodeLine{99 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{100     \}}
+\DoxyCodeLine{101 }
+\DoxyCodeLine{102     \mbox{\hyperlink{structinternal_1_1DiyFp}{DiyFp}} Normalize()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{103         \textcolor{keywordtype}{int} s = \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(clzll(f));}
+\DoxyCodeLine{104         \textcolor{keywordflow}{return} \mbox{\hyperlink{structinternal_1_1DiyFp}{DiyFp}}(f << s, e -\/ s);}
+\DoxyCodeLine{105     \}}
+\DoxyCodeLine{106 }
+\DoxyCodeLine{107     DiyFp NormalizeBoundary()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{108         DiyFp res = *\textcolor{keyword}{this};}
+\DoxyCodeLine{109         \textcolor{keywordflow}{while} (!(res.f \& (kDpHiddenBit << 1))) \{}
+\DoxyCodeLine{110             res.f <<= 1;}
+\DoxyCodeLine{111             res.e-\/-\/;}
+\DoxyCodeLine{112         \}}
+\DoxyCodeLine{113         res.f <<= (kDiySignificandSize -\/ kDpSignificandSize -\/ 2);}
+\DoxyCodeLine{114         res.e = res.e -\/ (kDiySignificandSize -\/ kDpSignificandSize -\/ 2);}
+\DoxyCodeLine{115         \textcolor{keywordflow}{return} res;}
+\DoxyCodeLine{116     \}}
+\DoxyCodeLine{117 }
+\DoxyCodeLine{118     \textcolor{keywordtype}{void} NormalizedBoundaries(DiyFp* minus, DiyFp* plus)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{119         DiyFp pl = DiyFp((f << 1) + 1, e -\/ 1).NormalizeBoundary();}
+\DoxyCodeLine{120         DiyFp mi = (f == kDpHiddenBit) ? DiyFp((f << 2) -\/ 1, e -\/ 2) : DiyFp((f << 1) -\/ 1, e -\/ 1);}
+\DoxyCodeLine{121         mi.f <<= mi.e -\/ pl.e;}
+\DoxyCodeLine{122         mi.e = pl.e;}
+\DoxyCodeLine{123         *plus = pl;}
+\DoxyCodeLine{124         *minus = mi;}
+\DoxyCodeLine{125     \}}
+\DoxyCodeLine{126 }
+\DoxyCodeLine{127     \textcolor{keywordtype}{double} ToDouble()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{128         \textcolor{keyword}{union }\{}
+\DoxyCodeLine{129             \textcolor{keywordtype}{double} d;}
+\DoxyCodeLine{130             uint64\_t u64;}
+\DoxyCodeLine{131         \}u;}
+\DoxyCodeLine{132         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(f <= kDpHiddenBit + kDpSignificandMask);}
+\DoxyCodeLine{133         \textcolor{keywordflow}{if} (e < kDpDenormalExponent) \{}
+\DoxyCodeLine{134             \textcolor{comment}{// Underflow.}}
+\DoxyCodeLine{135             \textcolor{keywordflow}{return} 0.0;}
+\DoxyCodeLine{136         \}}
+\DoxyCodeLine{137         \textcolor{keywordflow}{if} (e >= kDpMaxExponent) \{}
+\DoxyCodeLine{138             \textcolor{comment}{// Overflow.}}
+\DoxyCodeLine{139             \textcolor{keywordflow}{return} std::numeric\_limits<double>::infinity();}
+\DoxyCodeLine{140         \}}
+\DoxyCodeLine{141         \textcolor{keyword}{const} uint64\_t be = (e == kDpDenormalExponent \&\& (f \& kDpHiddenBit) == 0) ? 0 :}
+\DoxyCodeLine{142             \textcolor{keyword}{static\_cast<}uint64\_t\textcolor{keyword}{>}(e + kDpExponentBias);}
+\DoxyCodeLine{143         u.u64 = (f \& kDpSignificandMask) | (be << kDpSignificandSize);}
+\DoxyCodeLine{144         \textcolor{keywordflow}{return} u.d;}
+\DoxyCodeLine{145     \}}
+\DoxyCodeLine{146 }
+\DoxyCodeLine{147     \textcolor{keyword}{static} \textcolor{keyword}{const} \textcolor{keywordtype}{int} kDiySignificandSize = 64;}
+\DoxyCodeLine{148     \textcolor{keyword}{static} \textcolor{keyword}{const} \textcolor{keywordtype}{int} kDpSignificandSize = 52;}
+\DoxyCodeLine{149     \textcolor{keyword}{static} \textcolor{keyword}{const} \textcolor{keywordtype}{int} kDpExponentBias = 0x3FF + kDpSignificandSize;}
+\DoxyCodeLine{150     \textcolor{keyword}{static} \textcolor{keyword}{const} \textcolor{keywordtype}{int} kDpMaxExponent = 0x7FF -\/ kDpExponentBias;}
+\DoxyCodeLine{151     \textcolor{keyword}{static} \textcolor{keyword}{const} \textcolor{keywordtype}{int} kDpMinExponent = -\/kDpExponentBias;}
+\DoxyCodeLine{152     \textcolor{keyword}{static} \textcolor{keyword}{const} \textcolor{keywordtype}{int} kDpDenormalExponent = -\/kDpExponentBias + 1;}
+\DoxyCodeLine{153     \textcolor{keyword}{static} \textcolor{keyword}{const} uint64\_t kDpExponentMask = \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x7FF00000, 0x00000000);}
+\DoxyCodeLine{154     \textcolor{keyword}{static} \textcolor{keyword}{const} uint64\_t kDpSignificandMask = \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x000FFFFF, 0xFFFFFFFF);}
+\DoxyCodeLine{155     \textcolor{keyword}{static} \textcolor{keyword}{const} uint64\_t kDpHiddenBit = \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x00100000, 0x00000000);}
+\DoxyCodeLine{156 }
+\DoxyCodeLine{157     uint64\_t f;}
+\DoxyCodeLine{158     \textcolor{keywordtype}{int} e;}
+\DoxyCodeLine{159 \};}
+\DoxyCodeLine{160 }
+\DoxyCodeLine{161 \textcolor{keyword}{inline} DiyFp GetCachedPowerByIndex(\textcolor{keywordtype}{size\_t} index) \{}
+\DoxyCodeLine{162     \textcolor{comment}{// 10\string^-\/348, 10\string^-\/340, ..., 10\string^340}}
+\DoxyCodeLine{163     \textcolor{keyword}{static} \textcolor{keyword}{const} uint64\_t kCachedPowers\_F[] = \{}
+\DoxyCodeLine{164         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xfa8fd5a0, 0x081c0288), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xbaaee17f, 0xa23ebf76),}
+\DoxyCodeLine{165         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x8b16fb20, 0x3055ac76), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xcf42894a, 0x5dce35ea),}
+\DoxyCodeLine{166         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x9a6bb0aa, 0x55653b2d), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xe61acf03, 0x3d1a45df),}
+\DoxyCodeLine{167         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xab70fe17, 0xc79ac6ca), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xff77b1fc, 0xbebcdc4f),}
+\DoxyCodeLine{168         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xbe5691ef, 0x416bd60c), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x8dd01fad, 0x907ffc3c),}
+\DoxyCodeLine{169         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xd3515c28, 0x31559a83), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x9d71ac8f, 0xada6c9b5),}
+\DoxyCodeLine{170         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xea9c2277, 0x23ee8bcb), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xaecc4991, 0x4078536d),}
+\DoxyCodeLine{171         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x823c1279, 0x5db6ce57), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xc2109436, 0x4dfb5637),}
+\DoxyCodeLine{172         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x9096ea6f, 0x3848984f), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xd77485cb, 0x25823ac7),}
+\DoxyCodeLine{173         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xa086cfcd, 0x97bf97f4), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xef340a98, 0x172aace5),}
+\DoxyCodeLine{174         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xb23867fb, 0x2a35b28e), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x84c8d4df, 0xd2c63f3b),}
+\DoxyCodeLine{175         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xc5dd4427, 0x1ad3cdba), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x936b9fce, 0xbb25c996),}
+\DoxyCodeLine{176         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xdbac6c24, 0x7d62a584), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xa3ab6658, 0x0d5fdaf6),}
+\DoxyCodeLine{177         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xf3e2f893, 0xdec3f126), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xb5b5ada8, 0xaaff80b8),}
+\DoxyCodeLine{178         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x87625f05, 0x6c7c4a8b), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xc9bcff60, 0x34c13053),}
+\DoxyCodeLine{179         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x964e858c, 0x91ba2655), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xdff97724, 0x70297ebd),}
+\DoxyCodeLine{180         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xa6dfbd9f, 0xb8e5b88f), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xf8a95fcf, 0x88747d94),}
+\DoxyCodeLine{181         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xb9447093, 0x8fa89bcf), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x8a08f0f8, 0xbf0f156b),}
+\DoxyCodeLine{182         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xcdb02555, 0x653131b6), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x993fe2c6, 0xd07b7fac),}
+\DoxyCodeLine{183         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xe45c10c4, 0x2a2b3b06), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xaa242499, 0x697392d3),}
+\DoxyCodeLine{184         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xfd87b5f2, 0x8300ca0e), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xbce50864, 0x92111aeb),}
+\DoxyCodeLine{185         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x8cbccc09, 0x6f5088cc), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xd1b71758, 0xe219652c),}
+\DoxyCodeLine{186         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x9c400000, 0x00000000), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xe8d4a510, 0x00000000),}
+\DoxyCodeLine{187         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xad78ebc5, 0xac620000), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x813f3978, 0xf8940984),}
+\DoxyCodeLine{188         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xc097ce7b, 0xc90715b3), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x8f7e32ce, 0x7bea5c70),}
+\DoxyCodeLine{189         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xd5d238a4, 0xabe98068), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x9f4f2726, 0x179a2245),}
+\DoxyCodeLine{190         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xed63a231, 0xd4c4fb27), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xb0de6538, 0x8cc8ada8),}
+\DoxyCodeLine{191         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x83c7088e, 0x1aab65db), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xc45d1df9, 0x42711d9a),}
+\DoxyCodeLine{192         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x924d692c, 0xa61be758), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xda01ee64, 0x1a708dea),}
+\DoxyCodeLine{193         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xa26da399, 0x9aef774a), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xf209787b, 0xb47d6b85),}
+\DoxyCodeLine{194         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xb454e4a1, 0x79dd1877), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x865b8692, 0x5b9bc5c2),}
+\DoxyCodeLine{195         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xc83553c5, 0xc8965d3d), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x952ab45c, 0xfa97a0b3),}
+\DoxyCodeLine{196         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xde469fbd, 0x99a05fe3), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xa59bc234, 0xdb398c25),}
+\DoxyCodeLine{197         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xf6c69a72, 0xa3989f5c), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xb7dcbf53, 0x54e9bece),}
+\DoxyCodeLine{198         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x88fcf317, 0xf22241e2), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xcc20ce9b, 0xd35c78a5),}
+\DoxyCodeLine{199         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x98165af3, 0x7b2153df), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xe2a0b5dc, 0x971f303a),}
+\DoxyCodeLine{200         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xa8d9d153, 0x5ce3b396), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xfb9b7cd9, 0xa4a7443c),}
+\DoxyCodeLine{201         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xbb764c4c, 0xa7a44410), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x8bab8eef, 0xb6409c1a),}
+\DoxyCodeLine{202         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xd01fef10, 0xa657842c), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x9b10a4e5, 0xe9913129),}
+\DoxyCodeLine{203         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xe7109bfb, 0xa19c0c9d), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xac2820d9, 0x623bf429),}
+\DoxyCodeLine{204         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x80444b5e, 0x7aa7cf85), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xbf21e440, 0x03acdd2d),}
+\DoxyCodeLine{205         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x8e679c2f, 0x5e44ff8f), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xd433179d, 0x9c8cb841),}
+\DoxyCodeLine{206         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0x9e19db92, 0xb4e31ba9), \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xeb96bf6e, 0xbadf77d9),}
+\DoxyCodeLine{207         \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0xaf87023b, 0x9bf0ee6b)}
+\DoxyCodeLine{208     \};}
+\DoxyCodeLine{209     \textcolor{keyword}{static} \textcolor{keyword}{const} int16\_t kCachedPowers\_E[] = \{}
+\DoxyCodeLine{210         -\/1220, -\/1193, -\/1166, -\/1140, -\/1113, -\/1087, -\/1060, -\/1034, -\/1007,  -\/980,}
+\DoxyCodeLine{211         -\/954,  -\/927,  -\/901,  -\/874,  -\/847,  -\/821,  -\/794,  -\/768,  -\/741,  -\/715,}
+\DoxyCodeLine{212         -\/688,  -\/661,  -\/635,  -\/608,  -\/582,  -\/555,  -\/529,  -\/502,  -\/475,  -\/449,}
+\DoxyCodeLine{213         -\/422,  -\/396,  -\/369,  -\/343,  -\/316,  -\/289,  -\/263,  -\/236,  -\/210,  -\/183,}
+\DoxyCodeLine{214         -\/157,  -\/130,  -\/103,   -\/77,   -\/50,   -\/24,     3,    30,    56,    83,}
+\DoxyCodeLine{215         109,   136,   162,   189,   216,   242,   269,   295,   322,   348,}
+\DoxyCodeLine{216         375,   402,   428,   455,   481,   508,   534,   561,   588,   614,}
+\DoxyCodeLine{217         641,   667,   694,   720,   747,   774,   800,   827,   853,   880,}
+\DoxyCodeLine{218         907,   933,   960,   986,  1013,  1039,  1066}
+\DoxyCodeLine{219     \};}
+\DoxyCodeLine{220     \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(index < 87);}
+\DoxyCodeLine{221     \textcolor{keywordflow}{return} DiyFp(kCachedPowers\_F[index], kCachedPowers\_E[index]);}
+\DoxyCodeLine{222 \}}
+\DoxyCodeLine{223 }
+\DoxyCodeLine{224 \textcolor{keyword}{inline} DiyFp GetCachedPower(\textcolor{keywordtype}{int} e, \textcolor{keywordtype}{int}* K) \{}
+\DoxyCodeLine{225 }
+\DoxyCodeLine{226     \textcolor{comment}{//int k = static\_cast<int>(ceil((-\/61 -\/ e) * 0.30102999566398114)) + 374;}}
+\DoxyCodeLine{227     \textcolor{keywordtype}{double} dk = (-\/61 -\/ e) * 0.30102999566398114 + 347;  \textcolor{comment}{// dk must be positive, so can do ceiling in positive}}
+\DoxyCodeLine{228     \textcolor{keywordtype}{int} k = \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(dk);}
+\DoxyCodeLine{229     \textcolor{keywordflow}{if} (dk -\/ k > 0.0)}
+\DoxyCodeLine{230         k++;}
+\DoxyCodeLine{231 }
+\DoxyCodeLine{232     \textcolor{keywordtype}{unsigned} index = \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\textcolor{keyword}{>}((k >> 3) + 1);}
+\DoxyCodeLine{233     *K = -\/(-\/348 + \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(index << 3));    \textcolor{comment}{// decimal exponent no need lookup table}}
+\DoxyCodeLine{234 }
+\DoxyCodeLine{235     \textcolor{keywordflow}{return} GetCachedPowerByIndex(index);}
+\DoxyCodeLine{236 \}}
+\DoxyCodeLine{237 }
+\DoxyCodeLine{238 \textcolor{keyword}{inline} DiyFp GetCachedPower10(\textcolor{keywordtype}{int} exp, \textcolor{keywordtype}{int} *outExp) \{}
+\DoxyCodeLine{239     \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(exp >= -\/348);}
+\DoxyCodeLine{240     \textcolor{keywordtype}{unsigned} index = \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\textcolor{keyword}{>}(exp + 348) / 8u;}
+\DoxyCodeLine{241     *outExp = -\/348 + \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(index) * 8;}
+\DoxyCodeLine{242     \textcolor{keywordflow}{return} GetCachedPowerByIndex(index);}
+\DoxyCodeLine{243 \}}
+\DoxyCodeLine{244 }
+\DoxyCodeLine{245 \textcolor{preprocessor}{\#ifdef \_\_GNUC\_\_}}
+\DoxyCodeLine{246 RAPIDJSON\_DIAG\_POP}
+\DoxyCodeLine{247 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{248 }
+\DoxyCodeLine{249 \textcolor{preprocessor}{\#ifdef \_\_clang\_\_}}
+\DoxyCodeLine{250 RAPIDJSON\_DIAG\_POP}
+\DoxyCodeLine{251 RAPIDJSON\_DIAG\_OFF(padded)}
+\DoxyCodeLine{252 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{253 }
+\DoxyCodeLine{254 \} \textcolor{comment}{// namespace internal}}
+\DoxyCodeLine{255 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gaf18f052a98b9f5df5448d39484b743c1}{RAPIDJSON\_NAMESPACE\_END}}}
+\DoxyCodeLine{256 }
+\DoxyCodeLine{257 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_DIYFP\_H\_}}
+
+\end{DoxyCode}

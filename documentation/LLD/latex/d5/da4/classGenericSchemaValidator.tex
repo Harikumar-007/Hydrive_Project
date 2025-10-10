@@ -1,0 +1,782 @@
+\hypertarget{classGenericSchemaValidator}{}\doxysection{Generic\+Schema\+Validator\texorpdfstring{$<$}{<} Schema\+Document\+Type, Output\+Handler, State\+Allocator \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classGenericSchemaValidator}\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+
+
+JSON Schema Validator.  
+
+
+
+
+{\ttfamily \#include $<$schema.\+h$>$}
+
+Inheritance diagram for Generic\+Schema\+Validator\texorpdfstring{$<$}{<} Schema\+Document\+Type, Output\+Handler, State\+Allocator \texorpdfstring{$>$}{>}\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=0.757268cm]{d5/da4/classGenericSchemaValidator}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ac79628f00f6720bbabb70b44f0d076a0}\label{classGenericSchemaValidator_ac79628f00f6720bbabb70b44f0d076a0}} 
+typedef Schema\+Document\+Type\+::\+Schema\+Type {\bfseries Schema\+Type}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ae0c6c9a9c0ff6bae80e75c6705f2668b}\label{classGenericSchemaValidator_ae0c6c9a9c0ff6bae80e75c6705f2668b}} 
+typedef Schema\+Document\+Type\+::\+Pointer\+Type {\bfseries Pointer\+Type}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_acf1c5361bb96da87d23167d8720b1ea5}\label{classGenericSchemaValidator_acf1c5361bb96da87d23167d8720b1ea5}} 
+typedef Schema\+Type\+::\+Encoding\+Type {\bfseries Encoding\+Type}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a3c004e35c7eb9fa5a28c0ccfb8ac62dc}\label{classGenericSchemaValidator_a3c004e35c7eb9fa5a28c0ccfb8ac62dc}} 
+typedef Schema\+Type\+::\+SValue {\bfseries SValue}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a8b7dab5a0cda9cc0adaefb4401d260c1}\label{classGenericSchemaValidator_a8b7dab5a0cda9cc0adaefb4401d260c1}} 
+typedef Encoding\+Type\+::\+Ch {\bfseries Ch}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a604160fcd6af7582e0deccc205309dcf}\label{classGenericSchemaValidator_a604160fcd6af7582e0deccc205309dcf}} 
+typedef \mbox{\hyperlink{structGenericStringRef}{Generic\+String\+Ref}}$<$ Ch $>$ {\bfseries String\+Ref\+Type}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a435890a2dddeecb896d4ac76de03ca68}\label{classGenericSchemaValidator_a435890a2dddeecb896d4ac76de03ca68}} 
+typedef \mbox{\hyperlink{classGenericValue}{Generic\+Value}}$<$ Encoding\+Type, State\+Allocator $>$ {\bfseries Value\+Type}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classGenericSchemaValidator_a202ee6fdbe5ae9eab3e77a81ecdfeb6d}{Generic\+Schema\+Validator}} (const Schema\+Document\+Type \&schema\+Document, State\+Allocator $\ast$allocator=0, size\+\_\+t schema\+Stack\+Capacity=k\+Default\+Schema\+Stack\+Capacity, size\+\_\+t document\+Stack\+Capacity=k\+Default\+Document\+Stack\+Capacity)
+\begin{DoxyCompactList}\small\item\em Constructor without output handler. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classGenericSchemaValidator_ac2027be8ca55b01cd6f38b45f4e233b4}{Generic\+Schema\+Validator}} (const Schema\+Document\+Type \&schema\+Document, Output\+Handler \&output\+Handler, State\+Allocator $\ast$allocator=0, size\+\_\+t schema\+Stack\+Capacity=k\+Default\+Schema\+Stack\+Capacity, size\+\_\+t document\+Stack\+Capacity=k\+Default\+Document\+Stack\+Capacity)
+\begin{DoxyCompactList}\small\item\em Constructor with output handler. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a3eab83d483a50efb0c0390adf3291963}\label{classGenericSchemaValidator_a3eab83d483a50efb0c0390adf3291963}} 
+{\bfseries $\sim$\+Generic\+Schema\+Validator} ()
+\begin{DoxyCompactList}\small\item\em Destructor. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a49efbbe098cb77728be3d48cafed17e4}\label{classGenericSchemaValidator_a49efbbe098cb77728be3d48cafed17e4}} 
+void {\bfseries Reset} ()
+\begin{DoxyCompactList}\small\item\em Reset the internal states. \end{DoxyCompactList}\item 
+virtual bool \mbox{\hyperlink{classGenericSchemaValidator_a8ebda4da3d8b1fc41e57f15dd62e8f19}{Is\+Valid}} () const
+\begin{DoxyCompactList}\small\item\em Checks whether the current state is valid. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a21c0ad159e91398d222bab4d91d4c5dd}\label{classGenericSchemaValidator_a21c0ad159e91398d222bab4d91d4c5dd}} 
+\mbox{\hyperlink{classGenericValue}{Value\+Type}} \& {\bfseries Get\+Error} ()
+\begin{DoxyCompactList}\small\item\em Gets the error object. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ad7b8d71bd651c3da614a877816de7573}\label{classGenericSchemaValidator_ad7b8d71bd651c3da614a877816de7573}} 
+const \mbox{\hyperlink{classGenericValue}{Value\+Type}} \& {\bfseries Get\+Error} () const
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a5b8f2d5c466b2a362e2e4c3bcfbfc5a8}\label{classGenericSchemaValidator_a5b8f2d5c466b2a362e2e4c3bcfbfc5a8}} 
+Pointer\+Type {\bfseries Get\+Invalid\+Schema\+Pointer} () const
+\begin{DoxyCompactList}\small\item\em Gets the JSON pointer pointed to the invalid schema. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ab5980d72c786b81ab907526fdf4172f3}\label{classGenericSchemaValidator_ab5980d72c786b81ab907526fdf4172f3}} 
+const Ch $\ast$ {\bfseries Get\+Invalid\+Schema\+Keyword} () const
+\begin{DoxyCompactList}\small\item\em Gets the keyword of invalid schema. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ac10a88c4dc138bbdbe2afd041658a3b0}\label{classGenericSchemaValidator_ac10a88c4dc138bbdbe2afd041658a3b0}} 
+Pointer\+Type {\bfseries Get\+Invalid\+Document\+Pointer} () const
+\begin{DoxyCompactList}\small\item\em Gets the JSON pointer pointed to the invalid value. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_ab2f08413a2b23d73d4bbd09c8ca1f547}{Not\+Multiple\+Of}} (int64\+\_\+t actual, const SValue \&expected)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_a5c59d25dc44d85404cc587ebfa7455cd}{Not\+Multiple\+Of}} (uint64\+\_\+t actual, const SValue \&expected)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_ae5fc8a4545fed53955ec6c57b79ca949}{Not\+Multiple\+Of}} (double actual, const SValue \&expected)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_a4c9c7db8a3488f84a5a86681ad1d8194}{Above\+Maximum}} (int64\+\_\+t actual, const SValue \&expected, bool exclusive)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_a9262c73768789eb7cf8dc271cfec7f96}{Above\+Maximum}} (uint64\+\_\+t actual, const SValue \&expected, bool exclusive)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_abcf1f5b46bdae8ca20a80858d603483d}{Above\+Maximum}} (double actual, const SValue \&expected, bool exclusive)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_a15a12306bc14f16357b4f2edea8396b7}{Below\+Minimum}} (int64\+\_\+t actual, const SValue \&expected, bool exclusive)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_ad3db1f3852a1b2e6fada43fbcad401ea}{Below\+Minimum}} (uint64\+\_\+t actual, const SValue \&expected, bool exclusive)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_afdd4a9787239a6fc3eeb56d34fd531f4}{Below\+Minimum}} (double actual, const SValue \&expected, bool exclusive)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a227dce44e0684a73accbfb062200eb26}\label{classGenericSchemaValidator_a227dce44e0684a73accbfb062200eb26}} 
+void {\bfseries Too\+Long} (const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} expected)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a7711071f95ead18c0dd99f69c09a4c11}\label{classGenericSchemaValidator_a7711071f95ead18c0dd99f69c09a4c11}} 
+void {\bfseries Too\+Short} (const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} expected)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_af1be05889e634936c223f24c6e5f6ec5}\label{classGenericSchemaValidator_af1be05889e634936c223f24c6e5f6ec5}} 
+void {\bfseries Does\+Not\+Match} (const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_a2d47a88a3d9fb82466b5bda480b6e70f}{Disallowed\+Item}} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} index)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_af39007d9bf43126dab231961a1c5064f}{Too\+Few\+Items}} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} actual\+Count, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} expected\+Count)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_a78e85eeae0e2bdef827815672a7fbbc9}{Too\+Many\+Items}} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} actual\+Count, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} expected\+Count)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_a82aa865146069e3ba5010d25346a71f2}{Duplicate\+Items}} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} index1, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} index2)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_ad7ca0a327420c110e9ee6e70b2cdbc87}{Too\+Many\+Properties}} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} actual\+Count, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} expected\+Count)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_aaebaf28aa289826a3c39dc953b0ca466}{Too\+Few\+Properties}} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} actual\+Count, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} expected\+Count)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_a41c4d67e349561f13948a5045bfc50c9}{Start\+Missing\+Properties}} ()
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_a8d355eeb25364e414d9a2f8121aa0eaa}{Add\+Missing\+Property}} (const SValue \&name)
+\item 
+bool \mbox{\hyperlink{classGenericSchemaValidator_a557b7aa531ff94a6355fed8f8575fed5}{End\+Missing\+Properties}} ()
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a29fa7c6f787450b2df1f9d440436aeab}\label{classGenericSchemaValidator_a29fa7c6f787450b2df1f9d440436aeab}} 
+void {\bfseries Property\+Violations} (ISchema\+Validator $\ast$$\ast$subvalidators, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} count)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a44f06b99edfb650c6088f17e8af5b5a8}\label{classGenericSchemaValidator_a44f06b99edfb650c6088f17e8af5b5a8}} 
+void {\bfseries Disallowed\+Property} (const Ch $\ast$name, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_a767f115cc90e0f2f5bdd1c9fbdbf75df}{Start\+Dependency\+Errors}} ()
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_ac4faa073bc4671f42e98a59a9e9cb01a}{Start\+Missing\+Dependent\+Properties}} ()
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_a85f2be483f0ddfc402a97665aff6eca9}{Add\+Missing\+Dependent\+Property}} (const SValue \&target\+Name)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_afdcd2ff7b5f7e24f4f3d6976fa5b803e}{End\+Missing\+Dependent\+Properties}} (const SValue \&source\+Name)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a27542a75617cdc28f6846b594fe01229}\label{classGenericSchemaValidator_a27542a75617cdc28f6846b594fe01229}} 
+void {\bfseries Add\+Dependency\+Schema\+Error} (const SValue \&source\+Name, ISchema\+Validator $\ast$subvalidator)
+\item 
+bool \mbox{\hyperlink{classGenericSchemaValidator_ab6d1c964faaa0f86f9da51a0f66dc1e4}{End\+Dependency\+Errors}} ()
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_a2157f6c639b0464d9e34b00270472a19}{Disallowed\+Value}} ()
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_a9904719420fd91200f80772e92fe225f}{Start\+Disallowed\+Type}} ()
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_a68e5308e5ca9726ee66139a212b63bcc}{Add\+Expected\+Type}} (const typename Schema\+Type\+::\+Value\+Type \&expected\+Type)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_ae0f99bfee3e2021c05322fd5d6de2f6e}{End\+Disallowed\+Type}} (const typename Schema\+Type\+::\+Value\+Type \&actual\+Type)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a4275b02cdd86bfe11b42afe94817eae5}\label{classGenericSchemaValidator_a4275b02cdd86bfe11b42afe94817eae5}} 
+void {\bfseries Not\+All\+Of} (ISchema\+Validator $\ast$$\ast$subvalidators, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} count)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_aae9c45082721c650b91f8418cecc7293}\label{classGenericSchemaValidator_aae9c45082721c650b91f8418cecc7293}} 
+void {\bfseries None\+Of} (ISchema\+Validator $\ast$$\ast$subvalidators, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} count)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ad4819a91a42d781391760f26014cd315}\label{classGenericSchemaValidator_ad4819a91a42d781391760f26014cd315}} 
+void {\bfseries Not\+One\+Of} (ISchema\+Validator $\ast$$\ast$subvalidators, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} count)
+\item 
+void \mbox{\hyperlink{classGenericSchemaValidator_acc65a322086c792d6534e306c7a091cf}{Disallowed}} ()
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a7137af73e934f50c66cbb8a9aa802ea6}\label{classGenericSchemaValidator_a7137af73e934f50c66cbb8a9aa802ea6}} 
+bool {\bfseries Null} ()
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_aa25fa7456f2f308a105e400f01a4afde}\label{classGenericSchemaValidator_aa25fa7456f2f308a105e400f01a4afde}} 
+bool {\bfseries Bool} (bool b)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ad823c29990225661a4df69d34647b659}\label{classGenericSchemaValidator_ad823c29990225661a4df69d34647b659}} 
+bool {\bfseries Int} (int i)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_aa688665c5274f93543c84a4b6cabe8da}\label{classGenericSchemaValidator_aa688665c5274f93543c84a4b6cabe8da}} 
+bool {\bfseries Uint} (unsigned u)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ac5a9e416e18129a7b787f251019a828f}\label{classGenericSchemaValidator_ac5a9e416e18129a7b787f251019a828f}} 
+bool {\bfseries Int64} (int64\+\_\+t i)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_abfc56c58cf0b65318e376fc5f2879292}\label{classGenericSchemaValidator_abfc56c58cf0b65318e376fc5f2879292}} 
+bool {\bfseries Uint64} (uint64\+\_\+t u)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_aed0532dbda3ac6f3ca7196af06066b86}\label{classGenericSchemaValidator_aed0532dbda3ac6f3ca7196af06066b86}} 
+bool {\bfseries Double} (double d)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ae4f024145421d2c1dde08a9de528722a}\label{classGenericSchemaValidator_ae4f024145421d2c1dde08a9de528722a}} 
+bool {\bfseries Raw\+Number} (const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length, bool copy)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a33cf3f83307a8fea38c3238ef75c3d58}\label{classGenericSchemaValidator_a33cf3f83307a8fea38c3238ef75c3d58}} 
+bool {\bfseries String} (const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length, bool copy)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a59972d612c3d37aae9a30222e428d216}\label{classGenericSchemaValidator_a59972d612c3d37aae9a30222e428d216}} 
+bool {\bfseries Start\+Object} ()
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a6d08b458216ec4a09eed9d94800d05c1}\label{classGenericSchemaValidator_a6d08b458216ec4a09eed9d94800d05c1}} 
+bool {\bfseries Key} (const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} len, bool copy)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_aa89e14f0f731f6acdec22a0f7e003037}\label{classGenericSchemaValidator_aa89e14f0f731f6acdec22a0f7e003037}} 
+bool {\bfseries End\+Object} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} member\+Count)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_aba13751f802531ed8cbd850778ea993c}\label{classGenericSchemaValidator_aba13751f802531ed8cbd850778ea993c}} 
+bool {\bfseries Start\+Array} ()
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a67b501f0f65d40e0086ca8216882b34f}\label{classGenericSchemaValidator_a67b501f0f65d40e0086ca8216882b34f}} 
+bool {\bfseries End\+Array} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} element\+Count)
+\item 
+virtual ISchema\+Validator $\ast$ \mbox{\hyperlink{classGenericSchemaValidator_a6a999ead244d04bd9c386cf3c868d54c}{Create\+Schema\+Validator}} (const Schema\+Type \&root)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ae24fa298e328f1fd7dda2ef6267156d2}\label{classGenericSchemaValidator_ae24fa298e328f1fd7dda2ef6267156d2}} 
+virtual void {\bfseries Destroy\+Schema\+Validator} (ISchema\+Validator $\ast$validator)
+\item 
+virtual void $\ast$ \mbox{\hyperlink{classGenericSchemaValidator_a48ecc252813e60a0efdb4eb44b193bd5}{Create\+Hasher}} ()
+\item 
+virtual uint64\+\_\+t \mbox{\hyperlink{classGenericSchemaValidator_ac01c45982a1f512e1ca06fe5544b0c0f}{Get\+Hash\+Code}} (void $\ast$hasher)
+\item 
+virtual void \mbox{\hyperlink{classGenericSchemaValidator_a007eef58be575dc562543d069ddd2710}{Destrory\+Hasher}} (void $\ast$hasher)
+\item 
+virtual void $\ast$ \mbox{\hyperlink{classGenericSchemaValidator_a9f983043d6bd1a12d9e2dac756dabbae}{Malloc\+State}} (size\+\_\+t size)
+\item 
+virtual void \mbox{\hyperlink{classGenericSchemaValidator_a4e250737a411af2969a9e585a7da4187}{Free\+State}} (void $\ast$p)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ac6403619afb8aa8729e1e15d8c34d350}\label{classGenericSchemaValidator_ac6403619afb8aa8729e1e15d8c34d350}} 
+typedef Schema\+Type\+::\+Context {\bfseries Context}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ae1cb713f267c2df2f8c5d4fbfe427ea4}\label{classGenericSchemaValidator_ae1cb713f267c2df2f8c5d4fbfe427ea4}} 
+typedef \mbox{\hyperlink{classGenericValue}{Generic\+Value}}$<$ \mbox{\hyperlink{structUTF8}{UTF8}}$<$$>$, State\+Allocator $>$ {\bfseries Hash\+Code\+Array}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ab7df29495a3ba8f3f5dc828f90a40936}\label{classGenericSchemaValidator_ab7df29495a3ba8f3f5dc828f90a40936}} 
+typedef \mbox{\hyperlink{classinternal_1_1Hasher}{internal\+::\+Hasher}}$<$ Encoding\+Type, State\+Allocator $>$ {\bfseries Hasher\+Type}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a8a83c0bd912e63225819dcc64f8d3916}\label{classGenericSchemaValidator_a8a83c0bd912e63225819dcc64f8d3916}} 
+{\bfseries Generic\+Schema\+Validator} (const Schema\+Document\+Type \&schema\+Document, const Schema\+Type \&root, const char $\ast$base\+Path, size\+\_\+t base\+Path\+Size, State\+Allocator $\ast$allocator=0, size\+\_\+t schema\+Stack\+Capacity=k\+Default\+Schema\+Stack\+Capacity, size\+\_\+t document\+Stack\+Capacity=k\+Default\+Document\+Stack\+Capacity)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a9440bb7b09f5b11b61f1ada708a26d0c}\label{classGenericSchemaValidator_a9440bb7b09f5b11b61f1ada708a26d0c}} 
+State\+Allocator \& {\bfseries Get\+State\+Allocator} ()
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a3a701bdd690fa33db03431c8336a7653}\label{classGenericSchemaValidator_a3a701bdd690fa33db03431c8336a7653}} 
+bool {\bfseries Begin\+Value} ()
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ae78fc24af2c112de5d7651f0755257db}\label{classGenericSchemaValidator_ae78fc24af2c112de5d7651f0755257db}} 
+bool {\bfseries End\+Value} ()
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_acf4db1d2b158d7220adc228d872938ba}\label{classGenericSchemaValidator_acf4db1d2b158d7220adc228d872938ba}} 
+void {\bfseries Append\+Token} (const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} len)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ae7302da6df72e7af0451a78998eb624d}\label{classGenericSchemaValidator_ae7302da6df72e7af0451a78998eb624d}} 
+RAPIDJSON\+\_\+\+FORCEINLINE void {\bfseries Push\+Schema} (const Schema\+Type \&schema)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a6cc7f347eace3847c428fce684c97b56}\label{classGenericSchemaValidator_a6cc7f347eace3847c428fce684c97b56}} 
+RAPIDJSON\+\_\+\+FORCEINLINE void {\bfseries Pop\+Schema} ()
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_af562bebc5651f82020f89f0f80e95c7c}\label{classGenericSchemaValidator_af562bebc5651f82020f89f0f80e95c7c}} 
+void {\bfseries Add\+Error\+Location} (\mbox{\hyperlink{classGenericValue}{Value\+Type}} \&result, bool parent)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a0dcd3dedf97c2ccff9de5b194447f175}\label{classGenericSchemaValidator_a0dcd3dedf97c2ccff9de5b194447f175}} 
+void {\bfseries Add\+Error} (\mbox{\hyperlink{classGenericValue}{Value\+Type}} \&keyword, \mbox{\hyperlink{classGenericValue}{Value\+Type}} \&error)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a221bc96c817a1335adfbd4645b977a9f}\label{classGenericSchemaValidator_a221bc96c817a1335adfbd4645b977a9f}} 
+void {\bfseries Add\+Current\+Error} (const typename Schema\+Type\+::\+Value\+Type \&keyword, bool parent=false)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a55995260e5ef46a7b0706823d2985446}\label{classGenericSchemaValidator_a55995260e5ef46a7b0706823d2985446}} 
+void {\bfseries Merge\+Error} (\mbox{\hyperlink{classGenericValue}{Value\+Type}} \&other)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_aa96440b797aa79e6338bd41c456c7928}\label{classGenericSchemaValidator_aa96440b797aa79e6338bd41c456c7928}} 
+void {\bfseries Add\+Number\+Error} (const typename Schema\+Type\+::\+Value\+Type \&keyword, \mbox{\hyperlink{classGenericValue}{Value\+Type}} \&actual, const SValue \&expected, const typename Schema\+Type\+::\+Value\+Type \&($\ast$exclusive)()=0)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_af4ab81a1f436fff007c516516dfced19}\label{classGenericSchemaValidator_af4ab81a1f436fff007c516516dfced19}} 
+void {\bfseries Add\+Error\+Array} (const typename Schema\+Type\+::\+Value\+Type \&keyword, ISchema\+Validator $\ast$$\ast$subvalidators, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} count)
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a748ae6eb8b6b6a6f5e8d0c23fdbd0327}\label{classGenericSchemaValidator_a748ae6eb8b6b6a6f5e8d0c23fdbd0327}} 
+const Schema\+Type \& {\bfseries Current\+Schema} () const
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a0bdaa7851cf9489921af192c34e2c587}\label{classGenericSchemaValidator_a0bdaa7851cf9489921af192c34e2c587}} 
+Context \& {\bfseries Current\+Context} ()
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ac92471720eac3b49ba4d8433399a1355}\label{classGenericSchemaValidator_ac92471720eac3b49ba4d8433399a1355}} 
+const Context \& {\bfseries Current\+Context} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a433e6fe22bea392d1dbd57e9f581bd7a}\label{classGenericSchemaValidator_a433e6fe22bea392d1dbd57e9f581bd7a}} 
+const Schema\+Document\+Type $\ast$ {\bfseries schema\+Document\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a7517bd5334a8fc4696fe298dbab2ce31}\label{classGenericSchemaValidator_a7517bd5334a8fc4696fe298dbab2ce31}} 
+const Schema\+Type \& {\bfseries root\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a1fea37905619d085cb3d3c6699b209a5}\label{classGenericSchemaValidator_a1fea37905619d085cb3d3c6699b209a5}} 
+State\+Allocator $\ast$ {\bfseries state\+Allocator\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a1f8233bfa10ae88aac6137a0e979174b}\label{classGenericSchemaValidator_a1f8233bfa10ae88aac6137a0e979174b}} 
+State\+Allocator $\ast$ {\bfseries own\+State\+Allocator\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ae5775fdd9f94b8a2581f774d97135670}\label{classGenericSchemaValidator_ae5775fdd9f94b8a2581f774d97135670}} 
+\mbox{\hyperlink{classinternal_1_1Stack}{internal\+::\+Stack}}$<$ State\+Allocator $>$ {\bfseries schema\+Stack\+\_\+}
+\begin{DoxyCompactList}\small\item\em stack to store the current path of schema (Base\+Schema\+Type $\ast$) \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a98a99734991555b5458398b01f0cce44}\label{classGenericSchemaValidator_a98a99734991555b5458398b01f0cce44}} 
+\mbox{\hyperlink{classinternal_1_1Stack}{internal\+::\+Stack}}$<$ State\+Allocator $>$ {\bfseries document\+Stack\+\_\+}
+\begin{DoxyCompactList}\small\item\em stack to store the current path of validating document (Ch) \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_ac03855c6eb85ffcae993105082e09fc1}\label{classGenericSchemaValidator_ac03855c6eb85ffcae993105082e09fc1}} 
+Output\+Handler $\ast$ {\bfseries output\+Handler\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a9c3e6efc65a62225a83ae9d0f377c074}\label{classGenericSchemaValidator_a9c3e6efc65a62225a83ae9d0f377c074}} 
+\mbox{\hyperlink{classGenericValue}{Value\+Type}} {\bfseries error\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_afa09db405ea6ce3f35d04401c89023f4}\label{classGenericSchemaValidator_afa09db405ea6ce3f35d04401c89023f4}} 
+\mbox{\hyperlink{classGenericValue}{Value\+Type}} {\bfseries current\+Error\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a08633a530070c002f9f0016991a22187}\label{classGenericSchemaValidator_a08633a530070c002f9f0016991a22187}} 
+\mbox{\hyperlink{classGenericValue}{Value\+Type}} {\bfseries missing\+Dependents\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a637361bc6c37c60278576169f01c84bb}\label{classGenericSchemaValidator_a637361bc6c37c60278576169f01c84bb}} 
+bool {\bfseries valid\+\_\+}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_aab8510602779c91bc5b55ea81fd7385b}\label{classGenericSchemaValidator_aab8510602779c91bc5b55ea81fd7385b}} 
+static const size\+\_\+t {\bfseries k\+Default\+Schema\+Stack\+Capacity} = 1024
+\item 
+\mbox{\Hypertarget{classGenericSchemaValidator_a0052a86778575179422064167a95c405}\label{classGenericSchemaValidator_a0052a86778575179422064167a95c405}} 
+static const size\+\_\+t {\bfseries k\+Default\+Document\+Stack\+Capacity} = 256
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Schema\+Document\+Type, typename Output\+Handler = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator = Crt\+Allocator$>$\newline
+class Generic\+Schema\+Validator$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$}
+JSON Schema Validator. 
+
+A SAX style JSON schema validator. It uses a {\ttfamily \mbox{\hyperlink{classGenericSchemaDocument}{Generic\+Schema\+Document}}} to validate SAX events. It delegates the incoming SAX events to an output handler. The default output handler does nothing. It can be reused multiple times by calling {\ttfamily \mbox{\hyperlink{classGenericSchemaValidator_a49efbbe098cb77728be3d48cafed17e4}{Reset()}}}.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Schema\+Document\+Type} & Type of schema document. \\
+\hline
+{\em Output\+Handler} & Type of output handler. Default handler does nothing. \\
+\hline
+{\em State\+Allocator} & Allocator for storing the internal validation states. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classGenericSchemaValidator_a202ee6fdbe5ae9eab3e77a81ecdfeb6d}\label{classGenericSchemaValidator_a202ee6fdbe5ae9eab3e77a81ecdfeb6d}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!GenericSchemaValidator@{GenericSchemaValidator}}
+\index{GenericSchemaValidator@{GenericSchemaValidator}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{GenericSchemaValidator()}{GenericSchemaValidator()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+\mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\mbox{\hyperlink{classGenericSchemaValidator}{\+::\+Generic\+Schema\+Validator}} (\begin{DoxyParamCaption}\item[{const Schema\+Document\+Type \&}]{schema\+Document,  }\item[{State\+Allocator $\ast$}]{allocator = {\ttfamily 0},  }\item[{size\+\_\+t}]{schema\+Stack\+Capacity = {\ttfamily kDefaultSchemaStackCapacity},  }\item[{size\+\_\+t}]{document\+Stack\+Capacity = {\ttfamily kDefaultDocumentStackCapacity} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor without output handler. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em schema\+Document} & The schema document to conform to. \\
+\hline
+{\em allocator} & Optional allocator for storing internal validation states. \\
+\hline
+{\em schema\+Stack\+Capacity} & Optional initial capacity of schema path stack. \\
+\hline
+{\em document\+Stack\+Capacity} & Optional initial capacity of document path stack. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classGenericSchemaValidator_ac2027be8ca55b01cd6f38b45f4e233b4}\label{classGenericSchemaValidator_ac2027be8ca55b01cd6f38b45f4e233b4}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!GenericSchemaValidator@{GenericSchemaValidator}}
+\index{GenericSchemaValidator@{GenericSchemaValidator}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{GenericSchemaValidator()}{GenericSchemaValidator()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+\mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\mbox{\hyperlink{classGenericSchemaValidator}{\+::\+Generic\+Schema\+Validator}} (\begin{DoxyParamCaption}\item[{const Schema\+Document\+Type \&}]{schema\+Document,  }\item[{Output\+Handler \&}]{output\+Handler,  }\item[{State\+Allocator $\ast$}]{allocator = {\ttfamily 0},  }\item[{size\+\_\+t}]{schema\+Stack\+Capacity = {\ttfamily kDefaultSchemaStackCapacity},  }\item[{size\+\_\+t}]{document\+Stack\+Capacity = {\ttfamily kDefaultDocumentStackCapacity} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor with output handler. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em schema\+Document} & The schema document to conform to. \\
+\hline
+{\em allocator} & Optional allocator for storing internal validation states. \\
+\hline
+{\em schema\+Stack\+Capacity} & Optional initial capacity of schema path stack. \\
+\hline
+{\em document\+Stack\+Capacity} & Optional initial capacity of document path stack. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classGenericSchemaValidator_abcf1f5b46bdae8ca20a80858d603483d}\label{classGenericSchemaValidator_abcf1f5b46bdae8ca20a80858d603483d}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!AboveMaximum@{AboveMaximum}}
+\index{AboveMaximum@{AboveMaximum}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{AboveMaximum()}{AboveMaximum()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Above\+Maximum (\begin{DoxyParamCaption}\item[{double}]{actual,  }\item[{const SValue \&}]{expected,  }\item[{bool}]{exclusive }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a4c9c7db8a3488f84a5a86681ad1d8194}\label{classGenericSchemaValidator_a4c9c7db8a3488f84a5a86681ad1d8194}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!AboveMaximum@{AboveMaximum}}
+\index{AboveMaximum@{AboveMaximum}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{AboveMaximum()}{AboveMaximum()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Above\+Maximum (\begin{DoxyParamCaption}\item[{int64\+\_\+t}]{actual,  }\item[{const SValue \&}]{expected,  }\item[{bool}]{exclusive }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a9262c73768789eb7cf8dc271cfec7f96}\label{classGenericSchemaValidator_a9262c73768789eb7cf8dc271cfec7f96}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!AboveMaximum@{AboveMaximum}}
+\index{AboveMaximum@{AboveMaximum}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{AboveMaximum()}{AboveMaximum()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Above\+Maximum (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{actual,  }\item[{const SValue \&}]{expected,  }\item[{bool}]{exclusive }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a68e5308e5ca9726ee66139a212b63bcc}\label{classGenericSchemaValidator_a68e5308e5ca9726ee66139a212b63bcc}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!AddExpectedType@{AddExpectedType}}
+\index{AddExpectedType@{AddExpectedType}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{AddExpectedType()}{AddExpectedType()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Add\+Expected\+Type (\begin{DoxyParamCaption}\item[{const typename Schema\+Type\+::\+Value\+Type \&}]{expected\+Type }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a85f2be483f0ddfc402a97665aff6eca9}\label{classGenericSchemaValidator_a85f2be483f0ddfc402a97665aff6eca9}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!AddMissingDependentProperty@{AddMissingDependentProperty}}
+\index{AddMissingDependentProperty@{AddMissingDependentProperty}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{AddMissingDependentProperty()}{AddMissingDependentProperty()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Add\+Missing\+Dependent\+Property (\begin{DoxyParamCaption}\item[{const SValue \&}]{target\+Name }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a8d355eeb25364e414d9a2f8121aa0eaa}\label{classGenericSchemaValidator_a8d355eeb25364e414d9a2f8121aa0eaa}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!AddMissingProperty@{AddMissingProperty}}
+\index{AddMissingProperty@{AddMissingProperty}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{AddMissingProperty()}{AddMissingProperty()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Add\+Missing\+Property (\begin{DoxyParamCaption}\item[{const SValue \&}]{name }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_afdd4a9787239a6fc3eeb56d34fd531f4}\label{classGenericSchemaValidator_afdd4a9787239a6fc3eeb56d34fd531f4}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!BelowMinimum@{BelowMinimum}}
+\index{BelowMinimum@{BelowMinimum}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{BelowMinimum()}{BelowMinimum()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Below\+Minimum (\begin{DoxyParamCaption}\item[{double}]{actual,  }\item[{const SValue \&}]{expected,  }\item[{bool}]{exclusive }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a15a12306bc14f16357b4f2edea8396b7}\label{classGenericSchemaValidator_a15a12306bc14f16357b4f2edea8396b7}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!BelowMinimum@{BelowMinimum}}
+\index{BelowMinimum@{BelowMinimum}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{BelowMinimum()}{BelowMinimum()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Below\+Minimum (\begin{DoxyParamCaption}\item[{int64\+\_\+t}]{actual,  }\item[{const SValue \&}]{expected,  }\item[{bool}]{exclusive }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_ad3db1f3852a1b2e6fada43fbcad401ea}\label{classGenericSchemaValidator_ad3db1f3852a1b2e6fada43fbcad401ea}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!BelowMinimum@{BelowMinimum}}
+\index{BelowMinimum@{BelowMinimum}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{BelowMinimum()}{BelowMinimum()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Below\+Minimum (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{actual,  }\item[{const SValue \&}]{expected,  }\item[{bool}]{exclusive }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a48ecc252813e60a0efdb4eb44b193bd5}\label{classGenericSchemaValidator_a48ecc252813e60a0efdb4eb44b193bd5}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!CreateHasher@{CreateHasher}}
+\index{CreateHasher@{CreateHasher}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{CreateHasher()}{CreateHasher()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+virtual void $\ast$ \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Create\+Hasher (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1ISchemaStateFactory}{internal\+::\+ISchema\+State\+Factory$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a6a999ead244d04bd9c386cf3c868d54c}\label{classGenericSchemaValidator_a6a999ead244d04bd9c386cf3c868d54c}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!CreateSchemaValidator@{CreateSchemaValidator}}
+\index{CreateSchemaValidator@{CreateSchemaValidator}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{CreateSchemaValidator()}{CreateSchemaValidator()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+virtual ISchema\+Validator $\ast$ \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Create\+Schema\+Validator (\begin{DoxyParamCaption}\item[{const Schema\+Type \&}]{root }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1ISchemaStateFactory}{internal\+::\+ISchema\+State\+Factory$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a007eef58be575dc562543d069ddd2710}\label{classGenericSchemaValidator_a007eef58be575dc562543d069ddd2710}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!DestroryHasher@{DestroryHasher}}
+\index{DestroryHasher@{DestroryHasher}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{DestroryHasher()}{DestroryHasher()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+virtual void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Destrory\+Hasher (\begin{DoxyParamCaption}\item[{void $\ast$}]{hasher }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1ISchemaStateFactory}{internal\+::\+ISchema\+State\+Factory$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_acc65a322086c792d6534e306c7a091cf}\label{classGenericSchemaValidator_acc65a322086c792d6534e306c7a091cf}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!Disallowed@{Disallowed}}
+\index{Disallowed@{Disallowed}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{Disallowed()}{Disallowed()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Disallowed (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a2d47a88a3d9fb82466b5bda480b6e70f}\label{classGenericSchemaValidator_a2d47a88a3d9fb82466b5bda480b6e70f}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!DisallowedItem@{DisallowedItem}}
+\index{DisallowedItem@{DisallowedItem}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{DisallowedItem()}{DisallowedItem()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Disallowed\+Item (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}}}]{index }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a2157f6c639b0464d9e34b00270472a19}\label{classGenericSchemaValidator_a2157f6c639b0464d9e34b00270472a19}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!DisallowedValue@{DisallowedValue}}
+\index{DisallowedValue@{DisallowedValue}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{DisallowedValue()}{DisallowedValue()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Disallowed\+Value (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a82aa865146069e3ba5010d25346a71f2}\label{classGenericSchemaValidator_a82aa865146069e3ba5010d25346a71f2}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!DuplicateItems@{DuplicateItems}}
+\index{DuplicateItems@{DuplicateItems}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{DuplicateItems()}{DuplicateItems()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Duplicate\+Items (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}}}]{index1,  }\item[{\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}}}]{index2 }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_ab6d1c964faaa0f86f9da51a0f66dc1e4}\label{classGenericSchemaValidator_ab6d1c964faaa0f86f9da51a0f66dc1e4}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!EndDependencyErrors@{EndDependencyErrors}}
+\index{EndDependencyErrors@{EndDependencyErrors}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{EndDependencyErrors()}{EndDependencyErrors()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+bool \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+End\+Dependency\+Errors (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_ae0f99bfee3e2021c05322fd5d6de2f6e}\label{classGenericSchemaValidator_ae0f99bfee3e2021c05322fd5d6de2f6e}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!EndDisallowedType@{EndDisallowedType}}
+\index{EndDisallowedType@{EndDisallowedType}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{EndDisallowedType()}{EndDisallowedType()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+End\+Disallowed\+Type (\begin{DoxyParamCaption}\item[{const typename Schema\+Type\+::\+Value\+Type \&}]{actual\+Type }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_afdcd2ff7b5f7e24f4f3d6976fa5b803e}\label{classGenericSchemaValidator_afdcd2ff7b5f7e24f4f3d6976fa5b803e}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!EndMissingDependentProperties@{EndMissingDependentProperties}}
+\index{EndMissingDependentProperties@{EndMissingDependentProperties}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{EndMissingDependentProperties()}{EndMissingDependentProperties()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+End\+Missing\+Dependent\+Properties (\begin{DoxyParamCaption}\item[{const SValue \&}]{source\+Name }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a557b7aa531ff94a6355fed8f8575fed5}\label{classGenericSchemaValidator_a557b7aa531ff94a6355fed8f8575fed5}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!EndMissingProperties@{EndMissingProperties}}
+\index{EndMissingProperties@{EndMissingProperties}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{EndMissingProperties()}{EndMissingProperties()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+bool \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+End\+Missing\+Properties (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a4e250737a411af2969a9e585a7da4187}\label{classGenericSchemaValidator_a4e250737a411af2969a9e585a7da4187}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!FreeState@{FreeState}}
+\index{FreeState@{FreeState}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{FreeState()}{FreeState()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+virtual void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Free\+State (\begin{DoxyParamCaption}\item[{void $\ast$}]{p }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1ISchemaStateFactory}{internal\+::\+ISchema\+State\+Factory$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_ac01c45982a1f512e1ca06fe5544b0c0f}\label{classGenericSchemaValidator_ac01c45982a1f512e1ca06fe5544b0c0f}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!GetHashCode@{GetHashCode}}
+\index{GetHashCode@{GetHashCode}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{GetHashCode()}{GetHashCode()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+virtual uint64\+\_\+t \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Get\+Hash\+Code (\begin{DoxyParamCaption}\item[{void $\ast$}]{hasher }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1ISchemaStateFactory}{internal\+::\+ISchema\+State\+Factory$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a8ebda4da3d8b1fc41e57f15dd62e8f19}\label{classGenericSchemaValidator_a8ebda4da3d8b1fc41e57f15dd62e8f19}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!IsValid@{IsValid}}
+\index{IsValid@{IsValid}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{IsValid()}{IsValid()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+virtual bool \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Is\+Valid (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Checks whether the current state is valid. 
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1ISchemaValidator}{internal\+::\+ISchema\+Validator}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a9f983043d6bd1a12d9e2dac756dabbae}\label{classGenericSchemaValidator_a9f983043d6bd1a12d9e2dac756dabbae}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!MallocState@{MallocState}}
+\index{MallocState@{MallocState}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{MallocState()}{MallocState()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+virtual void $\ast$ \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Malloc\+State (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{size }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1ISchemaStateFactory}{internal\+::\+ISchema\+State\+Factory$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_ae5fc8a4545fed53955ec6c57b79ca949}\label{classGenericSchemaValidator_ae5fc8a4545fed53955ec6c57b79ca949}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!NotMultipleOf@{NotMultipleOf}}
+\index{NotMultipleOf@{NotMultipleOf}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{NotMultipleOf()}{NotMultipleOf()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Not\+Multiple\+Of (\begin{DoxyParamCaption}\item[{double}]{actual,  }\item[{const SValue \&}]{expected }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_ab2f08413a2b23d73d4bbd09c8ca1f547}\label{classGenericSchemaValidator_ab2f08413a2b23d73d4bbd09c8ca1f547}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!NotMultipleOf@{NotMultipleOf}}
+\index{NotMultipleOf@{NotMultipleOf}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{NotMultipleOf()}{NotMultipleOf()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Not\+Multiple\+Of (\begin{DoxyParamCaption}\item[{int64\+\_\+t}]{actual,  }\item[{const SValue \&}]{expected }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a5c59d25dc44d85404cc587ebfa7455cd}\label{classGenericSchemaValidator_a5c59d25dc44d85404cc587ebfa7455cd}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!NotMultipleOf@{NotMultipleOf}}
+\index{NotMultipleOf@{NotMultipleOf}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{NotMultipleOf()}{NotMultipleOf()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Not\+Multiple\+Of (\begin{DoxyParamCaption}\item[{uint64\+\_\+t}]{actual,  }\item[{const SValue \&}]{expected }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a767f115cc90e0f2f5bdd1c9fbdbf75df}\label{classGenericSchemaValidator_a767f115cc90e0f2f5bdd1c9fbdbf75df}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!StartDependencyErrors@{StartDependencyErrors}}
+\index{StartDependencyErrors@{StartDependencyErrors}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{StartDependencyErrors()}{StartDependencyErrors()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Start\+Dependency\+Errors (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a9904719420fd91200f80772e92fe225f}\label{classGenericSchemaValidator_a9904719420fd91200f80772e92fe225f}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!StartDisallowedType@{StartDisallowedType}}
+\index{StartDisallowedType@{StartDisallowedType}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{StartDisallowedType()}{StartDisallowedType()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Start\+Disallowed\+Type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_ac4faa073bc4671f42e98a59a9e9cb01a}\label{classGenericSchemaValidator_ac4faa073bc4671f42e98a59a9e9cb01a}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!StartMissingDependentProperties@{StartMissingDependentProperties}}
+\index{StartMissingDependentProperties@{StartMissingDependentProperties}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{StartMissingDependentProperties()}{StartMissingDependentProperties()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Start\+Missing\+Dependent\+Properties (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a41c4d67e349561f13948a5045bfc50c9}\label{classGenericSchemaValidator_a41c4d67e349561f13948a5045bfc50c9}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!StartMissingProperties@{StartMissingProperties}}
+\index{StartMissingProperties@{StartMissingProperties}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{StartMissingProperties()}{StartMissingProperties()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Start\+Missing\+Properties (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_af39007d9bf43126dab231961a1c5064f}\label{classGenericSchemaValidator_af39007d9bf43126dab231961a1c5064f}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!TooFewItems@{TooFewItems}}
+\index{TooFewItems@{TooFewItems}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{TooFewItems()}{TooFewItems()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Too\+Few\+Items (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}}}]{actual\+Count,  }\item[{\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}}}]{expected\+Count }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_aaebaf28aa289826a3c39dc953b0ca466}\label{classGenericSchemaValidator_aaebaf28aa289826a3c39dc953b0ca466}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!TooFewProperties@{TooFewProperties}}
+\index{TooFewProperties@{TooFewProperties}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{TooFewProperties()}{TooFewProperties()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Too\+Few\+Properties (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}}}]{actual\+Count,  }\item[{\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}}}]{expected\+Count }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_a78e85eeae0e2bdef827815672a7fbbc9}\label{classGenericSchemaValidator_a78e85eeae0e2bdef827815672a7fbbc9}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!TooManyItems@{TooManyItems}}
+\index{TooManyItems@{TooManyItems}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{TooManyItems()}{TooManyItems()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Too\+Many\+Items (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}}}]{actual\+Count,  }\item[{\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}}}]{expected\+Count }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+\mbox{\Hypertarget{classGenericSchemaValidator_ad7ca0a327420c110e9ee6e70b2cdbc87}\label{classGenericSchemaValidator_ad7ca0a327420c110e9ee6e70b2cdbc87}} 
+\index{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}!TooManyProperties@{TooManyProperties}}
+\index{TooManyProperties@{TooManyProperties}!GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$@{GenericSchemaValidator$<$ SchemaDocumentType, OutputHandler, StateAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{TooManyProperties()}{TooManyProperties()}}
+{\footnotesize\ttfamily template$<$typename Schema\+Document\+Type , typename Output\+Handler  = Base\+Reader\+Handler$<$typename Schema\+Document\+Type\+::\+Schema\+Type\+::\+Encoding\+Type$>$, typename State\+Allocator  = Crt\+Allocator$>$ \\
+void \mbox{\hyperlink{classGenericSchemaValidator}{Generic\+Schema\+Validator}}$<$ Schema\+Document\+Type, Output\+Handler, State\+Allocator $>$\+::\+Too\+Many\+Properties (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}}}]{actual\+Count,  }\item[{\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}}}]{expected\+Count }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{internal\+::\+IValidation\+Error\+Handler$<$ Schema\+Document\+Type\+::\+Schema\+Type $>$}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+fwd.\+h\item 
+schema.\+h\end{DoxyCompactItemize}

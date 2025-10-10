@@ -1,0 +1,171 @@
+\hypertarget{structec__slave__info__t}{}\doxysection{ec\+\_\+slave\+\_\+info\+\_\+t Struct Reference}
+\label{structec__slave__info__t}\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+
+
+{\ttfamily \#include $<$ecrt.\+h$>$}
+
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{structec__slave__info__t_a6001f55881e2cd363a4c0749c0096cd6}{position}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structec__slave__info__t_aa944602e60e4735b59b51a351e673205}{vendor\+\_\+id}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structec__slave__info__t_a7cfe4847a1d2108726e2f811b17ae9ff}{product\+\_\+code}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structec__slave__info__t_a228e2613b426dd2ec3796788aa0c5141}{revision\+\_\+number}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structec__slave__info__t_abff228c0f3c4b869ba2624937b1ff89a}{serial\+\_\+number}}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{structec__slave__info__t_aaebdddfdbaa1be6b70fbfc455fe7f8dd}{alias}}
+\item 
+int16\+\_\+t \mbox{\hyperlink{structec__slave__info__t_a48cbaae771c8dc5c818caea3db35ec52}{current\+\_\+on\+\_\+ebus}}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+struct \{\\
+\>\mbox{\hyperlink{group__ApplicationInterface_ga15640cfae27efdf73d687ea4f9a03338}{ec\_slave\_port\_desc\_t}} \mbox{\hyperlink{structec__slave__info__t_ac48f62ba6858bbbf0c0238858667e2d2}{desc}}\\
+\>\mbox{\hyperlink{structec__slave__port__link__t}{ec\_slave\_port\_link\_t}} \mbox{\hyperlink{structec__slave__info__t_a9d7a2d7fa4ff23cdf6c8c842f484e904}{link}}\\
+\>uint32\_t \mbox{\hyperlink{structec__slave__info__t_aedf2a04fab36cffaff880d42a3776c35}{receive\_time}}\\
+\>uint16\_t \mbox{\hyperlink{structec__slave__info__t_a613d9a5dfd21667e9b4f21ed435b760a}{next\_slave}}\\
+\>uint32\_t \mbox{\hyperlink{structec__slave__info__t_a1ba1f3946bd5c56275f929bb0bd0ba0c}{delay\_to\_next\_dc}}\\
+\} \mbox{\hyperlink{structec__slave__info__t_ac523f7b795696dfd05265fd6087dd114}{ports}} \mbox{[}\mbox{\hyperlink{group__ApplicationInterface_ga1982934cef716e45eefeba57c9d6e3ff}{EC\_MAX\_PORTS}}\mbox{]}\\
+
+\end{tabbing}\item 
+uint8\+\_\+t \mbox{\hyperlink{structec__slave__info__t_a769449958ad04e2a7eb6c27d0052d1cf}{al\+\_\+state}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structec__slave__info__t_a37c3c84b314c3d8636fb9da670721d33}{error\+\_\+flag}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structec__slave__info__t_aed1ca44de274226ae39ba19e4243a907}{sync\+\_\+count}}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{structec__slave__info__t_ad5b269e24db07fd6721d4df031515bc0}{sdo\+\_\+count}}
+\item 
+char \mbox{\hyperlink{structec__slave__info__t_ad1ff91d12fdc13b813ab69b657a7249c}{name}} \mbox{[}\mbox{\hyperlink{group__ApplicationInterface_gad1811128dd257dd7f5bb7a11724a638e}{EC\+\_\+\+MAX\+\_\+\+STRING\+\_\+\+LENGTH}}\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Slave information.
+
+This is used as an output parameter of \mbox{\hyperlink{group__ApplicationInterface_gaa2b95efb21abd71ac2cb378d0185e533}{ecrt\+\_\+master\+\_\+get\+\_\+slave()}}.
+
+\begin{DoxySeeAlso}{See also}
+\mbox{\hyperlink{group__ApplicationInterface_gaa2b95efb21abd71ac2cb378d0185e533}{ecrt\+\_\+master\+\_\+get\+\_\+slave()}}. 
+\end{DoxySeeAlso}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structec__slave__info__t_a769449958ad04e2a7eb6c27d0052d1cf}\label{structec__slave__info__t_a769449958ad04e2a7eb6c27d0052d1cf}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!al\_state@{al\_state}}
+\index{al\_state@{al\_state}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{al\_state}{al\_state}}
+{\footnotesize\ttfamily uint8\+\_\+t ec\+\_\+slave\+\_\+info\+\_\+t\+::al\+\_\+state}
+
+Current state of the slave. \mbox{\Hypertarget{structec__slave__info__t_aaebdddfdbaa1be6b70fbfc455fe7f8dd}\label{structec__slave__info__t_aaebdddfdbaa1be6b70fbfc455fe7f8dd}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!alias@{alias}}
+\index{alias@{alias}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{alias}{alias}}
+{\footnotesize\ttfamily uint16\+\_\+t ec\+\_\+slave\+\_\+info\+\_\+t\+::alias}
+
+The slaves alias if not equal to 0. \mbox{\Hypertarget{structec__slave__info__t_a48cbaae771c8dc5c818caea3db35ec52}\label{structec__slave__info__t_a48cbaae771c8dc5c818caea3db35ec52}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!current\_on\_ebus@{current\_on\_ebus}}
+\index{current\_on\_ebus@{current\_on\_ebus}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{current\_on\_ebus}{current\_on\_ebus}}
+{\footnotesize\ttfamily int16\+\_\+t ec\+\_\+slave\+\_\+info\+\_\+t\+::current\+\_\+on\+\_\+ebus}
+
+Used current in mA. \mbox{\Hypertarget{structec__slave__info__t_a1ba1f3946bd5c56275f929bb0bd0ba0c}\label{structec__slave__info__t_a1ba1f3946bd5c56275f929bb0bd0ba0c}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!delay\_to\_next\_dc@{delay\_to\_next\_dc}}
+\index{delay\_to\_next\_dc@{delay\_to\_next\_dc}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{delay\_to\_next\_dc}{delay\_to\_next\_dc}}
+{\footnotesize\ttfamily uint32\+\_\+t ec\+\_\+slave\+\_\+info\+\_\+t\+::delay\+\_\+to\+\_\+next\+\_\+dc}
+
+Delay \mbox{[}ns\mbox{]} to next DC slave. \mbox{\Hypertarget{structec__slave__info__t_ac48f62ba6858bbbf0c0238858667e2d2}\label{structec__slave__info__t_ac48f62ba6858bbbf0c0238858667e2d2}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!desc@{desc}}
+\index{desc@{desc}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{desc}{desc}}
+{\footnotesize\ttfamily \mbox{\hyperlink{group__ApplicationInterface_ga15640cfae27efdf73d687ea4f9a03338}{ec\+\_\+slave\+\_\+port\+\_\+desc\+\_\+t}} ec\+\_\+slave\+\_\+info\+\_\+t\+::desc}
+
+Physical port type. \mbox{\Hypertarget{structec__slave__info__t_a37c3c84b314c3d8636fb9da670721d33}\label{structec__slave__info__t_a37c3c84b314c3d8636fb9da670721d33}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!error\_flag@{error\_flag}}
+\index{error\_flag@{error\_flag}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{error\_flag}{error\_flag}}
+{\footnotesize\ttfamily uint8\+\_\+t ec\+\_\+slave\+\_\+info\+\_\+t\+::error\+\_\+flag}
+
+Error flag for that slave. \mbox{\Hypertarget{structec__slave__info__t_a9d7a2d7fa4ff23cdf6c8c842f484e904}\label{structec__slave__info__t_a9d7a2d7fa4ff23cdf6c8c842f484e904}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!link@{link}}
+\index{link@{link}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{link}{link}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structec__slave__port__link__t}{ec\+\_\+slave\+\_\+port\+\_\+link\+\_\+t}} ec\+\_\+slave\+\_\+info\+\_\+t\+::link}
+
+Port link state. \mbox{\Hypertarget{structec__slave__info__t_ad1ff91d12fdc13b813ab69b657a7249c}\label{structec__slave__info__t_ad1ff91d12fdc13b813ab69b657a7249c}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!name@{name}}
+\index{name@{name}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{name}{name}}
+{\footnotesize\ttfamily char ec\+\_\+slave\+\_\+info\+\_\+t\+::name\mbox{[}\mbox{\hyperlink{group__ApplicationInterface_gad1811128dd257dd7f5bb7a11724a638e}{EC\+\_\+\+MAX\+\_\+\+STRING\+\_\+\+LENGTH}}\mbox{]}}
+
+Name of the slave. \mbox{\Hypertarget{structec__slave__info__t_a613d9a5dfd21667e9b4f21ed435b760a}\label{structec__slave__info__t_a613d9a5dfd21667e9b4f21ed435b760a}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!next\_slave@{next\_slave}}
+\index{next\_slave@{next\_slave}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{next\_slave}{next\_slave}}
+{\footnotesize\ttfamily uint16\+\_\+t ec\+\_\+slave\+\_\+info\+\_\+t\+::next\+\_\+slave}
+
+Ring position of next DC slave on that port. ~\newline
+ \mbox{\Hypertarget{structec__slave__info__t_ac523f7b795696dfd05265fd6087dd114}\label{structec__slave__info__t_ac523f7b795696dfd05265fd6087dd114}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!ports@{ports}}
+\index{ports@{ports}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{}{}}
+{\footnotesize\ttfamily struct  \{ ... \}  ec\+\_\+slave\+\_\+info\+\_\+t\+::ports\mbox{[}\mbox{\hyperlink{group__ApplicationInterface_ga1982934cef716e45eefeba57c9d6e3ff}{EC\+\_\+\+MAX\+\_\+\+PORTS}}\mbox{]}}
+
+Port information. \mbox{\Hypertarget{structec__slave__info__t_a6001f55881e2cd363a4c0749c0096cd6}\label{structec__slave__info__t_a6001f55881e2cd363a4c0749c0096cd6}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!position@{position}}
+\index{position@{position}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{position}{position}}
+{\footnotesize\ttfamily uint16\+\_\+t ec\+\_\+slave\+\_\+info\+\_\+t\+::position}
+
+Offset of the slave in the ring. \mbox{\Hypertarget{structec__slave__info__t_a7cfe4847a1d2108726e2f811b17ae9ff}\label{structec__slave__info__t_a7cfe4847a1d2108726e2f811b17ae9ff}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!product\_code@{product\_code}}
+\index{product\_code@{product\_code}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{product\_code}{product\_code}}
+{\footnotesize\ttfamily uint32\+\_\+t ec\+\_\+slave\+\_\+info\+\_\+t\+::product\+\_\+code}
+
+Product-\/\+Code stored on the slave. \mbox{\Hypertarget{structec__slave__info__t_aedf2a04fab36cffaff880d42a3776c35}\label{structec__slave__info__t_aedf2a04fab36cffaff880d42a3776c35}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!receive\_time@{receive\_time}}
+\index{receive\_time@{receive\_time}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{receive\_time}{receive\_time}}
+{\footnotesize\ttfamily uint32\+\_\+t ec\+\_\+slave\+\_\+info\+\_\+t\+::receive\+\_\+time}
+
+Receive time on DC transmission delay measurement. \mbox{\Hypertarget{structec__slave__info__t_a228e2613b426dd2ec3796788aa0c5141}\label{structec__slave__info__t_a228e2613b426dd2ec3796788aa0c5141}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!revision\_number@{revision\_number}}
+\index{revision\_number@{revision\_number}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{revision\_number}{revision\_number}}
+{\footnotesize\ttfamily uint32\+\_\+t ec\+\_\+slave\+\_\+info\+\_\+t\+::revision\+\_\+number}
+
+Revision-\/\+Number stored on the slave. \mbox{\Hypertarget{structec__slave__info__t_ad5b269e24db07fd6721d4df031515bc0}\label{structec__slave__info__t_ad5b269e24db07fd6721d4df031515bc0}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!sdo\_count@{sdo\_count}}
+\index{sdo\_count@{sdo\_count}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{sdo\_count}{sdo\_count}}
+{\footnotesize\ttfamily uint16\+\_\+t ec\+\_\+slave\+\_\+info\+\_\+t\+::sdo\+\_\+count}
+
+Number of SDOs. \mbox{\Hypertarget{structec__slave__info__t_abff228c0f3c4b869ba2624937b1ff89a}\label{structec__slave__info__t_abff228c0f3c4b869ba2624937b1ff89a}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!serial\_number@{serial\_number}}
+\index{serial\_number@{serial\_number}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{serial\_number}{serial\_number}}
+{\footnotesize\ttfamily uint32\+\_\+t ec\+\_\+slave\+\_\+info\+\_\+t\+::serial\+\_\+number}
+
+Serial-\/\+Number stored on the slave. \mbox{\Hypertarget{structec__slave__info__t_aed1ca44de274226ae39ba19e4243a907}\label{structec__slave__info__t_aed1ca44de274226ae39ba19e4243a907}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!sync\_count@{sync\_count}}
+\index{sync\_count@{sync\_count}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{sync\_count}{sync\_count}}
+{\footnotesize\ttfamily uint8\+\_\+t ec\+\_\+slave\+\_\+info\+\_\+t\+::sync\+\_\+count}
+
+Number of sync managers. \mbox{\Hypertarget{structec__slave__info__t_aa944602e60e4735b59b51a351e673205}\label{structec__slave__info__t_aa944602e60e4735b59b51a351e673205}} 
+\index{ec\_slave\_info\_t@{ec\_slave\_info\_t}!vendor\_id@{vendor\_id}}
+\index{vendor\_id@{vendor\_id}!ec\_slave\_info\_t@{ec\_slave\_info\_t}}
+\doxysubsubsection{\texorpdfstring{vendor\_id}{vendor\_id}}
+{\footnotesize\ttfamily uint32\+\_\+t ec\+\_\+slave\+\_\+info\+\_\+t\+::vendor\+\_\+id}
+
+Vendor-\/\+ID stored on the slave. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{ecrt_8h}{ecrt.\+h}}\end{DoxyCompactItemize}

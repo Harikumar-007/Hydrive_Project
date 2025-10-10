@@ -1,0 +1,356 @@
+\hypertarget{EthercatManager_8cpp}{}\doxysection{Ethercat\+Manager.\+cpp File Reference}
+\label{EthercatManager_8cpp}\index{EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{EthercatManager_8cpp_a95d55ebfa2f2f1bd14867ad6a6cc9bfb}{RESOLUTION}}~3250
+\item 
+\#define \mbox{\hyperlink{EthercatManager_8cpp_a5e2fdecfea0fad3bdb8fa4eedf041a3d}{VENDOR\+\_\+\+ID}}~0x00000002
+\item 
+\#define \mbox{\hyperlink{EthercatManager_8cpp_ac4cf616f3c1adaf1e52b20e5902e84f0}{PRODUCT\+\_\+\+CODE\+\_\+01}}~0x03ec3052
+\item 
+\#define \mbox{\hyperlink{EthercatManager_8cpp_abd07de7f85f248b17b9c73a510456c0f}{PRODUCT\+\_\+\+CODE\+\_\+02}}~0x07d43052
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_a54789270dccb8eccbd08aec04200a446}{check\+\_\+domain1\+\_\+state}} (void)
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_a17736068bd6664404ad732ff7809a79a}{check\+\_\+master\+\_\+state}} (void)
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_ab5271f1067ae861b511a11d1163c83dd}{check\+\_\+slave\+\_\+config\+\_\+states}} (void)
+\item 
+int \mbox{\hyperlink{EthercatManager_8cpp_a2e935f0caadc88987c05972e3eb0558a}{init\+\_\+ethercat}} ()
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_acf13e74bca5745be199d207b116c4c9a}{IDLE\+\_\+\+Ethercat\+\_\+\+Check}} ()
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_ab8f9ae97d512248d0e0be4c0bbf3e415}{emr\+\_\+checking\+\_\+ethercat}} ()
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_ab2c03c588a5e51b77674757c51b23b20}{Stop\+Mach}} ()
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_a7415023e22fb770248db750c3403876a}{recv\+\_\+domain}} ()
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_a99f2bad44383fe8ae1f845d7659960d2}{send\+\_\+domain}} ()
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_a8983317ca547575fb57aa889e6d6f358}{Send\+Position}} (int16\+\_\+t angle)
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_a717c768a671c29a5a23749f97e0c5530}{update\+\_\+value}} ()
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_ad4f40cce2552a36b813f500a9a81f27e}{Send\+Load}} ()
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_affa34451ab0907fcfa4d29361c7bcec9}{Send\+LVDT}} ()
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_aead40a2a17cdbe409de4360c618c1b52}{Send\+Plant\+Load}} ()
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_a63e48d462f0c76e2827054b218781e6e}{Update\+Plant\+Load}} (float load\+\_\+val)
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_a4b1b81f72c1e68b560d1efaac3596db5}{Send\+Plant\+LVDT}} ()
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_aebbdeccd381fb5646fdafc01f2d2635f}{Update\+Plant\+LVDT}} (float displacement\+\_\+val)
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_a1d3d79cc9575923c8921b1151b1e7ff5}{check\+\_\+states}} ()
+\item 
+int16\+\_\+t \mbox{\hyperlink{EthercatManager_8cpp_a7de4273fc07cb40c696d579c4b939cef}{gettemperature}} ()
+\item 
+int16\+\_\+t \mbox{\hyperlink{EthercatManager_8cpp_a479833f36c3daa9e8a73a319569302b2}{get\+Plant\+Actuator}} ()
+\item 
+int \mbox{\hyperlink{EthercatManager_8cpp_a47f085928112e7016d2c1d40cb5a1d26}{get\+Plant\+Load}} ()
+\item 
+int \mbox{\hyperlink{EthercatManager_8cpp_a2dae14e73e416f728b50924023c7662c}{get\+Plant\+LVDT}} ()
+\item 
+int \mbox{\hyperlink{EthercatManager_8cpp_aaf96fd3e0fec2e1c116621159a6be4db}{get\+Load}} ()
+\item 
+int \mbox{\hyperlink{EthercatManager_8cpp_af63ce771fd0b35c0d7eb1c155044a327}{get\+LVDT}} ()
+\item 
+void \mbox{\hyperlink{EthercatManager_8cpp_a6182e06cceedb9f9a958e36f63c0d291}{Ethercat\+\_\+\+Run}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+int16\+\_\+t \mbox{\hyperlink{EthercatManager_8cpp_aa4248d1acba9ff8f4a40b3743383f319}{A0\+\_\+\+Temp}} = 0
+\item 
+int16\+\_\+t \mbox{\hyperlink{EthercatManager_8cpp_ace3e2e10adb680ff77cb2c318f454c0c}{A1\+\_\+\+Temp}} = 0
+\item 
+int16\+\_\+t \mbox{\hyperlink{EthercatManager_8cpp_a87fd847fe528315f84b74b866ce9fd26}{A2\+\_\+\+Temp}} = 0
+\item 
+int16\+\_\+t \mbox{\hyperlink{EthercatManager_8cpp_a8548b1b3ff7787995d386f0e43e4a794}{A3\+\_\+\+Temp}} = 0
+\item 
+int16\+\_\+t \mbox{\hyperlink{EthercatManager_8cpp_a9bb2bcf255a6533e8c274978c6b330c4}{A4\+\_\+\+Temp}} = 0
+\item 
+int16\+\_\+t \mbox{\hyperlink{EthercatManager_8cpp_a23930b2cca6fc340b11b565e8d05bfa8}{a1\+\_\+\+Temp}} = 0
+\item 
+int16\+\_\+t \mbox{\hyperlink{EthercatManager_8cpp_a6aa3889bc1e23ac5d346021ea70d972b}{a2\+\_\+\+Temp}} = 0
+\item 
+int16\+\_\+t \mbox{\hyperlink{EthercatManager_8cpp_a2c06e2d925a9df711bcaae6316278fbc}{a3\+\_\+\+Temp}} = 0
+\item 
+int16\+\_\+t \mbox{\hyperlink{EthercatManager_8cpp_a7a76fbc89a90053ea8274536b945f15b}{a4\+\_\+\+Temp}} = 0
+\item 
+\mbox{\hyperlink{unionbyte__to__bit__t}{byte\+\_\+to\+\_\+bit\+\_\+t}} \mbox{\hyperlink{EthercatManager_8cpp_a9171aaa0eda216fbac35073870409138}{byte\+\_\+to\+\_\+bit}}
+\item 
+\mbox{\hyperlink{unionbyte__to__bit__t}{byte\+\_\+to\+\_\+bit\+\_\+t}} \mbox{\hyperlink{EthercatManager_8cpp_ad3761056a69ce39cd552780cdbce6915}{byte\+\_\+to\+\_\+bit\+\_\+op}}
+\item 
+int16\+\_\+t \mbox{\hyperlink{EthercatManager_8cpp_ac6494c56ded6937c20a6996b7917bcbf}{digi\+\_\+out}} = 0
+\item 
+bool \mbox{\hyperlink{EthercatManager_8cpp_a4a61f33453d494aff2ef03d6cf1d3221}{sending}} = false
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{EthercatManager_8cpp_ac4cf616f3c1adaf1e52b20e5902e84f0}\label{EthercatManager_8cpp_ac4cf616f3c1adaf1e52b20e5902e84f0}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!PRODUCT\_CODE\_01@{PRODUCT\_CODE\_01}}
+\index{PRODUCT\_CODE\_01@{PRODUCT\_CODE\_01}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{PRODUCT\_CODE\_01}{PRODUCT\_CODE\_01}}
+{\footnotesize\ttfamily \#define PRODUCT\+\_\+\+CODE\+\_\+01~0x03ec3052}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_abd07de7f85f248b17b9c73a510456c0f}\label{EthercatManager_8cpp_abd07de7f85f248b17b9c73a510456c0f}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!PRODUCT\_CODE\_02@{PRODUCT\_CODE\_02}}
+\index{PRODUCT\_CODE\_02@{PRODUCT\_CODE\_02}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{PRODUCT\_CODE\_02}{PRODUCT\_CODE\_02}}
+{\footnotesize\ttfamily \#define PRODUCT\+\_\+\+CODE\+\_\+02~0x07d43052}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a95d55ebfa2f2f1bd14867ad6a6cc9bfb}\label{EthercatManager_8cpp_a95d55ebfa2f2f1bd14867ad6a6cc9bfb}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!RESOLUTION@{RESOLUTION}}
+\index{RESOLUTION@{RESOLUTION}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{RESOLUTION}{RESOLUTION}}
+{\footnotesize\ttfamily \#define RESOLUTION~3250}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a5e2fdecfea0fad3bdb8fa4eedf041a3d}\label{EthercatManager_8cpp_a5e2fdecfea0fad3bdb8fa4eedf041a3d}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!VENDOR\_ID@{VENDOR\_ID}}
+\index{VENDOR\_ID@{VENDOR\_ID}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{VENDOR\_ID}{VENDOR\_ID}}
+{\footnotesize\ttfamily \#define VENDOR\+\_\+\+ID~0x00000002}
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{EthercatManager_8cpp_a54789270dccb8eccbd08aec04200a446}\label{EthercatManager_8cpp_a54789270dccb8eccbd08aec04200a446}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!check\_domain1\_state@{check\_domain1\_state}}
+\index{check\_domain1\_state@{check\_domain1\_state}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{check\_domain1\_state()}{check\_domain1\_state()}}
+{\footnotesize\ttfamily void check\+\_\+domain1\+\_\+state (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a17736068bd6664404ad732ff7809a79a}\label{EthercatManager_8cpp_a17736068bd6664404ad732ff7809a79a}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!check\_master\_state@{check\_master\_state}}
+\index{check\_master\_state@{check\_master\_state}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{check\_master\_state()}{check\_master\_state()}}
+{\footnotesize\ttfamily void check\+\_\+master\+\_\+state (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_ab5271f1067ae861b511a11d1163c83dd}\label{EthercatManager_8cpp_ab5271f1067ae861b511a11d1163c83dd}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!check\_slave\_config\_states@{check\_slave\_config\_states}}
+\index{check\_slave\_config\_states@{check\_slave\_config\_states}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{check\_slave\_config\_states()}{check\_slave\_config\_states()}}
+{\footnotesize\ttfamily void check\+\_\+slave\+\_\+config\+\_\+states (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a1d3d79cc9575923c8921b1151b1e7ff5}\label{EthercatManager_8cpp_a1d3d79cc9575923c8921b1151b1e7ff5}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!check\_states@{check\_states}}
+\index{check\_states@{check\_states}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{check\_states()}{check\_states()}}
+{\footnotesize\ttfamily void check\+\_\+states (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_ab8f9ae97d512248d0e0be4c0bbf3e415}\label{EthercatManager_8cpp_ab8f9ae97d512248d0e0be4c0bbf3e415}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!emr\_checking\_ethercat@{emr\_checking\_ethercat}}
+\index{emr\_checking\_ethercat@{emr\_checking\_ethercat}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{emr\_checking\_ethercat()}{emr\_checking\_ethercat()}}
+{\footnotesize\ttfamily void emr\+\_\+checking\+\_\+ethercat (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a6182e06cceedb9f9a958e36f63c0d291}\label{EthercatManager_8cpp_a6182e06cceedb9f9a958e36f63c0d291}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!Ethercat\_Run@{Ethercat\_Run}}
+\index{Ethercat\_Run@{Ethercat\_Run}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{Ethercat\_Run()}{Ethercat\_Run()}}
+{\footnotesize\ttfamily void Ethercat\+\_\+\+Run (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_aaf96fd3e0fec2e1c116621159a6be4db}\label{EthercatManager_8cpp_aaf96fd3e0fec2e1c116621159a6be4db}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!getLoad@{getLoad}}
+\index{getLoad@{getLoad}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{getLoad()}{getLoad()}}
+{\footnotesize\ttfamily int get\+Load (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_af63ce771fd0b35c0d7eb1c155044a327}\label{EthercatManager_8cpp_af63ce771fd0b35c0d7eb1c155044a327}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!getLVDT@{getLVDT}}
+\index{getLVDT@{getLVDT}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{getLVDT()}{getLVDT()}}
+{\footnotesize\ttfamily int get\+LVDT (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a479833f36c3daa9e8a73a319569302b2}\label{EthercatManager_8cpp_a479833f36c3daa9e8a73a319569302b2}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!getPlantActuator@{getPlantActuator}}
+\index{getPlantActuator@{getPlantActuator}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{getPlantActuator()}{getPlantActuator()}}
+{\footnotesize\ttfamily int16\+\_\+t get\+Plant\+Actuator (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a47f085928112e7016d2c1d40cb5a1d26}\label{EthercatManager_8cpp_a47f085928112e7016d2c1d40cb5a1d26}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!getPlantLoad@{getPlantLoad}}
+\index{getPlantLoad@{getPlantLoad}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{getPlantLoad()}{getPlantLoad()}}
+{\footnotesize\ttfamily int get\+Plant\+Load (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a2dae14e73e416f728b50924023c7662c}\label{EthercatManager_8cpp_a2dae14e73e416f728b50924023c7662c}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!getPlantLVDT@{getPlantLVDT}}
+\index{getPlantLVDT@{getPlantLVDT}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{getPlantLVDT()}{getPlantLVDT()}}
+{\footnotesize\ttfamily int get\+Plant\+LVDT (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a7de4273fc07cb40c696d579c4b939cef}\label{EthercatManager_8cpp_a7de4273fc07cb40c696d579c4b939cef}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!gettemperature@{gettemperature}}
+\index{gettemperature@{gettemperature}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{gettemperature()}{gettemperature()}}
+{\footnotesize\ttfamily int16\+\_\+t gettemperature (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_acf13e74bca5745be199d207b116c4c9a}\label{EthercatManager_8cpp_acf13e74bca5745be199d207b116c4c9a}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!IDLE\_Ethercat\_Check@{IDLE\_Ethercat\_Check}}
+\index{IDLE\_Ethercat\_Check@{IDLE\_Ethercat\_Check}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{IDLE\_Ethercat\_Check()}{IDLE\_Ethercat\_Check()}}
+{\footnotesize\ttfamily void IDLE\+\_\+\+Ethercat\+\_\+\+Check (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a2e935f0caadc88987c05972e3eb0558a}\label{EthercatManager_8cpp_a2e935f0caadc88987c05972e3eb0558a}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!init\_ethercat@{init\_ethercat}}
+\index{init\_ethercat@{init\_ethercat}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{init\_ethercat()}{init\_ethercat()}}
+{\footnotesize\ttfamily int init\+\_\+ethercat (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a7415023e22fb770248db750c3403876a}\label{EthercatManager_8cpp_a7415023e22fb770248db750c3403876a}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!recv\_domain@{recv\_domain}}
+\index{recv\_domain@{recv\_domain}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{recv\_domain()}{recv\_domain()}}
+{\footnotesize\ttfamily void recv\+\_\+domain (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a99f2bad44383fe8ae1f845d7659960d2}\label{EthercatManager_8cpp_a99f2bad44383fe8ae1f845d7659960d2}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!send\_domain@{send\_domain}}
+\index{send\_domain@{send\_domain}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{send\_domain()}{send\_domain()}}
+{\footnotesize\ttfamily void send\+\_\+domain (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_ad4f40cce2552a36b813f500a9a81f27e}\label{EthercatManager_8cpp_ad4f40cce2552a36b813f500a9a81f27e}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!SendLoad@{SendLoad}}
+\index{SendLoad@{SendLoad}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{SendLoad()}{SendLoad()}}
+{\footnotesize\ttfamily void Send\+Load (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_affa34451ab0907fcfa4d29361c7bcec9}\label{EthercatManager_8cpp_affa34451ab0907fcfa4d29361c7bcec9}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!SendLVDT@{SendLVDT}}
+\index{SendLVDT@{SendLVDT}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{SendLVDT()}{SendLVDT()}}
+{\footnotesize\ttfamily void Send\+LVDT (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_aead40a2a17cdbe409de4360c618c1b52}\label{EthercatManager_8cpp_aead40a2a17cdbe409de4360c618c1b52}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!SendPlantLoad@{SendPlantLoad}}
+\index{SendPlantLoad@{SendPlantLoad}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{SendPlantLoad()}{SendPlantLoad()}}
+{\footnotesize\ttfamily void Send\+Plant\+Load (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a4b1b81f72c1e68b560d1efaac3596db5}\label{EthercatManager_8cpp_a4b1b81f72c1e68b560d1efaac3596db5}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!SendPlantLVDT@{SendPlantLVDT}}
+\index{SendPlantLVDT@{SendPlantLVDT}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{SendPlantLVDT()}{SendPlantLVDT()}}
+{\footnotesize\ttfamily void Send\+Plant\+LVDT (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a8983317ca547575fb57aa889e6d6f358}\label{EthercatManager_8cpp_a8983317ca547575fb57aa889e6d6f358}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!SendPosition@{SendPosition}}
+\index{SendPosition@{SendPosition}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{SendPosition()}{SendPosition()}}
+{\footnotesize\ttfamily void Send\+Position (\begin{DoxyParamCaption}\item[{int16\+\_\+t}]{angle }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_ab2c03c588a5e51b77674757c51b23b20}\label{EthercatManager_8cpp_ab2c03c588a5e51b77674757c51b23b20}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!StopMach@{StopMach}}
+\index{StopMach@{StopMach}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{StopMach()}{StopMach()}}
+{\footnotesize\ttfamily void Stop\+Mach (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a717c768a671c29a5a23749f97e0c5530}\label{EthercatManager_8cpp_a717c768a671c29a5a23749f97e0c5530}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!update\_value@{update\_value}}
+\index{update\_value@{update\_value}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{update\_value()}{update\_value()}}
+{\footnotesize\ttfamily void update\+\_\+value (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a63e48d462f0c76e2827054b218781e6e}\label{EthercatManager_8cpp_a63e48d462f0c76e2827054b218781e6e}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!UpdatePlantLoad@{UpdatePlantLoad}}
+\index{UpdatePlantLoad@{UpdatePlantLoad}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{UpdatePlantLoad()}{UpdatePlantLoad()}}
+{\footnotesize\ttfamily void Update\+Plant\+Load (\begin{DoxyParamCaption}\item[{float}]{load\+\_\+val }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_aebbdeccd381fb5646fdafc01f2d2635f}\label{EthercatManager_8cpp_aebbdeccd381fb5646fdafc01f2d2635f}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!UpdatePlantLVDT@{UpdatePlantLVDT}}
+\index{UpdatePlantLVDT@{UpdatePlantLVDT}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{UpdatePlantLVDT()}{UpdatePlantLVDT()}}
+{\footnotesize\ttfamily void Update\+Plant\+LVDT (\begin{DoxyParamCaption}\item[{float}]{displacement\+\_\+val }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{EthercatManager_8cpp_aa4248d1acba9ff8f4a40b3743383f319}\label{EthercatManager_8cpp_aa4248d1acba9ff8f4a40b3743383f319}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!A0\_Temp@{A0\_Temp}}
+\index{A0\_Temp@{A0\_Temp}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{A0\_Temp}{A0\_Temp}}
+{\footnotesize\ttfamily int16\+\_\+t A0\+\_\+\+Temp = 0}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_ace3e2e10adb680ff77cb2c318f454c0c}\label{EthercatManager_8cpp_ace3e2e10adb680ff77cb2c318f454c0c}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!A1\_Temp@{A1\_Temp}}
+\index{A1\_Temp@{A1\_Temp}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{A1\_Temp}{A1\_Temp}}
+{\footnotesize\ttfamily int16\+\_\+t A1\+\_\+\+Temp = 0}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a23930b2cca6fc340b11b565e8d05bfa8}\label{EthercatManager_8cpp_a23930b2cca6fc340b11b565e8d05bfa8}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!a1\_Temp@{a1\_Temp}}
+\index{a1\_Temp@{a1\_Temp}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{a1\_Temp}{a1\_Temp}}
+{\footnotesize\ttfamily int16\+\_\+t a1\+\_\+\+Temp = 0}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a87fd847fe528315f84b74b866ce9fd26}\label{EthercatManager_8cpp_a87fd847fe528315f84b74b866ce9fd26}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!A2\_Temp@{A2\_Temp}}
+\index{A2\_Temp@{A2\_Temp}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{A2\_Temp}{A2\_Temp}}
+{\footnotesize\ttfamily int16\+\_\+t A2\+\_\+\+Temp = 0}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a6aa3889bc1e23ac5d346021ea70d972b}\label{EthercatManager_8cpp_a6aa3889bc1e23ac5d346021ea70d972b}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!a2\_Temp@{a2\_Temp}}
+\index{a2\_Temp@{a2\_Temp}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{a2\_Temp}{a2\_Temp}}
+{\footnotesize\ttfamily int16\+\_\+t a2\+\_\+\+Temp = 0}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a8548b1b3ff7787995d386f0e43e4a794}\label{EthercatManager_8cpp_a8548b1b3ff7787995d386f0e43e4a794}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!A3\_Temp@{A3\_Temp}}
+\index{A3\_Temp@{A3\_Temp}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{A3\_Temp}{A3\_Temp}}
+{\footnotesize\ttfamily int16\+\_\+t A3\+\_\+\+Temp = 0}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a2c06e2d925a9df711bcaae6316278fbc}\label{EthercatManager_8cpp_a2c06e2d925a9df711bcaae6316278fbc}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!a3\_Temp@{a3\_Temp}}
+\index{a3\_Temp@{a3\_Temp}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{a3\_Temp}{a3\_Temp}}
+{\footnotesize\ttfamily int16\+\_\+t a3\+\_\+\+Temp = 0}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a9bb2bcf255a6533e8c274978c6b330c4}\label{EthercatManager_8cpp_a9bb2bcf255a6533e8c274978c6b330c4}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!A4\_Temp@{A4\_Temp}}
+\index{A4\_Temp@{A4\_Temp}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{A4\_Temp}{A4\_Temp}}
+{\footnotesize\ttfamily int16\+\_\+t A4\+\_\+\+Temp = 0}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a7a76fbc89a90053ea8274536b945f15b}\label{EthercatManager_8cpp_a7a76fbc89a90053ea8274536b945f15b}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!a4\_Temp@{a4\_Temp}}
+\index{a4\_Temp@{a4\_Temp}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{a4\_Temp}{a4\_Temp}}
+{\footnotesize\ttfamily int16\+\_\+t a4\+\_\+\+Temp = 0}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a9171aaa0eda216fbac35073870409138}\label{EthercatManager_8cpp_a9171aaa0eda216fbac35073870409138}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!byte\_to\_bit@{byte\_to\_bit}}
+\index{byte\_to\_bit@{byte\_to\_bit}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{byte\_to\_bit}{byte\_to\_bit}}
+{\footnotesize\ttfamily \mbox{\hyperlink{unionbyte__to__bit__t}{byte\+\_\+to\+\_\+bit\+\_\+t}} byte\+\_\+to\+\_\+bit}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_ad3761056a69ce39cd552780cdbce6915}\label{EthercatManager_8cpp_ad3761056a69ce39cd552780cdbce6915}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!byte\_to\_bit\_op@{byte\_to\_bit\_op}}
+\index{byte\_to\_bit\_op@{byte\_to\_bit\_op}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{byte\_to\_bit\_op}{byte\_to\_bit\_op}}
+{\footnotesize\ttfamily \mbox{\hyperlink{unionbyte__to__bit__t}{byte\+\_\+to\+\_\+bit\+\_\+t}} byte\+\_\+to\+\_\+bit\+\_\+op}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_ac6494c56ded6937c20a6996b7917bcbf}\label{EthercatManager_8cpp_ac6494c56ded6937c20a6996b7917bcbf}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!digi\_out@{digi\_out}}
+\index{digi\_out@{digi\_out}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{digi\_out}{digi\_out}}
+{\footnotesize\ttfamily int16\+\_\+t digi\+\_\+out = 0}
+
+\mbox{\Hypertarget{EthercatManager_8cpp_a4a61f33453d494aff2ef03d6cf1d3221}\label{EthercatManager_8cpp_a4a61f33453d494aff2ef03d6cf1d3221}} 
+\index{EthercatManager.cpp@{EthercatManager.cpp}!sending@{sending}}
+\index{sending@{sending}!EthercatManager.cpp@{EthercatManager.cpp}}
+\doxysubsubsection{\texorpdfstring{sending}{sending}}
+{\footnotesize\ttfamily bool sending = false}
+

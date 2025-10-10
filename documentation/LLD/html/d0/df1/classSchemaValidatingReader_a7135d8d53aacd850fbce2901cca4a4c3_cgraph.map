@@ -1,0 +1,10 @@
+<map id="SchemaValidatingReader::operator()" name="SchemaValidatingReader::operator()">
+<area shape="rect" id="node1" title=" " alt="" coords="5,136,191,177"/>
+<area shape="rect" id="node2" href="$d5/da4/classGenericSchemaValidator.html#a21c0ad159e91398d222bab4d91d4c5dd" title="Gets the error object." alt="" coords="253,5,435,47"/>
+<area shape="rect" id="node3" href="$d5/da4/classGenericSchemaValidator.html#ac10a88c4dc138bbdbe2afd041658a3b0" title="Gets the JSON pointer pointed to the invalid value." alt="" coords="239,71,449,112"/>
+<area shape="rect" id="node4" href="$d5/da4/classGenericSchemaValidator.html#ab5980d72c786b81ab907526fdf4172f3" title="Gets the keyword of invalid schema." alt="" coords="241,136,447,177"/>
+<area shape="rect" id="node6" href="$d5/da4/classGenericSchemaValidator.html#a5b8f2d5c466b2a362e2e4c3bcfbfc5a8" title="Gets the JSON pointer pointed to the invalid schema." alt="" coords="247,201,441,243"/>
+<area shape="rect" id="node8" href="$d5/da4/classGenericSchemaValidator.html#a8ebda4da3d8b1fc41e57f15dd62e8f19" title="Checks whether the current state is valid." alt="" coords="253,267,435,308"/>
+<area shape="rect" id="node5" href="$d5/da4/classGenericSchemaValidator.html#a0bdaa7851cf9489921af192c34e2c587" title=" " alt="" coords="497,136,680,177"/>
+<area shape="rect" id="node7" href="$d5/da4/classGenericSchemaValidator.html#a748ae6eb8b6b6a6f5e8d0c23fdbd0327" title=" " alt="" coords="497,201,680,243"/>
+</map>

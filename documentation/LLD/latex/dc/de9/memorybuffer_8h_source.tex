@@ -1,0 +1,63 @@
+\hypertarget{memorybuffer_8h_source}{}\doxysection{memorybuffer.\+h}
+\label{memorybuffer_8h_source}\index{memorybuffer.h@{memorybuffer.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// Tencent is pleased to support the open source community by making RapidJSON available.}}
+\DoxyCodeLine{2 \textcolor{comment}{// }}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.}}
+\DoxyCodeLine{4 \textcolor{comment}{//}}
+\DoxyCodeLine{5 \textcolor{comment}{// Licensed under the MIT License (the "{}License"{}); you may not use this file except}}
+\DoxyCodeLine{6 \textcolor{comment}{// in compliance with the License. You may obtain a copy of the License at}}
+\DoxyCodeLine{7 \textcolor{comment}{//}}
+\DoxyCodeLine{8 \textcolor{comment}{// http://opensource.org/licenses/MIT}}
+\DoxyCodeLine{9 \textcolor{comment}{//}}
+\DoxyCodeLine{10 \textcolor{comment}{// Unless required by applicable law or agreed to in writing, software distributed }}
+\DoxyCodeLine{11 \textcolor{comment}{// under the License is distributed on an "{}AS IS"{} BASIS, WITHOUT WARRANTIES OR }}
+\DoxyCodeLine{12 \textcolor{comment}{// CONDITIONS OF ANY KIND, either express or implied. See the License for the }}
+\DoxyCodeLine{13 \textcolor{comment}{// specific language governing permissions and limitations under the License.}}
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_MEMORYBUFFER\_H\_}}
+\DoxyCodeLine{16 \textcolor{preprocessor}{\#define RAPIDJSON\_MEMORYBUFFER\_H\_}}
+\DoxyCodeLine{17 }
+\DoxyCodeLine{18 \textcolor{preprocessor}{\#include "{}stream.h"{}}}
+\DoxyCodeLine{19 \textcolor{preprocessor}{\#include "{}internal/stack.h"{}}}
+\DoxyCodeLine{20 }
+\DoxyCodeLine{21 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gad3806c8251fdc7da9618b7e922674ffc}{RAPIDJSON\_NAMESPACE\_BEGIN}}}
+\DoxyCodeLine{22 }
+\DoxyCodeLine{24 }
+\DoxyCodeLine{36 \textcolor{keyword}{template} <\textcolor{keyword}{typename} Allocator = CrtAllocator>}
+\DoxyCodeLine{37 \textcolor{keyword}{struct }\mbox{\hyperlink{structGenericMemoryBuffer}{GenericMemoryBuffer}} \{}
+\DoxyCodeLine{38     \textcolor{keyword}{typedef} \textcolor{keywordtype}{char} Ch; \textcolor{comment}{// byte}}
+\DoxyCodeLine{39 }
+\DoxyCodeLine{40     \mbox{\hyperlink{structGenericMemoryBuffer}{GenericMemoryBuffer}}(\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}* allocator = 0, \textcolor{keywordtype}{size\_t} capacity = kDefaultCapacity) : stack\_(allocator, capacity) \{\}}
+\DoxyCodeLine{41 }
+\DoxyCodeLine{42     \textcolor{keywordtype}{void} Put(Ch c) \{ *stack\_.template Push<Ch>() = c; \}}
+\DoxyCodeLine{43     \textcolor{keywordtype}{void} Flush() \{\}}
+\DoxyCodeLine{44 }
+\DoxyCodeLine{45     \textcolor{keywordtype}{void} Clear() \{ stack\_.Clear(); \}}
+\DoxyCodeLine{46     \textcolor{keywordtype}{void} ShrinkToFit() \{ stack\_.ShrinkToFit(); \}}
+\DoxyCodeLine{47     Ch* Push(\textcolor{keywordtype}{size\_t} count) \{ \textcolor{keywordflow}{return} stack\_.template Push<Ch>(count); \}}
+\DoxyCodeLine{48     \textcolor{keywordtype}{void} Pop(\textcolor{keywordtype}{size\_t} count) \{ stack\_.template Pop<Ch>(count); \}}
+\DoxyCodeLine{49 }
+\DoxyCodeLine{50     \textcolor{keyword}{const} Ch* GetBuffer()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{51         \textcolor{keywordflow}{return} stack\_.template Bottom<Ch>();}
+\DoxyCodeLine{52     \}}
+\DoxyCodeLine{53 }
+\DoxyCodeLine{54     \textcolor{keywordtype}{size\_t} GetSize()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} stack\_.GetSize(); \}}
+\DoxyCodeLine{55 }
+\DoxyCodeLine{56     \textcolor{keyword}{static} \textcolor{keyword}{const} \textcolor{keywordtype}{size\_t} kDefaultCapacity = 256;}
+\DoxyCodeLine{57     \textcolor{keyword}{mutable} \mbox{\hyperlink{classinternal_1_1Stack}{internal::Stack<Allocator>}} stack\_;}
+\DoxyCodeLine{58 \};}
+\DoxyCodeLine{59 }
+\DoxyCodeLine{60 \textcolor{keyword}{typedef} \mbox{\hyperlink{structGenericMemoryBuffer}{GenericMemoryBuffer<>}} \mbox{\hyperlink{structGenericMemoryBuffer}{MemoryBuffer}};}
+\DoxyCodeLine{61 }
+\DoxyCodeLine{63 \textcolor{keyword}{template}<>}
+\DoxyCodeLine{64 \textcolor{keyword}{inline} \textcolor{keywordtype}{void} PutN(\mbox{\hyperlink{structGenericMemoryBuffer}{MemoryBuffer}}\& memoryBuffer, \textcolor{keywordtype}{char} c, \textcolor{keywordtype}{size\_t} n) \{}
+\DoxyCodeLine{65     std::memset(memoryBuffer.stack\_.Push<\textcolor{keywordtype}{char}>(n), c, n * \textcolor{keyword}{sizeof}(c));}
+\DoxyCodeLine{66 \}}
+\DoxyCodeLine{67 }
+\DoxyCodeLine{68 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gaf18f052a98b9f5df5448d39484b743c1}{RAPIDJSON\_NAMESPACE\_END}}}
+\DoxyCodeLine{69 }
+\DoxyCodeLine{70 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_MEMORYBUFFER\_H\_}}
+
+\end{DoxyCode}

@@ -1,0 +1,31 @@
+\hypertarget{structMemoryPoolAllocator_1_1ChunkHeader}{}\doxysection{Memory\+Pool\+Allocator\texorpdfstring{$<$}{<} Base\+Allocator \texorpdfstring{$>$}{>}\+::Chunk\+Header Struct Reference}
+\label{structMemoryPoolAllocator_1_1ChunkHeader}\index{MemoryPoolAllocator$<$ BaseAllocator $>$::ChunkHeader@{MemoryPoolAllocator$<$ BaseAllocator $>$::ChunkHeader}}
+
+
+Chunk header for perpending to each chunk.  
+
+
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{structMemoryPoolAllocator_1_1ChunkHeader_ae19df98bce5dd485a23f953112ecde5f}\label{structMemoryPoolAllocator_1_1ChunkHeader_ae19df98bce5dd485a23f953112ecde5f}} 
+size\+\_\+t {\bfseries capacity}
+\begin{DoxyCompactList}\small\item\em Capacity of the chunk in bytes (excluding the header itself). \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structMemoryPoolAllocator_1_1ChunkHeader_ac9f3868f4cd36cdb7c712c9a48686680}\label{structMemoryPoolAllocator_1_1ChunkHeader_ac9f3868f4cd36cdb7c712c9a48686680}} 
+size\+\_\+t {\bfseries size}
+\begin{DoxyCompactList}\small\item\em Current size of allocated memory in bytes. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structMemoryPoolAllocator_1_1ChunkHeader_a4d24357c177824b3af56ec1098d9d9dc}\label{structMemoryPoolAllocator_1_1ChunkHeader_a4d24357c177824b3af56ec1098d9d9dc}} 
+\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{Chunk\+Header}} $\ast$ {\bfseries next}
+\begin{DoxyCompactList}\small\item\em Next chunk in the linked list. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Base\+Allocator = Crt\+Allocator$>$\newline
+struct Memory\+Pool\+Allocator$<$ Base\+Allocator $>$\+::\+Chunk\+Header}
+Chunk header for perpending to each chunk. 
+
+Chunks are stored as a singly linked list. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+allocators.\+h\end{DoxyCompactItemize}

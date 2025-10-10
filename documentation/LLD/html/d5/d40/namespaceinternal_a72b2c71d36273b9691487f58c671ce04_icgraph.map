@@ -1,0 +1,15 @@
+<map id="internal::Swap" name="internal::Swap">
+<area shape="rect" id="node1" title="Custom swap() to avoid dependency on C++ &lt;algorithm&gt; header." alt="" coords="1020,149,1135,175"/>
+<area shape="rect" id="node2" href="$db/d01/classinternal_1_1GenericRegexSearch.html#a850b4f0e1cf3f7e0f6c02ae3d7da654a" title=" " alt="" coords="757,57,972,99"/>
+<area shape="rect" id="node10" href="$da/dc7/classGenericDocument.html#a1c3ab2d23fcced40fced7409b9d4a1d2" title="Exchange the contents of this document with those of another." alt="" coords="511,149,693,175"/>
+<area shape="rect" id="node11" href="$dd/d8b/classGenericPointer.html#af148818f7c2b10243221953d887044c6" title="Swap the content of this pointer with an other." alt="" coords="784,225,945,251"/>
+<area shape="rect" id="node13" href="$d3/dab/classinternal_1_1Stack.html#a5e601199a21d84b1ac612f558be0f2c3" title=" " alt="" coords="785,174,944,201"/>
+<area shape="rect" id="node3" href="$db/d01/classinternal_1_1GenericRegexSearch.html#ad204164a20e3ac403b405683b51c2d0b" title=" " alt="" coords="495,5,709,47"/>
+<area shape="rect" id="node5" href="$db/d01/classinternal_1_1GenericRegexSearch.html#a766c684321471b468ff468648f186cf0" title=" " alt="" coords="495,71,709,112"/>
+<area shape="rect" id="node4" href="$db/d01/classinternal_1_1GenericRegexSearch.html#a9d3fe83905549d2fd4c513b8eacd14de" title=" " alt="" coords="232,5,447,47"/>
+<area shape="rect" id="node6" href="$d2/ddb/classinternal_1_1Schema.html#a60f7d6fe83273d9d46d4f59a59fc0593" title=" " alt="" coords="241,71,438,112"/>
+<area shape="rect" id="node9" href="$db/d01/classinternal_1_1GenericRegexSearch.html#a97398161c60f3ed3e4aabaff952c6f1e" title=" " alt="" coords="232,136,447,177"/>
+<area shape="rect" id="node7" href="$d2/ddb/classinternal_1_1Schema.html#abdd4db48f1b6deb7881777ddc539709a" title=" " alt="" coords="13,53,177,79"/>
+<area shape="rect" id="node8" href="$d2/ddb/classinternal_1_1Schema.html#a8e652cbc67fa34181c3fd813c38d5280" title=" " alt="" coords="5,103,184,130"/>
+<area shape="rect" id="node12" href="$d5/d9f/pointer_8h.html#a8f368fc6d5e55f6f0a5ea5e2af7ea23f" title=" " alt="" coords="524,225,680,251"/>
+</map>

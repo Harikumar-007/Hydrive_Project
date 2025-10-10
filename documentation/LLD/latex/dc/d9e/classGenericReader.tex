@@ -1,0 +1,356 @@
+\hypertarget{classGenericReader}{}\doxysection{Generic\+Reader\texorpdfstring{$<$}{<} Source\+Encoding, Target\+Encoding, Stack\+Allocator \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classGenericReader}\index{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$@{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$}}
+
+
+SAX-\/style JSON parser. Use \mbox{\hyperlink{reader_8h_a84f3b66a66647f4ac4267078359188ba}{Reader}} for \mbox{\hyperlink{structUTF8}{UTF8}} encoding and default allocator.  
+
+
+
+
+{\ttfamily \#include $<$reader.\+h$>$}
+
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structGenericReader_1_1ClearStackOnExit}{Clear\+Stack\+On\+Exit}}
+\item 
+class \mbox{\hyperlink{classGenericReader_1_1NumberStream}{Number\+Stream}}
+\item 
+class \mbox{\hyperlink{classGenericReader_1_1NumberStream_3_01InputStream_00_01false_00_01false_01_4}{Number\+Stream$<$ Input\+Stream, false, false $>$}}
+\item 
+class \mbox{\hyperlink{classGenericReader_1_1NumberStream_3_01InputStream_00_01true_00_01false_01_4}{Number\+Stream$<$ Input\+Stream, true, false $>$}}
+\item 
+class \mbox{\hyperlink{classGenericReader_1_1NumberStream_3_01InputStream_00_01true_00_01true_01_4}{Number\+Stream$<$ Input\+Stream, true, true $>$}}
+\item 
+class \mbox{\hyperlink{classGenericReader_1_1StackStream}{Stack\+Stream}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericReader_ab39a92bb26d50aee6469df604622218a}\label{classGenericReader_ab39a92bb26d50aee6469df604622218a}} 
+typedef Source\+Encoding\+::\+Ch {\bfseries Ch}
+\begin{DoxyCompactList}\small\item\em Source\+Encoding character type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classGenericReader_aab875a34b3092df9fb4e2b8eac6dbb96}{Generic\+Reader}} (Stack\+Allocator $\ast$stack\+Allocator=0, size\+\_\+t stack\+Capacity=\mbox{\hyperlink{classGenericReader_ac507ea8672bf2b5d01b35583c0597f15}{k\+Default\+Stack\+Capacity}})
+\begin{DoxyCompactList}\small\item\em Constructor. \end{DoxyCompactList}\item 
+{\footnotesize template$<$unsigned parse\+Flags, typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ }\\\mbox{\hyperlink{structParseResult}{Parse\+Result}} \mbox{\hyperlink{classGenericReader_a0c450620d14ff1824e58bb7bd9b42099}{Parse}} (Input\+Stream \&is, \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&handler)
+\begin{DoxyCompactList}\small\item\em Parse JSON text. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ }\\\mbox{\hyperlink{structParseResult}{Parse\+Result}} \mbox{\hyperlink{classGenericReader_a76d91e5fd8dfe48aea7dd6d8a51dd6dc}{Parse}} (Input\+Stream \&is, \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&handler)
+\begin{DoxyCompactList}\small\item\em Parse JSON text (with \mbox{\hyperlink{reader_8h_ab7be7dabe6ffcba60fad441505583450a9104b0946d648e9467cb7a967401ec80}{k\+Parse\+Default\+Flags}}) \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericReader_a7de472eda2ad9de13cfd8c1de74f1754}\label{classGenericReader_a7de472eda2ad9de13cfd8c1de74f1754}} 
+void {\bfseries Iterative\+Parse\+Init} ()
+\begin{DoxyCompactList}\small\item\em Initialize JSON text token-\/by-\/token parsing. \end{DoxyCompactList}\item 
+{\footnotesize template$<$unsigned parse\+Flags, typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ }\\bool \mbox{\hyperlink{classGenericReader_a257891331e0c259903e7066fb4cebf92}{Iterative\+Parse\+Next}} (Input\+Stream \&is, \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&handler)
+\begin{DoxyCompactList}\small\item\em Parse one token from JSON text. \end{DoxyCompactList}\item 
+RAPIDJSON\+\_\+\+FORCEINLINE bool \mbox{\hyperlink{classGenericReader_aa1e9e1eef614fde971550ed2f955151d}{Iterative\+Parse\+Complete}} () const
+\begin{DoxyCompactList}\small\item\em Check if token-\/by-\/token parsing JSON text is complete. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericReader_ac417441794477ea747b63adb6d3653a9}\label{classGenericReader_ac417441794477ea747b63adb6d3653a9}} 
+bool {\bfseries Has\+Parse\+Error} () const
+\begin{DoxyCompactList}\small\item\em Whether a parse error has occurred in the last parsing. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericReader_a937bf90919f50e1c370b312cee5833e8}\label{classGenericReader_a937bf90919f50e1c370b312cee5833e8}} 
+\mbox{\hyperlink{group__RAPIDJSON__ERRORS_ga8d4b32dfc45840bca189ade2bbcb6ba7}{Parse\+Error\+Code}} {\bfseries Get\+Parse\+Error\+Code} () const
+\begin{DoxyCompactList}\small\item\em Get the \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ga8d4b32dfc45840bca189ade2bbcb6ba7}{Parse\+Error\+Code}} of last parsing. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericReader_ae9008523ccd06d839a57335835cb4091}\label{classGenericReader_ae9008523ccd06d839a57335835cb4091}} 
+size\+\_\+t {\bfseries Get\+Error\+Offset} () const
+\begin{DoxyCompactList}\small\item\em Get the position of last parsing error in input, 0 otherwise. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericReader_ae50079444295bf109730c3b708a818a6}\label{classGenericReader_ae50079444295bf109730c3b708a818a6}} 
+void {\bfseries Set\+Parse\+Error} (\mbox{\hyperlink{group__RAPIDJSON__ERRORS_ga8d4b32dfc45840bca189ade2bbcb6ba7}{Parse\+Error\+Code}} code, size\+\_\+t offset)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericReader_a269700a68b925db2f3ecc84b75f2277e}\label{classGenericReader_a269700a68b925db2f3ecc84b75f2277e}} 
+enum {\bfseries Iterative\+Parsing\+State} \{ \newline
+{\bfseries Iterative\+Parsing\+Finish\+State} = 0
+, {\bfseries Iterative\+Parsing\+Error\+State}
+, {\bfseries Iterative\+Parsing\+Start\+State}
+, {\bfseries Iterative\+Parsing\+Object\+Initial\+State}
+, \newline
+{\bfseries Iterative\+Parsing\+Member\+Key\+State}
+, {\bfseries Iterative\+Parsing\+Member\+Value\+State}
+, {\bfseries Iterative\+Parsing\+Object\+Finish\+State}
+, {\bfseries Iterative\+Parsing\+Array\+Initial\+State}
+, \newline
+{\bfseries Iterative\+Parsing\+Element\+State}
+, {\bfseries Iterative\+Parsing\+Array\+Finish\+State}
+, {\bfseries Iterative\+Parsing\+Value\+State}
+, {\bfseries Iterative\+Parsing\+Element\+Delimiter\+State}
+, \newline
+{\bfseries Iterative\+Parsing\+Member\+Delimiter\+State}
+, {\bfseries Iterative\+Parsing\+Key\+Value\+Delimiter\+State}
+, {\bfseries c\+Iterative\+Parsing\+State\+Count}
+ \}
+\item 
+\mbox{\Hypertarget{classGenericReader_a78cbc3012843daeaa44cb3c2b779a8a8}\label{classGenericReader_a78cbc3012843daeaa44cb3c2b779a8a8}} 
+enum {\bfseries Token} \{ \newline
+{\bfseries Left\+Bracket\+Token} = 0
+, {\bfseries Right\+Bracket\+Token}
+, {\bfseries Left\+Curly\+Bracket\+Token}
+, {\bfseries Right\+Curly\+Bracket\+Token}
+, \newline
+{\bfseries Comma\+Token}
+, {\bfseries Colon\+Token}
+, {\bfseries String\+Token}
+, {\bfseries False\+Token}
+, \newline
+{\bfseries True\+Token}
+, {\bfseries Null\+Token}
+, {\bfseries Number\+Token}
+, {\bfseries k\+Token\+Count}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericReader_ac767384e34b7078fa9f97ba57c884328}\label{classGenericReader_ac767384e34b7078fa9f97ba57c884328}} 
+{\bfseries Generic\+Reader} (const \mbox{\hyperlink{classGenericReader}{Generic\+Reader}} \&)
+\item 
+\mbox{\Hypertarget{classGenericReader_a6c97642d5f7064805f5254304da2430a}\label{classGenericReader_a6c97642d5f7064805f5254304da2430a}} 
+\mbox{\hyperlink{classGenericReader}{Generic\+Reader}} \& {\bfseries operator=} (const \mbox{\hyperlink{classGenericReader}{Generic\+Reader}} \&)
+\item 
+\mbox{\Hypertarget{classGenericReader_a1c3db4c395db98714ffb257d559fb28e}\label{classGenericReader_a1c3db4c395db98714ffb257d559fb28e}} 
+void {\bfseries Clear\+Stack} ()
+\item 
+\mbox{\Hypertarget{classGenericReader_a4d01a1cbfbb63744361af3e1eb98aa52}\label{classGenericReader_a4d01a1cbfbb63744361af3e1eb98aa52}} 
+{\footnotesize template$<$unsigned parse\+Flags, typename Input\+Stream $>$ }\\void {\bfseries Skip\+Whitespace\+And\+Comments} (Input\+Stream \&is)
+\item 
+\mbox{\Hypertarget{classGenericReader_af7943451d58ae465e9803d5a78beeb90}\label{classGenericReader_af7943451d58ae465e9803d5a78beeb90}} 
+{\footnotesize template$<$unsigned parse\+Flags, typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ }\\void {\bfseries Parse\+Object} (Input\+Stream \&is, \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&handler)
+\item 
+\mbox{\Hypertarget{classGenericReader_a8f226bb3c17b232ce142594b7620c8a4}\label{classGenericReader_a8f226bb3c17b232ce142594b7620c8a4}} 
+{\footnotesize template$<$unsigned parse\+Flags, typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ }\\void {\bfseries Parse\+Array} (Input\+Stream \&is, \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&handler)
+\item 
+\mbox{\Hypertarget{classGenericReader_ae624956124c98a85d23decd86a406a0b}\label{classGenericReader_ae624956124c98a85d23decd86a406a0b}} 
+{\footnotesize template$<$unsigned parse\+Flags, typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ }\\void {\bfseries Parse\+Null} (Input\+Stream \&is, \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&handler)
+\item 
+\mbox{\Hypertarget{classGenericReader_a762f074e0f99c71f0a82cff19bb763cd}\label{classGenericReader_a762f074e0f99c71f0a82cff19bb763cd}} 
+{\footnotesize template$<$unsigned parse\+Flags, typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ }\\void {\bfseries Parse\+True} (Input\+Stream \&is, \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&handler)
+\item 
+\mbox{\Hypertarget{classGenericReader_af3af2d4e8efa1b8ef2f0bb281d8f0540}\label{classGenericReader_af3af2d4e8efa1b8ef2f0bb281d8f0540}} 
+{\footnotesize template$<$unsigned parse\+Flags, typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ }\\void {\bfseries Parse\+False} (Input\+Stream \&is, \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&handler)
+\item 
+\mbox{\Hypertarget{classGenericReader_afc44000d3b4d538080b09c6a43c00f20}\label{classGenericReader_afc44000d3b4d538080b09c6a43c00f20}} 
+{\footnotesize template$<$typename Input\+Stream $>$ }\\unsigned {\bfseries Parse\+Hex4} (Input\+Stream \&is, size\+\_\+t escape\+Offset)
+\item 
+\mbox{\Hypertarget{classGenericReader_ab4d4f63b23b55a72069e2e13eb010cff}\label{classGenericReader_ab4d4f63b23b55a72069e2e13eb010cff}} 
+{\footnotesize template$<$unsigned parse\+Flags, typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ }\\void {\bfseries Parse\+String} (Input\+Stream \&is, \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&handler, bool is\+Key=false)
+\item 
+\mbox{\Hypertarget{classGenericReader_a8fa22aded7085b3fe5f9d59467318f8a}\label{classGenericReader_a8fa22aded7085b3fe5f9d59467318f8a}} 
+{\footnotesize template$<$unsigned parse\+Flags, typename SEncoding , typename TEncoding , typename Input\+Stream , typename Output\+Stream $>$ }\\RAPIDJSON\+\_\+\+FORCEINLINE void {\bfseries Parse\+String\+To\+Stream} (Input\+Stream \&is, Output\+Stream \&os)
+\item 
+\mbox{\Hypertarget{classGenericReader_a2447207fde31185e2bb8fbf1250b72e0}\label{classGenericReader_a2447207fde31185e2bb8fbf1250b72e0}} 
+{\footnotesize template$<$unsigned parse\+Flags, typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ }\\void {\bfseries Parse\+Number} (Input\+Stream \&is, \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&handler)
+\item 
+\mbox{\Hypertarget{classGenericReader_a8c0d07512c0fa447f45c9e5b00dd2d70}\label{classGenericReader_a8c0d07512c0fa447f45c9e5b00dd2d70}} 
+{\footnotesize template$<$unsigned parse\+Flags, typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ }\\void {\bfseries Parse\+Value} (Input\+Stream \&is, \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&handler)
+\item 
+\mbox{\Hypertarget{classGenericReader_a0871b9653ca8283d92ac753bf63e33ce}\label{classGenericReader_a0871b9653ca8283d92ac753bf63e33ce}} 
+RAPIDJSON\+\_\+\+FORCEINLINE Token {\bfseries Tokenize} (\mbox{\hyperlink{classGenericReader_ab39a92bb26d50aee6469df604622218a}{Ch}} c) const
+\item 
+\mbox{\Hypertarget{classGenericReader_ad0be8224856167550255d2c9d09f4278}\label{classGenericReader_ad0be8224856167550255d2c9d09f4278}} 
+RAPIDJSON\+\_\+\+FORCEINLINE Iterative\+Parsing\+State {\bfseries Predict} (Iterative\+Parsing\+State state, Token token) const
+\item 
+\mbox{\Hypertarget{classGenericReader_a09637865e7aea8e50fb8f9fc25dd65ad}\label{classGenericReader_a09637865e7aea8e50fb8f9fc25dd65ad}} 
+{\footnotesize template$<$unsigned parse\+Flags, typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ }\\RAPIDJSON\+\_\+\+FORCEINLINE Iterative\+Parsing\+State {\bfseries Transit} (Iterative\+Parsing\+State src, Token token, Iterative\+Parsing\+State dst, Input\+Stream \&is, \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&handler)
+\item 
+\mbox{\Hypertarget{classGenericReader_a46660019ff1ed42bc192d9b5f9119b0f}\label{classGenericReader_a46660019ff1ed42bc192d9b5f9119b0f}} 
+{\footnotesize template$<$typename Input\+Stream $>$ }\\void {\bfseries Handle\+Error} (Iterative\+Parsing\+State src, Input\+Stream \&is)
+\item 
+\mbox{\Hypertarget{classGenericReader_a115b4d35f57ef8dbe9eef467cba471ae}\label{classGenericReader_a115b4d35f57ef8dbe9eef467cba471ae}} 
+RAPIDJSON\+\_\+\+FORCEINLINE bool {\bfseries Is\+Iterative\+Parsing\+Delimiter\+State} (Iterative\+Parsing\+State s) const
+\item 
+\mbox{\Hypertarget{classGenericReader_a2907a45d73d2f8cebe1a31bdc3a6e483}\label{classGenericReader_a2907a45d73d2f8cebe1a31bdc3a6e483}} 
+RAPIDJSON\+\_\+\+FORCEINLINE bool {\bfseries Is\+Iterative\+Parsing\+Complete\+State} (Iterative\+Parsing\+State s) const
+\item 
+\mbox{\Hypertarget{classGenericReader_a55a2d3fd3d5261f26513ed303724bc3a}\label{classGenericReader_a55a2d3fd3d5261f26513ed303724bc3a}} 
+{\footnotesize template$<$unsigned parse\+Flags, typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ }\\\mbox{\hyperlink{structParseResult}{Parse\+Result}} {\bfseries Iterative\+Parse} (Input\+Stream \&is, \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&handler)
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericReader_a5552ffdca0c3872ffeab6d35ea7038c2}\label{classGenericReader_a5552ffdca0c3872ffeab6d35ea7038c2}} 
+{\footnotesize template$<$typename Input\+Stream $>$ }\\static RAPIDJSON\+\_\+\+FORCEINLINE bool {\bfseries Consume} (Input\+Stream \&is, typename Input\+Stream\+::\+Ch expect)
+\item 
+\mbox{\Hypertarget{classGenericReader_a22d69758dcadf454e372226be028483c}\label{classGenericReader_a22d69758dcadf454e372226be028483c}} 
+{\footnotesize template$<$typename Input\+Stream , typename Output\+Stream $>$ }\\static RAPIDJSON\+\_\+\+FORCEINLINE void {\bfseries Scan\+Copy\+Unescaped\+String} (Input\+Stream \&, Output\+Stream \&)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericReader_a7c04f4aa27561d358376920d06b78cdb}\label{classGenericReader_a7c04f4aa27561d358376920d06b78cdb}} 
+\mbox{\hyperlink{classinternal_1_1Stack}{internal\+::\+Stack}}$<$ Stack\+Allocator $>$ {\bfseries stack\+\_\+}
+\begin{DoxyCompactList}\small\item\em A stack for storing decoded string temporarily during non-\/destructive parsing. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericReader_a156018c2805bfa730287314ee9d9257d}\label{classGenericReader_a156018c2805bfa730287314ee9d9257d}} 
+\mbox{\hyperlink{structParseResult}{Parse\+Result}} {\bfseries parse\+Result\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericReader_ae155ea97ca78d4ee6c8d848b5b1da3dc}\label{classGenericReader_ae155ea97ca78d4ee6c8d848b5b1da3dc}} 
+Iterative\+Parsing\+State {\bfseries state\+\_\+}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericReader_ac507ea8672bf2b5d01b35583c0597f15}\label{classGenericReader_ac507ea8672bf2b5d01b35583c0597f15}} 
+static const size\+\_\+t {\bfseries k\+Default\+Stack\+Capacity} = 256
+\begin{DoxyCompactList}\small\item\em Default stack capacity in bytes for storing a single decoded string. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Source\+Encoding, typename Target\+Encoding, typename Stack\+Allocator = Crt\+Allocator$>$\newline
+class Generic\+Reader$<$ Source\+Encoding, Target\+Encoding, Stack\+Allocator $>$}
+SAX-\/style JSON parser. Use \mbox{\hyperlink{reader_8h_a84f3b66a66647f4ac4267078359188ba}{Reader}} for \mbox{\hyperlink{structUTF8}{UTF8}} encoding and default allocator. 
+
+\mbox{\hyperlink{classGenericReader}{Generic\+Reader}} parses JSON text from a stream, and send events synchronously to an object implementing Handler concept.
+
+It needs to allocate a stack for storing a single decoded string during non-\/destructive parsing.
+
+For in-\/situ parsing, the decoded string is directly written to the source text string, no temporary buffer is required.
+
+A \mbox{\hyperlink{classGenericReader}{Generic\+Reader}} object can be reused for parsing multiple JSON text.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Source\+Encoding} & Encoding of the input stream. \\
+\hline
+{\em Target\+Encoding} & Encoding of the parse output. \\
+\hline
+{\em Stack\+Allocator} & Allocator type for stack. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classGenericReader_aab875a34b3092df9fb4e2b8eac6dbb96}\label{classGenericReader_aab875a34b3092df9fb4e2b8eac6dbb96}} 
+\index{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$@{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$}!GenericReader@{GenericReader}}
+\index{GenericReader@{GenericReader}!GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$@{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{GenericReader()}{GenericReader()}}
+{\footnotesize\ttfamily template$<$typename Source\+Encoding , typename Target\+Encoding , typename Stack\+Allocator  = Crt\+Allocator$>$ \\
+\mbox{\hyperlink{classGenericReader}{Generic\+Reader}}$<$ Source\+Encoding, Target\+Encoding, Stack\+Allocator $>$\mbox{\hyperlink{classGenericReader}{\+::\+Generic\+Reader}} (\begin{DoxyParamCaption}\item[{Stack\+Allocator $\ast$}]{stack\+Allocator = {\ttfamily 0},  }\item[{size\+\_\+t}]{stack\+Capacity = {\ttfamily \mbox{\hyperlink{classGenericReader_ac507ea8672bf2b5d01b35583c0597f15}{k\+Default\+Stack\+Capacity}}} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em stack\+Allocator} & Optional allocator for allocating stack memory. (Only use for non-\/destructive parsing) \\
+\hline
+{\em stack\+Capacity} & stack capacity in bytes for storing a single decoded string. (Only use for non-\/destructive parsing) \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classGenericReader_aa1e9e1eef614fde971550ed2f955151d}\label{classGenericReader_aa1e9e1eef614fde971550ed2f955151d}} 
+\index{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$@{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$}!IterativeParseComplete@{IterativeParseComplete}}
+\index{IterativeParseComplete@{IterativeParseComplete}!GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$@{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{IterativeParseComplete()}{IterativeParseComplete()}}
+{\footnotesize\ttfamily template$<$typename Source\+Encoding , typename Target\+Encoding , typename Stack\+Allocator  = Crt\+Allocator$>$ \\
+RAPIDJSON\+\_\+\+FORCEINLINE bool \mbox{\hyperlink{classGenericReader}{Generic\+Reader}}$<$ Source\+Encoding, Target\+Encoding, Stack\+Allocator $>$\+::\+Iterative\+Parse\+Complete (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Check if token-\/by-\/token parsing JSON text is complete. 
+
+\begin{DoxyReturn}{Returns}
+Whether the JSON has been fully decoded. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGenericReader_a257891331e0c259903e7066fb4cebf92}\label{classGenericReader_a257891331e0c259903e7066fb4cebf92}} 
+\index{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$@{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$}!IterativeParseNext@{IterativeParseNext}}
+\index{IterativeParseNext@{IterativeParseNext}!GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$@{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{IterativeParseNext()}{IterativeParseNext()}}
+{\footnotesize\ttfamily template$<$typename Source\+Encoding , typename Target\+Encoding , typename Stack\+Allocator  = Crt\+Allocator$>$ \\
+template$<$unsigned parse\+Flags, typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ \\
+bool \mbox{\hyperlink{classGenericReader}{Generic\+Reader}}$<$ Source\+Encoding, Target\+Encoding, Stack\+Allocator $>$\+::\+Iterative\+Parse\+Next (\begin{DoxyParamCaption}\item[{Input\+Stream \&}]{is,  }\item[{\mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&}]{handler }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Parse one token from JSON text. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Input\+Stream} & Type of input stream, implementing Stream concept \\
+\hline
+{\em Handler} & Type of handler, implementing Handler concept. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em is} & Input stream to be parsed. \\
+\hline
+{\em handler} & The handler to receive events. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Whether the parsing is successful. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGenericReader_a0c450620d14ff1824e58bb7bd9b42099}\label{classGenericReader_a0c450620d14ff1824e58bb7bd9b42099}} 
+\index{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$@{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$}!Parse@{Parse}}
+\index{Parse@{Parse}!GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$@{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{Parse()}{Parse()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$typename Source\+Encoding , typename Target\+Encoding , typename Stack\+Allocator  = Crt\+Allocator$>$ \\
+template$<$unsigned parse\+Flags, typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ \\
+\mbox{\hyperlink{structParseResult}{Parse\+Result}} \mbox{\hyperlink{classGenericReader}{Generic\+Reader}}$<$ Source\+Encoding, Target\+Encoding, Stack\+Allocator $>$\+::\+Parse (\begin{DoxyParamCaption}\item[{Input\+Stream \&}]{is,  }\item[{\mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&}]{handler }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Parse JSON text. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em parse\+Flags} & Combination of \mbox{\hyperlink{reader_8h_ab7be7dabe6ffcba60fad441505583450}{Parse\+Flag}}. \\
+\hline
+{\em Input\+Stream} & Type of input stream, implementing Stream concept. \\
+\hline
+{\em Handler} & Type of handler, implementing Handler concept. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em is} & Input stream to be parsed. \\
+\hline
+{\em handler} & The handler to receive events. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Whether the parsing is successful. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGenericReader_a76d91e5fd8dfe48aea7dd6d8a51dd6dc}\label{classGenericReader_a76d91e5fd8dfe48aea7dd6d8a51dd6dc}} 
+\index{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$@{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$}!Parse@{Parse}}
+\index{Parse@{Parse}!GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$@{GenericReader$<$ SourceEncoding, TargetEncoding, StackAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{Parse()}{Parse()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$typename Source\+Encoding , typename Target\+Encoding , typename Stack\+Allocator  = Crt\+Allocator$>$ \\
+template$<$typename Input\+Stream , typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ \\
+\mbox{\hyperlink{structParseResult}{Parse\+Result}} \mbox{\hyperlink{classGenericReader}{Generic\+Reader}}$<$ Source\+Encoding, Target\+Encoding, Stack\+Allocator $>$\+::\+Parse (\begin{DoxyParamCaption}\item[{Input\+Stream \&}]{is,  }\item[{\mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&}]{handler }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Parse JSON text (with \mbox{\hyperlink{reader_8h_ab7be7dabe6ffcba60fad441505583450a9104b0946d648e9467cb7a967401ec80}{k\+Parse\+Default\+Flags}}) 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Input\+Stream} & Type of input stream, implementing Stream concept \\
+\hline
+{\em Handler} & Type of handler, implementing Handler concept. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em is} & Input stream to be parsed. \\
+\hline
+{\em handler} & The handler to receive events. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Whether the parsing is successful. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+fwd.\+h\item 
+\mbox{\hyperlink{reader_8h}{reader.\+h}}\end{DoxyCompactItemize}

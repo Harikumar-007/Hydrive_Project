@@ -1,0 +1,5 @@
+<map id="Writer::WriteNull" name="Writer::WriteNull">
+<area shape="rect" id="node1" title=" " alt="" coords="5,31,136,57"/>
+<area shape="rect" id="node2" href="$d8/d95/stream_8h.html#aa817b00a466bb84d96c5de1616436c95" title="Reserve n characters for writing to a stream." alt="" coords="184,5,280,32"/>
+<area shape="rect" id="node3" href="$d8/d95/stream_8h.html#ad57ba7f2912c5509924b69dec7db4396" title="Write character to a stream, presuming buffer is reserved." alt="" coords="187,56,277,83"/>
+</map>

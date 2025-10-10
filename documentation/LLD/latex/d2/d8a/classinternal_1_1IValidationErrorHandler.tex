@@ -1,0 +1,130 @@
+\hypertarget{classinternal_1_1IValidationErrorHandler}{}\doxysection{internal\+::IValidation\+Error\+Handler\texorpdfstring{$<$}{<} Schema\+Type \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classinternal_1_1IValidationErrorHandler}\index{internal::IValidationErrorHandler$<$ SchemaType $>$@{internal::IValidationErrorHandler$<$ SchemaType $>$}}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a22e6a5f35edb9b614156ad606dcc79d7}\label{classinternal_1_1IValidationErrorHandler_a22e6a5f35edb9b614156ad606dcc79d7}} 
+typedef Schema\+Type\+::\+Ch {\bfseries Ch}
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a22eda6c4ea9537f1ba00d76af052649a}\label{classinternal_1_1IValidationErrorHandler_a22eda6c4ea9537f1ba00d76af052649a}} 
+typedef Schema\+Type\+::\+SValue {\bfseries SValue}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a195a561f0bbbfb66961c9331a6afab39}\label{classinternal_1_1IValidationErrorHandler_a195a561f0bbbfb66961c9331a6afab39}} 
+virtual void {\bfseries Not\+Multiple\+Of} (int64\+\_\+t actual, const SValue \&expected)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_ad8bd123f154f4c39f48b366219878526}\label{classinternal_1_1IValidationErrorHandler_ad8bd123f154f4c39f48b366219878526}} 
+virtual void {\bfseries Not\+Multiple\+Of} (uint64\+\_\+t actual, const SValue \&expected)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_ada3d2275ccdeb4874f34942d257af9c5}\label{classinternal_1_1IValidationErrorHandler_ada3d2275ccdeb4874f34942d257af9c5}} 
+virtual void {\bfseries Not\+Multiple\+Of} (double actual, const SValue \&expected)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a7dc32dfac536f8577cbcb702efde26d2}\label{classinternal_1_1IValidationErrorHandler_a7dc32dfac536f8577cbcb702efde26d2}} 
+virtual void {\bfseries Above\+Maximum} (int64\+\_\+t actual, const SValue \&expected, bool exclusive)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a78554707b14366d2ff7763290e1a6219}\label{classinternal_1_1IValidationErrorHandler_a78554707b14366d2ff7763290e1a6219}} 
+virtual void {\bfseries Above\+Maximum} (uint64\+\_\+t actual, const SValue \&expected, bool exclusive)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a5b9e4690c26adbf4128b0b16f9e0625f}\label{classinternal_1_1IValidationErrorHandler_a5b9e4690c26adbf4128b0b16f9e0625f}} 
+virtual void {\bfseries Above\+Maximum} (double actual, const SValue \&expected, bool exclusive)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a5ad9849c01a0bfa923d37ef2f1b4c933}\label{classinternal_1_1IValidationErrorHandler_a5ad9849c01a0bfa923d37ef2f1b4c933}} 
+virtual void {\bfseries Below\+Minimum} (int64\+\_\+t actual, const SValue \&expected, bool exclusive)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_aa7bbfd1a69ba08ae31f87cb96ab5ec04}\label{classinternal_1_1IValidationErrorHandler_aa7bbfd1a69ba08ae31f87cb96ab5ec04}} 
+virtual void {\bfseries Below\+Minimum} (uint64\+\_\+t actual, const SValue \&expected, bool exclusive)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a921da9a7fa127035a2a259b19813230e}\label{classinternal_1_1IValidationErrorHandler_a921da9a7fa127035a2a259b19813230e}} 
+virtual void {\bfseries Below\+Minimum} (double actual, const SValue \&expected, bool exclusive)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_ae000553bd9312a5090eed393541243af}\label{classinternal_1_1IValidationErrorHandler_ae000553bd9312a5090eed393541243af}} 
+virtual void {\bfseries Too\+Long} (const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} expected)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a57f0cd2c2c9781af0e4c447700537f23}\label{classinternal_1_1IValidationErrorHandler_a57f0cd2c2c9781af0e4c447700537f23}} 
+virtual void {\bfseries Too\+Short} (const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} expected)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a9551391add918d6679f9a2a85dffc19c}\label{classinternal_1_1IValidationErrorHandler_a9551391add918d6679f9a2a85dffc19c}} 
+virtual void {\bfseries Does\+Not\+Match} (const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a0ac36d4217d9a14205cbe392601f3ee7}\label{classinternal_1_1IValidationErrorHandler_a0ac36d4217d9a14205cbe392601f3ee7}} 
+virtual void {\bfseries Disallowed\+Item} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} index)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_afc144690ba0e24636a72f541efd32c3b}\label{classinternal_1_1IValidationErrorHandler_afc144690ba0e24636a72f541efd32c3b}} 
+virtual void {\bfseries Too\+Few\+Items} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} actual\+Count, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} expected\+Count)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a9371ca15622897a429971f69c07c47ef}\label{classinternal_1_1IValidationErrorHandler_a9371ca15622897a429971f69c07c47ef}} 
+virtual void {\bfseries Too\+Many\+Items} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} actual\+Count, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} expected\+Count)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a3a0836796f39c946f31f87b80ddd6cf1}\label{classinternal_1_1IValidationErrorHandler_a3a0836796f39c946f31f87b80ddd6cf1}} 
+virtual void {\bfseries Duplicate\+Items} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} index1, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} index2)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a3494e9d2bff94979649e186aba71b32e}\label{classinternal_1_1IValidationErrorHandler_a3494e9d2bff94979649e186aba71b32e}} 
+virtual void {\bfseries Too\+Many\+Properties} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} actual\+Count, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} expected\+Count)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_adf515d2fad2e55bc0735a6fb16eec9e6}\label{classinternal_1_1IValidationErrorHandler_adf515d2fad2e55bc0735a6fb16eec9e6}} 
+virtual void {\bfseries Too\+Few\+Properties} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} actual\+Count, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} expected\+Count)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_ac0073bef86b572b4517876b304aada0f}\label{classinternal_1_1IValidationErrorHandler_ac0073bef86b572b4517876b304aada0f}} 
+virtual void {\bfseries Start\+Missing\+Properties} ()=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a3a2165f53ab565e052bcd35b6d19e473}\label{classinternal_1_1IValidationErrorHandler_a3a2165f53ab565e052bcd35b6d19e473}} 
+virtual void {\bfseries Add\+Missing\+Property} (const SValue \&name)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a3a01eec1a969cfb600340a2bad157c9c}\label{classinternal_1_1IValidationErrorHandler_a3a01eec1a969cfb600340a2bad157c9c}} 
+virtual bool {\bfseries End\+Missing\+Properties} ()=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_abd92773fa046eeb6fd8416468e62e5b1}\label{classinternal_1_1IValidationErrorHandler_abd92773fa046eeb6fd8416468e62e5b1}} 
+virtual void {\bfseries Property\+Violations} (\mbox{\hyperlink{classinternal_1_1ISchemaValidator}{ISchema\+Validator}} $\ast$$\ast$subvalidators, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} count)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a689b8acc4cbe3e8683c1a29950438ac8}\label{classinternal_1_1IValidationErrorHandler_a689b8acc4cbe3e8683c1a29950438ac8}} 
+virtual void {\bfseries Disallowed\+Property} (const Ch $\ast$name, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_ab3cf4b9fe450ff76f52d70a2888f0342}\label{classinternal_1_1IValidationErrorHandler_ab3cf4b9fe450ff76f52d70a2888f0342}} 
+virtual void {\bfseries Start\+Dependency\+Errors} ()=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_ae312aea74718dda0411af023c0c78ef6}\label{classinternal_1_1IValidationErrorHandler_ae312aea74718dda0411af023c0c78ef6}} 
+virtual void {\bfseries Start\+Missing\+Dependent\+Properties} ()=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a2e9e0b2f67467a62642e37e839f689c5}\label{classinternal_1_1IValidationErrorHandler_a2e9e0b2f67467a62642e37e839f689c5}} 
+virtual void {\bfseries Add\+Missing\+Dependent\+Property} (const SValue \&target\+Name)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a05af3199b8011a3476dfd238fa958213}\label{classinternal_1_1IValidationErrorHandler_a05af3199b8011a3476dfd238fa958213}} 
+virtual void {\bfseries End\+Missing\+Dependent\+Properties} (const SValue \&source\+Name)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a4b43ba6e6a9c544dfc631297104dc508}\label{classinternal_1_1IValidationErrorHandler_a4b43ba6e6a9c544dfc631297104dc508}} 
+virtual void {\bfseries Add\+Dependency\+Schema\+Error} (const SValue \&souce\+Name, \mbox{\hyperlink{classinternal_1_1ISchemaValidator}{ISchema\+Validator}} $\ast$subvalidator)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a817c1e3e9cc62603997a2fcdc564820b}\label{classinternal_1_1IValidationErrorHandler_a817c1e3e9cc62603997a2fcdc564820b}} 
+virtual bool {\bfseries End\+Dependency\+Errors} ()=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_acd352694d7b970b8695e9c0651eb5bab}\label{classinternal_1_1IValidationErrorHandler_acd352694d7b970b8695e9c0651eb5bab}} 
+virtual void {\bfseries Disallowed\+Value} ()=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a994a8b1526a79737b9d7b7575def4f65}\label{classinternal_1_1IValidationErrorHandler_a994a8b1526a79737b9d7b7575def4f65}} 
+virtual void {\bfseries Start\+Disallowed\+Type} ()=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a5e4d9e5d937bd54e481f90e23ec3aea4}\label{classinternal_1_1IValidationErrorHandler_a5e4d9e5d937bd54e481f90e23ec3aea4}} 
+virtual void {\bfseries Add\+Expected\+Type} (const typename Schema\+Type\+::\+Value\+Type \&expected\+Type)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_ad8133b3c055b3a91b5072af81304ab87}\label{classinternal_1_1IValidationErrorHandler_ad8133b3c055b3a91b5072af81304ab87}} 
+virtual void {\bfseries End\+Disallowed\+Type} (const typename Schema\+Type\+::\+Value\+Type \&actual\+Type)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a3ce77d66a09eb5d91833fc86f8fa5680}\label{classinternal_1_1IValidationErrorHandler_a3ce77d66a09eb5d91833fc86f8fa5680}} 
+virtual void {\bfseries Not\+All\+Of} (\mbox{\hyperlink{classinternal_1_1ISchemaValidator}{ISchema\+Validator}} $\ast$$\ast$subvalidators, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} count)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a70105117617fc7edbe7f032975888e13}\label{classinternal_1_1IValidationErrorHandler_a70105117617fc7edbe7f032975888e13}} 
+virtual void {\bfseries None\+Of} (\mbox{\hyperlink{classinternal_1_1ISchemaValidator}{ISchema\+Validator}} $\ast$$\ast$subvalidators, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} count)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a76cae77f1b841843473f7a61975aa8e6}\label{classinternal_1_1IValidationErrorHandler_a76cae77f1b841843473f7a61975aa8e6}} 
+virtual void {\bfseries Not\+One\+Of} (\mbox{\hyperlink{classinternal_1_1ISchemaValidator}{ISchema\+Validator}} $\ast$$\ast$subvalidators, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} count)=0
+\item 
+\mbox{\Hypertarget{classinternal_1_1IValidationErrorHandler_a570a6723282e6c0576a47c492ffe5602}\label{classinternal_1_1IValidationErrorHandler_a570a6723282e6c0576a47c492ffe5602}} 
+virtual void {\bfseries Disallowed} ()=0
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+schema.\+h\end{DoxyCompactItemize}

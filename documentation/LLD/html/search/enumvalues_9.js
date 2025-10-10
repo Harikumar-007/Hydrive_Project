@@ -1,0 +1,5 @@
+var searchData=
+[
+  ['ten_5fthousand_5fus_0',['TEN_THOUSAND_US',['../d2/d49/global_8h.html#a1ea3aa7ddf2cc80eb919ef48c3be02e8ad61e4f2d7e6fa1187d8c2cb2bfa465ab',1,'global.h']]],
+  ['two_5fthousand_5fus_1',['TWO_THOUSAND_US',['../d2/d49/global_8h.html#a1ea3aa7ddf2cc80eb919ef48c3be02e8a1e89ed5eab17464d19e89c0c3efee79f',1,'global.h']]]
+];

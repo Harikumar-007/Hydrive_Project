@@ -1,0 +1,109 @@
+\hypertarget{classMqttsendrecv}{}\doxysection{Mqttsendrecv Class Reference}
+\label{classMqttsendrecv}\index{Mqttsendrecv@{Mqttsendrecv}}
+
+
+{\ttfamily \#include $<$Mqttsendrecv.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classMqttsendrecv_af274c138bec6ab6a05eb5c44a7a0f41f}{Mqttsendrecv}} (const std\+::string \&server\+URI, const std\+::string \&client\+Id, const std\+::string \&\+\_\+subscribe\+\_\+topic)
+\item 
+void \mbox{\hyperlink{classMqttsendrecv_aa0df961a9064269c8b5fdbe0b2175a1b}{Heart\+Beat\+Sender}} ()
+\item 
+std\+::string \mbox{\hyperlink{classMqttsendrecv_ac8ce9ea35c6e1fd9f691e8a1254d75a2}{Pattern\+\_\+\+Repeat\+\_\+\+Status}} ()
+\item 
+std\+::string \mbox{\hyperlink{classMqttsendrecv_af60adad01615c66e7bdd15c79fa189c1}{Sub\+Cycle\+\_\+\+Repeat\+\_\+\+Status}} ()
+\item 
+\mbox{\hyperlink{classMqttsendrecv_a2725782db3707ec059279bdf9792b79d}{$\sim$\+Mqttsendrecv}} ()
+\item 
+bool \mbox{\hyperlink{classMqttsendrecv_abfa42a707c41c4b65914e3f1ddcfc9d1}{initialization}} ()
+\item 
+void \mbox{\hyperlink{classMqttsendrecv_acd466d1ea8551f17d24ec1b0524db00a}{firing}} (bool now)
+\item 
+bool \mbox{\hyperlink{classMqttsendrecv_a2204e528f278438d260daafa86a08b24}{send\+\_\+heartbeat}} (bool start=true)
+\item 
+void \mbox{\hyperlink{classMqttsendrecv_ae54f60a58a109b6d79680aceabef1824}{recv\+\_\+values}} (int \+\_\+buffer, int \+\_\+count)
+\item 
+void \mbox{\hyperlink{classMqttsendrecv_a1e5cdbef09df6cfb69de8ede44e6db25}{pattern\+\_\+repeat}} (bool run)
+\item 
+void \mbox{\hyperlink{classMqttsendrecv_af16bc03601404bd00e3b6fb4d3dcae66}{subcycle\+\_\+repeat}} (bool run)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classMqttsendrecv_af274c138bec6ab6a05eb5c44a7a0f41f}\label{classMqttsendrecv_af274c138bec6ab6a05eb5c44a7a0f41f}} 
+\index{Mqttsendrecv@{Mqttsendrecv}!Mqttsendrecv@{Mqttsendrecv}}
+\index{Mqttsendrecv@{Mqttsendrecv}!Mqttsendrecv@{Mqttsendrecv}}
+\doxysubsubsection{\texorpdfstring{Mqttsendrecv()}{Mqttsendrecv()}}
+{\footnotesize\ttfamily Mqttsendrecv\+::\+Mqttsendrecv (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{server\+URI,  }\item[{const std\+::string \&}]{client\+Id,  }\item[{const std\+::string \&}]{\+\_\+subscribe\+\_\+topic }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classMqttsendrecv_a2725782db3707ec059279bdf9792b79d}\label{classMqttsendrecv_a2725782db3707ec059279bdf9792b79d}} 
+\index{Mqttsendrecv@{Mqttsendrecv}!````~Mqttsendrecv@{$\sim$Mqttsendrecv}}
+\index{````~Mqttsendrecv@{$\sim$Mqttsendrecv}!Mqttsendrecv@{Mqttsendrecv}}
+\doxysubsubsection{\texorpdfstring{$\sim$Mqttsendrecv()}{~Mqttsendrecv()}}
+{\footnotesize\ttfamily Mqttsendrecv\+::$\sim$\+Mqttsendrecv (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classMqttsendrecv_acd466d1ea8551f17d24ec1b0524db00a}\label{classMqttsendrecv_acd466d1ea8551f17d24ec1b0524db00a}} 
+\index{Mqttsendrecv@{Mqttsendrecv}!firing@{firing}}
+\index{firing@{firing}!Mqttsendrecv@{Mqttsendrecv}}
+\doxysubsubsection{\texorpdfstring{firing()}{firing()}}
+{\footnotesize\ttfamily void Mqttsendrecv\+::firing (\begin{DoxyParamCaption}\item[{bool}]{now }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classMqttsendrecv_aa0df961a9064269c8b5fdbe0b2175a1b}\label{classMqttsendrecv_aa0df961a9064269c8b5fdbe0b2175a1b}} 
+\index{Mqttsendrecv@{Mqttsendrecv}!HeartBeatSender@{HeartBeatSender}}
+\index{HeartBeatSender@{HeartBeatSender}!Mqttsendrecv@{Mqttsendrecv}}
+\doxysubsubsection{\texorpdfstring{HeartBeatSender()}{HeartBeatSender()}}
+{\footnotesize\ttfamily void Mqttsendrecv\+::\+Heart\+Beat\+Sender (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classMqttsendrecv_abfa42a707c41c4b65914e3f1ddcfc9d1}\label{classMqttsendrecv_abfa42a707c41c4b65914e3f1ddcfc9d1}} 
+\index{Mqttsendrecv@{Mqttsendrecv}!initialization@{initialization}}
+\index{initialization@{initialization}!Mqttsendrecv@{Mqttsendrecv}}
+\doxysubsubsection{\texorpdfstring{initialization()}{initialization()}}
+{\footnotesize\ttfamily bool Mqttsendrecv\+::initialization (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classMqttsendrecv_a1e5cdbef09df6cfb69de8ede44e6db25}\label{classMqttsendrecv_a1e5cdbef09df6cfb69de8ede44e6db25}} 
+\index{Mqttsendrecv@{Mqttsendrecv}!pattern\_repeat@{pattern\_repeat}}
+\index{pattern\_repeat@{pattern\_repeat}!Mqttsendrecv@{Mqttsendrecv}}
+\doxysubsubsection{\texorpdfstring{pattern\_repeat()}{pattern\_repeat()}}
+{\footnotesize\ttfamily void Mqttsendrecv\+::pattern\+\_\+repeat (\begin{DoxyParamCaption}\item[{bool}]{run }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classMqttsendrecv_ac8ce9ea35c6e1fd9f691e8a1254d75a2}\label{classMqttsendrecv_ac8ce9ea35c6e1fd9f691e8a1254d75a2}} 
+\index{Mqttsendrecv@{Mqttsendrecv}!Pattern\_Repeat\_Status@{Pattern\_Repeat\_Status}}
+\index{Pattern\_Repeat\_Status@{Pattern\_Repeat\_Status}!Mqttsendrecv@{Mqttsendrecv}}
+\doxysubsubsection{\texorpdfstring{Pattern\_Repeat\_Status()}{Pattern\_Repeat\_Status()}}
+{\footnotesize\ttfamily std\+::string Mqttsendrecv\+::\+Pattern\+\_\+\+Repeat\+\_\+\+Status (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classMqttsendrecv_ae54f60a58a109b6d79680aceabef1824}\label{classMqttsendrecv_ae54f60a58a109b6d79680aceabef1824}} 
+\index{Mqttsendrecv@{Mqttsendrecv}!recv\_values@{recv\_values}}
+\index{recv\_values@{recv\_values}!Mqttsendrecv@{Mqttsendrecv}}
+\doxysubsubsection{\texorpdfstring{recv\_values()}{recv\_values()}}
+{\footnotesize\ttfamily void Mqttsendrecv\+::recv\+\_\+values (\begin{DoxyParamCaption}\item[{int}]{\+\_\+buffer,  }\item[{int}]{\+\_\+count }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classMqttsendrecv_a2204e528f278438d260daafa86a08b24}\label{classMqttsendrecv_a2204e528f278438d260daafa86a08b24}} 
+\index{Mqttsendrecv@{Mqttsendrecv}!send\_heartbeat@{send\_heartbeat}}
+\index{send\_heartbeat@{send\_heartbeat}!Mqttsendrecv@{Mqttsendrecv}}
+\doxysubsubsection{\texorpdfstring{send\_heartbeat()}{send\_heartbeat()}}
+{\footnotesize\ttfamily bool Mqttsendrecv\+::send\+\_\+heartbeat (\begin{DoxyParamCaption}\item[{bool}]{start = {\ttfamily true} }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classMqttsendrecv_af16bc03601404bd00e3b6fb4d3dcae66}\label{classMqttsendrecv_af16bc03601404bd00e3b6fb4d3dcae66}} 
+\index{Mqttsendrecv@{Mqttsendrecv}!subcycle\_repeat@{subcycle\_repeat}}
+\index{subcycle\_repeat@{subcycle\_repeat}!Mqttsendrecv@{Mqttsendrecv}}
+\doxysubsubsection{\texorpdfstring{subcycle\_repeat()}{subcycle\_repeat()}}
+{\footnotesize\ttfamily void Mqttsendrecv\+::subcycle\+\_\+repeat (\begin{DoxyParamCaption}\item[{bool}]{run }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classMqttsendrecv_af60adad01615c66e7bdd15c79fa189c1}\label{classMqttsendrecv_af60adad01615c66e7bdd15c79fa189c1}} 
+\index{Mqttsendrecv@{Mqttsendrecv}!SubCycle\_Repeat\_Status@{SubCycle\_Repeat\_Status}}
+\index{SubCycle\_Repeat\_Status@{SubCycle\_Repeat\_Status}!Mqttsendrecv@{Mqttsendrecv}}
+\doxysubsubsection{\texorpdfstring{SubCycle\_Repeat\_Status()}{SubCycle\_Repeat\_Status()}}
+{\footnotesize\ttfamily std\+::string Mqttsendrecv\+::\+Sub\+Cycle\+\_\+\+Repeat\+\_\+\+Status (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{Mqttsendrecv_8h}{Mqttsendrecv.\+h}}\item 
+\mbox{\hyperlink{Mqttsendrecv_8cpp}{Mqttsendrecv.\+cpp}}\end{DoxyCompactItemize}

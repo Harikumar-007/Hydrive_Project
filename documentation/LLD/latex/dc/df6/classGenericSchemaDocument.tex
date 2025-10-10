@@ -1,0 +1,185 @@
+\hypertarget{classGenericSchemaDocument}{}\doxysection{Generic\+Schema\+Document\texorpdfstring{$<$}{<} ValueT, Allocator \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classGenericSchemaDocument}\index{GenericSchemaDocument$<$ ValueT, Allocator $>$@{GenericSchemaDocument$<$ ValueT, Allocator $>$}}
+
+
+JSON schema document.  
+
+
+
+
+{\ttfamily \#include $<$schema.\+h$>$}
+
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structGenericSchemaDocument_1_1SchemaEntry}{Schema\+Entry}}
+\item 
+struct \mbox{\hyperlink{structGenericSchemaDocument_1_1SchemaRefEntry}{Schema\+Ref\+Entry}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_ae246f1b6573a5a8a2c0d73d4eb64d53a}\label{classGenericSchemaDocument_ae246f1b6573a5a8a2c0d73d4eb64d53a}} 
+typedef ValueT {\bfseries Value\+Type}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_aa53ca323efce50f88aea6fa0d03e9785}\label{classGenericSchemaDocument_aa53ca323efce50f88aea6fa0d03e9785}} 
+typedef \mbox{\hyperlink{classIGenericRemoteSchemaDocumentProvider}{IGeneric\+Remote\+Schema\+Document\+Provider}}$<$ \mbox{\hyperlink{classGenericSchemaDocument}{Generic\+Schema\+Document}} $>$ {\bfseries IRemote\+Schema\+Document\+Provider\+Type}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_ac0d88adf8c86917d8bc9563ffdab6a6d}\label{classGenericSchemaDocument_ac0d88adf8c86917d8bc9563ffdab6a6d}} 
+typedef \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} {\bfseries Allocator\+Type}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_ad0293c28c9ffe80ab1f8ec86efee35c8}\label{classGenericSchemaDocument_ad0293c28c9ffe80ab1f8ec86efee35c8}} 
+typedef Value\+Type\+::\+Encoding\+Type {\bfseries Encoding\+Type}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_ab1dec56a78b29649eb8e4b85b101ec7c}\label{classGenericSchemaDocument_ab1dec56a78b29649eb8e4b85b101ec7c}} 
+typedef Encoding\+Type\+::\+Ch {\bfseries Ch}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_acaf115202b159a2eb72c97c3dc6c3895}\label{classGenericSchemaDocument_acaf115202b159a2eb72c97c3dc6c3895}} 
+typedef \mbox{\hyperlink{classinternal_1_1Schema}{internal\+::\+Schema}}$<$ \mbox{\hyperlink{classGenericSchemaDocument}{Generic\+Schema\+Document}} $>$ {\bfseries Schema\+Type}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_aeb62f562d4dc024402b00f97cbcef747}\label{classGenericSchemaDocument_aeb62f562d4dc024402b00f97cbcef747}} 
+typedef \mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}}$<$ Value\+Type, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ {\bfseries Pointer\+Type}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_ac55577f35a29a26af5b182dedb7ddb67}\label{classGenericSchemaDocument_ac55577f35a29a26af5b182dedb7ddb67}} 
+typedef \mbox{\hyperlink{classGenericValue}{Generic\+Value}}$<$ Encoding\+Type, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ {\bfseries URIType}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classGenericSchemaDocument_ae7982734214b1db916c8c60e711bba1e}{Generic\+Schema\+Document}} (const Value\+Type \&document, const Ch $\ast$uri=0, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} uri\+Length=0, \mbox{\hyperlink{classIGenericRemoteSchemaDocumentProvider}{IRemote\+Schema\+Document\+Provider\+Type}} $\ast$remote\+Provider=0, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$allocator=0)
+\begin{DoxyCompactList}\small\item\em Constructor. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a6a54dfd1aec0f560f7e47e08f3fcb8f1}\label{classGenericSchemaDocument_a6a54dfd1aec0f560f7e47e08f3fcb8f1}} 
+{\bfseries $\sim$\+Generic\+Schema\+Document} ()
+\begin{DoxyCompactList}\small\item\em Destructor. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a085e7f9be374f494562c1284e5b81396}\label{classGenericSchemaDocument_a085e7f9be374f494562c1284e5b81396}} 
+const \mbox{\hyperlink{classGenericValue}{URIType}} \& {\bfseries Get\+URI} () const
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a6a0b2b360df728077bb5d3779f97e73d}\label{classGenericSchemaDocument_a6a0b2b360df728077bb5d3779f97e73d}} 
+const \mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} \& {\bfseries Get\+Root} () const
+\begin{DoxyCompactList}\small\item\em Get the root schema. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_ae5e4d5f87964ea7bfda2df824416d6da}\label{classGenericSchemaDocument_ae5e4d5f87964ea7bfda2df824416d6da}} 
+{\bfseries Generic\+Schema\+Document} (const \mbox{\hyperlink{classGenericSchemaDocument}{Generic\+Schema\+Document}} \&)
+\begin{DoxyCompactList}\small\item\em Prohibit copying. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a9be58d02422911b109680135ee41e6e9}\label{classGenericSchemaDocument_a9be58d02422911b109680135ee41e6e9}} 
+\mbox{\hyperlink{classGenericSchemaDocument}{Generic\+Schema\+Document}} \& {\bfseries operator=} (const \mbox{\hyperlink{classGenericSchemaDocument}{Generic\+Schema\+Document}} \&)
+\begin{DoxyCompactList}\small\item\em Prohibit assignment. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a38302ab7ea9af918db8ef243d4b8a770}\label{classGenericSchemaDocument_a38302ab7ea9af918db8ef243d4b8a770}} 
+void {\bfseries Create\+Schema\+Recursive} (const \mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} $\ast$$\ast$schema, const \mbox{\hyperlink{classGenericPointer}{Pointer\+Type}} \&pointer, const Value\+Type \&v, const Value\+Type \&document)
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_ab0fd902c941c703444f93a4111d2b53f}\label{classGenericSchemaDocument_ab0fd902c941c703444f93a4111d2b53f}} 
+void {\bfseries Create\+Schema} (const \mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} $\ast$$\ast$schema, const \mbox{\hyperlink{classGenericPointer}{Pointer\+Type}} \&pointer, const Value\+Type \&v, const Value\+Type \&document)
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a2c2fcd99bfff9a5c5dec0f79b1cd68ed}\label{classGenericSchemaDocument_a2c2fcd99bfff9a5c5dec0f79b1cd68ed}} 
+bool {\bfseries Handle\+Ref\+Schema} (const \mbox{\hyperlink{classGenericPointer}{Pointer\+Type}} \&source, const \mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} $\ast$$\ast$schema, const Value\+Type \&v, const Value\+Type \&document)
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a2f69b7ddf26093678c953016374d7bfa}\label{classGenericSchemaDocument_a2f69b7ddf26093678c953016374d7bfa}} 
+const \mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} $\ast$ {\bfseries Get\+Schema} (const \mbox{\hyperlink{classGenericPointer}{Pointer\+Type}} \&pointer) const
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_ad359e04187039fe6e61b279383e7360e}\label{classGenericSchemaDocument_ad359e04187039fe6e61b279383e7360e}} 
+\mbox{\hyperlink{classGenericPointer}{Pointer\+Type}} {\bfseries Get\+Pointer} (const \mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} $\ast$schema) const
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a12afbdb45444193445f1c75bfa63c1d8}\label{classGenericSchemaDocument_a12afbdb45444193445f1c75bfa63c1d8}} 
+const \mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} $\ast$ {\bfseries Get\+Typeless} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_ae71c9925eaf2f51f26ce1083d3f4edf4}\label{classGenericSchemaDocument_ae71c9925eaf2f51f26ce1083d3f4edf4}} 
+\mbox{\hyperlink{classIGenericRemoteSchemaDocumentProvider}{IRemote\+Schema\+Document\+Provider\+Type}} $\ast$ {\bfseries remote\+Provider\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a8a7df889c7e1deab679c1ee165ba59f0}\label{classGenericSchemaDocument_a8a7df889c7e1deab679c1ee165ba59f0}} 
+\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$ {\bfseries allocator\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a95ba649b2911b91297321093876f1cab}\label{classGenericSchemaDocument_a95ba649b2911b91297321093876f1cab}} 
+\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$ {\bfseries own\+Allocator\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a50ee80c40478d090c98900d4e6949737}\label{classGenericSchemaDocument_a50ee80c40478d090c98900d4e6949737}} 
+const \mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} $\ast$ {\bfseries root\+\_\+}
+\begin{DoxyCompactList}\small\item\em Root schema. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a7393ecd4d607c1f81ce9eac5becf92a8}\label{classGenericSchemaDocument_a7393ecd4d607c1f81ce9eac5becf92a8}} 
+\mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} $\ast$ {\bfseries typeless\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a75a97c9f8cd1cc8cd67f3b6364d93744}\label{classGenericSchemaDocument_a75a97c9f8cd1cc8cd67f3b6364d93744}} 
+\mbox{\hyperlink{classinternal_1_1Stack}{internal\+::\+Stack}}$<$ \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ {\bfseries schema\+Map\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a0c3ee68d07de1c96f1954ad66c6e6d23}\label{classGenericSchemaDocument_a0c3ee68d07de1c96f1954ad66c6e6d23}} 
+\mbox{\hyperlink{classinternal_1_1Stack}{internal\+::\+Stack}}$<$ \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ {\bfseries schema\+Ref\+\_\+}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a7122bfc577af14f8d3a0b7ed99148c6c}\label{classGenericSchemaDocument_a7122bfc577af14f8d3a0b7ed99148c6c}} 
+\mbox{\hyperlink{classGenericValue}{URIType}} {\bfseries uri\+\_\+}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a3b0a57801ee25f2ba84ce61770291c33}\label{classGenericSchemaDocument_a3b0a57801ee25f2ba84ce61770291c33}} 
+static const size\+\_\+t {\bfseries k\+Initial\+Schema\+Map\+Size} = 64
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a5a3e961495b724dc65682d6a0a681d03}\label{classGenericSchemaDocument_a5a3e961495b724dc65682d6a0a681d03}} 
+static const size\+\_\+t {\bfseries k\+Initial\+Schema\+Ref\+Size} = 64
+\end{DoxyCompactItemize}
+\doxysubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_a706511849688d9245fc37109f02a03c4}\label{classGenericSchemaDocument_a706511849688d9245fc37109f02a03c4}} 
+class {\bfseries internal\+::\+Schema$<$ Generic\+Schema\+Document $>$}
+\item 
+\mbox{\Hypertarget{classGenericSchemaDocument_afcc03e6ba8f1a819e1a028c31ad38347}\label{classGenericSchemaDocument_afcc03e6ba8f1a819e1a028c31ad38347}} 
+{\footnotesize template$<$typename , typename , typename $>$ }\\class {\bfseries Generic\+Schema\+Validator}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename ValueT, typename \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} = Crt\+Allocator$>$\newline
+class Generic\+Schema\+Document$<$ Value\+T, Allocator $>$}
+JSON schema document. 
+
+A JSON schema document is a compiled version of a JSON schema. It is basically a tree of \mbox{\hyperlink{classinternal_1_1Schema}{internal\+::\+Schema}}.
+
+\begin{DoxyNote}{Note}
+This is an immutable class (i.\+e. its instance cannot be modified after construction). 
+\end{DoxyNote}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em ValueT} & Type of JSON value (e.\+g. {\ttfamily Value} ), which also determine the encoding. \\
+\hline
+{\em Allocator} & Allocator type for allocating memory of this document. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classGenericSchemaDocument_ae7982734214b1db916c8c60e711bba1e}\label{classGenericSchemaDocument_ae7982734214b1db916c8c60e711bba1e}} 
+\index{GenericSchemaDocument$<$ ValueT, Allocator $>$@{GenericSchemaDocument$<$ ValueT, Allocator $>$}!GenericSchemaDocument@{GenericSchemaDocument}}
+\index{GenericSchemaDocument@{GenericSchemaDocument}!GenericSchemaDocument$<$ ValueT, Allocator $>$@{GenericSchemaDocument$<$ ValueT, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{GenericSchemaDocument()}{GenericSchemaDocument()}}
+{\footnotesize\ttfamily template$<$typename ValueT , typename \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}  = Crt\+Allocator$>$ \\
+\mbox{\hyperlink{classGenericSchemaDocument}{Generic\+Schema\+Document}}$<$ ValueT, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$\mbox{\hyperlink{classGenericSchemaDocument}{\+::\+Generic\+Schema\+Document}} (\begin{DoxyParamCaption}\item[{const Value\+Type \&}]{document,  }\item[{const Ch $\ast$}]{uri = {\ttfamily 0},  }\item[{\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}}}]{uri\+Length = {\ttfamily 0},  }\item[{\mbox{\hyperlink{classIGenericRemoteSchemaDocumentProvider}{IRemote\+Schema\+Document\+Provider\+Type}} $\ast$}]{remote\+Provider = {\ttfamily 0},  }\item[{\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$}]{allocator = {\ttfamily 0} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructor. 
+
+Compile a JSON document into schema document.
+
+
+\begin{DoxyParams}{Parameters}
+{\em document} & A JSON document as source. \\
+\hline
+{\em uri} & The base URI of this schema document for purposes of violation reporting. \\
+\hline
+{\em uri\+Length} & Length of {\ttfamily name}, in code points. \\
+\hline
+{\em remote\+Provider} & An optional remote schema document provider for resolving remote reference. Can be null. \\
+\hline
+{\em allocator} & An optional allocator instance for allocating memory. Can be null. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+fwd.\+h\item 
+schema.\+h\end{DoxyCompactItemize}

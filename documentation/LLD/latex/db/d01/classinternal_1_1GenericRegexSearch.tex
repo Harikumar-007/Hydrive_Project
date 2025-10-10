@@ -1,0 +1,79 @@
+\hypertarget{classinternal_1_1GenericRegexSearch}{}\doxysection{internal\+::Generic\+Regex\+Search\texorpdfstring{$<$}{<} Regex\+Type, Allocator \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classinternal_1_1GenericRegexSearch}\index{internal::GenericRegexSearch$<$ RegexType, Allocator $>$@{internal::GenericRegexSearch$<$ RegexType, Allocator $>$}}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_a7b1f81c580c33200c83e1529c2fdbf54}\label{classinternal_1_1GenericRegexSearch_a7b1f81c580c33200c83e1529c2fdbf54}} 
+typedef Regex\+Type\+::\+Encoding\+Type {\bfseries Encoding}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_a966f3a62fc838b5e9350f4c6a624d9a1}\label{classinternal_1_1GenericRegexSearch_a966f3a62fc838b5e9350f4c6a624d9a1}} 
+typedef Encoding\+::\+Ch {\bfseries Ch}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_a72f70e210a4bc944dba62655a008750b}\label{classinternal_1_1GenericRegexSearch_a72f70e210a4bc944dba62655a008750b}} 
+{\bfseries Generic\+Regex\+Search} (const Regex\+Type \&regex, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$allocator=0)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_ad204164a20e3ac403b405683b51c2d0b}\label{classinternal_1_1GenericRegexSearch_ad204164a20e3ac403b405683b51c2d0b}} 
+{\footnotesize template$<$typename Input\+Stream $>$ }\\bool {\bfseries Match} (Input\+Stream \&is)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_a9d3fe83905549d2fd4c513b8eacd14de}\label{classinternal_1_1GenericRegexSearch_a9d3fe83905549d2fd4c513b8eacd14de}} 
+bool {\bfseries Match} (const Ch $\ast$s)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_a766c684321471b468ff468648f186cf0}\label{classinternal_1_1GenericRegexSearch_a766c684321471b468ff468648f186cf0}} 
+{\footnotesize template$<$typename Input\+Stream $>$ }\\bool {\bfseries Search} (Input\+Stream \&is)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_a97398161c60f3ed3e4aabaff952c6f1e}\label{classinternal_1_1GenericRegexSearch_a97398161c60f3ed3e4aabaff952c6f1e}} 
+bool {\bfseries Search} (const Ch $\ast$s)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_a0586261735313d8cf20042e50ee75c92}\label{classinternal_1_1GenericRegexSearch_a0586261735313d8cf20042e50ee75c92}} 
+typedef Regex\+Type\+::\+State {\bfseries State}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_aaceb6517b628e447c6df61a8b7b33c7c}\label{classinternal_1_1GenericRegexSearch_aaceb6517b628e447c6df61a8b7b33c7c}} 
+typedef Regex\+Type\+::\+Range {\bfseries Range}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_a850b4f0e1cf3f7e0f6c02ae3d7da654a}\label{classinternal_1_1GenericRegexSearch_a850b4f0e1cf3f7e0f6c02ae3d7da654a}} 
+{\footnotesize template$<$typename Input\+Stream $>$ }\\bool {\bfseries Search\+With\+Anchoring} (Input\+Stream \&is, bool anchor\+Begin, bool anchor\+End)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_a12ddb6629c0be52801d291a8e5005c06}\label{classinternal_1_1GenericRegexSearch_a12ddb6629c0be52801d291a8e5005c06}} 
+size\+\_\+t {\bfseries Get\+State\+Set\+Size} () const
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_aa16ed718784de143ec64861b2b662ea4}\label{classinternal_1_1GenericRegexSearch_aa16ed718784de143ec64861b2b662ea4}} 
+bool {\bfseries Add\+State} (\mbox{\hyperlink{classinternal_1_1Stack}{Stack}}$<$ \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ \&l, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} index)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_a1a9c7b4f977805912d1c1f1866442fbe}\label{classinternal_1_1GenericRegexSearch_a1a9c7b4f977805912d1c1f1866442fbe}} 
+bool {\bfseries Match\+Range} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} range\+Index, unsigned codepoint) const
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_aaec69557b0641a19b337ebd44b6d7a7b}\label{classinternal_1_1GenericRegexSearch_aaec69557b0641a19b337ebd44b6d7a7b}} 
+const Regex\+Type \& {\bfseries regex\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_aa87a7caf0054f4e65446ecd91aba367c}\label{classinternal_1_1GenericRegexSearch_aa87a7caf0054f4e65446ecd91aba367c}} 
+\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$ {\bfseries allocator\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_a804573e03eb673a9633f638fe3e3b62f}\label{classinternal_1_1GenericRegexSearch_a804573e03eb673a9633f638fe3e3b62f}} 
+\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$ {\bfseries own\+Allocator\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_a6b44c058a10cff21c2e3d20d32b84eba}\label{classinternal_1_1GenericRegexSearch_a6b44c058a10cff21c2e3d20d32b84eba}} 
+\mbox{\hyperlink{classinternal_1_1Stack}{Stack}}$<$ \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ {\bfseries state0\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_a029a67ab36e5cb1b1394fc7a688c7cda}\label{classinternal_1_1GenericRegexSearch_a029a67ab36e5cb1b1394fc7a688c7cda}} 
+\mbox{\hyperlink{classinternal_1_1Stack}{Stack}}$<$ \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ {\bfseries state1\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegexSearch_a2f697f3edbd1e1f91d3f4535e494f4c2}\label{classinternal_1_1GenericRegexSearch_a2f697f3edbd1e1f91d3f4535e494f4c2}} 
+uint32\+\_\+t $\ast$ {\bfseries state\+Set\+\_\+}
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+regex.\+h\end{DoxyCompactItemize}

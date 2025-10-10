@@ -1,0 +1,1112 @@
+\hypertarget{pointer_8h_source}{}\doxysection{pointer.\+h}
+\label{pointer_8h_source}\index{pointer.h@{pointer.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// Tencent is pleased to support the open source community by making RapidJSON available.}}
+\DoxyCodeLine{2 \textcolor{comment}{// }}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.}}
+\DoxyCodeLine{4 \textcolor{comment}{//}}
+\DoxyCodeLine{5 \textcolor{comment}{// Licensed under the MIT License (the "{}License"{}); you may not use this file except}}
+\DoxyCodeLine{6 \textcolor{comment}{// in compliance with the License. You may obtain a copy of the License at}}
+\DoxyCodeLine{7 \textcolor{comment}{//}}
+\DoxyCodeLine{8 \textcolor{comment}{// http://opensource.org/licenses/MIT}}
+\DoxyCodeLine{9 \textcolor{comment}{//}}
+\DoxyCodeLine{10 \textcolor{comment}{// Unless required by applicable law or agreed to in writing, software distributed }}
+\DoxyCodeLine{11 \textcolor{comment}{// under the License is distributed on an "{}AS IS"{} BASIS, WITHOUT WARRANTIES OR }}
+\DoxyCodeLine{12 \textcolor{comment}{// CONDITIONS OF ANY KIND, either express or implied. See the License for the }}
+\DoxyCodeLine{13 \textcolor{comment}{// specific language governing permissions and limitations under the License.}}
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_POINTER\_H\_}}
+\DoxyCodeLine{16 \textcolor{preprocessor}{\#define RAPIDJSON\_POINTER\_H\_}}
+\DoxyCodeLine{17 }
+\DoxyCodeLine{18 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{document_8h}{document.h}}"{}}}
+\DoxyCodeLine{19 \textcolor{preprocessor}{\#include "{}internal/itoa.h"{}}}
+\DoxyCodeLine{20 }
+\DoxyCodeLine{21 \textcolor{preprocessor}{\#ifdef \_\_clang\_\_}}
+\DoxyCodeLine{22 RAPIDJSON\_DIAG\_PUSH}
+\DoxyCodeLine{23 RAPIDJSON\_DIAG\_OFF(\textcolor{keywordflow}{switch}-\/\textcolor{keyword}{enum})}
+\DoxyCodeLine{24 \textcolor{preprocessor}{\#elif defined(\_MSC\_VER)}}
+\DoxyCodeLine{25 RAPIDJSON\_DIAG\_PUSH}
+\DoxyCodeLine{26 RAPIDJSON\_DIAG\_OFF(4512) \textcolor{comment}{// assignment operator could not be generated}}
+\DoxyCodeLine{27 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{28 }
+\DoxyCodeLine{29 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gad3806c8251fdc7da9618b7e922674ffc}{RAPIDJSON\_NAMESPACE\_BEGIN}}}
+\DoxyCodeLine{30 }
+\DoxyCodeLine{31 \textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}} kPointerInvalidIndex = \string~SizeType(0);  }
+\DoxyCodeLine{32 }
+\DoxyCodeLine{34 }
+\DoxyCodeLine{37 \textcolor{keyword}{enum} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gacb2e274f33e54d91b96e9883a99a98be}{PointerParseErrorCode}} \{}
+\DoxyCodeLine{38     \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea81e2b6fbd1bf4ac890ddb7779265e3a0}{kPointerParseErrorNone}} = 0,                     }
+\DoxyCodeLine{39 }
+\DoxyCodeLine{40     \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea5821696a2ab6cbccdc8288cbe6e81c77}{kPointerParseErrorTokenMustBeginWithSolidus}},    }
+\DoxyCodeLine{41     \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea4d2a7e511d717fd1d2f532ef5fcf821b}{kPointerParseErrorInvalidEscape}},                }
+\DoxyCodeLine{42     \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98beac0c1b013c0db34dcc5a47fc1ee7a8c35}{kPointerParseErrorInvalidPercentEncoding}},       }
+\DoxyCodeLine{43     \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98beabd7eae93627f74267009a03679b6dc38}{kPointerParseErrorCharacterMustPercentEncode}}    }
+\DoxyCodeLine{44 \};}
+\DoxyCodeLine{45 }
+\DoxyCodeLine{47 \textcolor{comment}{// GenericPointer}}
+\DoxyCodeLine{48 }
+\DoxyCodeLine{50 }
+\DoxyCodeLine{78 \textcolor{keyword}{template} <\textcolor{keyword}{typename} ValueType, \textcolor{keyword}{typename} Allocator = CrtAllocator>}
+\DoxyCodeLine{79 \textcolor{keyword}{class }\mbox{\hyperlink{classGenericPointer}{GenericPointer}} \{}
+\DoxyCodeLine{80 \textcolor{keyword}{public}:}
+\DoxyCodeLine{81     \textcolor{keyword}{typedef} \textcolor{keyword}{typename} ValueType::EncodingType \mbox{\hyperlink{classGenericPointer_a4b802da797a7a0b615fd9611cedb7c3b}{EncodingType}};  }
+\DoxyCodeLine{82     \textcolor{keyword}{typedef} \textcolor{keyword}{typename} ValueType::Ch \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}};                      }
+\DoxyCodeLine{83 }
+\DoxyCodeLine{85 }
+\DoxyCodeLine{97     \textcolor{keyword}{struct }\mbox{\hyperlink{structGenericPointer_1_1Token}{Token}} \{}
+\DoxyCodeLine{98         \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* \mbox{\hyperlink{structGenericPointer_1_1Token_a8aa9b13bd66addb0c0512cfcae72174c}{name}};             }
+\DoxyCodeLine{99         \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}} \mbox{\hyperlink{structGenericPointer_1_1Token_a67383574032a3289d34002bb2d95df6d}{length}};            }
+\DoxyCodeLine{100         \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}} \mbox{\hyperlink{structGenericPointer_1_1Token_a0ce571cfe3f3da942a5912bb2cd24dcf}{index}};             }
+\DoxyCodeLine{101     \};}
+\DoxyCodeLine{102 }
+\DoxyCodeLine{104 }
+\DoxyCodeLine{105 }
+\DoxyCodeLine{107     \mbox{\hyperlink{classGenericPointer_a5d85b7dc82719643e8f7adccd5a74fbe}{GenericPointer}}(\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}* allocator = 0) : \mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}}(allocator), \mbox{\hyperlink{classGenericPointer_a99b51c07419ee17d57e97774d8ee63ab}{ownAllocator\_}}(), \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}}(), \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}(), \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}(), \mbox{\hyperlink{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}{parseErrorOffset\_}}(), \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}}(\mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea81e2b6fbd1bf4ac890ddb7779265e3a0}{kPointerParseErrorNone}}) \{\}}
+\DoxyCodeLine{108 }
+\DoxyCodeLine{110 }
+\DoxyCodeLine{114     \textcolor{keyword}{explicit} \mbox{\hyperlink{classGenericPointer_a4ad549b8a826c3c2dedf03fcc07be9b0}{GenericPointer}}(\textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* source, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}* allocator = 0) : \mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}}(allocator), \mbox{\hyperlink{classGenericPointer_a99b51c07419ee17d57e97774d8ee63ab}{ownAllocator\_}}(), \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}}(), \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}(), \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}(), \mbox{\hyperlink{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}{parseErrorOffset\_}}(), \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}}(\mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea81e2b6fbd1bf4ac890ddb7779265e3a0}{kPointerParseErrorNone}}) \{}
+\DoxyCodeLine{115         Parse(source, internal::StrLen(source));}
+\DoxyCodeLine{116     \}}
+\DoxyCodeLine{117 }
+\DoxyCodeLine{118 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{120 }
+\DoxyCodeLine{125     \textcolor{keyword}{explicit} \mbox{\hyperlink{classGenericPointer_a5d85b7dc82719643e8f7adccd5a74fbe}{GenericPointer}}(\textcolor{keyword}{const} std::basic\_string<Ch>\& source, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}* allocator = 0) : \mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}}(allocator), \mbox{\hyperlink{classGenericPointer_a99b51c07419ee17d57e97774d8ee63ab}{ownAllocator\_}}(), \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}}(), \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}(), \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}(), \mbox{\hyperlink{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}{parseErrorOffset\_}}(), \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}}(\mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea81e2b6fbd1bf4ac890ddb7779265e3a0}{kPointerParseErrorNone}}) \{}
+\DoxyCodeLine{126         Parse(source.c\_str(), source.size());}
+\DoxyCodeLine{127     \}}
+\DoxyCodeLine{128 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{129 }
+\DoxyCodeLine{131 }
+\DoxyCodeLine{137     \mbox{\hyperlink{classGenericPointer_a9c05684ea95306aac7626e70cb3946cc}{GenericPointer}}(\textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* source, \textcolor{keywordtype}{size\_t} length, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}* allocator = 0) : \mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}}(allocator), \mbox{\hyperlink{classGenericPointer_a99b51c07419ee17d57e97774d8ee63ab}{ownAllocator\_}}(), \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}}(), \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}(), \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}(), \mbox{\hyperlink{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}{parseErrorOffset\_}}(), \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}}(\mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea81e2b6fbd1bf4ac890ddb7779265e3a0}{kPointerParseErrorNone}}) \{}
+\DoxyCodeLine{138         Parse(source, length);}
+\DoxyCodeLine{139     \}}
+\DoxyCodeLine{140 }
+\DoxyCodeLine{142 }
+\DoxyCodeLine{163     \mbox{\hyperlink{classGenericPointer_a524a9921eff68f389a817a20ca7f1d84}{GenericPointer}}(\textcolor{keyword}{const} \mbox{\hyperlink{structGenericPointer_1_1Token}{Token}}* tokens, \textcolor{keywordtype}{size\_t} tokenCount) : \mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}}(), \mbox{\hyperlink{classGenericPointer_a99b51c07419ee17d57e97774d8ee63ab}{ownAllocator\_}}(), \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}}(), \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}(const\_cast<\mbox{\hyperlink{structGenericPointer_1_1Token}{Token}}*>(tokens)), \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}(tokenCount), \mbox{\hyperlink{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}{parseErrorOffset\_}}(), \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}}(\mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea81e2b6fbd1bf4ac890ddb7779265e3a0}{kPointerParseErrorNone}}) \{\}}
+\DoxyCodeLine{164 }
+\DoxyCodeLine{166     \mbox{\hyperlink{classGenericPointer_a7803645e8f7f349ee09c7d50351e9432}{GenericPointer}}(\textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer}}\& rhs) : \mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}}(rhs.\mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}}), \mbox{\hyperlink{classGenericPointer_a99b51c07419ee17d57e97774d8ee63ab}{ownAllocator\_}}(), \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}}(), \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}(), \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}(), \mbox{\hyperlink{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}{parseErrorOffset\_}}(), \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}}(\mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea81e2b6fbd1bf4ac890ddb7779265e3a0}{kPointerParseErrorNone}}) \{}
+\DoxyCodeLine{167         *\textcolor{keyword}{this} = rhs;}
+\DoxyCodeLine{168     \}}
+\DoxyCodeLine{169 }
+\DoxyCodeLine{171     \mbox{\hyperlink{classGenericPointer_a4395ca3f5c646e47cc9b93d21d1660ae}{GenericPointer}}(\textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer}}\& rhs, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}* allocator) : \mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}}(allocator), \mbox{\hyperlink{classGenericPointer_a99b51c07419ee17d57e97774d8ee63ab}{ownAllocator\_}}(), \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}}(), \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}(), \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}(), \mbox{\hyperlink{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}{parseErrorOffset\_}}(), \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}}(\mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea81e2b6fbd1bf4ac890ddb7779265e3a0}{kPointerParseErrorNone}}) \{}
+\DoxyCodeLine{172         *\textcolor{keyword}{this} = rhs;}
+\DoxyCodeLine{173     \}}
+\DoxyCodeLine{174 }
+\DoxyCodeLine{176     \mbox{\hyperlink{classGenericPointer_acf3eb2f7c4ebf9256f638aafa17534cb}{\string~GenericPointer}}() \{}
+\DoxyCodeLine{177         \textcolor{keywordflow}{if} (\mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}})    \textcolor{comment}{// If user-\/supplied tokens constructor is used, nameBuffer\_ is nullptr and tokens\_ are not deallocated.}}
+\DoxyCodeLine{178             Allocator::Free(\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}});}
+\DoxyCodeLine{179         \mbox{\hyperlink{rapidjson_8h_a52c941c3fdd646527cdcd42aa846a28a}{RAPIDJSON\_DELETE}}(\mbox{\hyperlink{classGenericPointer_a99b51c07419ee17d57e97774d8ee63ab}{ownAllocator\_}});}
+\DoxyCodeLine{180     \}}
+\DoxyCodeLine{181 }
+\DoxyCodeLine{183     \mbox{\hyperlink{classGenericPointer}{GenericPointer}}\& \mbox{\hyperlink{classGenericPointer_ae1b46fbcab2c8557825f7be842acbfe7}{operator=}}(\textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer}}\& rhs) \{}
+\DoxyCodeLine{184         \textcolor{keywordflow}{if} (\textcolor{keyword}{this} != \&rhs) \{}
+\DoxyCodeLine{185             \textcolor{comment}{// Do not delete ownAllcator}}
+\DoxyCodeLine{186             \textcolor{keywordflow}{if} (\mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}})}
+\DoxyCodeLine{187                 Allocator::Free(\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}});}
+\DoxyCodeLine{188 }
+\DoxyCodeLine{189             \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}} = rhs.\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}};}
+\DoxyCodeLine{190             \mbox{\hyperlink{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}{parseErrorOffset\_}} = rhs.\mbox{\hyperlink{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}{parseErrorOffset\_}};}
+\DoxyCodeLine{191             \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}} = rhs.\mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}};}
+\DoxyCodeLine{192 }
+\DoxyCodeLine{193             \textcolor{keywordflow}{if} (rhs.\mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}})}
+\DoxyCodeLine{194                 CopyFromRaw(rhs); \textcolor{comment}{// Normally parsed tokens.}}
+\DoxyCodeLine{195             \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{196                 \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}} = rhs.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}; \textcolor{comment}{// User supplied const tokens.}}
+\DoxyCodeLine{197                 \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}} = 0;}
+\DoxyCodeLine{198             \}}
+\DoxyCodeLine{199         \}}
+\DoxyCodeLine{200         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{201     \}}
+\DoxyCodeLine{202 }
+\DoxyCodeLine{204 }
+\DoxyCodeLine{208     \mbox{\hyperlink{classGenericPointer}{GenericPointer}}\& \mbox{\hyperlink{classGenericPointer_af148818f7c2b10243221953d887044c6}{Swap}}(\mbox{\hyperlink{classGenericPointer}{GenericPointer}}\& other) RAPIDJSON\_NOEXCEPT \{}
+\DoxyCodeLine{209         internal::Swap(\mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}}, other.allocator\_);}
+\DoxyCodeLine{210         internal::Swap(\mbox{\hyperlink{classGenericPointer_a99b51c07419ee17d57e97774d8ee63ab}{ownAllocator\_}}, other.ownAllocator\_);}
+\DoxyCodeLine{211         internal::Swap(\mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}}, other.nameBuffer\_);}
+\DoxyCodeLine{212         internal::Swap(\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}, other.tokens\_);}
+\DoxyCodeLine{213         internal::Swap(\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}, other.tokenCount\_);}
+\DoxyCodeLine{214         internal::Swap(\mbox{\hyperlink{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}{parseErrorOffset\_}}, other.parseErrorOffset\_);}
+\DoxyCodeLine{215         internal::Swap(\mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}}, other.parseErrorCode\_);}
+\DoxyCodeLine{216         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{217     \}}
+\DoxyCodeLine{218 }
+\DoxyCodeLine{220 }
+\DoxyCodeLine{231     \textcolor{keyword}{friend} \textcolor{keyword}{inline} \textcolor{keywordtype}{void} \mbox{\hyperlink{classGenericPointer_a249c61b5d4bed20c3f8972c57f46a937}{swap}}(\mbox{\hyperlink{classGenericPointer}{GenericPointer}}\& a, \mbox{\hyperlink{classGenericPointer}{GenericPointer}}\& b) RAPIDJSON\_NOEXCEPT \{ a.Swap(b); \}}
+\DoxyCodeLine{232 }
+\DoxyCodeLine{234 }
+\DoxyCodeLine{236 }
+\DoxyCodeLine{237 }
+\DoxyCodeLine{239 }
+\DoxyCodeLine{244     \mbox{\hyperlink{classGenericPointer}{GenericPointer}} \mbox{\hyperlink{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}{Append}}(\textcolor{keyword}{const} \mbox{\hyperlink{structGenericPointer_1_1Token}{Token}}\& token, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}* allocator = 0)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{245         \mbox{\hyperlink{classGenericPointer}{GenericPointer}} r;}
+\DoxyCodeLine{246         r.\mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}} = allocator;}
+\DoxyCodeLine{247         \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} *p = r.CopyFromRaw(*\textcolor{keyword}{this}, 1, token.\mbox{\hyperlink{structGenericPointer_1_1Token_a67383574032a3289d34002bb2d95df6d}{length}} + 1);}
+\DoxyCodeLine{248         std::memcpy(p, token.\mbox{\hyperlink{structGenericPointer_1_1Token_a8aa9b13bd66addb0c0512cfcae72174c}{name}}, (token.\mbox{\hyperlink{structGenericPointer_1_1Token_a67383574032a3289d34002bb2d95df6d}{length}} + 1) * \textcolor{keyword}{sizeof}(\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}));}
+\DoxyCodeLine{249         r.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}].\mbox{\hyperlink{structGenericPointer_1_1Token_a8aa9b13bd66addb0c0512cfcae72174c}{name}} = p;}
+\DoxyCodeLine{250         r.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}].\mbox{\hyperlink{structGenericPointer_1_1Token_a67383574032a3289d34002bb2d95df6d}{length}} = token.\mbox{\hyperlink{structGenericPointer_1_1Token_a67383574032a3289d34002bb2d95df6d}{length}};}
+\DoxyCodeLine{251         r.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}].\mbox{\hyperlink{structGenericPointer_1_1Token_a0ce571cfe3f3da942a5912bb2cd24dcf}{index}} = token.\mbox{\hyperlink{structGenericPointer_1_1Token_a0ce571cfe3f3da942a5912bb2cd24dcf}{index}};}
+\DoxyCodeLine{252         \textcolor{keywordflow}{return} r;}
+\DoxyCodeLine{253     \}}
+\DoxyCodeLine{254 }
+\DoxyCodeLine{256 }
+\DoxyCodeLine{262     \mbox{\hyperlink{classGenericPointer}{GenericPointer}} \mbox{\hyperlink{classGenericPointer_a9f8a1711f5b8e0d951c25c6c65326f77}{Append}}(\textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* name, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}} length, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}* allocator = 0)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{263         \mbox{\hyperlink{structGenericPointer_1_1Token}{Token}} token = \{ name, length, kPointerInvalidIndex \};}
+\DoxyCodeLine{264         \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}{Append}}(token, allocator);}
+\DoxyCodeLine{265     \}}
+\DoxyCodeLine{266 }
+\DoxyCodeLine{268 }
+\DoxyCodeLine{273     \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{274     \mbox{\hyperlink{classGenericPointer_aaf4d7d852098878d24188d134182d42f}{RAPIDJSON\_DISABLEIF\_RETURN}}((internal::NotExpr<internal::IsSame<\textcolor{keyword}{typename} \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7}{internal::RemoveConst<T>::Type}}, \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}> >), (\mbox{\hyperlink{classGenericPointer}{GenericPointer}}))}
+\DoxyCodeLine{275     \mbox{\hyperlink{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}{Append}}(T* name, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}* allocator = 0)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{276         \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}{Append}}(name, internal::StrLen(name), allocator);}
+\DoxyCodeLine{277     \}}
+\DoxyCodeLine{278 }
+\DoxyCodeLine{279 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{281 }
+\DoxyCodeLine{286     \mbox{\hyperlink{classGenericPointer}{GenericPointer}} \mbox{\hyperlink{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}{Append}}(\textcolor{keyword}{const} std::basic\_string<Ch>\& name, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}* allocator = 0)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{287         \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}{Append}}(name.c\_str(), \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}}\textcolor{keyword}{>}(name.size()), allocator);}
+\DoxyCodeLine{288     \}}
+\DoxyCodeLine{289 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{290 }
+\DoxyCodeLine{292 }
+\DoxyCodeLine{297     \mbox{\hyperlink{classGenericPointer}{GenericPointer}} \mbox{\hyperlink{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}{Append}}(\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}} index, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}* allocator = 0)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{298         \textcolor{keywordtype}{char} buffer[21];}
+\DoxyCodeLine{299         \textcolor{keywordtype}{char}* end = \textcolor{keyword}{sizeof}(\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}}) == 4 ? internal::u32toa(index, buffer) : internal::u64toa(index, buffer);}
+\DoxyCodeLine{300         \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}} length = \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}}\textcolor{keyword}{>}(end -\/ buffer);}
+\DoxyCodeLine{301         buffer[length] = \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{302 }
+\DoxyCodeLine{303         \textcolor{keywordflow}{if} (\textcolor{keyword}{sizeof}(\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}) == 1) \{}
+\DoxyCodeLine{304             Token token = \{ \textcolor{keyword}{reinterpret\_cast<}\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}*\textcolor{keyword}{>}(buffer), length, index \};}
+\DoxyCodeLine{305             \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}{Append}}(token, allocator);}
+\DoxyCodeLine{306         \}}
+\DoxyCodeLine{307         \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{308             \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} name[21];}
+\DoxyCodeLine{309             \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 0; i <= length; i++)}
+\DoxyCodeLine{310                 name[i] = \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}\textcolor{keyword}{>}(buffer[i]);}
+\DoxyCodeLine{311             Token token = \{ name, length, index \};}
+\DoxyCodeLine{312             \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}{Append}}(token, allocator);}
+\DoxyCodeLine{313         \}}
+\DoxyCodeLine{314     \}}
+\DoxyCodeLine{315 }
+\DoxyCodeLine{317 }
+\DoxyCodeLine{322     \mbox{\hyperlink{classGenericPointer}{GenericPointer}} \mbox{\hyperlink{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}{Append}}(\textcolor{keyword}{const} ValueType\& token, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}* allocator = 0)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{323         \textcolor{keywordflow}{if} (token.IsString())}
+\DoxyCodeLine{324             \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}{Append}}(token.GetString(), token.GetStringLength(), allocator);}
+\DoxyCodeLine{325         \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{326             \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(token.IsUint64());}
+\DoxyCodeLine{327             \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(token.GetUint64() <= \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}}(\string~0));}
+\DoxyCodeLine{328             \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}{Append}}(\textcolor{keyword}{static\_cast<}\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}}\textcolor{keyword}{>}(token.GetUint64()), allocator);}
+\DoxyCodeLine{329         \}}
+\DoxyCodeLine{330     \}}
+\DoxyCodeLine{331 }
+\DoxyCodeLine{333 }
+\DoxyCodeLine{334 }
+\DoxyCodeLine{336     \textcolor{keywordtype}{bool} IsValid()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}} == \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea81e2b6fbd1bf4ac890ddb7779265e3a0}{kPointerParseErrorNone}}; \}}
+\DoxyCodeLine{337 }
+\DoxyCodeLine{339     \textcolor{keywordtype}{size\_t} GetParseErrorOffset()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}{parseErrorOffset\_}}; \}}
+\DoxyCodeLine{340 }
+\DoxyCodeLine{342     \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gacb2e274f33e54d91b96e9883a99a98be}{PointerParseErrorCode}} GetParseErrorCode()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}}; \}}
+\DoxyCodeLine{343 }
+\DoxyCodeLine{345 }
+\DoxyCodeLine{347     \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}\& GetAllocator() \{ \textcolor{keywordflow}{return} *\mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}}; \}}
+\DoxyCodeLine{348 }
+\DoxyCodeLine{350 }
+\DoxyCodeLine{351 }
+\DoxyCodeLine{353     \textcolor{keyword}{const} Token* GetTokens()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}; \}}
+\DoxyCodeLine{354 }
+\DoxyCodeLine{356     \textcolor{keywordtype}{size\_t} GetTokenCount()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}; \}}
+\DoxyCodeLine{357 }
+\DoxyCodeLine{359 }
+\DoxyCodeLine{361 }
+\DoxyCodeLine{362 }
+\DoxyCodeLine{364 }
+\DoxyCodeLine{367     \textcolor{keywordtype}{bool} operator==(\textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer}}\& rhs)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{368         \textcolor{keywordflow}{if} (!IsValid() || !rhs.IsValid() || \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}} != rhs.\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}})}
+\DoxyCodeLine{369             \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{370 }
+\DoxyCodeLine{371         \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 0; i < \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}; i++) \{}
+\DoxyCodeLine{372             \textcolor{keywordflow}{if} (\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].index != rhs.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a0ce571cfe3f3da942a5912bb2cd24dcf}{index}} ||}
+\DoxyCodeLine{373                 \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a67383574032a3289d34002bb2d95df6d}{length}} != rhs.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a67383574032a3289d34002bb2d95df6d}{length}} || }
+\DoxyCodeLine{374                 (\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a67383574032a3289d34002bb2d95df6d}{length}} != 0 \&\& std::memcmp(\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a8aa9b13bd66addb0c0512cfcae72174c}{name}}, rhs.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a8aa9b13bd66addb0c0512cfcae72174c}{name}}, \textcolor{keyword}{sizeof}(\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}})* \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a67383574032a3289d34002bb2d95df6d}{length}}) != 0))}
+\DoxyCodeLine{375             \{}
+\DoxyCodeLine{376                 \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{377             \}}
+\DoxyCodeLine{378         \}}
+\DoxyCodeLine{379 }
+\DoxyCodeLine{380         \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
+\DoxyCodeLine{381     \}}
+\DoxyCodeLine{382 }
+\DoxyCodeLine{384 }
+\DoxyCodeLine{387     \textcolor{keywordtype}{bool} operator!=(\textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer}}\& rhs)\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} !(*\textcolor{keyword}{this} == rhs); \}}
+\DoxyCodeLine{388 }
+\DoxyCodeLine{390 }
+\DoxyCodeLine{393     \textcolor{keywordtype}{bool} operator<(\textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer}}\& rhs)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{394         \textcolor{keywordflow}{if} (!IsValid())}
+\DoxyCodeLine{395             \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{396         \textcolor{keywordflow}{if} (!rhs.IsValid())}
+\DoxyCodeLine{397             \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
+\DoxyCodeLine{398 }
+\DoxyCodeLine{399         \textcolor{keywordflow}{if} (\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}} != rhs.\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}})}
+\DoxyCodeLine{400             \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}} < rhs.\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}};}
+\DoxyCodeLine{401 }
+\DoxyCodeLine{402         \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 0; i < \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}; i++) \{}
+\DoxyCodeLine{403             \textcolor{keywordflow}{if} (\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].index != rhs.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a0ce571cfe3f3da942a5912bb2cd24dcf}{index}})}
+\DoxyCodeLine{404                 \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a0ce571cfe3f3da942a5912bb2cd24dcf}{index}} < rhs.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a0ce571cfe3f3da942a5912bb2cd24dcf}{index}};}
+\DoxyCodeLine{405 }
+\DoxyCodeLine{406             \textcolor{keywordflow}{if} (\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].length != rhs.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a67383574032a3289d34002bb2d95df6d}{length}})}
+\DoxyCodeLine{407                 \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a67383574032a3289d34002bb2d95df6d}{length}} < rhs.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a67383574032a3289d34002bb2d95df6d}{length}};}
+\DoxyCodeLine{408 }
+\DoxyCodeLine{409             \textcolor{keywordflow}{if} (\textcolor{keywordtype}{int} cmp = std::memcmp(\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].name, rhs.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a8aa9b13bd66addb0c0512cfcae72174c}{name}}, \textcolor{keyword}{sizeof}(\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}) * \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}[i].\mbox{\hyperlink{structGenericPointer_1_1Token_a67383574032a3289d34002bb2d95df6d}{length}}))}
+\DoxyCodeLine{410                 \textcolor{keywordflow}{return} cmp < 0;}
+\DoxyCodeLine{411         \}}
+\DoxyCodeLine{412 }
+\DoxyCodeLine{413         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{414     \}}
+\DoxyCodeLine{415 }
+\DoxyCodeLine{417 }
+\DoxyCodeLine{419 }
+\DoxyCodeLine{420 }
+\DoxyCodeLine{422 }
+\DoxyCodeLine{426     \textcolor{keyword}{template}<\textcolor{keyword}{typename} OutputStream>}
+\DoxyCodeLine{427     \textcolor{keywordtype}{bool} Stringify(OutputStream\& os)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{428         \textcolor{keywordflow}{return} Stringify<false, OutputStream>(os);}
+\DoxyCodeLine{429     \}}
+\DoxyCodeLine{430 }
+\DoxyCodeLine{432 }
+\DoxyCodeLine{436     \textcolor{keyword}{template}<\textcolor{keyword}{typename} OutputStream>}
+\DoxyCodeLine{437     \textcolor{keywordtype}{bool} StringifyUriFragment(OutputStream\& os)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{438         \textcolor{keywordflow}{return} Stringify<true, OutputStream>(os);}
+\DoxyCodeLine{439     \}}
+\DoxyCodeLine{440 }
+\DoxyCodeLine{442 }
+\DoxyCodeLine{444 }
+\DoxyCodeLine{445 }
+\DoxyCodeLine{447 }
+\DoxyCodeLine{461     ValueType\& Create(ValueType\& root, \textcolor{keyword}{typename} ValueType::AllocatorType\& allocator, \textcolor{keywordtype}{bool}* alreadyExist = 0)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{462         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(IsValid());}
+\DoxyCodeLine{463         ValueType* v = \&root;}
+\DoxyCodeLine{464         \textcolor{keywordtype}{bool} exist = \textcolor{keyword}{true};}
+\DoxyCodeLine{465         \textcolor{keywordflow}{for} (\textcolor{keyword}{const} Token *t = \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}; t != \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}} + \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}; ++t) \{}
+\DoxyCodeLine{466             \textcolor{keywordflow}{if} (v-\/>IsArray() \&\& t-\/>name[0] == \textcolor{charliteral}{'-\/'} \&\& t-\/>length == 1) \{}
+\DoxyCodeLine{467                 v-\/>PushBack(ValueType().Move(), allocator);}
+\DoxyCodeLine{468                 v = \&((*v)[v-\/>Size() -\/ 1]);}
+\DoxyCodeLine{469                 exist = \textcolor{keyword}{false};}
+\DoxyCodeLine{470             \}}
+\DoxyCodeLine{471             \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{472                 \textcolor{keywordflow}{if} (t-\/>index == kPointerInvalidIndex) \{ \textcolor{comment}{// must be object name}}
+\DoxyCodeLine{473                     \textcolor{keywordflow}{if} (!v-\/>IsObject())}
+\DoxyCodeLine{474                         v-\/>SetObject(); \textcolor{comment}{// Change to Object}}
+\DoxyCodeLine{475                 \}}
+\DoxyCodeLine{476                 \textcolor{keywordflow}{else} \{ \textcolor{comment}{// object name or array index}}
+\DoxyCodeLine{477                     \textcolor{keywordflow}{if} (!v-\/>IsArray() \&\& !v-\/>IsObject())}
+\DoxyCodeLine{478                         v-\/>SetArray(); \textcolor{comment}{// Change to Array}}
+\DoxyCodeLine{479                 \}}
+\DoxyCodeLine{480 }
+\DoxyCodeLine{481                 \textcolor{keywordflow}{if} (v-\/>IsArray()) \{}
+\DoxyCodeLine{482                     \textcolor{keywordflow}{if} (t-\/>index >= v-\/>Size()) \{}
+\DoxyCodeLine{483                         v-\/>Reserve(t-\/>index + 1, allocator);}
+\DoxyCodeLine{484                         \textcolor{keywordflow}{while} (t-\/>index >= v-\/>Size())}
+\DoxyCodeLine{485                             v-\/>PushBack(ValueType().Move(), allocator);}
+\DoxyCodeLine{486                         exist = \textcolor{keyword}{false};}
+\DoxyCodeLine{487                     \}}
+\DoxyCodeLine{488                     v = \&((*v)[t-\/>index]);}
+\DoxyCodeLine{489                 \}}
+\DoxyCodeLine{490                 \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{491                     \textcolor{keyword}{typename} ValueType::MemberIterator m = v-\/>FindMember(\mbox{\hyperlink{classGenericValue}{GenericValue<EncodingType>}}(\mbox{\hyperlink{structGenericStringRef}{GenericStringRef<Ch>}}(t-\/>name, t-\/>length)));}
+\DoxyCodeLine{492                     \textcolor{keywordflow}{if} (m == v-\/>MemberEnd()) \{}
+\DoxyCodeLine{493                         v-\/>AddMember(ValueType(t-\/>name, t-\/>length, allocator).Move(), ValueType().Move(), allocator);}
+\DoxyCodeLine{494                         m = v-\/>MemberEnd();}
+\DoxyCodeLine{495                         v = \&(-\/-\/m)-\/>value; \textcolor{comment}{// Assumes AddMember() appends at the end}}
+\DoxyCodeLine{496                         exist = \textcolor{keyword}{false};}
+\DoxyCodeLine{497                     \}}
+\DoxyCodeLine{498                     \textcolor{keywordflow}{else}}
+\DoxyCodeLine{499                         v = \&m-\/>value;}
+\DoxyCodeLine{500                 \}}
+\DoxyCodeLine{501             \}}
+\DoxyCodeLine{502         \}}
+\DoxyCodeLine{503 }
+\DoxyCodeLine{504         \textcolor{keywordflow}{if} (alreadyExist)}
+\DoxyCodeLine{505             *alreadyExist = exist;}
+\DoxyCodeLine{506 }
+\DoxyCodeLine{507         \textcolor{keywordflow}{return} *v;}
+\DoxyCodeLine{508     \}}
+\DoxyCodeLine{509 }
+\DoxyCodeLine{511 }
+\DoxyCodeLine{516     \textcolor{keyword}{template} <\textcolor{keyword}{typename} stackAllocator>}
+\DoxyCodeLine{517     ValueType\& Create(\mbox{\hyperlink{classGenericDocument}{GenericDocument<EncodingType, typename ValueType::AllocatorType, stackAllocator>}}\& document, \textcolor{keywordtype}{bool}* alreadyExist = 0)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{518         \textcolor{keywordflow}{return} Create(document, document.\mbox{\hyperlink{classGenericDocument_a1362cbdcce6ca37356744a3a0dbb11d6}{GetAllocator}}(), alreadyExist);}
+\DoxyCodeLine{519     \}}
+\DoxyCodeLine{520 }
+\DoxyCodeLine{522 }
+\DoxyCodeLine{524 }
+\DoxyCodeLine{525 }
+\DoxyCodeLine{527 }
+\DoxyCodeLine{540     ValueType* Get(ValueType\& root, \textcolor{keywordtype}{size\_t}* unresolvedTokenIndex = 0)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{541         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(IsValid());}
+\DoxyCodeLine{542         ValueType* v = \&root;}
+\DoxyCodeLine{543         \textcolor{keywordflow}{for} (\textcolor{keyword}{const} Token *t = \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}; t != \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}} + \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}; ++t) \{}
+\DoxyCodeLine{544             \textcolor{keywordflow}{switch} (v-\/>GetType()) \{}
+\DoxyCodeLine{545             \textcolor{keywordflow}{case} \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7a146f46700e905e8df96a6a90b5c7640f}{kObjectType}}:}
+\DoxyCodeLine{546                 \{}
+\DoxyCodeLine{547                     \textcolor{keyword}{typename} ValueType::MemberIterator m = v-\/>FindMember(\mbox{\hyperlink{classGenericValue}{GenericValue<EncodingType>}}(\mbox{\hyperlink{structGenericStringRef}{GenericStringRef<Ch>}}(t-\/>name, t-\/>length)));}
+\DoxyCodeLine{548                     \textcolor{keywordflow}{if} (m == v-\/>MemberEnd())}
+\DoxyCodeLine{549                         \textcolor{keywordflow}{break};}
+\DoxyCodeLine{550                     v = \&m-\/>value;}
+\DoxyCodeLine{551                 \}}
+\DoxyCodeLine{552                 \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{553             \textcolor{keywordflow}{case} \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7af41527d6925efa3c5c3dadb23dfef7c8}{kArrayType}}:}
+\DoxyCodeLine{554                 \textcolor{keywordflow}{if} (t-\/>index == kPointerInvalidIndex || t-\/>index >= v-\/>Size())}
+\DoxyCodeLine{555                     \textcolor{keywordflow}{break};}
+\DoxyCodeLine{556                 v = \&((*v)[t-\/>index]);}
+\DoxyCodeLine{557                 \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{558             \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{559                 \textcolor{keywordflow}{break};}
+\DoxyCodeLine{560             \}}
+\DoxyCodeLine{561 }
+\DoxyCodeLine{562             \textcolor{comment}{// Error: unresolved token}}
+\DoxyCodeLine{563             \textcolor{keywordflow}{if} (unresolvedTokenIndex)}
+\DoxyCodeLine{564                 *unresolvedTokenIndex = \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(t -\/ \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}});}
+\DoxyCodeLine{565             \textcolor{keywordflow}{return} 0;}
+\DoxyCodeLine{566         \}}
+\DoxyCodeLine{567         \textcolor{keywordflow}{return} v;}
+\DoxyCodeLine{568     \}}
+\DoxyCodeLine{569 }
+\DoxyCodeLine{571 }
+\DoxyCodeLine{575     \textcolor{keyword}{const} ValueType* Get(\textcolor{keyword}{const} ValueType\& root, \textcolor{keywordtype}{size\_t}* unresolvedTokenIndex = 0)\textcolor{keyword}{ const }\{ }
+\DoxyCodeLine{576         \textcolor{keywordflow}{return} Get(\textcolor{keyword}{const\_cast<}ValueType\&\textcolor{keyword}{>}(root), unresolvedTokenIndex);}
+\DoxyCodeLine{577     \}}
+\DoxyCodeLine{578 }
+\DoxyCodeLine{580 }
+\DoxyCodeLine{582 }
+\DoxyCodeLine{583 }
+\DoxyCodeLine{585 }
+\DoxyCodeLine{594     ValueType\& GetWithDefault(ValueType\& root, \textcolor{keyword}{const} ValueType\& defaultValue, \textcolor{keyword}{typename} ValueType::AllocatorType\& allocator)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{595         \textcolor{keywordtype}{bool} alreadyExist;}
+\DoxyCodeLine{596         ValueType\& v = Create(root, allocator, \&alreadyExist);}
+\DoxyCodeLine{597         \textcolor{keywordflow}{return} alreadyExist ? v : v.CopyFrom(defaultValue, allocator);}
+\DoxyCodeLine{598     \}}
+\DoxyCodeLine{599 }
+\DoxyCodeLine{601     ValueType\& GetWithDefault(ValueType\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* defaultValue, \textcolor{keyword}{typename} ValueType::AllocatorType\& allocator)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{602         \textcolor{keywordtype}{bool} alreadyExist;}
+\DoxyCodeLine{603         ValueType\& v = Create(root, allocator, \&alreadyExist);}
+\DoxyCodeLine{604         \textcolor{keywordflow}{return} alreadyExist ? v : v.SetString(defaultValue, allocator);}
+\DoxyCodeLine{605     \}}
+\DoxyCodeLine{606 }
+\DoxyCodeLine{607 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{609     ValueType\& GetWithDefault(ValueType\& root, \textcolor{keyword}{const} std::basic\_string<Ch>\& defaultValue, \textcolor{keyword}{typename} ValueType::AllocatorType\& allocator)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{610         \textcolor{keywordtype}{bool} alreadyExist;}
+\DoxyCodeLine{611         ValueType\& v = Create(root, allocator, \&alreadyExist);}
+\DoxyCodeLine{612         \textcolor{keywordflow}{return} alreadyExist ? v : v.SetString(defaultValue, allocator);}
+\DoxyCodeLine{613     \}}
+\DoxyCodeLine{614 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{615 }
+\DoxyCodeLine{617 }
+\DoxyCodeLine{620     \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{621     \mbox{\hyperlink{classGenericPointer_aaf4d7d852098878d24188d134182d42f}{RAPIDJSON\_DISABLEIF\_RETURN}}((internal::OrExpr<internal::IsPointer<T>, \mbox{\hyperlink{structinternal_1_1IsGenericValue}{internal::IsGenericValue<T>}} >), (ValueType\&))}
+\DoxyCodeLine{622     GetWithDefault(ValueType\& root, T defaultValue, \textcolor{keyword}{typename} ValueType::AllocatorType\& allocator)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{623         \textcolor{keywordflow}{return} GetWithDefault(root, ValueType(defaultValue).Move(), allocator);}
+\DoxyCodeLine{624     \}}
+\DoxyCodeLine{625 }
+\DoxyCodeLine{627     \textcolor{keyword}{template} <\textcolor{keyword}{typename} stackAllocator>}
+\DoxyCodeLine{628     ValueType\& GetWithDefault(\mbox{\hyperlink{classGenericDocument}{GenericDocument<EncodingType, typename ValueType::AllocatorType, stackAllocator>}}\& document, \textcolor{keyword}{const} ValueType\& defaultValue)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{629         \textcolor{keywordflow}{return} GetWithDefault(document, defaultValue, document.\mbox{\hyperlink{classGenericDocument_a1362cbdcce6ca37356744a3a0dbb11d6}{GetAllocator}}());}
+\DoxyCodeLine{630     \}}
+\DoxyCodeLine{631 }
+\DoxyCodeLine{633     \textcolor{keyword}{template} <\textcolor{keyword}{typename} stackAllocator>}
+\DoxyCodeLine{634     ValueType\& GetWithDefault(\mbox{\hyperlink{classGenericDocument}{GenericDocument<EncodingType, typename ValueType::AllocatorType, stackAllocator>}}\& document, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* defaultValue)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{635         \textcolor{keywordflow}{return} GetWithDefault(document, defaultValue, document.\mbox{\hyperlink{classGenericDocument_a1362cbdcce6ca37356744a3a0dbb11d6}{GetAllocator}}());}
+\DoxyCodeLine{636     \}}
+\DoxyCodeLine{637     }
+\DoxyCodeLine{638 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{640     \textcolor{keyword}{template} <\textcolor{keyword}{typename} stackAllocator>}
+\DoxyCodeLine{641     ValueType\& GetWithDefault(\mbox{\hyperlink{classGenericDocument}{GenericDocument<EncodingType, typename ValueType::AllocatorType, stackAllocator>}}\& document, \textcolor{keyword}{const} std::basic\_string<Ch>\& defaultValue)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{642         \textcolor{keywordflow}{return} GetWithDefault(document, defaultValue, document.\mbox{\hyperlink{classGenericDocument_a1362cbdcce6ca37356744a3a0dbb11d6}{GetAllocator}}());}
+\DoxyCodeLine{643     \}}
+\DoxyCodeLine{644 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{645 }
+\DoxyCodeLine{647 }
+\DoxyCodeLine{650     \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} stackAllocator>}
+\DoxyCodeLine{651     \mbox{\hyperlink{classGenericPointer_aaf4d7d852098878d24188d134182d42f}{RAPIDJSON\_DISABLEIF\_RETURN}}((internal::OrExpr<internal::IsPointer<T>, \mbox{\hyperlink{structinternal_1_1IsGenericValue}{internal::IsGenericValue<T>}} >), (ValueType\&))}
+\DoxyCodeLine{652     GetWithDefault(\mbox{\hyperlink{classGenericDocument}{GenericDocument<EncodingType, typename ValueType::AllocatorType, stackAllocator>}}\& document, T defaultValue)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{653         \textcolor{keywordflow}{return} GetWithDefault(document, defaultValue, document.\mbox{\hyperlink{classGenericDocument_a1362cbdcce6ca37356744a3a0dbb11d6}{GetAllocator}}());}
+\DoxyCodeLine{654     \}}
+\DoxyCodeLine{655 }
+\DoxyCodeLine{657 }
+\DoxyCodeLine{659 }
+\DoxyCodeLine{660 }
+\DoxyCodeLine{662 }
+\DoxyCodeLine{671     ValueType\& Set(ValueType\& root, ValueType\& value, \textcolor{keyword}{typename} ValueType::AllocatorType\& allocator)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{672         \textcolor{keywordflow}{return} Create(root, allocator) = value;}
+\DoxyCodeLine{673     \}}
+\DoxyCodeLine{674 }
+\DoxyCodeLine{676     ValueType\& Set(ValueType\& root, \textcolor{keyword}{const} ValueType\& value, \textcolor{keyword}{typename} ValueType::AllocatorType\& allocator)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{677         \textcolor{keywordflow}{return} Create(root, allocator).CopyFrom(value, allocator);}
+\DoxyCodeLine{678     \}}
+\DoxyCodeLine{679 }
+\DoxyCodeLine{681     ValueType\& Set(ValueType\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* value, \textcolor{keyword}{typename} ValueType::AllocatorType\& allocator)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{682         \textcolor{keywordflow}{return} Create(root, allocator) = ValueType(value, allocator).Move();}
+\DoxyCodeLine{683     \}}
+\DoxyCodeLine{684 }
+\DoxyCodeLine{685 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{687     ValueType\& Set(ValueType\& root, \textcolor{keyword}{const} std::basic\_string<Ch>\& value, \textcolor{keyword}{typename} ValueType::AllocatorType\& allocator)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{688         \textcolor{keywordflow}{return} Create(root, allocator) = ValueType(value, allocator).Move();}
+\DoxyCodeLine{689     \}}
+\DoxyCodeLine{690 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{691 }
+\DoxyCodeLine{693 }
+\DoxyCodeLine{696     \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{697     \mbox{\hyperlink{classGenericPointer_aaf4d7d852098878d24188d134182d42f}{RAPIDJSON\_DISABLEIF\_RETURN}}((internal::OrExpr<internal::IsPointer<T>, \mbox{\hyperlink{structinternal_1_1IsGenericValue}{internal::IsGenericValue<T>}} >), (ValueType\&))}
+\DoxyCodeLine{698     Set(ValueType\& root, T value, \textcolor{keyword}{typename} ValueType::AllocatorType\& allocator)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{699         \textcolor{keywordflow}{return} Create(root, allocator) = ValueType(value).Move();}
+\DoxyCodeLine{700     \}}
+\DoxyCodeLine{701 }
+\DoxyCodeLine{703     \textcolor{keyword}{template} <\textcolor{keyword}{typename} stackAllocator>}
+\DoxyCodeLine{704     ValueType\& Set(\mbox{\hyperlink{classGenericDocument}{GenericDocument<EncodingType, typename ValueType::AllocatorType, stackAllocator>}}\& document, ValueType\& value)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{705         \textcolor{keywordflow}{return} Create(document) = value;}
+\DoxyCodeLine{706     \}}
+\DoxyCodeLine{707 }
+\DoxyCodeLine{709     \textcolor{keyword}{template} <\textcolor{keyword}{typename} stackAllocator>}
+\DoxyCodeLine{710     ValueType\& Set(\mbox{\hyperlink{classGenericDocument}{GenericDocument<EncodingType, typename ValueType::AllocatorType, stackAllocator>}}\& document, \textcolor{keyword}{const} ValueType\& value)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{711         \textcolor{keywordflow}{return} Create(document).CopyFrom(value, document.\mbox{\hyperlink{classGenericDocument_a1362cbdcce6ca37356744a3a0dbb11d6}{GetAllocator}}());}
+\DoxyCodeLine{712     \}}
+\DoxyCodeLine{713 }
+\DoxyCodeLine{715     \textcolor{keyword}{template} <\textcolor{keyword}{typename} stackAllocator>}
+\DoxyCodeLine{716     ValueType\& Set(\mbox{\hyperlink{classGenericDocument}{GenericDocument<EncodingType, typename ValueType::AllocatorType, stackAllocator>}}\& document, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* value)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{717         \textcolor{keywordflow}{return} Create(document) = ValueType(value, document.\mbox{\hyperlink{classGenericDocument_a1362cbdcce6ca37356744a3a0dbb11d6}{GetAllocator}}()).Move();}
+\DoxyCodeLine{718     \}}
+\DoxyCodeLine{719 }
+\DoxyCodeLine{720 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{722     \textcolor{keyword}{template} <\textcolor{keyword}{typename} stackAllocator>}
+\DoxyCodeLine{723     ValueType\& Set(\mbox{\hyperlink{classGenericDocument}{GenericDocument<EncodingType, typename ValueType::AllocatorType, stackAllocator>}}\& document, \textcolor{keyword}{const} std::basic\_string<Ch>\& value)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{724         \textcolor{keywordflow}{return} Create(document) = ValueType(value, document.\mbox{\hyperlink{classGenericDocument_a1362cbdcce6ca37356744a3a0dbb11d6}{GetAllocator}}()).Move();}
+\DoxyCodeLine{725     \}}
+\DoxyCodeLine{726 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{727 }
+\DoxyCodeLine{729 }
+\DoxyCodeLine{732     \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} stackAllocator>}
+\DoxyCodeLine{733     \mbox{\hyperlink{classGenericPointer_aaf4d7d852098878d24188d134182d42f}{RAPIDJSON\_DISABLEIF\_RETURN}}((internal::OrExpr<internal::IsPointer<T>, \mbox{\hyperlink{structinternal_1_1IsGenericValue}{internal::IsGenericValue<T>}} >), (ValueType\&))}
+\DoxyCodeLine{734         Set(\mbox{\hyperlink{classGenericDocument}{GenericDocument<EncodingType, typename ValueType::AllocatorType, stackAllocator>}}\& document, T value)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{735             \textcolor{keywordflow}{return} Create(document) = value;}
+\DoxyCodeLine{736     \}}
+\DoxyCodeLine{737 }
+\DoxyCodeLine{739 }
+\DoxyCodeLine{741 }
+\DoxyCodeLine{742 }
+\DoxyCodeLine{744 }
+\DoxyCodeLine{753     ValueType\& \mbox{\hyperlink{classGenericPointer_af148818f7c2b10243221953d887044c6}{Swap}}(ValueType\& root, ValueType\& value, \textcolor{keyword}{typename} ValueType::AllocatorType\& allocator)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{754         \textcolor{keywordflow}{return} Create(root, allocator).\mbox{\hyperlink{classGenericPointer_af148818f7c2b10243221953d887044c6}{Swap}}(value);}
+\DoxyCodeLine{755     \}}
+\DoxyCodeLine{756 }
+\DoxyCodeLine{758     \textcolor{keyword}{template} <\textcolor{keyword}{typename} stackAllocator>}
+\DoxyCodeLine{759     ValueType\& \mbox{\hyperlink{classGenericPointer_af148818f7c2b10243221953d887044c6}{Swap}}(\mbox{\hyperlink{classGenericDocument}{GenericDocument<EncodingType, typename ValueType::AllocatorType, stackAllocator>}}\& document, ValueType\& value)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{760         \textcolor{keywordflow}{return} Create(document).\mbox{\hyperlink{classGenericPointer_af148818f7c2b10243221953d887044c6}{Swap}}(value);}
+\DoxyCodeLine{761     \}}
+\DoxyCodeLine{762 }
+\DoxyCodeLine{764 }
+\DoxyCodeLine{766 }
+\DoxyCodeLine{772     \textcolor{keywordtype}{bool} Erase(ValueType\& root)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{773         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(IsValid());}
+\DoxyCodeLine{774         \textcolor{keywordflow}{if} (\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}} == 0) \textcolor{comment}{// Cannot erase the root}}
+\DoxyCodeLine{775             \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{776 }
+\DoxyCodeLine{777         ValueType* v = \&root;}
+\DoxyCodeLine{778         \textcolor{keyword}{const} Token* last = \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}} + (\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}} -\/ 1);}
+\DoxyCodeLine{779         \textcolor{keywordflow}{for} (\textcolor{keyword}{const} Token *t = \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}; t != last; ++t) \{}
+\DoxyCodeLine{780             \textcolor{keywordflow}{switch} (v-\/>GetType()) \{}
+\DoxyCodeLine{781             \textcolor{keywordflow}{case} \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7a146f46700e905e8df96a6a90b5c7640f}{kObjectType}}:}
+\DoxyCodeLine{782                 \{}
+\DoxyCodeLine{783                     \textcolor{keyword}{typename} ValueType::MemberIterator m = v-\/>FindMember(\mbox{\hyperlink{classGenericValue}{GenericValue<EncodingType>}}(\mbox{\hyperlink{structGenericStringRef}{GenericStringRef<Ch>}}(t-\/>name, t-\/>length)));}
+\DoxyCodeLine{784                     \textcolor{keywordflow}{if} (m == v-\/>MemberEnd())}
+\DoxyCodeLine{785                         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{786                     v = \&m-\/>value;}
+\DoxyCodeLine{787                 \}}
+\DoxyCodeLine{788                 \textcolor{keywordflow}{break};}
+\DoxyCodeLine{789             \textcolor{keywordflow}{case} \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7af41527d6925efa3c5c3dadb23dfef7c8}{kArrayType}}:}
+\DoxyCodeLine{790                 \textcolor{keywordflow}{if} (t-\/>index == kPointerInvalidIndex || t-\/>index >= v-\/>Size())}
+\DoxyCodeLine{791                     \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{792                 v = \&((*v)[t-\/>index]);}
+\DoxyCodeLine{793                 \textcolor{keywordflow}{break};}
+\DoxyCodeLine{794             \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{795                 \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{796             \}}
+\DoxyCodeLine{797         \}}
+\DoxyCodeLine{798 }
+\DoxyCodeLine{799         \textcolor{keywordflow}{switch} (v-\/>GetType()) \{}
+\DoxyCodeLine{800         \textcolor{keywordflow}{case} \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7a146f46700e905e8df96a6a90b5c7640f}{kObjectType}}:}
+\DoxyCodeLine{801             \textcolor{keywordflow}{return} v-\/>EraseMember(\mbox{\hyperlink{structGenericStringRef}{GenericStringRef<Ch>}}(last-\/>name, last-\/>length));}
+\DoxyCodeLine{802         \textcolor{keywordflow}{case} \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7af41527d6925efa3c5c3dadb23dfef7c8}{kArrayType}}:}
+\DoxyCodeLine{803             \textcolor{keywordflow}{if} (last-\/>index == kPointerInvalidIndex || last-\/>index >= v-\/>Size())}
+\DoxyCodeLine{804                 \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{805             v-\/>Erase(v-\/>Begin() + last-\/>index);}
+\DoxyCodeLine{806             \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
+\DoxyCodeLine{807         \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{808             \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{809         \}}
+\DoxyCodeLine{810     \}}
+\DoxyCodeLine{811 }
+\DoxyCodeLine{812 \textcolor{keyword}{private}:}
+\DoxyCodeLine{814 }
+\DoxyCodeLine{820     \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* CopyFromRaw(\textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer}}\& rhs, \textcolor{keywordtype}{size\_t} extraToken = 0, \textcolor{keywordtype}{size\_t} extraNameBufferSize = 0) \{}
+\DoxyCodeLine{821         \textcolor{keywordflow}{if} (!\mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}}) \textcolor{comment}{// allocator is independently owned.}}
+\DoxyCodeLine{822             \mbox{\hyperlink{classGenericPointer_a99b51c07419ee17d57e97774d8ee63ab}{ownAllocator\_}} = \mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}} = \mbox{\hyperlink{rapidjson_8h_abdc7cd7902748ffe6626d71c59a73c3b}{RAPIDJSON\_NEW}}(\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}})();}
+\DoxyCodeLine{823 }
+\DoxyCodeLine{824         \textcolor{keywordtype}{size\_t} nameBufferSize = rhs.\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}; \textcolor{comment}{// null terminators for tokens}}
+\DoxyCodeLine{825         \textcolor{keywordflow}{for} (Token *t = rhs.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}; t != rhs.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}} + rhs.\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}; ++t)}
+\DoxyCodeLine{826             nameBufferSize += t-\/>length;}
+\DoxyCodeLine{827 }
+\DoxyCodeLine{828         \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}} = rhs.\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}} + extraToken;}
+\DoxyCodeLine{829         \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}} = \textcolor{keyword}{static\_cast<}Token *\textcolor{keyword}{>}(\mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}}-\/>Malloc(\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}} * \textcolor{keyword}{sizeof}(Token) + (nameBufferSize + extraNameBufferSize) * \textcolor{keyword}{sizeof}(\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}})));}
+\DoxyCodeLine{830         \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}} = \textcolor{keyword}{reinterpret\_cast<}\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} *\textcolor{keyword}{>}(\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}} + \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}});}
+\DoxyCodeLine{831         \textcolor{keywordflow}{if} (rhs.\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}} > 0) \{}
+\DoxyCodeLine{832             std::memcpy(\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}, rhs.\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}, rhs.\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}} * \textcolor{keyword}{sizeof}(Token));}
+\DoxyCodeLine{833         \}}
+\DoxyCodeLine{834         \textcolor{keywordflow}{if} (nameBufferSize > 0) \{}
+\DoxyCodeLine{835             std::memcpy(\mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}}, rhs.\mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}}, nameBufferSize * \textcolor{keyword}{sizeof}(\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}));}
+\DoxyCodeLine{836         \}}
+\DoxyCodeLine{837 }
+\DoxyCodeLine{838         \textcolor{comment}{// Adjust pointers to name buffer}}
+\DoxyCodeLine{839         std::ptrdiff\_t diff = \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}} -\/ rhs.\mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}};}
+\DoxyCodeLine{840         \textcolor{keywordflow}{for} (Token *t = \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}; t != \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}} + rhs.\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}; ++t)}
+\DoxyCodeLine{841             t-\/>name += diff;}
+\DoxyCodeLine{842 }
+\DoxyCodeLine{843         \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}} + nameBufferSize;}
+\DoxyCodeLine{844     \}}
+\DoxyCodeLine{845 }
+\DoxyCodeLine{847 }
+\DoxyCodeLine{851     \textcolor{keywordtype}{bool} NeedPercentEncode(\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} c)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{852         \textcolor{keywordflow}{return} !((c >= \textcolor{charliteral}{'0'} \&\& c <= \textcolor{charliteral}{'9'}) || (c >= \textcolor{charliteral}{'A'} \&\& c <=\textcolor{charliteral}{'Z'}) || (c >= \textcolor{charliteral}{'a'} \&\& c <= \textcolor{charliteral}{'z'}) || c == \textcolor{charliteral}{'-\/'} || c == \textcolor{charliteral}{'.'} || c == \textcolor{charliteral}{'\_'} || c ==\textcolor{charliteral}{'\string~'});}
+\DoxyCodeLine{853     \}}
+\DoxyCodeLine{854 }
+\DoxyCodeLine{856 \textcolor{preprocessor}{\#ifndef \_\_clang\_\_ }\textcolor{comment}{// -\/Wdocumentation}}
+\DoxyCodeLine{862 \textcolor{comment}{}\#endif}
+\DoxyCodeLine{863     \textcolor{keywordtype}{void} Parse(\textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* source, \textcolor{keywordtype}{size\_t} length) \{}
+\DoxyCodeLine{864         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(source != NULL);}
+\DoxyCodeLine{865         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(\mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}} == 0);}
+\DoxyCodeLine{866         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}} == 0);}
+\DoxyCodeLine{867 }
+\DoxyCodeLine{868         \textcolor{comment}{// Create own allocator if user did not supply.}}
+\DoxyCodeLine{869         \textcolor{keywordflow}{if} (!\mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}})}
+\DoxyCodeLine{870             \mbox{\hyperlink{classGenericPointer_a99b51c07419ee17d57e97774d8ee63ab}{ownAllocator\_}} = \mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}} = \mbox{\hyperlink{rapidjson_8h_abdc7cd7902748ffe6626d71c59a73c3b}{RAPIDJSON\_NEW}}(\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}})();}
+\DoxyCodeLine{871 }
+\DoxyCodeLine{872         \textcolor{comment}{// Count number of '/' as tokenCount}}
+\DoxyCodeLine{873         \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}} = 0;}
+\DoxyCodeLine{874         \textcolor{keywordflow}{for} (\textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* s = source; s != source + length; s++) }
+\DoxyCodeLine{875             \textcolor{keywordflow}{if} (*s == \textcolor{charliteral}{'/'})}
+\DoxyCodeLine{876                 \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}++;}
+\DoxyCodeLine{877 }
+\DoxyCodeLine{878         Token* token = \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}} = \textcolor{keyword}{static\_cast<}Token *\textcolor{keyword}{>}(\mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}}-\/>Malloc(\mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}} * \textcolor{keyword}{sizeof}(Token) + length * \textcolor{keyword}{sizeof}(\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}})));}
+\DoxyCodeLine{879         \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* name = \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}} = \textcolor{keyword}{reinterpret\_cast<}\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} *\textcolor{keyword}{>}(\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}} + \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}});}
+\DoxyCodeLine{880         \textcolor{keywordtype}{size\_t} i = 0;}
+\DoxyCodeLine{881 }
+\DoxyCodeLine{882         \textcolor{comment}{// Detect if it is a URI fragment}}
+\DoxyCodeLine{883         \textcolor{keywordtype}{bool} uriFragment = \textcolor{keyword}{false};}
+\DoxyCodeLine{884         \textcolor{keywordflow}{if} (source[i] == \textcolor{charliteral}{'\#'}) \{}
+\DoxyCodeLine{885             uriFragment = \textcolor{keyword}{true};}
+\DoxyCodeLine{886             i++;}
+\DoxyCodeLine{887         \}}
+\DoxyCodeLine{888 }
+\DoxyCodeLine{889         \textcolor{keywordflow}{if} (i != length \&\& source[i] != \textcolor{charliteral}{'/'}) \{}
+\DoxyCodeLine{890             \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}} = \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea5821696a2ab6cbccdc8288cbe6e81c77}{kPointerParseErrorTokenMustBeginWithSolidus}};}
+\DoxyCodeLine{891             \textcolor{keywordflow}{goto} error;}
+\DoxyCodeLine{892         \}}
+\DoxyCodeLine{893 }
+\DoxyCodeLine{894         \textcolor{keywordflow}{while} (i < length) \{}
+\DoxyCodeLine{895             \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(source[i] == \textcolor{charliteral}{'/'});}
+\DoxyCodeLine{896             i++; \textcolor{comment}{// consumes '/'}}
+\DoxyCodeLine{897 }
+\DoxyCodeLine{898             token-\/>name = name;}
+\DoxyCodeLine{899             \textcolor{keywordtype}{bool} isNumber = \textcolor{keyword}{true};}
+\DoxyCodeLine{900 }
+\DoxyCodeLine{901             \textcolor{keywordflow}{while} (i < length \&\& source[i] != \textcolor{charliteral}{'/'}) \{}
+\DoxyCodeLine{902                 \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} c = source[i];}
+\DoxyCodeLine{903                 \textcolor{keywordflow}{if} (uriFragment) \{}
+\DoxyCodeLine{904                     \textcolor{comment}{// Decoding percent-\/encoding for URI fragment}}
+\DoxyCodeLine{905                     \textcolor{keywordflow}{if} (c == \textcolor{charliteral}{'\%'}) \{}
+\DoxyCodeLine{906                         PercentDecodeStream is(\&source[i], source + length);}
+\DoxyCodeLine{907                         \mbox{\hyperlink{structGenericInsituStringStream}{GenericInsituStringStream<EncodingType>}} os(name);}
+\DoxyCodeLine{908                         \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* begin = os.PutBegin();}
+\DoxyCodeLine{909                         \textcolor{keywordflow}{if} (!\mbox{\hyperlink{structTranscoder}{Transcoder}}<\mbox{\hyperlink{structUTF8}{UTF8<>}}, \mbox{\hyperlink{classGenericPointer_a4b802da797a7a0b615fd9611cedb7c3b}{EncodingType}}>().Validate(is, os) || !is.IsValid()) \{}
+\DoxyCodeLine{910                             \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}} = \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98beac0c1b013c0db34dcc5a47fc1ee7a8c35}{kPointerParseErrorInvalidPercentEncoding}};}
+\DoxyCodeLine{911                             \textcolor{keywordflow}{goto} error;}
+\DoxyCodeLine{912                         \}}
+\DoxyCodeLine{913                         \textcolor{keywordtype}{size\_t} len = os.PutEnd(begin);}
+\DoxyCodeLine{914                         i += is.Tell() -\/ 1;}
+\DoxyCodeLine{915                         \textcolor{keywordflow}{if} (len == 1)}
+\DoxyCodeLine{916                             c = *name;}
+\DoxyCodeLine{917                         \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{918                             name += len;}
+\DoxyCodeLine{919                             isNumber = \textcolor{keyword}{false};}
+\DoxyCodeLine{920                             i++;}
+\DoxyCodeLine{921                             \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{922                         \}}
+\DoxyCodeLine{923                     \}}
+\DoxyCodeLine{924                     \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (NeedPercentEncode(c)) \{}
+\DoxyCodeLine{925                         \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}} = \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98beabd7eae93627f74267009a03679b6dc38}{kPointerParseErrorCharacterMustPercentEncode}};}
+\DoxyCodeLine{926                         \textcolor{keywordflow}{goto} error;}
+\DoxyCodeLine{927                     \}}
+\DoxyCodeLine{928                 \}}
+\DoxyCodeLine{929 }
+\DoxyCodeLine{930                 i++;}
+\DoxyCodeLine{931                 }
+\DoxyCodeLine{932                 \textcolor{comment}{// Escaping "{}\string~0"{} -\/> '\string~', "{}\string~1"{} -\/> '/'}}
+\DoxyCodeLine{933                 \textcolor{keywordflow}{if} (c == \textcolor{charliteral}{'\string~'}) \{}
+\DoxyCodeLine{934                     \textcolor{keywordflow}{if} (i < length) \{}
+\DoxyCodeLine{935                         c = source[i];}
+\DoxyCodeLine{936                         \textcolor{keywordflow}{if} (c == \textcolor{charliteral}{'0'})       c = \textcolor{charliteral}{'\string~'};}
+\DoxyCodeLine{937                         \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (c == \textcolor{charliteral}{'1'})  c = \textcolor{charliteral}{'/'};}
+\DoxyCodeLine{938                         \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{939                             \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}} = \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea4d2a7e511d717fd1d2f532ef5fcf821b}{kPointerParseErrorInvalidEscape}};}
+\DoxyCodeLine{940                             \textcolor{keywordflow}{goto} error;}
+\DoxyCodeLine{941                         \}}
+\DoxyCodeLine{942                         i++;}
+\DoxyCodeLine{943                     \}}
+\DoxyCodeLine{944                     \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{945                         \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}} = \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea4d2a7e511d717fd1d2f532ef5fcf821b}{kPointerParseErrorInvalidEscape}};}
+\DoxyCodeLine{946                         \textcolor{keywordflow}{goto} error;}
+\DoxyCodeLine{947                     \}}
+\DoxyCodeLine{948                 \}}
+\DoxyCodeLine{949 }
+\DoxyCodeLine{950                 \textcolor{comment}{// First check for index: all of characters are digit}}
+\DoxyCodeLine{951                 \textcolor{keywordflow}{if} (c < '0' || c > \textcolor{charliteral}{'9'})}
+\DoxyCodeLine{952                     isNumber = \textcolor{keyword}{false};}
+\DoxyCodeLine{953 }
+\DoxyCodeLine{954                 *name++ = c;}
+\DoxyCodeLine{955             \}}
+\DoxyCodeLine{956             token-\/>length = \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}}\textcolor{keyword}{>}(name -\/ token-\/>name);}
+\DoxyCodeLine{957             \textcolor{keywordflow}{if} (token-\/>length == 0)}
+\DoxyCodeLine{958                 isNumber = \textcolor{keyword}{false};}
+\DoxyCodeLine{959             *name++ = \textcolor{charliteral}{'\(\backslash\)0'}; \textcolor{comment}{// Null terminator}}
+\DoxyCodeLine{960 }
+\DoxyCodeLine{961             \textcolor{comment}{// Second check for index: more than one digit cannot have leading zero}}
+\DoxyCodeLine{962             \textcolor{keywordflow}{if} (isNumber \&\& token-\/>length > 1 \&\& token-\/>name[0] == \textcolor{charliteral}{'0'})}
+\DoxyCodeLine{963                 isNumber = \textcolor{keyword}{false};}
+\DoxyCodeLine{964 }
+\DoxyCodeLine{965             \textcolor{comment}{// String to SizeType conversion}}
+\DoxyCodeLine{966             \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}} n = 0;}
+\DoxyCodeLine{967             \textcolor{keywordflow}{if} (isNumber) \{}
+\DoxyCodeLine{968                 \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} j = 0; j < token-\/>length; j++) \{}
+\DoxyCodeLine{969                     \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}} m = n * 10 + \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}}\textcolor{keyword}{>}(token-\/>name[j] -\/ \textcolor{charliteral}{'0'});}
+\DoxyCodeLine{970                     \textcolor{keywordflow}{if} (m < n) \{   \textcolor{comment}{// overflow detection}}
+\DoxyCodeLine{971                         isNumber = \textcolor{keyword}{false};}
+\DoxyCodeLine{972                         \textcolor{keywordflow}{break};}
+\DoxyCodeLine{973                     \}}
+\DoxyCodeLine{974                     n = m;}
+\DoxyCodeLine{975                 \}}
+\DoxyCodeLine{976             \}}
+\DoxyCodeLine{977 }
+\DoxyCodeLine{978             token-\/>index = isNumber ? n : kPointerInvalidIndex;}
+\DoxyCodeLine{979             token++;}
+\DoxyCodeLine{980         \}}
+\DoxyCodeLine{981 }
+\DoxyCodeLine{982         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(name <= \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}} + length); \textcolor{comment}{// Should not overflow buffer}}
+\DoxyCodeLine{983         \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}} = \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ggacb2e274f33e54d91b96e9883a99a98bea81e2b6fbd1bf4ac890ddb7779265e3a0}{kPointerParseErrorNone}};}
+\DoxyCodeLine{984         \textcolor{keywordflow}{return};}
+\DoxyCodeLine{985 }
+\DoxyCodeLine{986     error:}
+\DoxyCodeLine{987         Allocator::Free(\mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}});}
+\DoxyCodeLine{988         \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}} = 0;}
+\DoxyCodeLine{989         \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}} = 0;}
+\DoxyCodeLine{990         \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}} = 0;}
+\DoxyCodeLine{991         \mbox{\hyperlink{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}{parseErrorOffset\_}} = i;}
+\DoxyCodeLine{992         \textcolor{keywordflow}{return};}
+\DoxyCodeLine{993     \}}
+\DoxyCodeLine{994 }
+\DoxyCodeLine{996 }
+\DoxyCodeLine{1001     \textcolor{keyword}{template}<\textcolor{keywordtype}{bool} uriFragment, \textcolor{keyword}{typename} OutputStream>}
+\DoxyCodeLine{1002     \textcolor{keywordtype}{bool} Stringify(OutputStream\& os)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{1003         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(IsValid());}
+\DoxyCodeLine{1004 }
+\DoxyCodeLine{1005         \textcolor{keywordflow}{if} (uriFragment)}
+\DoxyCodeLine{1006             os.Put(\textcolor{charliteral}{'\#'});}
+\DoxyCodeLine{1007 }
+\DoxyCodeLine{1008         \textcolor{keywordflow}{for} (Token *t = \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}}; t != \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}} + \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}}; ++t) \{}
+\DoxyCodeLine{1009             os.Put(\textcolor{charliteral}{'/'});}
+\DoxyCodeLine{1010             \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} j = 0; j < t-\/>length; j++) \{}
+\DoxyCodeLine{1011                 \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} c = t-\/>name[j];}
+\DoxyCodeLine{1012                 \textcolor{keywordflow}{if} (c == \textcolor{charliteral}{'\string~'}) \{}
+\DoxyCodeLine{1013                     os.Put(\textcolor{charliteral}{'\string~'});}
+\DoxyCodeLine{1014                     os.Put(\textcolor{charliteral}{'0'});}
+\DoxyCodeLine{1015                 \}}
+\DoxyCodeLine{1016                 \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (c == \textcolor{charliteral}{'/'}) \{}
+\DoxyCodeLine{1017                     os.Put(\textcolor{charliteral}{'\string~'});}
+\DoxyCodeLine{1018                     os.Put(\textcolor{charliteral}{'1'});}
+\DoxyCodeLine{1019                 \}}
+\DoxyCodeLine{1020                 \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (uriFragment \&\& NeedPercentEncode(c)) \{ }
+\DoxyCodeLine{1021                     \textcolor{comment}{// Transcode to UTF8 sequence}}
+\DoxyCodeLine{1022                     \mbox{\hyperlink{structGenericStringStream}{GenericStringStream<typename ValueType::EncodingType>}} source(\&t-\/>name[j]);}
+\DoxyCodeLine{1023                     PercentEncodeStream<OutputStream> target(os);}
+\DoxyCodeLine{1024                     \textcolor{keywordflow}{if} (!\mbox{\hyperlink{structTranscoder}{Transcoder}}<\mbox{\hyperlink{classGenericPointer_a4b802da797a7a0b615fd9611cedb7c3b}{EncodingType}}, \mbox{\hyperlink{structUTF8}{UTF8<>}} >().Validate(source, target))}
+\DoxyCodeLine{1025                         \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{1026                     j += source.Tell() -\/ 1;}
+\DoxyCodeLine{1027                 \}}
+\DoxyCodeLine{1028                 \textcolor{keywordflow}{else}}
+\DoxyCodeLine{1029                     os.Put(c);}
+\DoxyCodeLine{1030             \}}
+\DoxyCodeLine{1031         \}}
+\DoxyCodeLine{1032         \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
+\DoxyCodeLine{1033     \}}
+\DoxyCodeLine{1034 }
+\DoxyCodeLine{1036 }
+\DoxyCodeLine{1041     \textcolor{keyword}{class }PercentDecodeStream \{}
+\DoxyCodeLine{1042     \textcolor{keyword}{public}:}
+\DoxyCodeLine{1043         \textcolor{keyword}{typedef} \textcolor{keyword}{typename} ValueType::Ch \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}};}
+\DoxyCodeLine{1044 }
+\DoxyCodeLine{1046 }
+\DoxyCodeLine{1050         PercentDecodeStream(\textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* source, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* end) : src\_(source), head\_(source), end\_(end), valid\_(true) \{\}}
+\DoxyCodeLine{1051 }
+\DoxyCodeLine{1052         \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} Take() \{}
+\DoxyCodeLine{1053             \textcolor{keywordflow}{if} (*src\_ != \textcolor{charliteral}{'\%'} || src\_ + 3 > end\_) \{ \textcolor{comment}{// \%XY triplet}}
+\DoxyCodeLine{1054                 valid\_ = \textcolor{keyword}{false};}
+\DoxyCodeLine{1055                 \textcolor{keywordflow}{return} 0;}
+\DoxyCodeLine{1056             \}}
+\DoxyCodeLine{1057             src\_++;}
+\DoxyCodeLine{1058             \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} c = 0;}
+\DoxyCodeLine{1059             \textcolor{keywordflow}{for} (\textcolor{keywordtype}{int} j = 0; j < 2; j++) \{}
+\DoxyCodeLine{1060                 c = \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}\textcolor{keyword}{>}(c << 4);}
+\DoxyCodeLine{1061                 \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} h = *src\_;}
+\DoxyCodeLine{1062                 \textcolor{keywordflow}{if}      (h >= \textcolor{charliteral}{'0'} \&\& h <= \textcolor{charliteral}{'9'}) c = \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}\textcolor{keyword}{>}(c + h -\/ \textcolor{charliteral}{'0'});}
+\DoxyCodeLine{1063                 \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (h >= \textcolor{charliteral}{'A'} \&\& h <= \textcolor{charliteral}{'F'}) c = \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}\textcolor{keyword}{>}(c + h -\/ \textcolor{charliteral}{'A'} + 10);}
+\DoxyCodeLine{1064                 \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (h >= \textcolor{charliteral}{'a'} \&\& h <= \textcolor{charliteral}{'f'}) c = \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}\textcolor{keyword}{>}(c + h -\/ \textcolor{charliteral}{'a'} + 10);}
+\DoxyCodeLine{1065                 \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{1066                     valid\_ = \textcolor{keyword}{false};}
+\DoxyCodeLine{1067                     \textcolor{keywordflow}{return} 0;}
+\DoxyCodeLine{1068                 \}}
+\DoxyCodeLine{1069                 src\_++;}
+\DoxyCodeLine{1070             \}}
+\DoxyCodeLine{1071             \textcolor{keywordflow}{return} c;}
+\DoxyCodeLine{1072         \}}
+\DoxyCodeLine{1073 }
+\DoxyCodeLine{1074         \textcolor{keywordtype}{size\_t} Tell()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(src\_ -\/ head\_); \}}
+\DoxyCodeLine{1075         \textcolor{keywordtype}{bool} IsValid()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} valid\_; \}}
+\DoxyCodeLine{1076 }
+\DoxyCodeLine{1077     \textcolor{keyword}{private}:}
+\DoxyCodeLine{1078         \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* src\_;     }
+\DoxyCodeLine{1079         \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* head\_;    }
+\DoxyCodeLine{1080         \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* end\_;     }
+\DoxyCodeLine{1081         \textcolor{keywordtype}{bool} valid\_;        }
+\DoxyCodeLine{1082     \};}
+\DoxyCodeLine{1083 }
+\DoxyCodeLine{1085     \textcolor{keyword}{template} <\textcolor{keyword}{typename} OutputStream>}
+\DoxyCodeLine{1086     \textcolor{keyword}{class }\mbox{\hyperlink{classGenericPointer_1_1PercentEncodeStream}{PercentEncodeStream}} \{}
+\DoxyCodeLine{1087     \textcolor{keyword}{public}:}
+\DoxyCodeLine{1088         \mbox{\hyperlink{classGenericPointer_1_1PercentEncodeStream}{PercentEncodeStream}}(OutputStream\& os) : os\_(os) \{\}}
+\DoxyCodeLine{1089         \textcolor{keywordtype}{void} Put(\textcolor{keywordtype}{char} c) \{ \textcolor{comment}{// UTF-\/8 must be byte}}
+\DoxyCodeLine{1090             \textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{char} u = \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned} \textcolor{keywordtype}{char}\textcolor{keyword}{>}(c);}
+\DoxyCodeLine{1091             \textcolor{keyword}{static} \textcolor{keyword}{const} \textcolor{keywordtype}{char} hexDigits[16] = \{ \textcolor{charliteral}{'0'}, \textcolor{charliteral}{'1'}, \textcolor{charliteral}{'2'}, \textcolor{charliteral}{'3'}, \textcolor{charliteral}{'4'}, \textcolor{charliteral}{'5'}, \textcolor{charliteral}{'6'}, \textcolor{charliteral}{'7'}, \textcolor{charliteral}{'8'}, \textcolor{charliteral}{'9'}, \textcolor{charliteral}{'A'}, \textcolor{charliteral}{'B'}, \textcolor{charliteral}{'C'}, \textcolor{charliteral}{'D'}, \textcolor{charliteral}{'E'}, \textcolor{charliteral}{'F'} \};}
+\DoxyCodeLine{1092             os\_.Put(\textcolor{charliteral}{'\%'});}
+\DoxyCodeLine{1093             os\_.Put(\textcolor{keyword}{static\_cast<}typename OutputStream::Ch\textcolor{keyword}{>}(hexDigits[u >> 4]));}
+\DoxyCodeLine{1094             os\_.Put(\textcolor{keyword}{static\_cast<}typename OutputStream::Ch\textcolor{keyword}{>}(hexDigits[u \& 15]));}
+\DoxyCodeLine{1095         \}}
+\DoxyCodeLine{1096     \textcolor{keyword}{private}:}
+\DoxyCodeLine{1097         OutputStream\& os\_;}
+\DoxyCodeLine{1098     \};}
+\DoxyCodeLine{1099 }
+\DoxyCodeLine{1100     \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}* \mbox{\hyperlink{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}{allocator\_}};                  }
+\DoxyCodeLine{1101     \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}* \mbox{\hyperlink{classGenericPointer_a99b51c07419ee17d57e97774d8ee63ab}{ownAllocator\_}};               }
+\DoxyCodeLine{1102     \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}}* \mbox{\hyperlink{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}{nameBuffer\_}};                        }
+\DoxyCodeLine{1103     \mbox{\hyperlink{structGenericPointer_1_1Token}{Token}}* \mbox{\hyperlink{classGenericPointer_a997793c66ea1a264089c37c8731eb138}{tokens\_}};                         }
+\DoxyCodeLine{1104     \textcolor{keywordtype}{size\_t} \mbox{\hyperlink{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}{tokenCount\_}};                     }
+\DoxyCodeLine{1105     \textcolor{keywordtype}{size\_t} \mbox{\hyperlink{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}{parseErrorOffset\_}};               }
+\DoxyCodeLine{1106     \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gacb2e274f33e54d91b96e9883a99a98be}{PointerParseErrorCode}} \mbox{\hyperlink{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}{parseErrorCode\_}};  }
+\DoxyCodeLine{1107 \};}
+\DoxyCodeLine{1108 }
+\DoxyCodeLine{1110 \textcolor{keyword}{typedef} \mbox{\hyperlink{classGenericPointer}{GenericPointer<Value>}} \mbox{\hyperlink{classGenericPointer}{Pointer}};}
+\DoxyCodeLine{1111 }
+\DoxyCodeLine{1113 }
+\DoxyCodeLine{1114 }
+\DoxyCodeLine{1116 }
+\DoxyCodeLine{1117 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{1118 \textcolor{keyword}{typename} T::ValueType\& CreateValueByPointer(T\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}\& pointer, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1119     \textcolor{keywordflow}{return} pointer.Create(root, a);}
+\DoxyCodeLine{1120 \}}
+\DoxyCodeLine{1121 }
+\DoxyCodeLine{1122 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1123 \textcolor{keyword}{typename} T::ValueType\& CreateValueByPointer(T\& root, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1124     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}(source, N -\/ 1).Create(root, a);}
+\DoxyCodeLine{1125 \}}
+\DoxyCodeLine{1126 }
+\DoxyCodeLine{1127 \textcolor{comment}{// No allocator parameter}}
+\DoxyCodeLine{1128 }
+\DoxyCodeLine{1129 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType>}
+\DoxyCodeLine{1130 \textcolor{keyword}{typename} DocumentType::ValueType\& CreateValueByPointer(DocumentType\& document, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}\& pointer) \{}
+\DoxyCodeLine{1131     \textcolor{keywordflow}{return} pointer.Create(document);}
+\DoxyCodeLine{1132 \}}
+\DoxyCodeLine{1133 }
+\DoxyCodeLine{1134 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1135 \textcolor{keyword}{typename} DocumentType::ValueType\& CreateValueByPointer(DocumentType\& document, \textcolor{keyword}{const} CharType(\&source)[N]) \{}
+\DoxyCodeLine{1136     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}(source, N -\/ 1).Create(document);}
+\DoxyCodeLine{1137 \}}
+\DoxyCodeLine{1138 }
+\DoxyCodeLine{1140 }
+\DoxyCodeLine{1141 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{1142 \textcolor{keyword}{typename} T::ValueType* GetValueByPointer(T\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}\& pointer, \textcolor{keywordtype}{size\_t}* unresolvedTokenIndex = 0) \{}
+\DoxyCodeLine{1143     \textcolor{keywordflow}{return} pointer.Get(root, unresolvedTokenIndex);}
+\DoxyCodeLine{1144 \}}
+\DoxyCodeLine{1145 }
+\DoxyCodeLine{1146 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{1147 \textcolor{keyword}{const} \textcolor{keyword}{typename} T::ValueType* GetValueByPointer(\textcolor{keyword}{const} T\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}\& pointer, \textcolor{keywordtype}{size\_t}* unresolvedTokenIndex = 0) \{}
+\DoxyCodeLine{1148     \textcolor{keywordflow}{return} pointer.Get(root, unresolvedTokenIndex);}
+\DoxyCodeLine{1149 \}}
+\DoxyCodeLine{1150 }
+\DoxyCodeLine{1151 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1152 \textcolor{keyword}{typename} T::ValueType* GetValueByPointer(T\& root, \textcolor{keyword}{const} CharType (\&source)[N], \textcolor{keywordtype}{size\_t}* unresolvedTokenIndex = 0) \{}
+\DoxyCodeLine{1153     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}(source, N -\/ 1).Get(root, unresolvedTokenIndex);}
+\DoxyCodeLine{1154 \}}
+\DoxyCodeLine{1155 }
+\DoxyCodeLine{1156 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1157 \textcolor{keyword}{const} \textcolor{keyword}{typename} T::ValueType* GetValueByPointer(\textcolor{keyword}{const} T\& root, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keywordtype}{size\_t}* unresolvedTokenIndex = 0) \{}
+\DoxyCodeLine{1158     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}(source, N -\/ 1).Get(root, unresolvedTokenIndex);}
+\DoxyCodeLine{1159 \}}
+\DoxyCodeLine{1160 }
+\DoxyCodeLine{1162 }
+\DoxyCodeLine{1163 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{1164 \textcolor{keyword}{typename} T::ValueType\& GetValueByPointerWithDefault(T\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}\& pointer, \textcolor{keyword}{const} \textcolor{keyword}{typename} T::ValueType\& defaultValue, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1165     \textcolor{keywordflow}{return} pointer.GetWithDefault(root, defaultValue, a);}
+\DoxyCodeLine{1166 \}}
+\DoxyCodeLine{1167 }
+\DoxyCodeLine{1168 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{1169 \textcolor{keyword}{typename} T::ValueType\& GetValueByPointerWithDefault(T\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}\& pointer, \textcolor{keyword}{const} \textcolor{keyword}{typename} T::Ch* defaultValue, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1170     \textcolor{keywordflow}{return} pointer.GetWithDefault(root, defaultValue, a);}
+\DoxyCodeLine{1171 \}}
+\DoxyCodeLine{1172 }
+\DoxyCodeLine{1173 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{1174 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{1175 \textcolor{keyword}{typename} T::ValueType\& GetValueByPointerWithDefault(T\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}\& pointer, \textcolor{keyword}{const} std::basic\_string<typename T::Ch>\& defaultValue, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1176     \textcolor{keywordflow}{return} pointer.GetWithDefault(root, defaultValue, a);}
+\DoxyCodeLine{1177 \}}
+\DoxyCodeLine{1178 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{1179 }
+\DoxyCodeLine{1180 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} T2>}
+\DoxyCodeLine{1181 RAPIDJSON\_DISABLEIF\_RETURN((internal::OrExpr<internal::IsPointer<T2>, \mbox{\hyperlink{structinternal_1_1IsGenericValue}{internal::IsGenericValue<T2>}} >), (\textcolor{keyword}{typename} T::ValueType\&))}
+\DoxyCodeLine{1182 GetValueByPointerWithDefault(T\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}\& pointer, T2 defaultValue, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1183     \textcolor{keywordflow}{return} pointer.GetWithDefault(root, defaultValue, a);}
+\DoxyCodeLine{1184 \}}
+\DoxyCodeLine{1185 }
+\DoxyCodeLine{1186 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1187 \textcolor{keyword}{typename} T::ValueType\& GetValueByPointerWithDefault(T\& root, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{const} \textcolor{keyword}{typename} T::ValueType\& defaultValue, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1188     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}(source, N -\/ 1).GetWithDefault(root, defaultValue, a);}
+\DoxyCodeLine{1189 \}}
+\DoxyCodeLine{1190 }
+\DoxyCodeLine{1191 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1192 \textcolor{keyword}{typename} T::ValueType\& GetValueByPointerWithDefault(T\& root, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{const} \textcolor{keyword}{typename} T::Ch* defaultValue, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1193     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}(source, N -\/ 1).GetWithDefault(root, defaultValue, a);}
+\DoxyCodeLine{1194 \}}
+\DoxyCodeLine{1195 }
+\DoxyCodeLine{1196 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{1197 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1198 \textcolor{keyword}{typename} T::ValueType\& GetValueByPointerWithDefault(T\& root, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{const} std::basic\_string<typename T::Ch>\& defaultValue, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1199     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}(source, N -\/ 1).GetWithDefault(root, defaultValue, a);}
+\DoxyCodeLine{1200 \}}
+\DoxyCodeLine{1201 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{1202 }
+\DoxyCodeLine{1203 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N, \textcolor{keyword}{typename} T2>}
+\DoxyCodeLine{1204 RAPIDJSON\_DISABLEIF\_RETURN((internal::OrExpr<internal::IsPointer<T2>, \mbox{\hyperlink{structinternal_1_1IsGenericValue}{internal::IsGenericValue<T2>}} >), (\textcolor{keyword}{typename} T::ValueType\&))}
+\DoxyCodeLine{1205 GetValueByPointerWithDefault(T\& root, \textcolor{keyword}{const} CharType(\&source)[N], T2 defaultValue, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1206     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}(source, N -\/ 1).GetWithDefault(root, defaultValue, a);}
+\DoxyCodeLine{1207 \}}
+\DoxyCodeLine{1208 }
+\DoxyCodeLine{1209 \textcolor{comment}{// No allocator parameter}}
+\DoxyCodeLine{1210 }
+\DoxyCodeLine{1211 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType>}
+\DoxyCodeLine{1212 \textcolor{keyword}{typename} DocumentType::ValueType\& GetValueByPointerWithDefault(DocumentType\& document, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}\& pointer, \textcolor{keyword}{const} \textcolor{keyword}{typename} DocumentType::ValueType\& defaultValue) \{}
+\DoxyCodeLine{1213     \textcolor{keywordflow}{return} pointer.GetWithDefault(document, defaultValue);}
+\DoxyCodeLine{1214 \}}
+\DoxyCodeLine{1215 }
+\DoxyCodeLine{1216 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType>}
+\DoxyCodeLine{1217 \textcolor{keyword}{typename} DocumentType::ValueType\& GetValueByPointerWithDefault(DocumentType\& document, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}\& pointer, \textcolor{keyword}{const} \textcolor{keyword}{typename} DocumentType::Ch* defaultValue) \{}
+\DoxyCodeLine{1218     \textcolor{keywordflow}{return} pointer.GetWithDefault(document, defaultValue);}
+\DoxyCodeLine{1219 \}}
+\DoxyCodeLine{1220 }
+\DoxyCodeLine{1221 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{1222 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType>}
+\DoxyCodeLine{1223 \textcolor{keyword}{typename} DocumentType::ValueType\& GetValueByPointerWithDefault(DocumentType\& document, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}\& pointer, \textcolor{keyword}{const} std::basic\_string<typename DocumentType::Ch>\& defaultValue) \{}
+\DoxyCodeLine{1224     \textcolor{keywordflow}{return} pointer.GetWithDefault(document, defaultValue);}
+\DoxyCodeLine{1225 \}}
+\DoxyCodeLine{1226 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{1227 }
+\DoxyCodeLine{1228 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType, \textcolor{keyword}{typename} T2>}
+\DoxyCodeLine{1229 RAPIDJSON\_DISABLEIF\_RETURN((internal::OrExpr<internal::IsPointer<T2>, \mbox{\hyperlink{structinternal_1_1IsGenericValue}{internal::IsGenericValue<T2>}} >), (\textcolor{keyword}{typename} DocumentType::ValueType\&))}
+\DoxyCodeLine{1230 GetValueByPointerWithDefault(DocumentType\& document, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}\& pointer, T2 defaultValue) \{}
+\DoxyCodeLine{1231     \textcolor{keywordflow}{return} pointer.GetWithDefault(document, defaultValue);}
+\DoxyCodeLine{1232 \}}
+\DoxyCodeLine{1233 }
+\DoxyCodeLine{1234 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1235 \textcolor{keyword}{typename} DocumentType::ValueType\& GetValueByPointerWithDefault(DocumentType\& document, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{const} \textcolor{keyword}{typename} DocumentType::ValueType\& defaultValue) \{}
+\DoxyCodeLine{1236     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}(source, N -\/ 1).GetWithDefault(document, defaultValue);}
+\DoxyCodeLine{1237 \}}
+\DoxyCodeLine{1238 }
+\DoxyCodeLine{1239 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1240 \textcolor{keyword}{typename} DocumentType::ValueType\& GetValueByPointerWithDefault(DocumentType\& document, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{const} \textcolor{keyword}{typename} DocumentType::Ch* defaultValue) \{}
+\DoxyCodeLine{1241     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}(source, N -\/ 1).GetWithDefault(document, defaultValue);}
+\DoxyCodeLine{1242 \}}
+\DoxyCodeLine{1243 }
+\DoxyCodeLine{1244 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{1245 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1246 \textcolor{keyword}{typename} DocumentType::ValueType\& GetValueByPointerWithDefault(DocumentType\& document, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{const} std::basic\_string<typename DocumentType::Ch>\& defaultValue) \{}
+\DoxyCodeLine{1247     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}(source, N -\/ 1).GetWithDefault(document, defaultValue);}
+\DoxyCodeLine{1248 \}}
+\DoxyCodeLine{1249 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{1250 }
+\DoxyCodeLine{1251 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N, \textcolor{keyword}{typename} T2>}
+\DoxyCodeLine{1252 RAPIDJSON\_DISABLEIF\_RETURN((internal::OrExpr<internal::IsPointer<T2>, \mbox{\hyperlink{structinternal_1_1IsGenericValue}{internal::IsGenericValue<T2>}} >), (\textcolor{keyword}{typename} DocumentType::ValueType\&))}
+\DoxyCodeLine{1253 GetValueByPointerWithDefault(DocumentType\& document, \textcolor{keyword}{const} CharType(\&source)[N], T2 defaultValue) \{}
+\DoxyCodeLine{1254     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}(source, N -\/ 1).GetWithDefault(document, defaultValue);}
+\DoxyCodeLine{1255 \}}
+\DoxyCodeLine{1256 }
+\DoxyCodeLine{1258 }
+\DoxyCodeLine{1259 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{1260 \textcolor{keyword}{typename} T::ValueType\& SetValueByPointer(T\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}\& pointer, \textcolor{keyword}{typename} T::ValueType\& value, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1261     \textcolor{keywordflow}{return} pointer.Set(root, value, a);}
+\DoxyCodeLine{1262 \}}
+\DoxyCodeLine{1263 }
+\DoxyCodeLine{1264 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{1265 \textcolor{keyword}{typename} T::ValueType\& SetValueByPointer(T\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}\& pointer, \textcolor{keyword}{const} \textcolor{keyword}{typename} T::ValueType\& value, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1266     \textcolor{keywordflow}{return} pointer.Set(root, value, a);}
+\DoxyCodeLine{1267 \}}
+\DoxyCodeLine{1268 }
+\DoxyCodeLine{1269 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{1270 \textcolor{keyword}{typename} T::ValueType\& SetValueByPointer(T\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}\& pointer, \textcolor{keyword}{const} \textcolor{keyword}{typename} T::Ch* value, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1271     \textcolor{keywordflow}{return} pointer.Set(root, value, a);}
+\DoxyCodeLine{1272 \}}
+\DoxyCodeLine{1273 }
+\DoxyCodeLine{1274 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{1275 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{1276 \textcolor{keyword}{typename} T::ValueType\& SetValueByPointer(T\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}\& pointer, \textcolor{keyword}{const} std::basic\_string<typename T::Ch>\& value, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1277     \textcolor{keywordflow}{return} pointer.Set(root, value, a);}
+\DoxyCodeLine{1278 \}}
+\DoxyCodeLine{1279 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{1280 }
+\DoxyCodeLine{1281 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} T2>}
+\DoxyCodeLine{1282 RAPIDJSON\_DISABLEIF\_RETURN((internal::OrExpr<internal::IsPointer<T2>, \mbox{\hyperlink{structinternal_1_1IsGenericValue}{internal::IsGenericValue<T2>}} >), (\textcolor{keyword}{typename} T::ValueType\&))}
+\DoxyCodeLine{1283 SetValueByPointer(T\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}\& pointer, T2 value, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1284     \textcolor{keywordflow}{return} pointer.Set(root, value, a);}
+\DoxyCodeLine{1285 \}}
+\DoxyCodeLine{1286 }
+\DoxyCodeLine{1287 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1288 \textcolor{keyword}{typename} T::ValueType\& SetValueByPointer(T\& root, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{typename} T::ValueType\& value, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1289     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}(source, N -\/ 1).Set(root, value, a);}
+\DoxyCodeLine{1290 \}}
+\DoxyCodeLine{1291 }
+\DoxyCodeLine{1292 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1293 \textcolor{keyword}{typename} T::ValueType\& SetValueByPointer(T\& root, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{const} \textcolor{keyword}{typename} T::ValueType\& value, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1294     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}(source, N -\/ 1).Set(root, value, a);}
+\DoxyCodeLine{1295 \}}
+\DoxyCodeLine{1296 }
+\DoxyCodeLine{1297 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1298 \textcolor{keyword}{typename} T::ValueType\& SetValueByPointer(T\& root, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{const} \textcolor{keyword}{typename} T::Ch* value, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1299     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}(source, N -\/ 1).Set(root, value, a);}
+\DoxyCodeLine{1300 \}}
+\DoxyCodeLine{1301 }
+\DoxyCodeLine{1302 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{1303 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1304 \textcolor{keyword}{typename} T::ValueType\& SetValueByPointer(T\& root, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{const} std::basic\_string<typename T::Ch>\& value, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1305     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}(source, N -\/ 1).Set(root, value, a);}
+\DoxyCodeLine{1306 \}}
+\DoxyCodeLine{1307 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{1308 }
+\DoxyCodeLine{1309 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N, \textcolor{keyword}{typename} T2>}
+\DoxyCodeLine{1310 RAPIDJSON\_DISABLEIF\_RETURN((internal::OrExpr<internal::IsPointer<T2>, \mbox{\hyperlink{structinternal_1_1IsGenericValue}{internal::IsGenericValue<T2>}} >), (\textcolor{keyword}{typename} T::ValueType\&))}
+\DoxyCodeLine{1311 SetValueByPointer(T\& root, \textcolor{keyword}{const} CharType(\&source)[N], T2 value, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1312     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}(source, N -\/ 1).Set(root, value, a);}
+\DoxyCodeLine{1313 \}}
+\DoxyCodeLine{1314 }
+\DoxyCodeLine{1315 \textcolor{comment}{// No allocator parameter}}
+\DoxyCodeLine{1316 }
+\DoxyCodeLine{1317 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType>}
+\DoxyCodeLine{1318 \textcolor{keyword}{typename} DocumentType::ValueType\& SetValueByPointer(DocumentType\& document, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}\& pointer, \textcolor{keyword}{typename} DocumentType::ValueType\& value) \{}
+\DoxyCodeLine{1319     \textcolor{keywordflow}{return} pointer.Set(document, value);}
+\DoxyCodeLine{1320 \}}
+\DoxyCodeLine{1321 }
+\DoxyCodeLine{1322 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType>}
+\DoxyCodeLine{1323 \textcolor{keyword}{typename} DocumentType::ValueType\& SetValueByPointer(DocumentType\& document, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}\& pointer, \textcolor{keyword}{const} \textcolor{keyword}{typename} DocumentType::ValueType\& value) \{}
+\DoxyCodeLine{1324     \textcolor{keywordflow}{return} pointer.Set(document, value);}
+\DoxyCodeLine{1325 \}}
+\DoxyCodeLine{1326 }
+\DoxyCodeLine{1327 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType>}
+\DoxyCodeLine{1328 \textcolor{keyword}{typename} DocumentType::ValueType\& SetValueByPointer(DocumentType\& document, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}\& pointer, \textcolor{keyword}{const} \textcolor{keyword}{typename} DocumentType::Ch* value) \{}
+\DoxyCodeLine{1329     \textcolor{keywordflow}{return} pointer.Set(document, value);}
+\DoxyCodeLine{1330 \}}
+\DoxyCodeLine{1331 }
+\DoxyCodeLine{1332 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{1333 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType>}
+\DoxyCodeLine{1334 \textcolor{keyword}{typename} DocumentType::ValueType\& SetValueByPointer(DocumentType\& document, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}\& pointer, \textcolor{keyword}{const} std::basic\_string<typename DocumentType::Ch>\& value) \{}
+\DoxyCodeLine{1335     \textcolor{keywordflow}{return} pointer.Set(document, value);}
+\DoxyCodeLine{1336 \}}
+\DoxyCodeLine{1337 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{1338 }
+\DoxyCodeLine{1339 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType, \textcolor{keyword}{typename} T2>}
+\DoxyCodeLine{1340 RAPIDJSON\_DISABLEIF\_RETURN((internal::OrExpr<internal::IsPointer<T2>, \mbox{\hyperlink{structinternal_1_1IsGenericValue}{internal::IsGenericValue<T2>}} >), (\textcolor{keyword}{typename} DocumentType::ValueType\&))}
+\DoxyCodeLine{1341 SetValueByPointer(DocumentType\& document, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}\& pointer, T2 value) \{}
+\DoxyCodeLine{1342     \textcolor{keywordflow}{return} pointer.Set(document, value);}
+\DoxyCodeLine{1343 \}}
+\DoxyCodeLine{1344 }
+\DoxyCodeLine{1345 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1346 \textcolor{keyword}{typename} DocumentType::ValueType\& SetValueByPointer(DocumentType\& document, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{typename} DocumentType::ValueType\& value) \{}
+\DoxyCodeLine{1347     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}(source, N -\/ 1).Set(document, value);}
+\DoxyCodeLine{1348 \}}
+\DoxyCodeLine{1349 }
+\DoxyCodeLine{1350 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1351 \textcolor{keyword}{typename} DocumentType::ValueType\& SetValueByPointer(DocumentType\& document, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{const} \textcolor{keyword}{typename} DocumentType::ValueType\& value) \{}
+\DoxyCodeLine{1352     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}(source, N -\/ 1).Set(document, value);}
+\DoxyCodeLine{1353 \}}
+\DoxyCodeLine{1354 }
+\DoxyCodeLine{1355 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1356 \textcolor{keyword}{typename} DocumentType::ValueType\& SetValueByPointer(DocumentType\& document, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{const} \textcolor{keyword}{typename} DocumentType::Ch* value) \{}
+\DoxyCodeLine{1357     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}(source, N -\/ 1).Set(document, value);}
+\DoxyCodeLine{1358 \}}
+\DoxyCodeLine{1359 }
+\DoxyCodeLine{1360 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{1361 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1362 \textcolor{keyword}{typename} DocumentType::ValueType\& SetValueByPointer(DocumentType\& document, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{const} std::basic\_string<typename DocumentType::Ch>\& value) \{}
+\DoxyCodeLine{1363     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}(source, N -\/ 1).Set(document, value);}
+\DoxyCodeLine{1364 \}}
+\DoxyCodeLine{1365 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{1366 }
+\DoxyCodeLine{1367 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N, \textcolor{keyword}{typename} T2>}
+\DoxyCodeLine{1368 RAPIDJSON\_DISABLEIF\_RETURN((internal::OrExpr<internal::IsPointer<T2>, \mbox{\hyperlink{structinternal_1_1IsGenericValue}{internal::IsGenericValue<T2>}} >), (\textcolor{keyword}{typename} DocumentType::ValueType\&))}
+\DoxyCodeLine{1369 SetValueByPointer(DocumentType\& document, \textcolor{keyword}{const} CharType(\&source)[N], T2 value) \{}
+\DoxyCodeLine{1370     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}(source, N -\/ 1).Set(document, value);}
+\DoxyCodeLine{1371 \}}
+\DoxyCodeLine{1372 }
+\DoxyCodeLine{1374 }
+\DoxyCodeLine{1375 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{1376 \textcolor{keyword}{typename} T::ValueType\& SwapValueByPointer(T\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}\& pointer, \textcolor{keyword}{typename} T::ValueType\& value, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1377     \textcolor{keywordflow}{return} pointer.Swap(root, value, a);}
+\DoxyCodeLine{1378 \}}
+\DoxyCodeLine{1379 }
+\DoxyCodeLine{1380 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1381 \textcolor{keyword}{typename} T::ValueType\& SwapValueByPointer(T\& root, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{typename} T::ValueType\& value, \textcolor{keyword}{typename} T::AllocatorType\& a) \{}
+\DoxyCodeLine{1382     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}(source, N -\/ 1).\mbox{\hyperlink{classGenericPointer_af148818f7c2b10243221953d887044c6}{Swap}}(root, value, a);}
+\DoxyCodeLine{1383 \}}
+\DoxyCodeLine{1384 }
+\DoxyCodeLine{1385 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType>}
+\DoxyCodeLine{1386 \textcolor{keyword}{typename} DocumentType::ValueType\& SwapValueByPointer(DocumentType\& document, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}\& pointer, \textcolor{keyword}{typename} DocumentType::ValueType\& value) \{}
+\DoxyCodeLine{1387     \textcolor{keywordflow}{return} pointer.Swap(document, value);}
+\DoxyCodeLine{1388 \}}
+\DoxyCodeLine{1389 }
+\DoxyCodeLine{1390 \textcolor{keyword}{template} <\textcolor{keyword}{typename} DocumentType, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1391 \textcolor{keyword}{typename} DocumentType::ValueType\& SwapValueByPointer(DocumentType\& document, \textcolor{keyword}{const} CharType(\&source)[N], \textcolor{keyword}{typename} DocumentType::ValueType\& value) \{}
+\DoxyCodeLine{1392     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename DocumentType::ValueType>}}(source, N -\/ 1).\mbox{\hyperlink{classGenericPointer_af148818f7c2b10243221953d887044c6}{Swap}}(document, value);}
+\DoxyCodeLine{1393 \}}
+\DoxyCodeLine{1394 }
+\DoxyCodeLine{1396 }
+\DoxyCodeLine{1397 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T>}
+\DoxyCodeLine{1398 \textcolor{keywordtype}{bool} EraseValueByPointer(T\& root, \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}\& pointer) \{}
+\DoxyCodeLine{1399     \textcolor{keywordflow}{return} pointer.Erase(root);}
+\DoxyCodeLine{1400 \}}
+\DoxyCodeLine{1401 }
+\DoxyCodeLine{1402 \textcolor{keyword}{template} <\textcolor{keyword}{typename} T, \textcolor{keyword}{typename} CharType, \textcolor{keywordtype}{size\_t} N>}
+\DoxyCodeLine{1403 \textcolor{keywordtype}{bool} EraseValueByPointer(T\& root, \textcolor{keyword}{const} CharType(\&source)[N]) \{}
+\DoxyCodeLine{1404     \textcolor{keywordflow}{return} \mbox{\hyperlink{classGenericPointer}{GenericPointer<typename T::ValueType>}}(source, N -\/ 1).Erase(root);}
+\DoxyCodeLine{1405 \}}
+\DoxyCodeLine{1406 }
+\DoxyCodeLine{1408 }
+\DoxyCodeLine{1409 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gaf18f052a98b9f5df5448d39484b743c1}{RAPIDJSON\_NAMESPACE\_END}}}
+\DoxyCodeLine{1410 }
+\DoxyCodeLine{1411 \textcolor{preprocessor}{\#if defined(\_\_clang\_\_) || defined(\_MSC\_VER)}}
+\DoxyCodeLine{1412 RAPIDJSON\_DIAG\_POP}
+\DoxyCodeLine{1413 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{1414 }
+\DoxyCodeLine{1415 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_POINTER\_H\_}}
+
+\end{DoxyCode}

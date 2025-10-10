@@ -1,0 +1,225 @@
+\hypertarget{classMemoryPoolAllocator}{}\doxysection{Memory\+Pool\+Allocator\texorpdfstring{$<$}{<} Base\+Allocator \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classMemoryPoolAllocator}\index{MemoryPoolAllocator$<$ BaseAllocator $>$@{MemoryPoolAllocator$<$ BaseAllocator $>$}}
+
+
+Default memory allocator used by the parser and DOM.  
+
+
+
+
+{\ttfamily \#include $<$allocators.\+h$>$}
+
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{Chunk\+Header}}
+\begin{DoxyCompactList}\small\item\em Chunk header for perpending to each chunk. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classMemoryPoolAllocator_aeec85ac657f242ac5620115141be5209}{Memory\+Pool\+Allocator}} (size\+\_\+t chunk\+Size=\mbox{\hyperlink{classMemoryPoolAllocator_aa6db3ea4fb9c40174d77b3fe9b1cccf1}{k\+Default\+Chunk\+Capacity}}, Base\+Allocator $\ast$base\+Allocator=0)
+\begin{DoxyCompactList}\small\item\em Constructor with chunk\+Size. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classMemoryPoolAllocator_a1f0d865093fdb955d956b7a445a8ddbf}{Memory\+Pool\+Allocator}} (void $\ast$buffer, size\+\_\+t size, size\+\_\+t chunk\+Size=\mbox{\hyperlink{classMemoryPoolAllocator_aa6db3ea4fb9c40174d77b3fe9b1cccf1}{k\+Default\+Chunk\+Capacity}}, Base\+Allocator $\ast$base\+Allocator=0)
+\begin{DoxyCompactList}\small\item\em Constructor with user-\/supplied buffer. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classMemoryPoolAllocator_ad4eee0ef3cfe8cda31034fbce98b7a9b}{$\sim$\+Memory\+Pool\+Allocator}} ()
+\begin{DoxyCompactList}\small\item\em Destructor. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classMemoryPoolAllocator_a57bbc80e570db6110901b9a7e36dbda0}\label{classMemoryPoolAllocator_a57bbc80e570db6110901b9a7e36dbda0}} 
+void {\bfseries Clear} ()
+\begin{DoxyCompactList}\small\item\em Deallocates all memory chunks, excluding the user-\/supplied buffer. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{classMemoryPoolAllocator_a5672e0833fda2e71ce987911397489ed}{Capacity}} () const
+\begin{DoxyCompactList}\small\item\em Computes the total capacity of allocated memory chunks. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{classMemoryPoolAllocator_ae7fcf0341c13e899cf488bc7c8949956}{Size}} () const
+\begin{DoxyCompactList}\small\item\em Computes the memory blocks allocated. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classMemoryPoolAllocator_a8d300531c1f556172aef1259ff55cb48}\label{classMemoryPoolAllocator_a8d300531c1f556172aef1259ff55cb48}} 
+void $\ast$ {\bfseries Malloc} (size\+\_\+t size)
+\begin{DoxyCompactList}\small\item\em Allocates a memory block. (concept Allocator) \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classMemoryPoolAllocator_a7c273279d361b207ff622d4bdfc63074}\label{classMemoryPoolAllocator_a7c273279d361b207ff622d4bdfc63074}} 
+void $\ast$ {\bfseries Realloc} (void $\ast$original\+Ptr, size\+\_\+t original\+Size, size\+\_\+t new\+Size)
+\begin{DoxyCompactList}\small\item\em Resizes a memory block (concept Allocator) \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classMemoryPoolAllocator_a6b180eb150451b4df8b70d827cd1191c}\label{classMemoryPoolAllocator_a6b180eb150451b4df8b70d827cd1191c}} 
+static void {\bfseries Free} (void $\ast$ptr)
+\begin{DoxyCompactList}\small\item\em Frees a memory block (concept Allocator) \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classMemoryPoolAllocator_ab4c7c5c631e451689bc9da392a65194f}\label{classMemoryPoolAllocator_ab4c7c5c631e451689bc9da392a65194f}} 
+static const bool {\bfseries k\+Need\+Free} = false
+\begin{DoxyCompactList}\small\item\em Tell users that no need to call \mbox{\hyperlink{classMemoryPoolAllocator_a6b180eb150451b4df8b70d827cd1191c}{Free()}} with this allocator. (concept Allocator) \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classMemoryPoolAllocator_a7b1a55162ad268e8f9e9c4b77e44fe8a}\label{classMemoryPoolAllocator_a7b1a55162ad268e8f9e9c4b77e44fe8a}} 
+{\bfseries Memory\+Pool\+Allocator} (const \mbox{\hyperlink{classMemoryPoolAllocator}{Memory\+Pool\+Allocator}} \&rhs)
+\begin{DoxyCompactList}\small\item\em Copy constructor is not permitted. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classMemoryPoolAllocator_adc200f162a774820fcd5ea73107c6c15}\label{classMemoryPoolAllocator_adc200f162a774820fcd5ea73107c6c15}} 
+\mbox{\hyperlink{classMemoryPoolAllocator}{Memory\+Pool\+Allocator}} \& {\bfseries operator=} (const \mbox{\hyperlink{classMemoryPoolAllocator}{Memory\+Pool\+Allocator}} \&rhs)
+\begin{DoxyCompactList}\small\item\em Copy assignment operator is not permitted. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classMemoryPoolAllocator_a41bebe49979dc69921519c7556af18fc}{Add\+Chunk}} (size\+\_\+t capacity)
+\begin{DoxyCompactList}\small\item\em Creates a new chunk. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}\label{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}} 
+\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{Chunk\+Header}} $\ast$ {\bfseries chunk\+Head\+\_\+}
+\begin{DoxyCompactList}\small\item\em Head of the chunk linked-\/list. Only the head chunk serves allocation. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classMemoryPoolAllocator_a67909468c193d429a227a74d35c4d8cb}\label{classMemoryPoolAllocator_a67909468c193d429a227a74d35c4d8cb}} 
+size\+\_\+t {\bfseries chunk\+\_\+capacity\+\_\+}
+\begin{DoxyCompactList}\small\item\em The minimum capacity of chunk when they are allocated. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classMemoryPoolAllocator_aa3c4d2503b12acc7d14e4a5da67ac46e}\label{classMemoryPoolAllocator_aa3c4d2503b12acc7d14e4a5da67ac46e}} 
+void $\ast$ {\bfseries user\+Buffer\+\_\+}
+\begin{DoxyCompactList}\small\item\em User supplied buffer. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classMemoryPoolAllocator_a628cd7f46e838fb37ceccf65dd17bce6}\label{classMemoryPoolAllocator_a628cd7f46e838fb37ceccf65dd17bce6}} 
+Base\+Allocator $\ast$ {\bfseries base\+Allocator\+\_\+}
+\begin{DoxyCompactList}\small\item\em base allocator for allocating memory chunks. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classMemoryPoolAllocator_a3e1e1bf108de2e6985c6d38964f8e3b9}\label{classMemoryPoolAllocator_a3e1e1bf108de2e6985c6d38964f8e3b9}} 
+Base\+Allocator $\ast$ {\bfseries own\+Base\+Allocator\+\_\+}
+\begin{DoxyCompactList}\small\item\em base allocator created by this object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classMemoryPoolAllocator_aa6db3ea4fb9c40174d77b3fe9b1cccf1}\label{classMemoryPoolAllocator_aa6db3ea4fb9c40174d77b3fe9b1cccf1}} 
+static const int {\bfseries k\+Default\+Chunk\+Capacity} = \mbox{\hyperlink{group__RAPIDJSON__CONFIG_ga860570d04d489be08b9835d2ec58bac5}{RAPIDJSON\+\_\+\+ALLOCATOR\+\_\+\+DEFAULT\+\_\+\+CHUNK\+\_\+\+CAPACITY}}
+\begin{DoxyCompactList}\small\item\em Default chunk capacity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Base\+Allocator = Crt\+Allocator$>$\newline
+class Memory\+Pool\+Allocator$<$ Base\+Allocator $>$}
+Default memory allocator used by the parser and DOM. 
+
+This allocator allocate memory blocks from pre-\/allocated memory chunks.
+
+It does not free memory blocks. And \mbox{\hyperlink{classMemoryPoolAllocator_a7c273279d361b207ff622d4bdfc63074}{Realloc()}} only allocate new memory.
+
+The memory chunks are allocated by Base\+Allocator, which is \mbox{\hyperlink{classCrtAllocator}{Crt\+Allocator}} by default.
+
+User may also supply a buffer as the first chunk.
+
+If the user-\/buffer is full then additional chunks are allocated by Base\+Allocator.
+
+The user-\/buffer is not deallocated by this allocator.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Base\+Allocator} & the allocator type for allocating memory chunks. Default is \mbox{\hyperlink{classCrtAllocator}{Crt\+Allocator}}. \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyNote}{Note}
+implements Allocator concept 
+\end{DoxyNote}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classMemoryPoolAllocator_aeec85ac657f242ac5620115141be5209}\label{classMemoryPoolAllocator_aeec85ac657f242ac5620115141be5209}} 
+\index{MemoryPoolAllocator$<$ BaseAllocator $>$@{MemoryPoolAllocator$<$ BaseAllocator $>$}!MemoryPoolAllocator@{MemoryPoolAllocator}}
+\index{MemoryPoolAllocator@{MemoryPoolAllocator}!MemoryPoolAllocator$<$ BaseAllocator $>$@{MemoryPoolAllocator$<$ BaseAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{MemoryPoolAllocator()}{MemoryPoolAllocator()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$typename Base\+Allocator  = Crt\+Allocator$>$ \\
+\mbox{\hyperlink{classMemoryPoolAllocator}{Memory\+Pool\+Allocator}}$<$ Base\+Allocator $>$\mbox{\hyperlink{classMemoryPoolAllocator}{\+::\+Memory\+Pool\+Allocator}} (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{chunk\+Size = {\ttfamily \mbox{\hyperlink{classMemoryPoolAllocator_aa6db3ea4fb9c40174d77b3fe9b1cccf1}{k\+Default\+Chunk\+Capacity}}},  }\item[{Base\+Allocator $\ast$}]{base\+Allocator = {\ttfamily 0} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor with chunk\+Size. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em chunk\+Size} & The size of memory chunk. The default is k\+Default\+Chunk\+Size. \\
+\hline
+{\em base\+Allocator} & The allocator for allocating memory chunks. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classMemoryPoolAllocator_a1f0d865093fdb955d956b7a445a8ddbf}\label{classMemoryPoolAllocator_a1f0d865093fdb955d956b7a445a8ddbf}} 
+\index{MemoryPoolAllocator$<$ BaseAllocator $>$@{MemoryPoolAllocator$<$ BaseAllocator $>$}!MemoryPoolAllocator@{MemoryPoolAllocator}}
+\index{MemoryPoolAllocator@{MemoryPoolAllocator}!MemoryPoolAllocator$<$ BaseAllocator $>$@{MemoryPoolAllocator$<$ BaseAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{MemoryPoolAllocator()}{MemoryPoolAllocator()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$typename Base\+Allocator  = Crt\+Allocator$>$ \\
+\mbox{\hyperlink{classMemoryPoolAllocator}{Memory\+Pool\+Allocator}}$<$ Base\+Allocator $>$\mbox{\hyperlink{classMemoryPoolAllocator}{\+::\+Memory\+Pool\+Allocator}} (\begin{DoxyParamCaption}\item[{void $\ast$}]{buffer,  }\item[{size\+\_\+t}]{size,  }\item[{size\+\_\+t}]{chunk\+Size = {\ttfamily \mbox{\hyperlink{classMemoryPoolAllocator_aa6db3ea4fb9c40174d77b3fe9b1cccf1}{k\+Default\+Chunk\+Capacity}}},  }\item[{Base\+Allocator $\ast$}]{base\+Allocator = {\ttfamily 0} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor with user-\/supplied buffer. 
+
+The user buffer will be used firstly. When it is full, memory pool allocates new chunk with chunk size.
+
+The user buffer will not be deallocated when this allocator is destructed.
+
+
+\begin{DoxyParams}{Parameters}
+{\em buffer} & User supplied buffer. \\
+\hline
+{\em size} & Size of the buffer in bytes. It must at least larger than sizeof(\+Chunk\+Header). \\
+\hline
+{\em chunk\+Size} & The size of memory chunk. The default is k\+Default\+Chunk\+Size. \\
+\hline
+{\em base\+Allocator} & The allocator for allocating memory chunks. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classMemoryPoolAllocator_ad4eee0ef3cfe8cda31034fbce98b7a9b}\label{classMemoryPoolAllocator_ad4eee0ef3cfe8cda31034fbce98b7a9b}} 
+\index{MemoryPoolAllocator$<$ BaseAllocator $>$@{MemoryPoolAllocator$<$ BaseAllocator $>$}!````~MemoryPoolAllocator@{$\sim$MemoryPoolAllocator}}
+\index{````~MemoryPoolAllocator@{$\sim$MemoryPoolAllocator}!MemoryPoolAllocator$<$ BaseAllocator $>$@{MemoryPoolAllocator$<$ BaseAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{$\sim$MemoryPoolAllocator()}{~MemoryPoolAllocator()}}
+{\footnotesize\ttfamily template$<$typename Base\+Allocator  = Crt\+Allocator$>$ \\
+\mbox{\hyperlink{classMemoryPoolAllocator}{Memory\+Pool\+Allocator}}$<$ Base\+Allocator $>$\+::$\sim$\mbox{\hyperlink{classMemoryPoolAllocator}{Memory\+Pool\+Allocator}} (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Destructor. 
+
+This deallocates all memory chunks, excluding the user-\/supplied buffer. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classMemoryPoolAllocator_a41bebe49979dc69921519c7556af18fc}\label{classMemoryPoolAllocator_a41bebe49979dc69921519c7556af18fc}} 
+\index{MemoryPoolAllocator$<$ BaseAllocator $>$@{MemoryPoolAllocator$<$ BaseAllocator $>$}!AddChunk@{AddChunk}}
+\index{AddChunk@{AddChunk}!MemoryPoolAllocator$<$ BaseAllocator $>$@{MemoryPoolAllocator$<$ BaseAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{AddChunk()}{AddChunk()}}
+{\footnotesize\ttfamily template$<$typename Base\+Allocator  = Crt\+Allocator$>$ \\
+bool \mbox{\hyperlink{classMemoryPoolAllocator}{Memory\+Pool\+Allocator}}$<$ Base\+Allocator $>$\+::\+Add\+Chunk (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{capacity }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Creates a new chunk. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em capacity} & Capacity of the chunk in bytes. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if success. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classMemoryPoolAllocator_a5672e0833fda2e71ce987911397489ed}\label{classMemoryPoolAllocator_a5672e0833fda2e71ce987911397489ed}} 
+\index{MemoryPoolAllocator$<$ BaseAllocator $>$@{MemoryPoolAllocator$<$ BaseAllocator $>$}!Capacity@{Capacity}}
+\index{Capacity@{Capacity}!MemoryPoolAllocator$<$ BaseAllocator $>$@{MemoryPoolAllocator$<$ BaseAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{Capacity()}{Capacity()}}
+{\footnotesize\ttfamily template$<$typename Base\+Allocator  = Crt\+Allocator$>$ \\
+size\+\_\+t \mbox{\hyperlink{classMemoryPoolAllocator}{Memory\+Pool\+Allocator}}$<$ Base\+Allocator $>$\+::\+Capacity (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Computes the total capacity of allocated memory chunks. 
+
+\begin{DoxyReturn}{Returns}
+total capacity in bytes. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classMemoryPoolAllocator_ae7fcf0341c13e899cf488bc7c8949956}\label{classMemoryPoolAllocator_ae7fcf0341c13e899cf488bc7c8949956}} 
+\index{MemoryPoolAllocator$<$ BaseAllocator $>$@{MemoryPoolAllocator$<$ BaseAllocator $>$}!Size@{Size}}
+\index{Size@{Size}!MemoryPoolAllocator$<$ BaseAllocator $>$@{MemoryPoolAllocator$<$ BaseAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{Size()}{Size()}}
+{\footnotesize\ttfamily template$<$typename Base\+Allocator  = Crt\+Allocator$>$ \\
+size\+\_\+t \mbox{\hyperlink{classMemoryPoolAllocator}{Memory\+Pool\+Allocator}}$<$ Base\+Allocator $>$\+::\+Size (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Computes the memory blocks allocated. 
+
+\begin{DoxyReturn}{Returns}
+total used bytes. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+allocators.\+h\end{DoxyCompactItemize}

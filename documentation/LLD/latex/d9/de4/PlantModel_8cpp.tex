@@ -1,0 +1,86 @@
+\hypertarget{PlantModel_8cpp}{}\doxysection{Plant\+Model.\+cpp File Reference}
+\label{PlantModel_8cpp}\index{PlantModel.cpp@{PlantModel.cpp}}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+float \mbox{\hyperlink{PlantModel_8cpp_ac43ecb53a573914d4dd22c760c3183ea}{Convertion\+Block01}} (int16\+\_\+t actuator\+\_\+val)
+\item 
+int \mbox{\hyperlink{PlantModel_8cpp_aa604dbabd5dd076cd2581c16b3b1f38c}{Convertion\+Block02}} ()
+\item 
+int \mbox{\hyperlink{PlantModel_8cpp_aff5a01a90c2a72e719a5c221db390a2b}{Convertion\+Block03}} ()
+\item 
+float \mbox{\hyperlink{PlantModel_8cpp_a66be4c2bda84698f29fef982a12746b5}{Actuator\+Block}} (float mA)
+\item 
+float \mbox{\hyperlink{PlantModel_8cpp_ab6361505b96e3c516e68243f611a1429}{Load\+Block}} (float Pa)
+\item 
+float \mbox{\hyperlink{PlantModel_8cpp_a5ee4846eb444473d13c4247c5cd3d9d8}{LVDTBlock}} (float Pa)
+\item 
+void \mbox{\hyperlink{PlantModel_8cpp_aaeae3b47046b1f9b0a0f7ab1006e8c54}{Plant\+\_\+model}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+float \mbox{\hyperlink{PlantModel_8cpp_a0bcd7b640d8b30abd29dd7437ddf4e0c}{m\+A\+\_\+val}} =0
+\item 
+float \mbox{\hyperlink{PlantModel_8cpp_a69084f1931df0748370398ab41577188}{pressure\+\_\+val}} =0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{PlantModel_8cpp_a66be4c2bda84698f29fef982a12746b5}\label{PlantModel_8cpp_a66be4c2bda84698f29fef982a12746b5}} 
+\index{PlantModel.cpp@{PlantModel.cpp}!ActuatorBlock@{ActuatorBlock}}
+\index{ActuatorBlock@{ActuatorBlock}!PlantModel.cpp@{PlantModel.cpp}}
+\doxysubsubsection{\texorpdfstring{ActuatorBlock()}{ActuatorBlock()}}
+{\footnotesize\ttfamily float Actuator\+Block (\begin{DoxyParamCaption}\item[{float}]{mA }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{PlantModel_8cpp_ac43ecb53a573914d4dd22c760c3183ea}\label{PlantModel_8cpp_ac43ecb53a573914d4dd22c760c3183ea}} 
+\index{PlantModel.cpp@{PlantModel.cpp}!ConvertionBlock01@{ConvertionBlock01}}
+\index{ConvertionBlock01@{ConvertionBlock01}!PlantModel.cpp@{PlantModel.cpp}}
+\doxysubsubsection{\texorpdfstring{ConvertionBlock01()}{ConvertionBlock01()}}
+{\footnotesize\ttfamily float Convertion\+Block01 (\begin{DoxyParamCaption}\item[{int16\+\_\+t}]{actuator\+\_\+val }\end{DoxyParamCaption})}
+
+Things to do 1)Receive Actuator data in ch01 2)Process the actuator data which is recived in ch01 3)Give the data to LVDT and Load-\/\+Cell block 4)send the LVDT and Load-\/\+Cell block data to ch02 and cho3 of A/I \mbox{\Hypertarget{PlantModel_8cpp_aa604dbabd5dd076cd2581c16b3b1f38c}\label{PlantModel_8cpp_aa604dbabd5dd076cd2581c16b3b1f38c}} 
+\index{PlantModel.cpp@{PlantModel.cpp}!ConvertionBlock02@{ConvertionBlock02}}
+\index{ConvertionBlock02@{ConvertionBlock02}!PlantModel.cpp@{PlantModel.cpp}}
+\doxysubsubsection{\texorpdfstring{ConvertionBlock02()}{ConvertionBlock02()}}
+{\footnotesize\ttfamily int Convertion\+Block02 (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{PlantModel_8cpp_aff5a01a90c2a72e719a5c221db390a2b}\label{PlantModel_8cpp_aff5a01a90c2a72e719a5c221db390a2b}} 
+\index{PlantModel.cpp@{PlantModel.cpp}!ConvertionBlock03@{ConvertionBlock03}}
+\index{ConvertionBlock03@{ConvertionBlock03}!PlantModel.cpp@{PlantModel.cpp}}
+\doxysubsubsection{\texorpdfstring{ConvertionBlock03()}{ConvertionBlock03()}}
+{\footnotesize\ttfamily int Convertion\+Block03 (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{PlantModel_8cpp_ab6361505b96e3c516e68243f611a1429}\label{PlantModel_8cpp_ab6361505b96e3c516e68243f611a1429}} 
+\index{PlantModel.cpp@{PlantModel.cpp}!LoadBlock@{LoadBlock}}
+\index{LoadBlock@{LoadBlock}!PlantModel.cpp@{PlantModel.cpp}}
+\doxysubsubsection{\texorpdfstring{LoadBlock()}{LoadBlock()}}
+{\footnotesize\ttfamily float Load\+Block (\begin{DoxyParamCaption}\item[{float}]{Pa }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{PlantModel_8cpp_a5ee4846eb444473d13c4247c5cd3d9d8}\label{PlantModel_8cpp_a5ee4846eb444473d13c4247c5cd3d9d8}} 
+\index{PlantModel.cpp@{PlantModel.cpp}!LVDTBlock@{LVDTBlock}}
+\index{LVDTBlock@{LVDTBlock}!PlantModel.cpp@{PlantModel.cpp}}
+\doxysubsubsection{\texorpdfstring{LVDTBlock()}{LVDTBlock()}}
+{\footnotesize\ttfamily float LVDTBlock (\begin{DoxyParamCaption}\item[{float}]{Pa }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{PlantModel_8cpp_aaeae3b47046b1f9b0a0f7ab1006e8c54}\label{PlantModel_8cpp_aaeae3b47046b1f9b0a0f7ab1006e8c54}} 
+\index{PlantModel.cpp@{PlantModel.cpp}!Plant\_model@{Plant\_model}}
+\index{Plant\_model@{Plant\_model}!PlantModel.cpp@{PlantModel.cpp}}
+\doxysubsubsection{\texorpdfstring{Plant\_model()}{Plant\_model()}}
+{\footnotesize\ttfamily void Plant\+\_\+model (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{PlantModel_8cpp_a0bcd7b640d8b30abd29dd7437ddf4e0c}\label{PlantModel_8cpp_a0bcd7b640d8b30abd29dd7437ddf4e0c}} 
+\index{PlantModel.cpp@{PlantModel.cpp}!mA\_val@{mA\_val}}
+\index{mA\_val@{mA\_val}!PlantModel.cpp@{PlantModel.cpp}}
+\doxysubsubsection{\texorpdfstring{mA\_val}{mA\_val}}
+{\footnotesize\ttfamily float m\+A\+\_\+val =0}
+
+\mbox{\Hypertarget{PlantModel_8cpp_a69084f1931df0748370398ab41577188}\label{PlantModel_8cpp_a69084f1931df0748370398ab41577188}} 
+\index{PlantModel.cpp@{PlantModel.cpp}!pressure\_val@{pressure\_val}}
+\index{pressure\_val@{pressure\_val}!PlantModel.cpp@{PlantModel.cpp}}
+\doxysubsubsection{\texorpdfstring{pressure\_val}{pressure\_val}}
+{\footnotesize\ttfamily float pressure\+\_\+val =0}
+

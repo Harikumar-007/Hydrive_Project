@@ -1,0 +1,68 @@
+\hypertarget{classGenericMember}{}\doxysection{Generic\+Member\texorpdfstring{$<$}{<} Encoding, Allocator \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classGenericMember}\index{GenericMember$<$ Encoding, Allocator $>$@{GenericMember$<$ Encoding, Allocator $>$}}
+
+
+Name-\/value pair in a JSON object value.  
+
+
+
+
+{\ttfamily \#include $<$document.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classGenericMember}{Generic\+Member}} \& \mbox{\hyperlink{classGenericMember_ad7b635007819683babe224004a54396a}{operator=}} (\mbox{\hyperlink{classGenericMember}{Generic\+Member}} \&rhs) RAPIDJSON\+\_\+\+NOEXCEPT
+\begin{DoxyCompactList}\small\item\em Assignment with move semantics. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericMember_a7124f7ccd67421533d33139938604fac}\label{classGenericMember_a7124f7ccd67421533d33139938604fac}} 
+\mbox{\hyperlink{classGenericValue}{Generic\+Value}}$<$ \mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}}, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ {\bfseries name}
+\begin{DoxyCompactList}\small\item\em name of member (must be a string) \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericMember_aad3cfa4f9e8b9018068c8bc865723083}\label{classGenericMember_aad3cfa4f9e8b9018068c8bc865723083}} 
+\mbox{\hyperlink{classGenericValue}{Generic\+Value}}$<$ \mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}}, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ {\bfseries value}
+\begin{DoxyCompactList}\small\item\em value of member. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericMember_ab9c79af91543b05cc88af0f930e7556e}\label{classGenericMember_ab9c79af91543b05cc88af0f930e7556e}} 
+{\bfseries Generic\+Member} (const \mbox{\hyperlink{classGenericMember}{Generic\+Member}} \&rhs)
+\begin{DoxyCompactList}\small\item\em Copy constructor is not permitted. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericMember_af72094da5f8967de3fab3d2c34bc71cc}\label{classGenericMember_af72094da5f8967de3fab3d2c34bc71cc}} 
+void {\bfseries swap} (\mbox{\hyperlink{classGenericMember}{Generic\+Member}} \&a, \mbox{\hyperlink{classGenericMember}{Generic\+Member}} \&b) RAPIDJSON\+\_\+\+NOEXCEPT
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename \mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}}, typename \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}$>$\newline
+class Generic\+Member$<$ Encoding, Allocator $>$}
+Name-\/value pair in a JSON object value. 
+
+This class was internal to \mbox{\hyperlink{classGenericValue}{Generic\+Value}}. It used to be a inner struct. But a compiler (IBM XL C/\+C++ for AIX) have reported to have problem with that so it moved as a namespace scope struct. \href{https://code.google.com/p/rapidjson/issues/detail?id=64}{\texttt{ https\+://code.\+google.\+com/p/rapidjson/issues/detail?id=64}} 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classGenericMember_ad7b635007819683babe224004a54396a}\label{classGenericMember_ad7b635007819683babe224004a54396a}} 
+\index{GenericMember$<$ Encoding, Allocator $>$@{GenericMember$<$ Encoding, Allocator $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!GenericMember$<$ Encoding, Allocator $>$@{GenericMember$<$ Encoding, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily template$<$typename \mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}} , typename \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ \\
+\mbox{\hyperlink{classGenericMember}{Generic\+Member}} \& \mbox{\hyperlink{classGenericMember}{Generic\+Member}}$<$ \mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}}, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGenericMember}{Generic\+Member}}$<$ \mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}}, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ \&}]{rhs }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Assignment with move semantics. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rhs} & Source of the assignment. Its name and value will become a null value after assignment. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{document_8h}{document.\+h}}\end{DoxyCompactItemize}

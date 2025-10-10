@@ -1,0 +1,112 @@
+\hypertarget{Mqttsendrecv_8h_source}{}\doxysection{Mqttsendrecv.\+h}
+\label{Mqttsendrecv_8h_source}\index{Mqttsendrecv.h@{Mqttsendrecv.h}}
+\mbox{\hyperlink{Mqttsendrecv_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{preprocessor}{\#ifndef \_\_MQTT\_\_}}
+\DoxyCodeLine{2 \textcolor{preprocessor}{\#define \_\_MQTT\_\_}}
+\DoxyCodeLine{3 }
+\DoxyCodeLine{4 \textcolor{comment}{// Include Files here}}
+\DoxyCodeLine{5 \textcolor{preprocessor}{\#include<stdio.h>}}
+\DoxyCodeLine{6 \textcolor{preprocessor}{\#include<iostream>}}
+\DoxyCodeLine{7 }
+\DoxyCodeLine{8 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#include <sstream>}}
+\DoxyCodeLine{10 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{11 \textcolor{preprocessor}{\#include <algorithm>}}
+\DoxyCodeLine{12 \textcolor{preprocessor}{\#include <ctime>}}
+\DoxyCodeLine{13 \textcolor{preprocessor}{\#include <boost/thread.hpp>}}
+\DoxyCodeLine{14 \textcolor{preprocessor}{\#include "{}mqtt/async\_client.h"{}}}
+\DoxyCodeLine{15 \textcolor{preprocessor}{\#include "{}mqtt/connect\_options.h"{}}}
+\DoxyCodeLine{16 \textcolor{preprocessor}{\#include "{}../global.h"{}}}
+\DoxyCodeLine{17 }
+\DoxyCodeLine{18 }
+\DoxyCodeLine{19 \textcolor{preprocessor}{\#define ACTION\_CONTROL "{}Action"{}}}
+\DoxyCodeLine{20 }
+\DoxyCodeLine{21 }
+\DoxyCodeLine{22 \textcolor{keyword}{class }\mbox{\hyperlink{classMyCallback}{MyCallback}} : \textcolor{keyword}{public} mqtt::callback \{}
+\DoxyCodeLine{23     \textcolor{keyword}{private}:}
+\DoxyCodeLine{24         \textcolor{keywordtype}{void} action\_parser(std::string json\_val);}
+\DoxyCodeLine{25 }
+\DoxyCodeLine{26     \textcolor{keyword}{public}:}
+\DoxyCodeLine{27         \textcolor{keywordtype}{void} \mbox{\hyperlink{classMyCallback_a59a5a90dab64bb254deff1619159a20c}{message\_arrived}}(mqtt::const\_message\_ptr msg)\textcolor{keyword}{ override }\{}
+\DoxyCodeLine{28             std::cout << \textcolor{stringliteral}{"{}Received message on topic '"{}} << msg-\/>get\_topic() << \textcolor{stringliteral}{"{}': "{}} << msg-\/>to\_string() << std::endl;}
+\DoxyCodeLine{29             action\_parser(msg-\/>to\_string());}
+\DoxyCodeLine{30         \}}
+\DoxyCodeLine{31 \};}
+\DoxyCodeLine{32 \textcolor{comment}{//Class starts from here}}
+\DoxyCodeLine{33 }
+\DoxyCodeLine{34 \textcolor{keyword}{class }\mbox{\hyperlink{classMqttsendrecv}{Mqttsendrecv}}}
+\DoxyCodeLine{35 \{}
+\DoxyCodeLine{36     \textcolor{keyword}{private}: }
+\DoxyCodeLine{37         mqtt::async\_client client\_;}
+\DoxyCodeLine{38         \mbox{\hyperlink{classMyCallback}{MyCallback}} my\_callback;}
+\DoxyCodeLine{39         \mbox{\hyperlink{classMyCallback}{MyCallback}}* callback\_;}
+\DoxyCodeLine{40         std::string subscribe\_topic;}
+\DoxyCodeLine{41         std::string publish\_topic;}
+\DoxyCodeLine{42         std::string string\_to\_send;}
+\DoxyCodeLine{43         \textcolor{keywordtype}{bool} start\_heart\_beat = \textcolor{keyword}{false};}
+\DoxyCodeLine{44         \textcolor{keywordtype}{bool} data\_to\_send = \textcolor{keyword}{false};}
+\DoxyCodeLine{45         \textcolor{keywordtype}{bool} concat\_data = \textcolor{keyword}{false};}
+\DoxyCodeLine{46         \textcolor{keywordtype}{bool} pattern\_over = \textcolor{keyword}{true};}
+\DoxyCodeLine{47         \textcolor{keywordtype}{bool} prev\_pattern\_over = \textcolor{keyword}{true};}
+\DoxyCodeLine{48         \textcolor{keywordtype}{bool} prev\_id\_valid = \textcolor{keyword}{false};}
+\DoxyCodeLine{49         \textcolor{keywordtype}{int} buffer;}
+\DoxyCodeLine{50         \textcolor{keywordtype}{void} message\_publish(std::string data\_recv);}
+\DoxyCodeLine{51         \textcolor{keywordtype}{void} publish(std::string message);}
+\DoxyCodeLine{52         \textcolor{keywordtype}{void} button\_feedback();}
+\DoxyCodeLine{53         \textcolor{keywordtype}{void} device\_status();}
+\DoxyCodeLine{54         \textcolor{keywordtype}{void} running\_status();}
+\DoxyCodeLine{55         timespec start\_hb;}
+\DoxyCodeLine{56         timespec start\_h;}
+\DoxyCodeLine{57         timespec current\_hb;}
+\DoxyCodeLine{58         timespec current\_h;}
+\DoxyCodeLine{59         timespec one\_sec;}
+\DoxyCodeLine{60         timespec ten\_sec;}
+\DoxyCodeLine{61         timespec live\_data\_tm;}
+\DoxyCodeLine{62 }
+\DoxyCodeLine{63 }
+\DoxyCodeLine{64         std::string steering\_string\_status();}
+\DoxyCodeLine{65         std::string isAllPatternCompleted();}
+\DoxyCodeLine{66         std::string torque\_status();}
+\DoxyCodeLine{67         std::string displacement\_status();}
+\DoxyCodeLine{68         std::string eps\_state();}
+\DoxyCodeLine{69         std::string eps\_power();}
+\DoxyCodeLine{70         std::string gpio\_state();}
+\DoxyCodeLine{71         std::string hbm\_steering\_state();}
+\DoxyCodeLine{72         std::string hbm\_load\_state();}
+\DoxyCodeLine{73         std::string hbm\_linear\_state();}
+\DoxyCodeLine{74         std::string DAC\_state() ;}
+\DoxyCodeLine{75         \textcolor{keywordtype}{int} count;}
+\DoxyCodeLine{76         std::string prev\_ctrl\_str = \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{77         \textcolor{keywordtype}{bool} first\_time = \textcolor{keyword}{true};}
+\DoxyCodeLine{78         \textcolor{keywordtype}{int} prev\_pattern\_ID;}
+\DoxyCodeLine{79         \textcolor{keywordtype}{int} prev\_sub\_ID;}
+\DoxyCodeLine{80         \textcolor{keywordtype}{bool} pattern\_running=\textcolor{keyword}{false};}
+\DoxyCodeLine{81         \textcolor{keywordtype}{bool} subcycle\_running=\textcolor{keyword}{false};}
+\DoxyCodeLine{82         \textcolor{keywordtype}{bool} prev\_pattern\_running=\textcolor{keyword}{true};}
+\DoxyCodeLine{83         \textcolor{keywordtype}{bool} prev\_subcycle\_running=\textcolor{keyword}{true};}
+\DoxyCodeLine{84         \textcolor{keywordtype}{void} running\_mode\_data\_parse();}
+\DoxyCodeLine{85 }
+\DoxyCodeLine{86     \textcolor{keyword}{public}:}
+\DoxyCodeLine{87         \mbox{\hyperlink{classMqttsendrecv_af274c138bec6ab6a05eb5c44a7a0f41f}{Mqttsendrecv}}(\textcolor{keyword}{const} std::string\& serverURI, \textcolor{keyword}{const} std::string\& clientId,\textcolor{keyword}{const} std::string\& \_subscribe\_topic);}
+\DoxyCodeLine{88         \textcolor{keywordtype}{void} \mbox{\hyperlink{classMqttsendrecv_aa0df961a9064269c8b5fdbe0b2175a1b}{HeartBeatSender}}();}
+\DoxyCodeLine{89         std::string \mbox{\hyperlink{classMqttsendrecv_ac8ce9ea35c6e1fd9f691e8a1254d75a2}{Pattern\_Repeat\_Status}}();}
+\DoxyCodeLine{90         std::string \mbox{\hyperlink{classMqttsendrecv_af60adad01615c66e7bdd15c79fa189c1}{SubCycle\_Repeat\_Status}}();}
+\DoxyCodeLine{91 \textcolor{comment}{//      mqtt::async\_client \_client\_;}}
+\DoxyCodeLine{92         \mbox{\hyperlink{classMqttsendrecv_a2725782db3707ec059279bdf9792b79d}{\string~Mqttsendrecv}}();}
+\DoxyCodeLine{93         \textcolor{keywordtype}{bool} \mbox{\hyperlink{classMqttsendrecv_abfa42a707c41c4b65914e3f1ddcfc9d1}{initialization}}();}
+\DoxyCodeLine{94         \textcolor{keywordtype}{void} \mbox{\hyperlink{classMqttsendrecv_acd466d1ea8551f17d24ec1b0524db00a}{firing}}(\textcolor{keywordtype}{bool} now);}
+\DoxyCodeLine{95         \textcolor{keywordtype}{bool} \mbox{\hyperlink{classMqttsendrecv_a2204e528f278438d260daafa86a08b24}{send\_heartbeat}}(\textcolor{keywordtype}{bool} start = \textcolor{keyword}{true});}
+\DoxyCodeLine{96         \textcolor{keywordtype}{void} \mbox{\hyperlink{classMqttsendrecv_ae54f60a58a109b6d79680aceabef1824}{recv\_values}}(\textcolor{keywordtype}{int} \_buffer,\textcolor{keywordtype}{int} \_count); \textcolor{comment}{//,const std::string val\_four}}
+\DoxyCodeLine{97         \textcolor{keywordtype}{void} \mbox{\hyperlink{classMqttsendrecv_a1e5cdbef09df6cfb69de8ede44e6db25}{pattern\_repeat}}(\textcolor{keywordtype}{bool} run)\{}
+\DoxyCodeLine{98             pattern\_running=run;}
+\DoxyCodeLine{99         \}}
+\DoxyCodeLine{100         \textcolor{keywordtype}{void} \mbox{\hyperlink{classMqttsendrecv_af16bc03601404bd00e3b6fb4d3dcae66}{subcycle\_repeat}}(\textcolor{keywordtype}{bool} run)\{}
+\DoxyCodeLine{101             subcycle\_running=run;}
+\DoxyCodeLine{102         \}}
+\DoxyCodeLine{103 \};}
+\DoxyCodeLine{104 }
+\DoxyCodeLine{105 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{106 }
+
+\end{DoxyCode}

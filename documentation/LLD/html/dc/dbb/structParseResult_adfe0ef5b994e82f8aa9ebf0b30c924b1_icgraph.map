@@ -1,0 +1,10 @@
+<map id="ParseResult::IsError" name="ParseResult::IsError">
+<area shape="rect" id="node1" title="Whether the result is an error." alt="" coords="751,71,899,98"/>
+<area shape="rect" id="node2" href="$da/dc7/classGenericDocument.html#a510a0588db4eb372f5d81bc3646578fb" title="Whether a parse error has occurred in the last parsing." alt="" coords="491,5,697,47"/>
+<area shape="rect" id="node3" href="$dc/d9e/classGenericReader.html#ac417441794477ea747b63adb6d3653a9" title="Whether a parse error has occurred in the last parsing." alt="" coords="485,71,703,98"/>
+<area shape="rect" id="node8" href="$dc/dbb/structParseResult.html#abcd534680e4067ab797b1c6e930ac91c" title="Explicit conversion to bool, returns true, iff !IsError()." alt="" coords="513,123,675,164"/>
+<area shape="rect" id="node4" href="$dc/d9e/classGenericReader.html#a46660019ff1ed42bc192d9b5f9119b0f" title=" " alt="" coords="235,46,437,73"/>
+<area shape="rect" id="node7" href="$dc/d9e/classGenericReader.html#a09637865e7aea8e50fb8f9fc25dd65ad" title=" " alt="" coords="251,97,421,123"/>
+<area shape="rect" id="node5" href="$dc/d9e/classGenericReader.html#a55a2d3fd3d5261f26513ed303724bc3a" title=" " alt="" coords="5,5,187,47"/>
+<area shape="rect" id="node6" href="$dc/d9e/classGenericReader.html#a257891331e0c259903e7066fb4cebf92" title="Parse one token from JSON text." alt="" coords="5,71,187,112"/>
+</map>

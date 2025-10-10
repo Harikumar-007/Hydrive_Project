@@ -1,0 +1,65 @@
+\hypertarget{classCursorStreamWrapper}{}\doxysection{Cursor\+Stream\+Wrapper\texorpdfstring{$<$}{<} Input\+Stream, Encoding \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classCursorStreamWrapper}\index{CursorStreamWrapper$<$ InputStream, Encoding $>$@{CursorStreamWrapper$<$ InputStream, Encoding $>$}}
+
+
+Cursor stream wrapper for counting line and column number if error exists.  
+
+
+
+
+{\ttfamily \#include $<$cursorstreamwrapper.\+h$>$}
+
+Inheritance diagram for Cursor\+Stream\+Wrapper\texorpdfstring{$<$}{<} Input\+Stream, Encoding \texorpdfstring{$>$}{>}\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{d7/d5e/classCursorStreamWrapper}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classCursorStreamWrapper_a4bab1186bfeebbcf00719c2613b0dca6}\label{classCursorStreamWrapper_a4bab1186bfeebbcf00719c2613b0dca6}} 
+typedef Encoding\+::\+Ch {\bfseries Ch}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classCursorStreamWrapper_a8d9a0109e19ab4fb7a79091cefe608a7}\label{classCursorStreamWrapper_a8d9a0109e19ab4fb7a79091cefe608a7}} 
+{\bfseries Cursor\+Stream\+Wrapper} (Input\+Stream \&is)
+\item 
+\mbox{\Hypertarget{classCursorStreamWrapper_af0bbad24ff7ad101cdf9842760deb0f6}\label{classCursorStreamWrapper_af0bbad24ff7ad101cdf9842760deb0f6}} 
+Ch {\bfseries Take} ()
+\item 
+\mbox{\Hypertarget{classCursorStreamWrapper_ad5cc5b06be7fb5afb7c3d4a82b5ef8ce}\label{classCursorStreamWrapper_ad5cc5b06be7fb5afb7c3d4a82b5ef8ce}} 
+size\+\_\+t {\bfseries Get\+Line} () const
+\begin{DoxyCompactList}\small\item\em Get the error line number, if error exists. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classCursorStreamWrapper_afdd243889599c9c9edfacea82674a8f4}\label{classCursorStreamWrapper_afdd243889599c9c9edfacea82674a8f4}} 
+size\+\_\+t {\bfseries Get\+Column} () const
+\begin{DoxyCompactList}\small\item\em Get the error column number, if error exists. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classCursorStreamWrapper_a6f49c4b224ab4210223202696ed1b6b0}\label{classCursorStreamWrapper_a6f49c4b224ab4210223202696ed1b6b0}} 
+size\+\_\+t {\bfseries line\+\_\+}
+\begin{DoxyCompactList}\small\item\em Current Line. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classCursorStreamWrapper_ac487665a7485024745d82cd0cfa7107d}\label{classCursorStreamWrapper_ac487665a7485024745d82cd0cfa7107d}} 
+size\+\_\+t {\bfseries col\+\_\+}
+\begin{DoxyCompactList}\small\item\em Current Column. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Additional Inherited Members}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Input\+Stream, typename \mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}} = UTF8$<$$>$$>$\newline
+class Cursor\+Stream\+Wrapper$<$ Input\+Stream, Encoding $>$}
+Cursor stream wrapper for counting line and column number if error exists. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Input\+Stream} & Any stream that implements Stream Concept \\
+\hline
+\end{DoxyTemplParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+cursorstreamwrapper.\+h\end{DoxyCompactItemize}

@@ -1,0 +1,62 @@
+\hypertarget{structec__sync__info__t}{}\doxysection{ec\+\_\+sync\+\_\+info\+\_\+t Struct Reference}
+\label{structec__sync__info__t}\index{ec\_sync\_info\_t@{ec\_sync\_info\_t}}
+
+
+{\ttfamily \#include $<$ecrt.\+h$>$}
+
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structec__sync__info__t_a87956061ffbec80e40b2aa7a3c65791c}{index}}
+\item 
+\mbox{\hyperlink{group__ApplicationInterface_ga703c4e47384b3601e7605d6d910aaba1}{ec\+\_\+direction\+\_\+t}} \mbox{\hyperlink{structec__sync__info__t_a30a8f40bfcbda77239378f0cef039c70}{dir}}
+\item 
+unsigned int \mbox{\hyperlink{structec__sync__info__t_a25e3f4601c01b018bef363e3f3a3d38d}{n\+\_\+pdos}}
+\item 
+\mbox{\hyperlink{structec__pdo__info__t}{ec\+\_\+pdo\+\_\+info\+\_\+t}} const  $\ast$ \mbox{\hyperlink{structec__sync__info__t_ab54ba1fb818801078c087e1d8d8c049a}{pdos}}
+\item 
+\mbox{\hyperlink{group__ApplicationInterface_gaa31bcc2beed6a1f62ec495337c239177}{ec\+\_\+watchdog\+\_\+mode\+\_\+t}} \mbox{\hyperlink{structec__sync__info__t_abeb91973efe10dd69ce8fb57135e8253}{watchdog\+\_\+mode}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Sync manager configuration information.
+
+This can be use to configure multiple sync managers including the PDO assignment and PDO mapping. It is used as an input parameter type in \mbox{\hyperlink{group__ApplicationInterface_ga004f84f54a2d27f4074d1d7ca2524a3f}{ecrt\+\_\+slave\+\_\+config\+\_\+pdos()}}. 
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structec__sync__info__t_a30a8f40bfcbda77239378f0cef039c70}\label{structec__sync__info__t_a30a8f40bfcbda77239378f0cef039c70}} 
+\index{ec\_sync\_info\_t@{ec\_sync\_info\_t}!dir@{dir}}
+\index{dir@{dir}!ec\_sync\_info\_t@{ec\_sync\_info\_t}}
+\doxysubsubsection{\texorpdfstring{dir}{dir}}
+{\footnotesize\ttfamily \mbox{\hyperlink{group__ApplicationInterface_ga703c4e47384b3601e7605d6d910aaba1}{ec\+\_\+direction\+\_\+t}} ec\+\_\+sync\+\_\+info\+\_\+t\+::dir}
+
+Sync manager direction. \mbox{\Hypertarget{structec__sync__info__t_a87956061ffbec80e40b2aa7a3c65791c}\label{structec__sync__info__t_a87956061ffbec80e40b2aa7a3c65791c}} 
+\index{ec\_sync\_info\_t@{ec\_sync\_info\_t}!index@{index}}
+\index{index@{index}!ec\_sync\_info\_t@{ec\_sync\_info\_t}}
+\doxysubsubsection{\texorpdfstring{index}{index}}
+{\footnotesize\ttfamily uint8\+\_\+t ec\+\_\+sync\+\_\+info\+\_\+t\+::index}
+
+Sync manager index. Must be less than \mbox{\hyperlink{group__ApplicationInterface_gab737cd2955a397ebd0df13e9148cec9f}{EC\+\_\+\+MAX\+\_\+\+SYNC\+\_\+\+MANAGERS}} for a valid sync manager, but can also be {\itshape 0xff} to mark the end of the list. \mbox{\Hypertarget{structec__sync__info__t_a25e3f4601c01b018bef363e3f3a3d38d}\label{structec__sync__info__t_a25e3f4601c01b018bef363e3f3a3d38d}} 
+\index{ec\_sync\_info\_t@{ec\_sync\_info\_t}!n\_pdos@{n\_pdos}}
+\index{n\_pdos@{n\_pdos}!ec\_sync\_info\_t@{ec\_sync\_info\_t}}
+\doxysubsubsection{\texorpdfstring{n\_pdos}{n\_pdos}}
+{\footnotesize\ttfamily unsigned int ec\+\_\+sync\+\_\+info\+\_\+t\+::n\+\_\+pdos}
+
+Number of PDOs in {\itshape pdos}. \mbox{\Hypertarget{structec__sync__info__t_ab54ba1fb818801078c087e1d8d8c049a}\label{structec__sync__info__t_ab54ba1fb818801078c087e1d8d8c049a}} 
+\index{ec\_sync\_info\_t@{ec\_sync\_info\_t}!pdos@{pdos}}
+\index{pdos@{pdos}!ec\_sync\_info\_t@{ec\_sync\_info\_t}}
+\doxysubsubsection{\texorpdfstring{pdos}{pdos}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structec__pdo__info__t}{ec\+\_\+pdo\+\_\+info\+\_\+t}} const$\ast$ ec\+\_\+sync\+\_\+info\+\_\+t\+::pdos}
+
+Array with PDOs to assign. This must contain at least {\itshape n\+\_\+pdos} PDOs. \mbox{\Hypertarget{structec__sync__info__t_abeb91973efe10dd69ce8fb57135e8253}\label{structec__sync__info__t_abeb91973efe10dd69ce8fb57135e8253}} 
+\index{ec\_sync\_info\_t@{ec\_sync\_info\_t}!watchdog\_mode@{watchdog\_mode}}
+\index{watchdog\_mode@{watchdog\_mode}!ec\_sync\_info\_t@{ec\_sync\_info\_t}}
+\doxysubsubsection{\texorpdfstring{watchdog\_mode}{watchdog\_mode}}
+{\footnotesize\ttfamily \mbox{\hyperlink{group__ApplicationInterface_gaa31bcc2beed6a1f62ec495337c239177}{ec\+\_\+watchdog\+\_\+mode\+\_\+t}} ec\+\_\+sync\+\_\+info\+\_\+t\+::watchdog\+\_\+mode}
+
+Watchdog mode. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{ecrt_8h}{ecrt.\+h}}\end{DoxyCompactItemize}

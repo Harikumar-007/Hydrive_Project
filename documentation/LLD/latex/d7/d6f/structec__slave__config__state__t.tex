@@ -1,0 +1,59 @@
+\hypertarget{structec__slave__config__state__t}{}\doxysection{ec\+\_\+slave\+\_\+config\+\_\+state\+\_\+t Struct Reference}
+\label{structec__slave__config__state__t}\index{ec\_slave\_config\_state\_t@{ec\_slave\_config\_state\_t}}
+
+
+{\ttfamily \#include $<$ecrt.\+h$>$}
+
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+unsigned int \mbox{\hyperlink{structec__slave__config__state__t_a9e2af2cf43358d7abd1fdd04c293493f}{online}}\+: 1
+\item 
+unsigned int \mbox{\hyperlink{structec__slave__config__state__t_aaadc9c8a1a5ee8b810ceaeed25723e61}{operational}}\+: 1
+\item 
+unsigned int \mbox{\hyperlink{structec__slave__config__state__t_ae14213eb8fa0145ecf1250e46ff7c4af}{al\+\_\+state}}\+: 4
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Slave configuration state.
+
+This is used as an output parameter of \mbox{\hyperlink{group__ApplicationInterface_ga4c4687a5807c991997a5053a00897a25}{ecrt\+\_\+slave\+\_\+config\+\_\+state()}}.
+
+\begin{DoxySeeAlso}{See also}
+\mbox{\hyperlink{group__ApplicationInterface_ga4c4687a5807c991997a5053a00897a25}{ecrt\+\_\+slave\+\_\+config\+\_\+state()}}. 
+\end{DoxySeeAlso}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structec__slave__config__state__t_ae14213eb8fa0145ecf1250e46ff7c4af}\label{structec__slave__config__state__t_ae14213eb8fa0145ecf1250e46ff7c4af}} 
+\index{ec\_slave\_config\_state\_t@{ec\_slave\_config\_state\_t}!al\_state@{al\_state}}
+\index{al\_state@{al\_state}!ec\_slave\_config\_state\_t@{ec\_slave\_config\_state\_t}}
+\doxysubsubsection{\texorpdfstring{al\_state}{al\_state}}
+{\footnotesize\ttfamily unsigned int ec\+\_\+slave\+\_\+config\+\_\+state\+\_\+t\+::al\+\_\+state}
+
+The application-\/layer state of the slave.
+\begin{DoxyItemize}
+\item 1\+: {\itshape INIT} 
+\item 2\+: {\itshape PREOP} 
+\item 4\+: {\itshape SAFEOP} 
+\item 8\+: {\itshape OP} 
+\end{DoxyItemize}
+
+Note that each state is coded in a different bit! \mbox{\Hypertarget{structec__slave__config__state__t_a9e2af2cf43358d7abd1fdd04c293493f}\label{structec__slave__config__state__t_a9e2af2cf43358d7abd1fdd04c293493f}} 
+\index{ec\_slave\_config\_state\_t@{ec\_slave\_config\_state\_t}!online@{online}}
+\index{online@{online}!ec\_slave\_config\_state\_t@{ec\_slave\_config\_state\_t}}
+\doxysubsubsection{\texorpdfstring{online}{online}}
+{\footnotesize\ttfamily unsigned int ec\+\_\+slave\+\_\+config\+\_\+state\+\_\+t\+::online}
+
+The slave is online. \mbox{\Hypertarget{structec__slave__config__state__t_aaadc9c8a1a5ee8b810ceaeed25723e61}\label{structec__slave__config__state__t_aaadc9c8a1a5ee8b810ceaeed25723e61}} 
+\index{ec\_slave\_config\_state\_t@{ec\_slave\_config\_state\_t}!operational@{operational}}
+\index{operational@{operational}!ec\_slave\_config\_state\_t@{ec\_slave\_config\_state\_t}}
+\doxysubsubsection{\texorpdfstring{operational}{operational}}
+{\footnotesize\ttfamily unsigned int ec\+\_\+slave\+\_\+config\+\_\+state\+\_\+t\+::operational}
+
+The slave was brought into {\itshape OP} state using the specified configuration. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{ecrt_8h}{ecrt.\+h}}\end{DoxyCompactItemize}

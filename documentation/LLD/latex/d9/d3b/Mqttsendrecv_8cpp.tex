@@ -1,0 +1,150 @@
+\hypertarget{Mqttsendrecv_8cpp}{}\doxysection{Mqttsendrecv.\+cpp File Reference}
+\label{Mqttsendrecv_8cpp}\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{Mqttsendrecv_8cpp_a52f43bf2b2c854e08c5b4468a8a71821}{get\+Current\+Date\+Time\+With\+Nanoseconds}} ()
+\item 
+std\+::string \mbox{\hyperlink{Mqttsendrecv_8cpp_aa93ae7fcb614ebbe58eacda6027dc666}{button\+\_\+feedback\+\_\+str}} ()
+\item 
+std\+::string \mbox{\hyperlink{Mqttsendrecv_8cpp_a7286f6e9f9671dc92773ec18f19d7e4d}{machine\+\_\+to\+\_\+str}} (\mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} mch)
+\item 
+std\+::string \mbox{\hyperlink{Mqttsendrecv_8cpp_a777d42a273bd5c06f2a7513affee79ea}{ethercat\+\_\+to\+\_\+str}} (\mbox{\hyperlink{global_8h_a96b13884aa6c4b49d5e07852f934c27a}{Ether\+CAT\+\_\+t}} ethcat)
+\item 
+std\+::string \mbox{\hyperlink{Mqttsendrecv_8cpp_ab9a15f555d91e590665e31be590b9095}{emr\+\_\+updater}} ()
+\item 
+std\+::string \mbox{\hyperlink{Mqttsendrecv_8cpp_a3297e3b33fe41c66f9ac2fedb8066bc8}{Count\+Start}} (bool state)
+\item 
+std\+::string \mbox{\hyperlink{Mqttsendrecv_8cpp_a95a4083eb706540c62c2b939e9f4c4b5}{running\+\_\+state}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const std\+::string \mbox{\hyperlink{Mqttsendrecv_8cpp_a807ea6a96f035ec0299e3dc890842e8b}{client\+\_\+id2}} = \char`\"{}mqtt\+\_\+cpp2\char`\"{}
+\item 
+const std\+::string \mbox{\hyperlink{Mqttsendrecv_8cpp_aa6f95abcc9fc3fb32c177efd342adb91}{publish\+\_\+topic2}} = \char`\"{}topic/heartbeat-\/status\char`\"{}
+\item 
+const std\+::string \mbox{\hyperlink{Mqttsendrecv_8cpp_affa78865378b43248c2fa681b2e57125}{subscribe\+\_\+topic2}} = \char`\"{}topic/action-\/control\char`\"{}
+\item 
+bool \mbox{\hyperlink{Mqttsendrecv_8cpp_a230dfcb17f398e5759d0b746a16576d7}{prev\+\_\+\+COUNTER\+\_\+\+START}} = false
+\item 
+int \mbox{\hyperlink{Mqttsendrecv_8cpp_ab9253e3d500b75a5a09823bf04ae52c8}{prev\+\_\+\+RUN\+\_\+\+COUNTER\+\_\+\+DATA}} =0
+\item 
+int \mbox{\hyperlink{Mqttsendrecv_8cpp_af2714f943a39795d8d74eb40da59810e}{prev\+\_\+\+LIMT\+\_\+\+COUNTER\+\_\+\+DATA}} =0
+\item 
+int \mbox{\hyperlink{Mqttsendrecv_8cpp_a0ecfbfd11df705159e5edbbfef32325c}{prev\+\_\+\+FINAL\+\_\+\+COUNT\+\_\+\+DATA}} =0
+\item 
+int \mbox{\hyperlink{Mqttsendrecv_8cpp_aa0238a170a49fbd69a3987361bef0f69}{prev\+\_\+\+LIMIT\+\_\+\+COUNT}} =0
+\item 
+std\+::string \mbox{\hyperlink{Mqttsendrecv_8cpp_aedb8f53d02c74dd963b0273686a7e459}{prev\+\_\+data}}
+\item 
+std\+::string \mbox{\hyperlink{Mqttsendrecv_8cpp_a8a036d3167ef9d3099cafcac54e25c72}{data}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_aa93ae7fcb614ebbe58eacda6027dc666}\label{Mqttsendrecv_8cpp_aa93ae7fcb614ebbe58eacda6027dc666}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!button\_feedback\_str@{button\_feedback\_str}}
+\index{button\_feedback\_str@{button\_feedback\_str}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{button\_feedback\_str()}{button\_feedback\_str()}}
+{\footnotesize\ttfamily std\+::string button\+\_\+feedback\+\_\+str (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_a3297e3b33fe41c66f9ac2fedb8066bc8}\label{Mqttsendrecv_8cpp_a3297e3b33fe41c66f9ac2fedb8066bc8}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!CountStart@{CountStart}}
+\index{CountStart@{CountStart}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{CountStart()}{CountStart()}}
+{\footnotesize\ttfamily std\+::string Count\+Start (\begin{DoxyParamCaption}\item[{bool}]{state }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_ab9a15f555d91e590665e31be590b9095}\label{Mqttsendrecv_8cpp_ab9a15f555d91e590665e31be590b9095}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!emr\_updater@{emr\_updater}}
+\index{emr\_updater@{emr\_updater}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{emr\_updater()}{emr\_updater()}}
+{\footnotesize\ttfamily std\+::string emr\+\_\+updater (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_a777d42a273bd5c06f2a7513affee79ea}\label{Mqttsendrecv_8cpp_a777d42a273bd5c06f2a7513affee79ea}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!ethercat\_to\_str@{ethercat\_to\_str}}
+\index{ethercat\_to\_str@{ethercat\_to\_str}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{ethercat\_to\_str()}{ethercat\_to\_str()}}
+{\footnotesize\ttfamily std\+::string ethercat\+\_\+to\+\_\+str (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{global_8h_a96b13884aa6c4b49d5e07852f934c27a}{Ether\+CAT\+\_\+t}}}]{ethcat }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_a52f43bf2b2c854e08c5b4468a8a71821}\label{Mqttsendrecv_8cpp_a52f43bf2b2c854e08c5b4468a8a71821}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!getCurrentDateTimeWithNanoseconds@{getCurrentDateTimeWithNanoseconds}}
+\index{getCurrentDateTimeWithNanoseconds@{getCurrentDateTimeWithNanoseconds}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{getCurrentDateTimeWithNanoseconds()}{getCurrentDateTimeWithNanoseconds()}}
+{\footnotesize\ttfamily std\+::string get\+Current\+Date\+Time\+With\+Nanoseconds (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_a7286f6e9f9671dc92773ec18f19d7e4d}\label{Mqttsendrecv_8cpp_a7286f6e9f9671dc92773ec18f19d7e4d}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!machine\_to\_str@{machine\_to\_str}}
+\index{machine\_to\_str@{machine\_to\_str}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{machine\_to\_str()}{machine\_to\_str()}}
+{\footnotesize\ttfamily std\+::string machine\+\_\+to\+\_\+str (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}}}]{mch }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_a95a4083eb706540c62c2b939e9f4c4b5}\label{Mqttsendrecv_8cpp_a95a4083eb706540c62c2b939e9f4c4b5}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!running\_state@{running\_state}}
+\index{running\_state@{running\_state}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{running\_state()}{running\_state()}}
+{\footnotesize\ttfamily std\+::string running\+\_\+state (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_a807ea6a96f035ec0299e3dc890842e8b}\label{Mqttsendrecv_8cpp_a807ea6a96f035ec0299e3dc890842e8b}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!client\_id2@{client\_id2}}
+\index{client\_id2@{client\_id2}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{client\_id2}{client\_id2}}
+{\footnotesize\ttfamily const std\+::string client\+\_\+id2 = \char`\"{}mqtt\+\_\+cpp2\char`\"{}}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_a8a036d3167ef9d3099cafcac54e25c72}\label{Mqttsendrecv_8cpp_a8a036d3167ef9d3099cafcac54e25c72}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!data@{data}}
+\index{data@{data}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{data}{data}}
+{\footnotesize\ttfamily std\+::string data}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_a230dfcb17f398e5759d0b746a16576d7}\label{Mqttsendrecv_8cpp_a230dfcb17f398e5759d0b746a16576d7}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!prev\_COUNTER\_START@{prev\_COUNTER\_START}}
+\index{prev\_COUNTER\_START@{prev\_COUNTER\_START}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{prev\_COUNTER\_START}{prev\_COUNTER\_START}}
+{\footnotesize\ttfamily bool prev\+\_\+\+COUNTER\+\_\+\+START = false}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_aedb8f53d02c74dd963b0273686a7e459}\label{Mqttsendrecv_8cpp_aedb8f53d02c74dd963b0273686a7e459}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!prev\_data@{prev\_data}}
+\index{prev\_data@{prev\_data}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{prev\_data}{prev\_data}}
+{\footnotesize\ttfamily std\+::string prev\+\_\+data}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_a0ecfbfd11df705159e5edbbfef32325c}\label{Mqttsendrecv_8cpp_a0ecfbfd11df705159e5edbbfef32325c}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!prev\_FINAL\_COUNT\_DATA@{prev\_FINAL\_COUNT\_DATA}}
+\index{prev\_FINAL\_COUNT\_DATA@{prev\_FINAL\_COUNT\_DATA}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{prev\_FINAL\_COUNT\_DATA}{prev\_FINAL\_COUNT\_DATA}}
+{\footnotesize\ttfamily int prev\+\_\+\+FINAL\+\_\+\+COUNT\+\_\+\+DATA =0}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_aa0238a170a49fbd69a3987361bef0f69}\label{Mqttsendrecv_8cpp_aa0238a170a49fbd69a3987361bef0f69}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!prev\_LIMIT\_COUNT@{prev\_LIMIT\_COUNT}}
+\index{prev\_LIMIT\_COUNT@{prev\_LIMIT\_COUNT}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{prev\_LIMIT\_COUNT}{prev\_LIMIT\_COUNT}}
+{\footnotesize\ttfamily int prev\+\_\+\+LIMIT\+\_\+\+COUNT =0}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_af2714f943a39795d8d74eb40da59810e}\label{Mqttsendrecv_8cpp_af2714f943a39795d8d74eb40da59810e}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!prev\_LIMT\_COUNTER\_DATA@{prev\_LIMT\_COUNTER\_DATA}}
+\index{prev\_LIMT\_COUNTER\_DATA@{prev\_LIMT\_COUNTER\_DATA}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{prev\_LIMT\_COUNTER\_DATA}{prev\_LIMT\_COUNTER\_DATA}}
+{\footnotesize\ttfamily int prev\+\_\+\+LIMT\+\_\+\+COUNTER\+\_\+\+DATA =0}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_ab9253e3d500b75a5a09823bf04ae52c8}\label{Mqttsendrecv_8cpp_ab9253e3d500b75a5a09823bf04ae52c8}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!prev\_RUN\_COUNTER\_DATA@{prev\_RUN\_COUNTER\_DATA}}
+\index{prev\_RUN\_COUNTER\_DATA@{prev\_RUN\_COUNTER\_DATA}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{prev\_RUN\_COUNTER\_DATA}{prev\_RUN\_COUNTER\_DATA}}
+{\footnotesize\ttfamily int prev\+\_\+\+RUN\+\_\+\+COUNTER\+\_\+\+DATA =0}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_aa6f95abcc9fc3fb32c177efd342adb91}\label{Mqttsendrecv_8cpp_aa6f95abcc9fc3fb32c177efd342adb91}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!publish\_topic2@{publish\_topic2}}
+\index{publish\_topic2@{publish\_topic2}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{publish\_topic2}{publish\_topic2}}
+{\footnotesize\ttfamily const std\+::string publish\+\_\+topic2 = \char`\"{}topic/heartbeat-\/status\char`\"{}}
+
+\mbox{\Hypertarget{Mqttsendrecv_8cpp_affa78865378b43248c2fa681b2e57125}\label{Mqttsendrecv_8cpp_affa78865378b43248c2fa681b2e57125}} 
+\index{Mqttsendrecv.cpp@{Mqttsendrecv.cpp}!subscribe\_topic2@{subscribe\_topic2}}
+\index{subscribe\_topic2@{subscribe\_topic2}!Mqttsendrecv.cpp@{Mqttsendrecv.cpp}}
+\doxysubsubsection{\texorpdfstring{subscribe\_topic2}{subscribe\_topic2}}
+{\footnotesize\ttfamily const std\+::string subscribe\+\_\+topic2 = \char`\"{}topic/action-\/control\char`\"{}}
+

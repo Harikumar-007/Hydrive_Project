@@ -1,0 +1,49 @@
+\hypertarget{thread_8h_source}{}\doxysection{thread.\+h}
+\label{thread_8h_source}\index{thread.h@{thread.h}}
+\mbox{\hyperlink{thread_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{preprocessor}{\#include <cstring>}}
+\DoxyCodeLine{2 \textcolor{preprocessor}{\#include <thread>}}
+\DoxyCodeLine{3 \textcolor{preprocessor}{\#include <pthread.h>}}
+\DoxyCodeLine{4 \textcolor{preprocessor}{\#include <cstring>}  \textcolor{comment}{// for memset}}
+\DoxyCodeLine{5 \textcolor{preprocessor}{\#include <sched.h>}  \textcolor{comment}{// for SCHED\_FIFO}}
+\DoxyCodeLine{6 }
+\DoxyCodeLine{7 \textcolor{keywordtype}{int} \mbox{\hyperlink{thread_8h_a986d6dd5569609be6c662973c6b78d81}{thread\_create\_rt}}(std::thread \&thandle, \textcolor{keywordtype}{int} stacksize, \textcolor{keywordtype}{void} *(*func)(\textcolor{keywordtype}{void} *), \textcolor{keywordtype}{void} *param,\textcolor{keywordtype}{int} pr\_num)}
+\DoxyCodeLine{8 \{}
+\DoxyCodeLine{9     \textcolor{keywordtype}{int} ret;}
+\DoxyCodeLine{10     pthread\_attr\_t attr;}
+\DoxyCodeLine{11     \textcolor{keyword}{struct }sched\_param schparam;}
+\DoxyCodeLine{12     pthread\_t thread\_id;}
+\DoxyCodeLine{13 }
+\DoxyCodeLine{14     \textcolor{comment}{// Initialize pthread attributes}}
+\DoxyCodeLine{15     pthread\_attr\_init(\&attr);}
+\DoxyCodeLine{16 }
+\DoxyCodeLine{17     \textcolor{comment}{// Set the stack size}}
+\DoxyCodeLine{18     pthread\_attr\_setstacksize(\&attr, stacksize);}
+\DoxyCodeLine{19 }
+\DoxyCodeLine{20     \textcolor{comment}{// Create the thread with the given function and parameters}}
+\DoxyCodeLine{21     ret = pthread\_create(\&thread\_id, \&attr, func, param);}
+\DoxyCodeLine{22     pthread\_attr\_destroy(\&attr);}
+\DoxyCodeLine{23     \textcolor{keywordflow}{if} (ret != 0)}
+\DoxyCodeLine{24     \{}
+\DoxyCodeLine{25         \textcolor{keywordflow}{return} 0;  \textcolor{comment}{// Error occurred}}
+\DoxyCodeLine{26     \}}
+\DoxyCodeLine{27 }
+\DoxyCodeLine{28     \textcolor{comment}{// Set real-\/time priority}}
+\DoxyCodeLine{29     memset(\&schparam, 0, \textcolor{keyword}{sizeof}(schparam));}
+\DoxyCodeLine{30     schparam.sched\_priority = pr\_num;}
+\DoxyCodeLine{31     ret = pthread\_setschedparam(thread\_id, SCHED\_FIFO, \&schparam);}
+\DoxyCodeLine{32     \textcolor{keywordflow}{if} (ret != 0)}
+\DoxyCodeLine{33     \{}
+\DoxyCodeLine{34         \textcolor{keywordflow}{return} 0;  \textcolor{comment}{// Failed to set the scheduler}}
+\DoxyCodeLine{35     \}}
+\DoxyCodeLine{36 }
+\DoxyCodeLine{37     \textcolor{comment}{// Wrap the native pthread in a C++ thread object}}
+\DoxyCodeLine{38     thandle = std::thread([thread\_id]() \{}
+\DoxyCodeLine{39         pthread\_join(thread\_id, \textcolor{keyword}{nullptr});  \textcolor{comment}{// Ensures the thread runs to completion}}
+\DoxyCodeLine{40     \});}
+\DoxyCodeLine{41 }
+\DoxyCodeLine{42     \textcolor{keywordflow}{return} 1;  \textcolor{comment}{// Success}}
+\DoxyCodeLine{43 \}}
+
+\end{DoxyCode}

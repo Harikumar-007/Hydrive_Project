@@ -1,0 +1,6 @@
+<map id="ParseResult::Clear" name="ParseResult::Clear">
+<area shape="rect" id="node1" title="Reset error code." alt="" coords="235,78,375,105"/>
+<area shape="rect" id="node2" href="$dc/d9e/classGenericReader.html#a55a2d3fd3d5261f26513ed303724bc3a" title=" " alt="" coords="5,5,187,47"/>
+<area shape="rect" id="node3" href="$dc/d9e/classGenericReader.html#a7de472eda2ad9de13cfd8c1de74f1754" title="Initialize JSON text token&#45;by&#45;token parsing." alt="" coords="5,71,187,112"/>
+<area shape="rect" id="node4" href="$dc/d9e/classGenericReader.html#a0c450620d14ff1824e58bb7bd9b42099" title="Parse JSON text." alt="" coords="15,137,177,163"/>
+</map>

@@ -1,0 +1,206 @@
+\hypertarget{classinternal_1_1GenericRegex}{}\doxysection{internal\+::Generic\+Regex\texorpdfstring{$<$}{<} Encoding, Allocator \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classinternal_1_1GenericRegex}\index{internal::GenericRegex$<$ Encoding, Allocator $>$@{internal::GenericRegex$<$ Encoding, Allocator $>$}}
+
+
+Regular expression engine with subset of ECMAscript grammar.  
+
+
+
+
+{\ttfamily \#include $<$regex.\+h$>$}
+
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structinternal_1_1GenericRegex_1_1Frag}{Frag}}
+\item 
+struct \mbox{\hyperlink{structinternal_1_1GenericRegex_1_1Range}{Range}}
+\item 
+struct \mbox{\hyperlink{structinternal_1_1GenericRegex_1_1State}{State}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a8d0eb2f6a71868b2a8f03382b7836d30}\label{classinternal_1_1GenericRegex_a8d0eb2f6a71868b2a8f03382b7836d30}} 
+typedef \mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}} {\bfseries Encoding\+Type}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a44e1a86ec27e1c5628a7d91c8c3daace}\label{classinternal_1_1GenericRegex_a44e1a86ec27e1c5628a7d91c8c3daace}} 
+typedef Encoding\+::\+Ch {\bfseries Ch}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a35c3a49bc4545a991ab039858227df0f}\label{classinternal_1_1GenericRegex_a35c3a49bc4545a991ab039858227df0f}} 
+{\bfseries Generic\+Regex} (const Ch $\ast$source, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$allocator=0)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a34ddb18fa3a2c70203d0fb740443c2a8}\label{classinternal_1_1GenericRegex_a34ddb18fa3a2c70203d0fb740443c2a8}} 
+bool {\bfseries Is\+Valid} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_acd9c0338546415c6d6dabdb76f8be673}\label{classinternal_1_1GenericRegex_acd9c0338546415c6d6dabdb76f8be673}} 
+enum {\bfseries Operator} \{ \newline
+{\bfseries k\+Zero\+Or\+One}
+, {\bfseries k\+Zero\+Or\+More}
+, {\bfseries k\+One\+Or\+More}
+, {\bfseries k\+Concatenation}
+, \newline
+{\bfseries k\+Alternation}
+, {\bfseries k\+Left\+Parenthesis}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_aea17c79a5d4d17a3b21ef86dda9fa0e3}\label{classinternal_1_1GenericRegex_aea17c79a5d4d17a3b21ef86dda9fa0e3}} 
+\mbox{\hyperlink{structinternal_1_1GenericRegex_1_1State}{State}} \& {\bfseries Get\+State} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} index)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_ada0efa1a7089e9d58376e3fc2821a234}\label{classinternal_1_1GenericRegex_ada0efa1a7089e9d58376e3fc2821a234}} 
+const \mbox{\hyperlink{structinternal_1_1GenericRegex_1_1State}{State}} \& {\bfseries Get\+State} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} index) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a7e05e1219867fdbe83cb4e1f6d4aed91}\label{classinternal_1_1GenericRegex_a7e05e1219867fdbe83cb4e1f6d4aed91}} 
+\mbox{\hyperlink{structinternal_1_1GenericRegex_1_1Range}{Range}} \& {\bfseries Get\+Range} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} index)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a7725f5a459796b58736b6cddcd19e335}\label{classinternal_1_1GenericRegex_a7725f5a459796b58736b6cddcd19e335}} 
+const \mbox{\hyperlink{structinternal_1_1GenericRegex_1_1Range}{Range}} \& {\bfseries Get\+Range} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} index) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a038af33f370a14f987fb79d78f0d1c75}\label{classinternal_1_1GenericRegex_a038af33f370a14f987fb79d78f0d1c75}} 
+{\footnotesize template$<$typename Input\+Stream $>$ }\\void {\bfseries Parse} (\mbox{\hyperlink{classinternal_1_1DecodedStream}{Decoded\+Stream}}$<$ Input\+Stream, \mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}} $>$ \&ds)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_ad57a48991e61750ef7426c48b1d3e51b}\label{classinternal_1_1GenericRegex_ad57a48991e61750ef7426c48b1d3e51b}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries New\+State} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} out, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} out1, unsigned codepoint)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a1a3ea65f584e0dba5815a1232f9a770e}\label{classinternal_1_1GenericRegex_a1a3ea65f584e0dba5815a1232f9a770e}} 
+void {\bfseries Push\+Operand} (\mbox{\hyperlink{classinternal_1_1Stack}{Stack}}$<$ \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ \&operand\+Stack, unsigned codepoint)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a3b6d21989c3e41e33f6d2a7897ffdd6b}\label{classinternal_1_1GenericRegex_a3b6d21989c3e41e33f6d2a7897ffdd6b}} 
+void {\bfseries Implicit\+Concatenation} (\mbox{\hyperlink{classinternal_1_1Stack}{Stack}}$<$ \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ \&atom\+Count\+Stack, \mbox{\hyperlink{classinternal_1_1Stack}{Stack}}$<$ \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ \&operator\+Stack)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a96b270e845e58787b624604531598517}\label{classinternal_1_1GenericRegex_a96b270e845e58787b624604531598517}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries Append} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} l1, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} l2)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a90c5c230de4794560971c48e15861f8e}\label{classinternal_1_1GenericRegex_a90c5c230de4794560971c48e15861f8e}} 
+void {\bfseries Patch} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} l, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} s)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a0cc7e9e0fa434ded7ed37de54c49ce26}\label{classinternal_1_1GenericRegex_a0cc7e9e0fa434ded7ed37de54c49ce26}} 
+bool {\bfseries Eval} (\mbox{\hyperlink{classinternal_1_1Stack}{Stack}}$<$ \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ \&operand\+Stack, Operator op)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a71f934ac6c4b2b4f63b0c5fc68797933}\label{classinternal_1_1GenericRegex_a71f934ac6c4b2b4f63b0c5fc68797933}} 
+bool {\bfseries Eval\+Quantifier} (\mbox{\hyperlink{classinternal_1_1Stack}{Stack}}$<$ \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ \&operand\+Stack, unsigned n, unsigned m)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a44a907caf47179a3f0edcf46a4be8b2f}\label{classinternal_1_1GenericRegex_a44a907caf47179a3f0edcf46a4be8b2f}} 
+void {\bfseries Clone\+Top\+Operand} (\mbox{\hyperlink{classinternal_1_1Stack}{Stack}}$<$ \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ \&operand\+Stack)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a16d0bf927741c666f46eed1c66f04150}\label{classinternal_1_1GenericRegex_a16d0bf927741c666f46eed1c66f04150}} 
+{\footnotesize template$<$typename Input\+Stream $>$ }\\bool {\bfseries Parse\+Unsigned} (\mbox{\hyperlink{classinternal_1_1DecodedStream}{Decoded\+Stream}}$<$ Input\+Stream, \mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}} $>$ \&ds, unsigned $\ast$u)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_aa7336514ba21536ec90aaf2188581c1e}\label{classinternal_1_1GenericRegex_aa7336514ba21536ec90aaf2188581c1e}} 
+{\footnotesize template$<$typename Input\+Stream $>$ }\\bool {\bfseries Parse\+Range} (\mbox{\hyperlink{classinternal_1_1DecodedStream}{Decoded\+Stream}}$<$ Input\+Stream, \mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}} $>$ \&ds, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} $\ast$range)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a868d6e44d0782e9fbdd476243daa578f}\label{classinternal_1_1GenericRegex_a868d6e44d0782e9fbdd476243daa578f}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries New\+Range} (unsigned codepoint)
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_ae46593a63a93b8bc34d044800777b72d}\label{classinternal_1_1GenericRegex_ae46593a63a93b8bc34d044800777b72d}} 
+{\footnotesize template$<$typename Input\+Stream $>$ }\\bool {\bfseries Character\+Escape} (\mbox{\hyperlink{classinternal_1_1DecodedStream}{Decoded\+Stream}}$<$ Input\+Stream, \mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}} $>$ \&ds, unsigned $\ast$escaped\+Codepoint)
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a064e15b8c9c222a07e143ec5847c6ec6}\label{classinternal_1_1GenericRegex_a064e15b8c9c222a07e143ec5847c6ec6}} 
+static \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries Min} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} a, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} b)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a63f4d8c4e3d61fcd9f1489347708ded8}\label{classinternal_1_1GenericRegex_a63f4d8c4e3d61fcd9f1489347708ded8}} 
+\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$ {\bfseries own\+Allocator\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a2fb2543ae1c5ec68f891745fa69af0e3}\label{classinternal_1_1GenericRegex_a2fb2543ae1c5ec68f891745fa69af0e3}} 
+\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$ {\bfseries allocator\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a5391b182b60bb8967dd0a6d99db9c9f0}\label{classinternal_1_1GenericRegex_a5391b182b60bb8967dd0a6d99db9c9f0}} 
+\mbox{\hyperlink{classinternal_1_1Stack}{Stack}}$<$ \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ {\bfseries states\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_af94c64023502147345303d70ff594140}\label{classinternal_1_1GenericRegex_af94c64023502147345303d70ff594140}} 
+\mbox{\hyperlink{classinternal_1_1Stack}{Stack}}$<$ \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ {\bfseries ranges\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a2af8c29234a2229b509fdf60cf265201}\label{classinternal_1_1GenericRegex_a2af8c29234a2229b509fdf60cf265201}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries root\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_af47146f067e491bb9cb23b13a88a26db}\label{classinternal_1_1GenericRegex_af47146f067e491bb9cb23b13a88a26db}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries state\+Count\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_ad65c6144b7dc5b0441ef20dc4ef81619}\label{classinternal_1_1GenericRegex_ad65c6144b7dc5b0441ef20dc4ef81619}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries range\+Count\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_ac99b045cc5250649ea3708bee95a56e8}\label{classinternal_1_1GenericRegex_ac99b045cc5250649ea3708bee95a56e8}} 
+bool {\bfseries anchor\+Begin\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_adbd19f8921ece1563d02e74f479d2e13}\label{classinternal_1_1GenericRegex_adbd19f8921ece1563d02e74f479d2e13}} 
+bool {\bfseries anchor\+End\+\_\+}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a1f3b72c56d5eab221ba46a473ff611dd}\label{classinternal_1_1GenericRegex_a1f3b72c56d5eab221ba46a473ff611dd}} 
+static const unsigned {\bfseries k\+Any\+Character\+Class} = 0x\+FFFFFFFF
+\begin{DoxyCompactList}\small\item\em For \textquotesingle{}.\textquotesingle{}. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_aec665a90fdb2372dbc18a6ca0971e886}\label{classinternal_1_1GenericRegex_aec665a90fdb2372dbc18a6ca0971e886}} 
+static const unsigned {\bfseries k\+Range\+Character\+Class} = 0x\+FFFFFFFE
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_ae435570506343e24811e588614f6842b}\label{classinternal_1_1GenericRegex_ae435570506343e24811e588614f6842b}} 
+static const unsigned {\bfseries k\+Range\+Negation\+Flag} = 0x80000000
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a12955d17d702f2fa9cf39421666c3ff3}\label{classinternal_1_1GenericRegex_a12955d17d702f2fa9cf39421666c3ff3}} 
+static const unsigned {\bfseries k\+Infinity\+Quantifier} = $\sim$0u
+\end{DoxyCompactItemize}
+\doxysubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1GenericRegex_a919008cc046ab9f1c09609f1fc143986}\label{classinternal_1_1GenericRegex_a919008cc046ab9f1c09609f1fc143986}} 
+{\footnotesize template$<$typename , typename $>$ }\\class {\bfseries Generic\+Regex\+Search}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename \mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}}, typename \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} = Crt\+Allocator$>$\newline
+class internal\+::\+Generic\+Regex$<$ Encoding, Allocator $>$}
+Regular expression engine with subset of ECMAscript grammar. 
+
+Supported regular expression syntax\+:
+\begin{DoxyItemize}
+\item {\ttfamily ab} Concatenation
+\item {\ttfamily a$\vert$b} Alternation
+\item {\ttfamily a}? Zero or one
+\item {\ttfamily a$\ast$} Zero or more
+\item {\ttfamily a+} One or more
+\item {\ttfamily a\{3\}} Exactly 3 times
+\item {\ttfamily a\{3},\} At least 3 times
+\item {\ttfamily a\{3},5\} 3 to 5 times
+\item {\ttfamily }(ab) Grouping
+\item {\ttfamily $^\wedge$a} At the beginning
+\item {\ttfamily a\$} At the end
+\item {\ttfamily }. Any character
+\item {\ttfamily }\mbox{[}abc\mbox{]} Character classes
+\item {\ttfamily }\mbox{[}a-\/c\mbox{]} Character class range
+\item {\ttfamily }\mbox{[}a-\/z0-\/9\+\_\+\mbox{]} Character class combination
+\item {\ttfamily }\mbox{[}$^\wedge$abc\mbox{]} Negated character classes
+\item {\ttfamily }\mbox{[}$^\wedge$a-\/c\mbox{]} Negated character class range
+\item {\ttfamily }\mbox{[}{\bfseries{}}\mbox{]} Backspace (U+0008)
+\item {\ttfamily \textbackslash{}}$\vert$ \textbackslash{}\textbackslash{} ... Escape characters
+\item {\ttfamily \textbackslash{}f} Form feed (U+000C)
+\item {\ttfamily \textbackslash{}n} Line feed (U+000A)
+\item {\ttfamily \textbackslash{}r} Carriage return (U+000D)
+\item {\ttfamily \textbackslash{}t} Tab (U+0009)
+\item {\ttfamily \textbackslash{}v} Vertical tab (U+000B)
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+This is a Thompson NFA engine, implemented with reference to Cox, Russ. \char`\"{}\+Regular Expression Matching Can Be Simple And Fast (but is slow in Java, Perl, PHP, Python, Ruby,...).\char`\"{}, \href{https://swtch.com/~rsc/regexp/regexp1.html}{\texttt{ https\+://swtch.\+com/$\sim$rsc/regexp/regexp1.\+html}} 
+\end{DoxyNote}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+regex.\+h\end{DoxyCompactItemize}

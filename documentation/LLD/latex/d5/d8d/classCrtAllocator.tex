@@ -1,0 +1,45 @@
+\hypertarget{classCrtAllocator}{}\doxysection{Crt\+Allocator Class Reference}
+\label{classCrtAllocator}\index{CrtAllocator@{CrtAllocator}}
+
+
+C-\/runtime library allocator.  
+
+
+
+
+{\ttfamily \#include $<$allocators.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classCrtAllocator_ae9b348831bee2b1b52b736c2d3921bad}\label{classCrtAllocator_ae9b348831bee2b1b52b736c2d3921bad}} 
+void $\ast$ {\bfseries Malloc} (size\+\_\+t size)
+\item 
+\mbox{\Hypertarget{classCrtAllocator_a54b9a20354ba249613d332a7b445575d}\label{classCrtAllocator_a54b9a20354ba249613d332a7b445575d}} 
+void $\ast$ {\bfseries Realloc} (void $\ast$original\+Ptr, size\+\_\+t original\+Size, size\+\_\+t new\+Size)
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classCrtAllocator_a5043907058d906dcb1291e9491560373}\label{classCrtAllocator_a5043907058d906dcb1291e9491560373}} 
+static void {\bfseries Free} (void $\ast$ptr)
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classCrtAllocator_ac7df8398c529290f0cd5950d9492f524}\label{classCrtAllocator_ac7df8398c529290f0cd5950d9492f524}} 
+static const bool {\bfseries k\+Need\+Free} = true
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+C-\/runtime library allocator. 
+
+This class is just wrapper for standard C library memory routines. \begin{DoxyNote}{Note}
+implements Allocator concept 
+\end{DoxyNote}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+allocators.\+h\end{DoxyCompactItemize}

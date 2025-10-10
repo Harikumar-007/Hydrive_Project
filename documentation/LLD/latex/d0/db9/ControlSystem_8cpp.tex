@@ -1,0 +1,132 @@
+\hypertarget{ControlSystem_8cpp}{}\doxysection{Control\+System.\+cpp File Reference}
+\label{ControlSystem_8cpp}\index{ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{ControlSystem_8cpp_a078b6c12f1ac6819cecef90ab5870276}{TIME}}~0.\+001
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+struct timespec \mbox{\hyperlink{ControlSystem_8cpp_a6cb831b091d335c8c8523b7f0db431bd}{thread\+Add\+Timespec\+By\+Ns}} (struct timespec ts, int64\+\_\+t ns)
+\item 
+double \mbox{\hyperlink{ControlSystem_8cpp_a279dcfc503a9e07aad4649e0b447bc0c}{CS\+\_\+\+Interpolation}} (double pos, double X1, double X2, double Y1, double Y2)
+\item 
+int16\+\_\+t \mbox{\hyperlink{ControlSystem_8cpp_a9716e9a0048d3cc41fd68d580d7b1cb3}{LVDT\+\_\+\+PID}} (float SV)
+\item 
+int16\+\_\+t \mbox{\hyperlink{ControlSystem_8cpp_a65f79128960f4502c6f1800a02f40cb4}{LC\+\_\+\+PID}} (float SV)
+\item 
+int16\+\_\+t \mbox{\hyperlink{ControlSystem_8cpp_a0820b3b40b00df592973736263c54ece}{PID\+\_\+\+Controller}} (float SV)
+\item 
+void \mbox{\hyperlink{ControlSystem_8cpp_adac1e7fb864f36117db955e451b8a407}{CS\+\_\+\+LOGIC}} (int Fire\+Count)
+\item 
+void \mbox{\hyperlink{ControlSystem_8cpp_ade5cb4cec4dc2bf0cfd9322a31c4c07b}{load\+\_\+data\+\_\+to\+\_\+mqtt\+\_\+buffer}} (int mqtt\+\_\+buf, int no\+\_\+count, int Cy\+Fire\+Count)
+\item 
+void \mbox{\hyperlink{ControlSystem_8cpp_a87d63d03986268eb3cf10111bd963ac1}{Plant\+\_\+\+Mode\+\_\+\+Run}} ()
+\item 
+void \mbox{\hyperlink{ControlSystem_8cpp_a4233ef967963e1a2b0991a57c7722a3c}{LVDT\+\_\+\+Mode\+\_\+\+Run}} ()
+\item 
+void \mbox{\hyperlink{ControlSystem_8cpp_afeb4d3f90e38a49e94f6c716a4d343e6}{CS\+\_\+\+RUN\+\_\+\+MAIN}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+struct timespec time\+\_\+cs tm\+\_\+m prev\+\_\+tm\+\_\+m \mbox{\hyperlink{ControlSystem_8cpp_ad75bcec90060f124100df029402b81e4}{start\+\_\+tm}}
+\item 
+int \mbox{\hyperlink{ControlSystem_8cpp_aa6f2a6978aa01a4845bcaa3df4510088}{total\+\_\+error}} =0
+\item 
+int \mbox{\hyperlink{ControlSystem_8cpp_a7f2687105676e2d0650dd37f42073d56}{prev\+\_\+error}} =0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{ControlSystem_8cpp_a078b6c12f1ac6819cecef90ab5870276}\label{ControlSystem_8cpp_a078b6c12f1ac6819cecef90ab5870276}} 
+\index{ControlSystem.cpp@{ControlSystem.cpp}!TIME@{TIME}}
+\index{TIME@{TIME}!ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsubsection{\texorpdfstring{TIME}{TIME}}
+{\footnotesize\ttfamily \#define TIME~0.\+001}
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{ControlSystem_8cpp_a279dcfc503a9e07aad4649e0b447bc0c}\label{ControlSystem_8cpp_a279dcfc503a9e07aad4649e0b447bc0c}} 
+\index{ControlSystem.cpp@{ControlSystem.cpp}!CS\_Interpolation@{CS\_Interpolation}}
+\index{CS\_Interpolation@{CS\_Interpolation}!ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsubsection{\texorpdfstring{CS\_Interpolation()}{CS\_Interpolation()}}
+{\footnotesize\ttfamily double CS\+\_\+\+Interpolation (\begin{DoxyParamCaption}\item[{double}]{pos,  }\item[{double}]{X1,  }\item[{double}]{X2,  }\item[{double}]{Y1,  }\item[{double}]{Y2 }\end{DoxyParamCaption})}
+
+@pos -\/-\/\texorpdfstring{$>$}{>}\texorpdfstring{$>$}{>} for the position value which we want @\+X1 -\/-\/\texorpdfstring{$>$}{>}\texorpdfstring{$>$}{>} for the time of the start time @\+X2 -\/-\/\texorpdfstring{$>$}{>}\texorpdfstring{$>$}{>} for the time of the end time @\+Y1 -\/-\/\texorpdfstring{$>$}{>}\texorpdfstring{$>$}{>} for the time of the start time @\+Y2 -\/-\/\texorpdfstring{$>$}{>}\texorpdfstring{$>$}{>} for the time of the end time \mbox{\Hypertarget{ControlSystem_8cpp_adac1e7fb864f36117db955e451b8a407}\label{ControlSystem_8cpp_adac1e7fb864f36117db955e451b8a407}} 
+\index{ControlSystem.cpp@{ControlSystem.cpp}!CS\_LOGIC@{CS\_LOGIC}}
+\index{CS\_LOGIC@{CS\_LOGIC}!ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsubsection{\texorpdfstring{CS\_LOGIC()}{CS\_LOGIC()}}
+{\footnotesize\ttfamily void CS\+\_\+\+LOGIC (\begin{DoxyParamCaption}\item[{int}]{Fire\+Count }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{ControlSystem_8cpp_afeb4d3f90e38a49e94f6c716a4d343e6}\label{ControlSystem_8cpp_afeb4d3f90e38a49e94f6c716a4d343e6}} 
+\index{ControlSystem.cpp@{ControlSystem.cpp}!CS\_RUN\_MAIN@{CS\_RUN\_MAIN}}
+\index{CS\_RUN\_MAIN@{CS\_RUN\_MAIN}!ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsubsection{\texorpdfstring{CS\_RUN\_MAIN()}{CS\_RUN\_MAIN()}}
+{\footnotesize\ttfamily void CS\+\_\+\+RUN\+\_\+\+MAIN (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{ControlSystem_8cpp_a65f79128960f4502c6f1800a02f40cb4}\label{ControlSystem_8cpp_a65f79128960f4502c6f1800a02f40cb4}} 
+\index{ControlSystem.cpp@{ControlSystem.cpp}!LC\_PID@{LC\_PID}}
+\index{LC\_PID@{LC\_PID}!ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsubsection{\texorpdfstring{LC\_PID()}{LC\_PID()}}
+{\footnotesize\ttfamily int16\+\_\+t LC\+\_\+\+PID (\begin{DoxyParamCaption}\item[{float}]{SV }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{ControlSystem_8cpp_ade5cb4cec4dc2bf0cfd9322a31c4c07b}\label{ControlSystem_8cpp_ade5cb4cec4dc2bf0cfd9322a31c4c07b}} 
+\index{ControlSystem.cpp@{ControlSystem.cpp}!load\_data\_to\_mqtt\_buffer@{load\_data\_to\_mqtt\_buffer}}
+\index{load\_data\_to\_mqtt\_buffer@{load\_data\_to\_mqtt\_buffer}!ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsubsection{\texorpdfstring{load\_data\_to\_mqtt\_buffer()}{load\_data\_to\_mqtt\_buffer()}}
+{\footnotesize\ttfamily void load\+\_\+data\+\_\+to\+\_\+mqtt\+\_\+buffer (\begin{DoxyParamCaption}\item[{int}]{mqtt\+\_\+buf,  }\item[{int}]{no\+\_\+count,  }\item[{int}]{Cy\+Fire\+Count }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{ControlSystem_8cpp_a4233ef967963e1a2b0991a57c7722a3c}\label{ControlSystem_8cpp_a4233ef967963e1a2b0991a57c7722a3c}} 
+\index{ControlSystem.cpp@{ControlSystem.cpp}!LVDT\_Mode\_Run@{LVDT\_Mode\_Run}}
+\index{LVDT\_Mode\_Run@{LVDT\_Mode\_Run}!ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsubsection{\texorpdfstring{LVDT\_Mode\_Run()}{LVDT\_Mode\_Run()}}
+{\footnotesize\ttfamily void LVDT\+\_\+\+Mode\+\_\+\+Run (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{ControlSystem_8cpp_a9716e9a0048d3cc41fd68d580d7b1cb3}\label{ControlSystem_8cpp_a9716e9a0048d3cc41fd68d580d7b1cb3}} 
+\index{ControlSystem.cpp@{ControlSystem.cpp}!LVDT\_PID@{LVDT\_PID}}
+\index{LVDT\_PID@{LVDT\_PID}!ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsubsection{\texorpdfstring{LVDT\_PID()}{LVDT\_PID()}}
+{\footnotesize\ttfamily int16\+\_\+t LVDT\+\_\+\+PID (\begin{DoxyParamCaption}\item[{float}]{SV }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{ControlSystem_8cpp_a0820b3b40b00df592973736263c54ece}\label{ControlSystem_8cpp_a0820b3b40b00df592973736263c54ece}} 
+\index{ControlSystem.cpp@{ControlSystem.cpp}!PID\_Controller@{PID\_Controller}}
+\index{PID\_Controller@{PID\_Controller}!ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsubsection{\texorpdfstring{PID\_Controller()}{PID\_Controller()}}
+{\footnotesize\ttfamily int16\+\_\+t PID\+\_\+\+Controller (\begin{DoxyParamCaption}\item[{float}]{SV }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{ControlSystem_8cpp_a87d63d03986268eb3cf10111bd963ac1}\label{ControlSystem_8cpp_a87d63d03986268eb3cf10111bd963ac1}} 
+\index{ControlSystem.cpp@{ControlSystem.cpp}!Plant\_Mode\_Run@{Plant\_Mode\_Run}}
+\index{Plant\_Mode\_Run@{Plant\_Mode\_Run}!ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsubsection{\texorpdfstring{Plant\_Mode\_Run()}{Plant\_Mode\_Run()}}
+{\footnotesize\ttfamily void Plant\+\_\+\+Mode\+\_\+\+Run (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{ControlSystem_8cpp_a6cb831b091d335c8c8523b7f0db431bd}\label{ControlSystem_8cpp_a6cb831b091d335c8c8523b7f0db431bd}} 
+\index{ControlSystem.cpp@{ControlSystem.cpp}!threadAddTimespecByNs@{threadAddTimespecByNs}}
+\index{threadAddTimespecByNs@{threadAddTimespecByNs}!ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsubsection{\texorpdfstring{threadAddTimespecByNs()}{threadAddTimespecByNs()}}
+{\footnotesize\ttfamily struct timespec thread\+Add\+Timespec\+By\+Ns (\begin{DoxyParamCaption}\item[{struct timespec}]{ts,  }\item[{int64\+\_\+t}]{ns }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{ControlSystem_8cpp_a7f2687105676e2d0650dd37f42073d56}\label{ControlSystem_8cpp_a7f2687105676e2d0650dd37f42073d56}} 
+\index{ControlSystem.cpp@{ControlSystem.cpp}!prev\_error@{prev\_error}}
+\index{prev\_error@{prev\_error}!ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsubsection{\texorpdfstring{prev\_error}{prev\_error}}
+{\footnotesize\ttfamily int prev\+\_\+error =0}
+
+\mbox{\Hypertarget{ControlSystem_8cpp_ad75bcec90060f124100df029402b81e4}\label{ControlSystem_8cpp_ad75bcec90060f124100df029402b81e4}} 
+\index{ControlSystem.cpp@{ControlSystem.cpp}!start\_tm@{start\_tm}}
+\index{start\_tm@{start\_tm}!ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsubsection{\texorpdfstring{start\_tm}{start\_tm}}
+{\footnotesize\ttfamily struct timespec time\+\_\+cs tm\+\_\+m prev\+\_\+tm\+\_\+m start\+\_\+tm}
+
+\mbox{\Hypertarget{ControlSystem_8cpp_aa6f2a6978aa01a4845bcaa3df4510088}\label{ControlSystem_8cpp_aa6f2a6978aa01a4845bcaa3df4510088}} 
+\index{ControlSystem.cpp@{ControlSystem.cpp}!total\_error@{total\_error}}
+\index{total\_error@{total\_error}!ControlSystem.cpp@{ControlSystem.cpp}}
+\doxysubsubsection{\texorpdfstring{total\_error}{total\_error}}
+{\footnotesize\ttfamily int total\+\_\+error =0}
+

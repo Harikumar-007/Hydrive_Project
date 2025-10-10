@@ -1,0 +1,11 @@
+<map id="GenericReader::IterativeParseNext" name="GenericReader::IterativeParseNext">
+<area shape="rect" id="node1" title="Parse one token from JSON text." alt="" coords="5,141,187,182"/>
+<area shape="rect" id="node2" href="$d3/dab/classinternal_1_1Stack.html#a02da31665a372738e81ded2f7b7d598e" title=" " alt="" coords="257,5,415,32"/>
+<area shape="rect" id="node3" href="$dc/d9e/classGenericReader.html#a46660019ff1ed42bc192d9b5f9119b0f" title=" " alt="" coords="235,56,437,83"/>
+<area shape="rect" id="node6" href="$dc/d9e/classGenericReader.html#a2907a45d73d2f8cebe1a31bdc3a6e483" title=" " alt="" coords="240,107,432,149"/>
+<area shape="rect" id="node7" href="$dc/d9e/classGenericReader.html#a115b4d35f57ef8dbe9eef467cba471ae" title=" " alt="" coords="240,173,432,214"/>
+<area shape="rect" id="node8" href="$dc/d9e/classGenericReader.html#ad0be8224856167550255d2c9d09f4278" title=" " alt="" coords="251,239,421,265"/>
+<area shape="rect" id="node9" href="$dc/d9e/classGenericReader.html#a0871b9653ca8283d92ac753bf63e33ce" title=" " alt="" coords="245,289,427,316"/>
+<area shape="rect" id="node4" href="$dc/d9e/classGenericReader.html#ac417441794477ea747b63adb6d3653a9" title="Whether a parse error has occurred in the last parsing." alt="" coords="485,56,703,83"/>
+<area shape="rect" id="node5" href="$dc/dbb/structParseResult.html#adfe0ef5b994e82f8aa9ebf0b30c924b1" title="Whether the result is an error." alt="" coords="751,56,899,83"/>
+</map>

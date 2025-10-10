@@ -1,0 +1,43 @@
+\hypertarget{structec__master__scan__progress__t}{}\doxysection{ec\+\_\+master\+\_\+scan\+\_\+progress\+\_\+t Struct Reference}
+\label{structec__master__scan__progress__t}\index{ec\_master\_scan\_progress\_t@{ec\_master\_scan\_progress\_t}}
+
+
+{\ttfamily \#include $<$ecrt.\+h$>$}
+
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+unsigned int \mbox{\hyperlink{structec__master__scan__progress__t_a4342bfb2800e1282fbec86e22a6f9d3f}{slave\+\_\+count}}
+\item 
+unsigned int \mbox{\hyperlink{structec__master__scan__progress__t_a637fdb6f809fb5dce8756de65b550986}{scan\+\_\+index}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Master scan progress information.
+
+This is used as an output parameter of \mbox{\hyperlink{group__ApplicationInterface_ga242c7ea5a374309a436a622c996d5fd7}{ecrt\+\_\+master\+\_\+scan\+\_\+progress()}}.
+
+\begin{DoxySeeAlso}{See also}
+\mbox{\hyperlink{group__ApplicationInterface_ga242c7ea5a374309a436a622c996d5fd7}{ecrt\+\_\+master\+\_\+scan\+\_\+progress()}}. 
+\end{DoxySeeAlso}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structec__master__scan__progress__t_a637fdb6f809fb5dce8756de65b550986}\label{structec__master__scan__progress__t_a637fdb6f809fb5dce8756de65b550986}} 
+\index{ec\_master\_scan\_progress\_t@{ec\_master\_scan\_progress\_t}!scan\_index@{scan\_index}}
+\index{scan\_index@{scan\_index}!ec\_master\_scan\_progress\_t@{ec\_master\_scan\_progress\_t}}
+\doxysubsubsection{\texorpdfstring{scan\_index}{scan\_index}}
+{\footnotesize\ttfamily unsigned int ec\+\_\+master\+\_\+scan\+\_\+progress\+\_\+t\+::scan\+\_\+index}
+
+Index of the slave that is currently scanned. If it is less than the {\itshape slave\+\_\+count}, the network scan is in progress. \mbox{\Hypertarget{structec__master__scan__progress__t_a4342bfb2800e1282fbec86e22a6f9d3f}\label{structec__master__scan__progress__t_a4342bfb2800e1282fbec86e22a6f9d3f}} 
+\index{ec\_master\_scan\_progress\_t@{ec\_master\_scan\_progress\_t}!slave\_count@{slave\_count}}
+\index{slave\_count@{slave\_count}!ec\_master\_scan\_progress\_t@{ec\_master\_scan\_progress\_t}}
+\doxysubsubsection{\texorpdfstring{slave\_count}{slave\_count}}
+{\footnotesize\ttfamily unsigned int ec\+\_\+master\+\_\+scan\+\_\+progress\+\_\+t\+::slave\+\_\+count}
+
+Number of slaves detected. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{ecrt_8h}{ecrt.\+h}}\end{DoxyCompactItemize}

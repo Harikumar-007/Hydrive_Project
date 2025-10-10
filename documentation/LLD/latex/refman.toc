@@ -1,0 +1,458 @@
+\@ifundefined {etoctocstyle}{\let \etoc@startlocaltoc \@gobble \let \etoc@settocdepth \@gobble \let \etoc@depthtag \@gobble \let \etoc@setlocaltop \@gobble }{}
+\contentsline {chapter}{\numberline {1}Hierarchical Index}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Class Hierarchy}{1}{section.1.1}%
+\contentsline {chapter}{\numberline {2}Class Index}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Class List}{3}{section.2.1}%
+\contentsline {chapter}{\numberline {3}File Index}{5}{chapter.3}%
+\contentsline {section}{\numberline {3.1}File List}{5}{section.3.1}%
+\contentsline {chapter}{\numberline {4}Class Documentation}{7}{chapter.4}%
+\contentsline {section}{\numberline {4.1}byte\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}to\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}bit\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Union Reference}{7}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Member Data Documentation}{7}{subsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.1.1}data}{7}{subsubsection.4.1.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.1.2}IDLE\_dt}{7}{subsubsection.4.1.1.2}%
+\contentsline {section}{\numberline {4.2}Digi\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}In\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Union Reference}{7}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Member Data Documentation}{8}{subsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.1.1}dg}{8}{subsubsection.4.2.1.1}%
+\contentsline {subsubsection}{\numberline {4.2.1.2}dgi}{8}{subsubsection.4.2.1.2}%
+\contentsline {section}{\numberline {4.3}Digi\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Input\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{8}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Member Data Documentation}{8}{subsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.1.1}Emr\_SW}{9}{subsubsection.4.3.1.1}%
+\contentsline {subsubsection}{\numberline {4.3.1.2}Error\_In\_SW}{9}{subsubsection.4.3.1.2}%
+\contentsline {subsubsection}{\numberline {4.3.1.3}Filter\_SW}{9}{subsubsection.4.3.1.3}%
+\contentsline {subsubsection}{\numberline {4.3.1.4}MOTOR\_ON\_SW}{9}{subsubsection.4.3.1.4}%
+\contentsline {subsubsection}{\numberline {4.3.1.5}Oil\_Level\_SW}{9}{subsubsection.4.3.1.5}%
+\contentsline {subsubsection}{\numberline {4.3.1.6}Over\_Current\_SW}{9}{subsubsection.4.3.1.6}%
+\contentsline {subsubsection}{\numberline {4.3.1.7}Pressure\_up\_SW}{9}{subsubsection.4.3.1.7}%
+\contentsline {subsubsection}{\numberline {4.3.1.8}RESET\_SW}{10}{subsubsection.4.3.1.8}%
+\contentsline {section}{\numberline {4.4}EL1004\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{10}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Member Data Documentation}{10}{subsection.4.4.1}%
+\contentsline {subsubsection}{\numberline {4.4.1.1}Input\_01}{10}{subsubsection.4.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.4.1.2}Input\_02}{10}{subsubsection.4.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.4.1.3}Input\_03}{10}{subsubsection.4.4.1.3}%
+\contentsline {subsubsection}{\numberline {4.4.1.4}Input\_04}{11}{subsubsection.4.4.1.4}%
+\contentsline {section}{\numberline {4.5}EL1008\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{11}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Member Data Documentation}{11}{subsection.4.5.1}%
+\contentsline {subsubsection}{\numberline {4.5.1.1}INPUT\_01}{11}{subsubsection.4.5.1.1}%
+\contentsline {subsubsection}{\numberline {4.5.1.2}INPUT\_02}{11}{subsubsection.4.5.1.2}%
+\contentsline {subsubsection}{\numberline {4.5.1.3}INPUT\_03}{11}{subsubsection.4.5.1.3}%
+\contentsline {subsubsection}{\numberline {4.5.1.4}INPUT\_04}{12}{subsubsection.4.5.1.4}%
+\contentsline {subsubsection}{\numberline {4.5.1.5}INPUT\_05}{12}{subsubsection.4.5.1.5}%
+\contentsline {subsubsection}{\numberline {4.5.1.6}INPUT\_06}{12}{subsubsection.4.5.1.6}%
+\contentsline {subsubsection}{\numberline {4.5.1.7}INPUT\_07}{12}{subsubsection.4.5.1.7}%
+\contentsline {subsubsection}{\numberline {4.5.1.8}INPUT\_08}{12}{subsubsection.4.5.1.8}%
+\contentsline {section}{\numberline {4.6}EL1904\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{12}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Member Data Documentation}{13}{subsection.4.6.1}%
+\contentsline {subsubsection}{\numberline {4.6.1.1}cmd}{13}{subsubsection.4.6.1.1}%
+\contentsline {subsubsection}{\numberline {4.6.1.2}Connection\_ID}{13}{subsubsection.4.6.1.2}%
+\contentsline {subsubsection}{\numberline {4.6.1.3}CRC0}{13}{subsubsection.4.6.1.3}%
+\contentsline {subsubsection}{\numberline {4.6.1.4}empty}{13}{subsubsection.4.6.1.4}%
+\contentsline {subsubsection}{\numberline {4.6.1.5}sub\_index\_1}{13}{subsubsection.4.6.1.5}%
+\contentsline {subsubsection}{\numberline {4.6.1.6}sub\_index\_2}{13}{subsubsection.4.6.1.6}%
+\contentsline {subsubsection}{\numberline {4.6.1.7}sub\_index\_3}{13}{subsubsection.4.6.1.7}%
+\contentsline {subsubsection}{\numberline {4.6.1.8}sub\_index\_4}{14}{subsubsection.4.6.1.8}%
+\contentsline {section}{\numberline {4.7}EL2008\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{14}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Member Data Documentation}{14}{subsection.4.7.1}%
+\contentsline {subsubsection}{\numberline {4.7.1.1}OUTPUT\_01}{14}{subsubsection.4.7.1.1}%
+\contentsline {subsubsection}{\numberline {4.7.1.2}OUTPUT\_02}{14}{subsubsection.4.7.1.2}%
+\contentsline {subsubsection}{\numberline {4.7.1.3}OUTPUT\_03}{14}{subsubsection.4.7.1.3}%
+\contentsline {subsubsection}{\numberline {4.7.1.4}OUTPUT\_04}{15}{subsubsection.4.7.1.4}%
+\contentsline {subsubsection}{\numberline {4.7.1.5}OUTPUT\_05}{15}{subsubsection.4.7.1.5}%
+\contentsline {subsubsection}{\numberline {4.7.1.6}OUTPUT\_06}{15}{subsubsection.4.7.1.6}%
+\contentsline {subsubsection}{\numberline {4.7.1.7}OUTPUT\_07}{15}{subsubsection.4.7.1.7}%
+\contentsline {subsubsection}{\numberline {4.7.1.8}OUTPUT\_08}{15}{subsubsection.4.7.1.8}%
+\contentsline {section}{\numberline {4.8}EL3356\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{15}{section.4.8}%
+\contentsline {subsection}{\numberline {4.8.1}Detailed Description}{16}{subsection.4.8.1}%
+\contentsline {subsection}{\numberline {4.8.2}Member Data Documentation}{16}{subsection.4.8.2}%
+\contentsline {subsubsection}{\numberline {4.8.2.1}\_\_pad0\_\_}{16}{subsubsection.4.8.2.1}%
+\contentsline {subsubsection}{\numberline {4.8.2.2}\_\_pad1\_\_}{16}{subsubsection.4.8.2.2}%
+\contentsline {subsubsection}{\numberline {4.8.2.3}\_\_pad2\_\_}{16}{subsubsection.4.8.2.3}%
+\contentsline {subsubsection}{\numberline {4.8.2.4}\_\_pad3\_\_}{16}{subsubsection.4.8.2.4}%
+\contentsline {subsubsection}{\numberline {4.8.2.5}\_\_pad4\_\_}{16}{subsubsection.4.8.2.5}%
+\contentsline {subsubsection}{\numberline {4.8.2.6}CalibrationInProgress}{17}{subsubsection.4.8.2.6}%
+\contentsline {subsubsection}{\numberline {4.8.2.7}DataInvalid}{17}{subsubsection.4.8.2.7}%
+\contentsline {subsubsection}{\numberline {4.8.2.8}Error}{17}{subsubsection.4.8.2.8}%
+\contentsline {subsubsection}{\numberline {4.8.2.9}OverRange}{17}{subsubsection.4.8.2.9}%
+\contentsline {subsubsection}{\numberline {4.8.2.10}SteadyState}{17}{subsubsection.4.8.2.10}%
+\contentsline {subsubsection}{\numberline {4.8.2.11}SyncError}{17}{subsubsection.4.8.2.11}%
+\contentsline {subsubsection}{\numberline {4.8.2.12}Toggle}{17}{subsubsection.4.8.2.12}%
+\contentsline {subsubsection}{\numberline {4.8.2.13}Value}{18}{subsubsection.4.8.2.13}%
+\contentsline {section}{\numberline {4.9}EL3602\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{18}{section.4.9}%
+\contentsline {subsection}{\numberline {4.9.1}Member Data Documentation}{18}{subsection.4.9.1}%
+\contentsline {subsubsection}{\numberline {4.9.1.1}empty01}{18}{subsubsection.4.9.1.1}%
+\contentsline {subsubsection}{\numberline {4.9.1.2}empty02}{18}{subsubsection.4.9.1.2}%
+\contentsline {subsubsection}{\numberline {4.9.1.3}Error\_01}{19}{subsubsection.4.9.1.3}%
+\contentsline {subsubsection}{\numberline {4.9.1.4}Error\_02}{19}{subsubsection.4.9.1.4}%
+\contentsline {subsubsection}{\numberline {4.9.1.5}Limit1}{19}{subsubsection.4.9.1.5}%
+\contentsline {subsubsection}{\numberline {4.9.1.6}Limit2}{19}{subsubsection.4.9.1.6}%
+\contentsline {subsubsection}{\numberline {4.9.1.7}Limit\_1}{19}{subsubsection.4.9.1.7}%
+\contentsline {subsubsection}{\numberline {4.9.1.8}Limit\_2}{19}{subsubsection.4.9.1.8}%
+\contentsline {subsubsection}{\numberline {4.9.1.9}Overrange\_01}{19}{subsubsection.4.9.1.9}%
+\contentsline {subsubsection}{\numberline {4.9.1.10}Overrange\_02}{19}{subsubsection.4.9.1.10}%
+\contentsline {subsubsection}{\numberline {4.9.1.11}TxPDO\_State\_01}{20}{subsubsection.4.9.1.11}%
+\contentsline {subsubsection}{\numberline {4.9.1.12}TxPDO\_State\_02}{20}{subsubsection.4.9.1.12}%
+\contentsline {subsubsection}{\numberline {4.9.1.13}TxPDO\_Toggle\_01}{20}{subsubsection.4.9.1.13}%
+\contentsline {subsubsection}{\numberline {4.9.1.14}TxPDO\_Toggle\_02}{20}{subsubsection.4.9.1.14}%
+\contentsline {subsubsection}{\numberline {4.9.1.15}Underrange\_01}{20}{subsubsection.4.9.1.15}%
+\contentsline {subsubsection}{\numberline {4.9.1.16}Underrange\_02}{20}{subsubsection.4.9.1.16}%
+\contentsline {subsubsection}{\numberline {4.9.1.17}Value\_01}{20}{subsubsection.4.9.1.17}%
+\contentsline {subsubsection}{\numberline {4.9.1.18}Value\_02}{21}{subsubsection.4.9.1.18}%
+\contentsline {section}{\numberline {4.10}EL3751\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{21}{section.4.10}%
+\contentsline {subsection}{\numberline {4.10.1}Member Data Documentation}{21}{subsection.4.10.1}%
+\contentsline {subsubsection}{\numberline {4.10.1.1}diag}{21}{subsubsection.4.10.1.1}%
+\contentsline {subsubsection}{\numberline {4.10.1.2}empty\_1}{21}{subsubsection.4.10.1.2}%
+\contentsline {subsubsection}{\numberline {4.10.1.3}empty\_2}{22}{subsubsection.4.10.1.3}%
+\contentsline {subsubsection}{\numberline {4.10.1.4}error}{22}{subsubsection.4.10.1.4}%
+\contentsline {subsubsection}{\numberline {4.10.1.5}high}{22}{subsubsection.4.10.1.5}%
+\contentsline {subsubsection}{\numberline {4.10.1.6}input\_C\_C}{22}{subsubsection.4.10.1.6}%
+\contentsline {subsubsection}{\numberline {4.10.1.7}low}{22}{subsubsection.4.10.1.7}%
+\contentsline {subsubsection}{\numberline {4.10.1.8}No\_Of\_samp}{22}{subsubsection.4.10.1.8}%
+\contentsline {subsubsection}{\numberline {4.10.1.9}over\_range}{22}{subsubsection.4.10.1.9}%
+\contentsline {subsubsection}{\numberline {4.10.1.10}sub\_Index\_001}{22}{subsubsection.4.10.1.10}%
+\contentsline {subsubsection}{\numberline {4.10.1.11}TXpdo\_state}{23}{subsubsection.4.10.1.11}%
+\contentsline {subsubsection}{\numberline {4.10.1.12}under\_range}{23}{subsubsection.4.10.1.12}%
+\contentsline {section}{\numberline {4.11}IDLE\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}input\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{23}{section.4.11}%
+\contentsline {subsection}{\numberline {4.11.1}Member Data Documentation}{23}{subsection.4.11.1}%
+\contentsline {subsubsection}{\numberline {4.11.1.1}bit01}{23}{subsubsection.4.11.1.1}%
+\contentsline {subsubsection}{\numberline {4.11.1.2}bit02}{23}{subsubsection.4.11.1.2}%
+\contentsline {subsubsection}{\numberline {4.11.1.3}bit03}{24}{subsubsection.4.11.1.3}%
+\contentsline {subsubsection}{\numberline {4.11.1.4}bit04}{24}{subsubsection.4.11.1.4}%
+\contentsline {subsubsection}{\numberline {4.11.1.5}bit05}{24}{subsubsection.4.11.1.5}%
+\contentsline {subsubsection}{\numberline {4.11.1.6}bit06}{24}{subsubsection.4.11.1.6}%
+\contentsline {subsubsection}{\numberline {4.11.1.7}bit07}{24}{subsubsection.4.11.1.7}%
+\contentsline {subsubsection}{\numberline {4.11.1.8}bit08}{24}{subsubsection.4.11.1.8}%
+\contentsline {section}{\numberline {4.12}Mqttsendrecv Class Reference}{24}{section.4.12}%
+\contentsline {subsection}{\numberline {4.12.1}Constructor \& Destructor Documentation}{25}{subsection.4.12.1}%
+\contentsline {subsubsection}{\numberline {4.12.1.1}Mqttsendrecv()}{25}{subsubsection.4.12.1.1}%
+\contentsline {subsubsection}{\numberline {4.12.1.2}$\sim $Mqttsendrecv()}{25}{subsubsection.4.12.1.2}%
+\contentsline {subsection}{\numberline {4.12.2}Member Function Documentation}{25}{subsection.4.12.2}%
+\contentsline {subsubsection}{\numberline {4.12.2.1}firing()}{25}{subsubsection.4.12.2.1}%
+\contentsline {subsubsection}{\numberline {4.12.2.2}HeartBeatSender()}{25}{subsubsection.4.12.2.2}%
+\contentsline {subsubsection}{\numberline {4.12.2.3}initialization()}{26}{subsubsection.4.12.2.3}%
+\contentsline {subsubsection}{\numberline {4.12.2.4}pattern\_repeat()}{26}{subsubsection.4.12.2.4}%
+\contentsline {subsubsection}{\numberline {4.12.2.5}Pattern\_Repeat\_Status()}{26}{subsubsection.4.12.2.5}%
+\contentsline {subsubsection}{\numberline {4.12.2.6}recv\_values()}{26}{subsubsection.4.12.2.6}%
+\contentsline {subsubsection}{\numberline {4.12.2.7}send\_heartbeat()}{26}{subsubsection.4.12.2.7}%
+\contentsline {subsubsection}{\numberline {4.12.2.8}subcycle\_repeat()}{26}{subsubsection.4.12.2.8}%
+\contentsline {subsubsection}{\numberline {4.12.2.9}SubCycle\_Repeat\_Status()}{26}{subsubsection.4.12.2.9}%
+\contentsline {section}{\numberline {4.13}My\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Callback Class Reference}{27}{section.4.13}%
+\contentsline {subsection}{\numberline {4.13.1}Member Function Documentation}{27}{subsection.4.13.1}%
+\contentsline {subsubsection}{\numberline {4.13.1.1}message\_arrived()}{27}{subsubsection.4.13.1.1}%
+\contentsline {chapter}{\numberline {5}File Documentation}{29}{chapter.5}%
+\contentsline {section}{\numberline {5.1}declare.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h File Reference}{29}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Function Documentation}{30}{subsection.5.1.1}%
+\contentsline {subsubsection}{\numberline {5.1.1.1}\_mqtt()}{30}{subsubsection.5.1.1.1}%
+\contentsline {subsubsection}{\numberline {5.1.1.2}CS\_RUN\_MAIN()}{31}{subsubsection.5.1.1.2}%
+\contentsline {subsubsection}{\numberline {5.1.1.3}emr\_checker()}{31}{subsubsection.5.1.1.3}%
+\contentsline {subsubsection}{\numberline {5.1.1.4}exec()}{31}{subsubsection.5.1.1.4}%
+\contentsline {subsubsection}{\numberline {5.1.1.5}GUI\_RUN\_MAIN()}{31}{subsubsection.5.1.1.5}%
+\contentsline {subsubsection}{\numberline {5.1.1.6}MAIN\_ABN\_STATE()}{31}{subsubsection.5.1.1.6}%
+\contentsline {subsubsection}{\numberline {5.1.1.7}MAIN\_BACKUP\_RECOVERY\_STATE()}{31}{subsubsection.5.1.1.7}%
+\contentsline {subsubsection}{\numberline {5.1.1.8}MAIN\_BACKUP\_STATE()}{31}{subsubsection.5.1.1.8}%
+\contentsline {subsubsection}{\numberline {5.1.1.9}MAIN\_EMR\_STATE()}{32}{subsubsection.5.1.1.9}%
+\contentsline {subsubsection}{\numberline {5.1.1.10}MAIN\_FAULT\_STATE()}{32}{subsubsection.5.1.1.10}%
+\contentsline {subsubsection}{\numberline {5.1.1.11}MAIN\_GAIN\_CHECK()}{32}{subsubsection.5.1.1.11}%
+\contentsline {subsubsection}{\numberline {5.1.1.12}MAIN\_INIT\_STATE()}{32}{subsubsection.5.1.1.12}%
+\contentsline {subsubsection}{\numberline {5.1.1.13}MAIN\_LEARN\_STATE()}{32}{subsubsection.5.1.1.13}%
+\contentsline {subsubsection}{\numberline {5.1.1.14}MAIN\_OFF\_STATE()}{32}{subsubsection.5.1.1.14}%
+\contentsline {subsubsection}{\numberline {5.1.1.15}MAIN\_ON\_STATE()}{32}{subsubsection.5.1.1.15}%
+\contentsline {subsubsection}{\numberline {5.1.1.16}MAIN\_READY\_STATE()}{32}{subsubsection.5.1.1.16}%
+\contentsline {subsubsection}{\numberline {5.1.1.17}MAIN\_RUN\_STATE()}{33}{subsubsection.5.1.1.17}%
+\contentsline {subsubsection}{\numberline {5.1.1.18}Plant\_model()}{33}{subsubsection.5.1.1.18}%
+\contentsline {subsubsection}{\numberline {5.1.1.19}STEERING\_STATE\_MACHINE()}{33}{subsubsection.5.1.1.19}%
+\contentsline {subsection}{\numberline {5.1.2}Variable Documentation}{33}{subsection.5.1.2}%
+\contentsline {subsubsection}{\numberline {5.1.2.1}Actuator}{33}{subsubsection.5.1.2.1}%
+\contentsline {subsubsection}{\numberline {5.1.2.2}Angle}{33}{subsubsection.5.1.2.2}%
+\contentsline {subsubsection}{\numberline {5.1.2.3}BufferIndex}{33}{subsubsection.5.1.2.3}%
+\contentsline {subsubsection}{\numberline {5.1.2.4}CONTROL\_feedback}{33}{subsubsection.5.1.2.4}%
+\contentsline {subsubsection}{\numberline {5.1.2.5}COUNTER\_START}{34}{subsubsection.5.1.2.5}%
+\contentsline {subsubsection}{\numberline {5.1.2.6}CV\_Angle}{34}{subsubsection.5.1.2.6}%
+\contentsline {subsubsection}{\numberline {5.1.2.7}CV\_Time}{34}{subsubsection.5.1.2.7}%
+\contentsline {subsubsection}{\numberline {5.1.2.8}CycleCompleted}{34}{subsubsection.5.1.2.8}%
+\contentsline {subsubsection}{\numberline {5.1.2.9}Digi\_Input}{34}{subsubsection.5.1.2.9}%
+\contentsline {subsubsection}{\numberline {5.1.2.10}Displacement}{34}{subsubsection.5.1.2.10}%
+\contentsline {subsubsection}{\numberline {5.1.2.11}Encoder}{34}{subsubsection.5.1.2.11}%
+\contentsline {subsubsection}{\numberline {5.1.2.12}Encoder\_data}{34}{subsubsection.5.1.2.12}%
+\contentsline {subsubsection}{\numberline {5.1.2.13}Encoder\_dt}{35}{subsubsection.5.1.2.13}%
+\contentsline {subsubsection}{\numberline {5.1.2.14}EXECUTE}{35}{subsubsection.5.1.2.14}%
+\contentsline {subsubsection}{\numberline {5.1.2.15}feedback\_file}{35}{subsubsection.5.1.2.15}%
+\contentsline {subsubsection}{\numberline {5.1.2.16}FINAL\_COUNT\_DATA}{35}{subsubsection.5.1.2.16}%
+\contentsline {subsubsection}{\numberline {5.1.2.17}FinalBufIndex}{35}{subsubsection.5.1.2.17}%
+\contentsline {subsubsection}{\numberline {5.1.2.18}Force}{35}{subsubsection.5.1.2.18}%
+\contentsline {subsubsection}{\numberline {5.1.2.19}GAIN\_UPDATE}{35}{subsubsection.5.1.2.19}%
+\contentsline {subsubsection}{\numberline {5.1.2.20}GUIConnect\_obj}{35}{subsubsection.5.1.2.20}%
+\contentsline {subsubsection}{\numberline {5.1.2.21}JOG\_VALUE}{36}{subsubsection.5.1.2.21}%
+\contentsline {subsubsection}{\numberline {5.1.2.22}LIMIT\_COUNT}{36}{subsubsection.5.1.2.22}%
+\contentsline {subsubsection}{\numberline {5.1.2.23}LIMT\_COUNTER\_DATA}{36}{subsubsection.5.1.2.23}%
+\contentsline {subsubsection}{\numberline {5.1.2.24}Load\_Cell}{36}{subsubsection.5.1.2.24}%
+\contentsline {subsubsection}{\numberline {5.1.2.25}LVDT}{36}{subsubsection.5.1.2.25}%
+\contentsline {subsubsection}{\numberline {5.1.2.26}Motor}{36}{subsubsection.5.1.2.26}%
+\contentsline {subsubsection}{\numberline {5.1.2.27}Oil\_Current}{36}{subsubsection.5.1.2.27}%
+\contentsline {subsubsection}{\numberline {5.1.2.28}Oil\_Filter}{36}{subsubsection.5.1.2.28}%
+\contentsline {subsubsection}{\numberline {5.1.2.29}Oil\_Level}{37}{subsubsection.5.1.2.29}%
+\contentsline {subsubsection}{\numberline {5.1.2.30}Oil\_Temperature}{37}{subsubsection.5.1.2.30}%
+\contentsline {subsubsection}{\numberline {5.1.2.31}Pattern\_Number}{37}{subsubsection.5.1.2.31}%
+\contentsline {subsubsection}{\numberline {5.1.2.32}Pattern\_Repeat}{37}{subsubsection.5.1.2.32}%
+\contentsline {subsubsection}{\numberline {5.1.2.33}Pressure}{37}{subsubsection.5.1.2.33}%
+\contentsline {subsubsection}{\numberline {5.1.2.34}prev\_Encoder\_dt}{37}{subsubsection.5.1.2.34}%
+\contentsline {subsubsection}{\numberline {5.1.2.35}PREV\_JOG\_VALUE}{37}{subsubsection.5.1.2.35}%
+\contentsline {subsubsection}{\numberline {5.1.2.36}PREV\_STATE}{37}{subsubsection.5.1.2.36}%
+\contentsline {subsubsection}{\numberline {5.1.2.37}release\_one}{38}{subsubsection.5.1.2.37}%
+\contentsline {subsubsection}{\numberline {5.1.2.38}release\_two}{38}{subsubsection.5.1.2.38}%
+\contentsline {subsubsection}{\numberline {5.1.2.39}RUN\_COUNTER\_DATA}{38}{subsubsection.5.1.2.39}%
+\contentsline {subsubsection}{\numberline {5.1.2.40}RUNNING\_MODE}{38}{subsubsection.5.1.2.40}%
+\contentsline {subsubsection}{\numberline {5.1.2.41}SampleTimeNS}{38}{subsubsection.5.1.2.41}%
+\contentsline {subsubsection}{\numberline {5.1.2.42}SC\_Number}{38}{subsubsection.5.1.2.42}%
+\contentsline {subsubsection}{\numberline {5.1.2.43}SC\_Repeat}{38}{subsubsection.5.1.2.43}%
+\contentsline {subsubsection}{\numberline {5.1.2.44}SHUTDOWN}{38}{subsubsection.5.1.2.44}%
+\contentsline {subsubsection}{\numberline {5.1.2.45}SINGLE\_BUF}{39}{subsubsection.5.1.2.45}%
+\contentsline {subsubsection}{\numberline {5.1.2.46}STATE}{39}{subsubsection.5.1.2.46}%
+\contentsline {subsubsection}{\numberline {5.1.2.47}Time}{39}{subsubsection.5.1.2.47}%
+\contentsline {subsubsection}{\numberline {5.1.2.48}TIME\_SEQUENCE}{39}{subsubsection.5.1.2.48}%
+\contentsline {section}{\numberline {5.2}declare.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{39}{section.5.2}%
+\contentsline {section}{\numberline {5.3}global.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h File Reference}{40}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Enumeration Type Documentation}{42}{subsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.1.1}CONTROL\_feedback\_t}{42}{subsubsection.5.3.1.1}%
+\contentsline {subsubsection}{\numberline {5.3.1.2}EtherCAT\_t}{43}{subsubsection.5.3.1.2}%
+\contentsline {subsubsection}{\numberline {5.3.1.3}MACHINE\_t}{43}{subsubsection.5.3.1.3}%
+\contentsline {subsubsection}{\numberline {5.3.1.4}RUNNING\_MODE\_t}{43}{subsubsection.5.3.1.4}%
+\contentsline {subsubsection}{\numberline {5.3.1.5}STATE\_t}{43}{subsubsection.5.3.1.5}%
+\contentsline {subsubsection}{\numberline {5.3.1.6}TIME\_SEQUENCE\_t}{44}{subsubsection.5.3.1.6}%
+\contentsline {subsection}{\numberline {5.3.2}Function Documentation}{44}{subsection.5.3.2}%
+\contentsline {subsubsection}{\numberline {5.3.2.1}emr\_checker()}{44}{subsubsection.5.3.2.1}%
+\contentsline {subsubsection}{\numberline {5.3.2.2}exec()}{44}{subsubsection.5.3.2.2}%
+\contentsline {subsubsection}{\numberline {5.3.2.3}MAIN\_ABN\_STATE()}{44}{subsubsection.5.3.2.3}%
+\contentsline {subsubsection}{\numberline {5.3.2.4}MAIN\_BACKUP\_RECOVERY\_STATE()}{45}{subsubsection.5.3.2.4}%
+\contentsline {subsubsection}{\numberline {5.3.2.5}MAIN\_BACKUP\_STATE()}{45}{subsubsection.5.3.2.5}%
+\contentsline {subsubsection}{\numberline {5.3.2.6}MAIN\_EMR\_STATE()}{45}{subsubsection.5.3.2.6}%
+\contentsline {subsubsection}{\numberline {5.3.2.7}MAIN\_FAULT\_STATE()}{45}{subsubsection.5.3.2.7}%
+\contentsline {subsubsection}{\numberline {5.3.2.8}MAIN\_GAIN\_CHECK()}{45}{subsubsection.5.3.2.8}%
+\contentsline {subsubsection}{\numberline {5.3.2.9}MAIN\_INIT\_STATE()}{45}{subsubsection.5.3.2.9}%
+\contentsline {subsubsection}{\numberline {5.3.2.10}MAIN\_LEARN\_STATE()}{45}{subsubsection.5.3.2.10}%
+\contentsline {subsubsection}{\numberline {5.3.2.11}MAIN\_OFF\_STATE()}{45}{subsubsection.5.3.2.11}%
+\contentsline {subsubsection}{\numberline {5.3.2.12}MAIN\_ON\_STATE()}{46}{subsubsection.5.3.2.12}%
+\contentsline {subsubsection}{\numberline {5.3.2.13}MAIN\_READY\_STATE()}{46}{subsubsection.5.3.2.13}%
+\contentsline {subsubsection}{\numberline {5.3.2.14}MAIN\_RUN\_STATE()}{46}{subsubsection.5.3.2.14}%
+\contentsline {subsubsection}{\numberline {5.3.2.15}STEERING\_STATE\_MACHINE()}{46}{subsubsection.5.3.2.15}%
+\contentsline {subsection}{\numberline {5.3.3}Variable Documentation}{46}{subsection.5.3.3}%
+\contentsline {subsubsection}{\numberline {5.3.3.1}Actuator}{46}{subsubsection.5.3.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.3.2}Angle}{46}{subsubsection.5.3.3.2}%
+\contentsline {subsubsection}{\numberline {5.3.3.3}BufferIndex}{46}{subsubsection.5.3.3.3}%
+\contentsline {subsubsection}{\numberline {5.3.3.4}CONTROL\_feedback}{47}{subsubsection.5.3.3.4}%
+\contentsline {subsubsection}{\numberline {5.3.3.5}COUNTER\_START}{47}{subsubsection.5.3.3.5}%
+\contentsline {subsubsection}{\numberline {5.3.3.6}CV\_Angle}{47}{subsubsection.5.3.3.6}%
+\contentsline {subsubsection}{\numberline {5.3.3.7}CV\_Time}{47}{subsubsection.5.3.3.7}%
+\contentsline {subsubsection}{\numberline {5.3.3.8}CycleCompleted}{47}{subsubsection.5.3.3.8}%
+\contentsline {subsubsection}{\numberline {5.3.3.9}Digi\_Input}{47}{subsubsection.5.3.3.9}%
+\contentsline {subsubsection}{\numberline {5.3.3.10}Displacement}{47}{subsubsection.5.3.3.10}%
+\contentsline {subsubsection}{\numberline {5.3.3.11}Encoder}{47}{subsubsection.5.3.3.11}%
+\contentsline {subsubsection}{\numberline {5.3.3.12}Encoder\_data}{48}{subsubsection.5.3.3.12}%
+\contentsline {subsubsection}{\numberline {5.3.3.13}Encoder\_dt}{48}{subsubsection.5.3.3.13}%
+\contentsline {subsubsection}{\numberline {5.3.3.14}EXECUTE}{48}{subsubsection.5.3.3.14}%
+\contentsline {subsubsection}{\numberline {5.3.3.15}feedback\_file}{48}{subsubsection.5.3.3.15}%
+\contentsline {subsubsection}{\numberline {5.3.3.16}FINAL\_COUNT\_DATA}{48}{subsubsection.5.3.3.16}%
+\contentsline {subsubsection}{\numberline {5.3.3.17}FinalBufIndex}{48}{subsubsection.5.3.3.17}%
+\contentsline {subsubsection}{\numberline {5.3.3.18}Force}{48}{subsubsection.5.3.3.18}%
+\contentsline {subsubsection}{\numberline {5.3.3.19}GAIN\_UPDATE}{48}{subsubsection.5.3.3.19}%
+\contentsline {subsubsection}{\numberline {5.3.3.20}GUIConnect\_obj}{49}{subsubsection.5.3.3.20}%
+\contentsline {subsubsection}{\numberline {5.3.3.21}JOG\_VALUE}{49}{subsubsection.5.3.3.21}%
+\contentsline {subsubsection}{\numberline {5.3.3.22}LIMIT\_COUNT}{49}{subsubsection.5.3.3.22}%
+\contentsline {subsubsection}{\numberline {5.3.3.23}LIMT\_COUNTER\_DATA}{49}{subsubsection.5.3.3.23}%
+\contentsline {subsubsection}{\numberline {5.3.3.24}Load\_Cell}{49}{subsubsection.5.3.3.24}%
+\contentsline {subsubsection}{\numberline {5.3.3.25}LVDT}{49}{subsubsection.5.3.3.25}%
+\contentsline {subsubsection}{\numberline {5.3.3.26}Motor}{49}{subsubsection.5.3.3.26}%
+\contentsline {subsubsection}{\numberline {5.3.3.27}Oil\_Current}{49}{subsubsection.5.3.3.27}%
+\contentsline {subsubsection}{\numberline {5.3.3.28}Oil\_Filter}{50}{subsubsection.5.3.3.28}%
+\contentsline {subsubsection}{\numberline {5.3.3.29}Oil\_Level}{50}{subsubsection.5.3.3.29}%
+\contentsline {subsubsection}{\numberline {5.3.3.30}Oil\_Temperature}{50}{subsubsection.5.3.3.30}%
+\contentsline {subsubsection}{\numberline {5.3.3.31}Pattern\_Number}{50}{subsubsection.5.3.3.31}%
+\contentsline {subsubsection}{\numberline {5.3.3.32}Pattern\_Repeat}{50}{subsubsection.5.3.3.32}%
+\contentsline {subsubsection}{\numberline {5.3.3.33}Pressure}{50}{subsubsection.5.3.3.33}%
+\contentsline {subsubsection}{\numberline {5.3.3.34}prev\_Encoder\_dt}{50}{subsubsection.5.3.3.34}%
+\contentsline {subsubsection}{\numberline {5.3.3.35}PREV\_JOG\_VALUE}{50}{subsubsection.5.3.3.35}%
+\contentsline {subsubsection}{\numberline {5.3.3.36}PREV\_STATE}{51}{subsubsection.5.3.3.36}%
+\contentsline {subsubsection}{\numberline {5.3.3.37}release\_one}{51}{subsubsection.5.3.3.37}%
+\contentsline {subsubsection}{\numberline {5.3.3.38}release\_two}{51}{subsubsection.5.3.3.38}%
+\contentsline {subsubsection}{\numberline {5.3.3.39}RUN\_COUNTER\_DATA}{51}{subsubsection.5.3.3.39}%
+\contentsline {subsubsection}{\numberline {5.3.3.40}RUNNING\_MODE}{51}{subsubsection.5.3.3.40}%
+\contentsline {subsubsection}{\numberline {5.3.3.41}SampleTimeNS}{51}{subsubsection.5.3.3.41}%
+\contentsline {subsubsection}{\numberline {5.3.3.42}SC\_Number}{51}{subsubsection.5.3.3.42}%
+\contentsline {subsubsection}{\numberline {5.3.3.43}SC\_Repeat}{51}{subsubsection.5.3.3.43}%
+\contentsline {subsubsection}{\numberline {5.3.3.44}SHUTDOWN}{52}{subsubsection.5.3.3.44}%
+\contentsline {subsubsection}{\numberline {5.3.3.45}SINGLE\_BUF}{52}{subsubsection.5.3.3.45}%
+\contentsline {subsubsection}{\numberline {5.3.3.46}spline\_AC}{52}{subsubsection.5.3.3.46}%
+\contentsline {subsubsection}{\numberline {5.3.3.47}STATE}{52}{subsubsection.5.3.3.47}%
+\contentsline {subsubsection}{\numberline {5.3.3.48}Time}{52}{subsubsection.5.3.3.48}%
+\contentsline {subsubsection}{\numberline {5.3.3.49}TIME\_SEQUENCE}{52}{subsubsection.5.3.3.49}%
+\contentsline {section}{\numberline {5.4}global.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{53}{section.5.4}%
+\contentsline {section}{\numberline {5.5}global\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}02.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h File Reference}{55}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Variable Documentation}{55}{subsection.5.5.1}%
+\contentsline {subsubsection}{\numberline {5.5.1.1}\_mqtt}{55}{subsubsection.5.5.1.1}%
+\contentsline {section}{\numberline {5.6}global\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}02.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{55}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Control\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}System.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp File Reference}{55}{section.5.7}%
+\contentsline {subsection}{\numberline {5.7.1}Macro Definition Documentation}{56}{subsection.5.7.1}%
+\contentsline {subsubsection}{\numberline {5.7.1.1}TIME}{56}{subsubsection.5.7.1.1}%
+\contentsline {subsection}{\numberline {5.7.2}Function Documentation}{56}{subsection.5.7.2}%
+\contentsline {subsubsection}{\numberline {5.7.2.1}CS\_Interpolation()}{56}{subsubsection.5.7.2.1}%
+\contentsline {subsubsection}{\numberline {5.7.2.2}CS\_LOGIC()}{56}{subsubsection.5.7.2.2}%
+\contentsline {subsubsection}{\numberline {5.7.2.3}CS\_RUN\_MAIN()}{56}{subsubsection.5.7.2.3}%
+\contentsline {subsubsection}{\numberline {5.7.2.4}LC\_PID()}{57}{subsubsection.5.7.2.4}%
+\contentsline {subsubsection}{\numberline {5.7.2.5}load\_data\_to\_mqtt\_buffer()}{57}{subsubsection.5.7.2.5}%
+\contentsline {subsubsection}{\numberline {5.7.2.6}LVDT\_Mode\_Run()}{57}{subsubsection.5.7.2.6}%
+\contentsline {subsubsection}{\numberline {5.7.2.7}LVDT\_PID()}{57}{subsubsection.5.7.2.7}%
+\contentsline {subsubsection}{\numberline {5.7.2.8}PID\_Controller()}{57}{subsubsection.5.7.2.8}%
+\contentsline {subsubsection}{\numberline {5.7.2.9}Plant\_Mode\_Run()}{57}{subsubsection.5.7.2.9}%
+\contentsline {subsubsection}{\numberline {5.7.2.10}threadAddTimespecByNs()}{57}{subsubsection.5.7.2.10}%
+\contentsline {subsection}{\numberline {5.7.3}Variable Documentation}{58}{subsection.5.7.3}%
+\contentsline {subsubsection}{\numberline {5.7.3.1}prev\_error}{58}{subsubsection.5.7.3.1}%
+\contentsline {subsubsection}{\numberline {5.7.3.2}start\_tm}{58}{subsubsection.5.7.3.2}%
+\contentsline {subsubsection}{\numberline {5.7.3.3}total\_error}{58}{subsubsection.5.7.3.3}%
+\contentsline {section}{\numberline {5.8}Ethercat\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Manager.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp File Reference}{58}{section.5.8}%
+\contentsline {subsection}{\numberline {5.8.1}Macro Definition Documentation}{59}{subsection.5.8.1}%
+\contentsline {subsubsection}{\numberline {5.8.1.1}PRODUCT\_CODE\_01}{59}{subsubsection.5.8.1.1}%
+\contentsline {subsubsection}{\numberline {5.8.1.2}PRODUCT\_CODE\_02}{59}{subsubsection.5.8.1.2}%
+\contentsline {subsubsection}{\numberline {5.8.1.3}RESOLUTION}{59}{subsubsection.5.8.1.3}%
+\contentsline {subsubsection}{\numberline {5.8.1.4}VENDOR\_ID}{59}{subsubsection.5.8.1.4}%
+\contentsline {subsection}{\numberline {5.8.2}Function Documentation}{59}{subsection.5.8.2}%
+\contentsline {subsubsection}{\numberline {5.8.2.1}check\_domain1\_state()}{60}{subsubsection.5.8.2.1}%
+\contentsline {subsubsection}{\numberline {5.8.2.2}check\_master\_state()}{60}{subsubsection.5.8.2.2}%
+\contentsline {subsubsection}{\numberline {5.8.2.3}check\_slave\_config\_states()}{60}{subsubsection.5.8.2.3}%
+\contentsline {subsubsection}{\numberline {5.8.2.4}check\_states()}{60}{subsubsection.5.8.2.4}%
+\contentsline {subsubsection}{\numberline {5.8.2.5}emr\_checking\_ethercat()}{60}{subsubsection.5.8.2.5}%
+\contentsline {subsubsection}{\numberline {5.8.2.6}Ethercat\_Run()}{60}{subsubsection.5.8.2.6}%
+\contentsline {subsubsection}{\numberline {5.8.2.7}getLoad()}{60}{subsubsection.5.8.2.7}%
+\contentsline {subsubsection}{\numberline {5.8.2.8}getLVDT()}{61}{subsubsection.5.8.2.8}%
+\contentsline {subsubsection}{\numberline {5.8.2.9}getPlantActuator()}{61}{subsubsection.5.8.2.9}%
+\contentsline {subsubsection}{\numberline {5.8.2.10}getPlantLoad()}{61}{subsubsection.5.8.2.10}%
+\contentsline {subsubsection}{\numberline {5.8.2.11}getPlantLVDT()}{61}{subsubsection.5.8.2.11}%
+\contentsline {subsubsection}{\numberline {5.8.2.12}gettemperature()}{61}{subsubsection.5.8.2.12}%
+\contentsline {subsubsection}{\numberline {5.8.2.13}IDLE\_Ethercat\_Check()}{61}{subsubsection.5.8.2.13}%
+\contentsline {subsubsection}{\numberline {5.8.2.14}init\_ethercat()}{61}{subsubsection.5.8.2.14}%
+\contentsline {subsubsection}{\numberline {5.8.2.15}recv\_domain()}{61}{subsubsection.5.8.2.15}%
+\contentsline {subsubsection}{\numberline {5.8.2.16}send\_domain()}{62}{subsubsection.5.8.2.16}%
+\contentsline {subsubsection}{\numberline {5.8.2.17}SendLoad()}{62}{subsubsection.5.8.2.17}%
+\contentsline {subsubsection}{\numberline {5.8.2.18}SendLVDT()}{62}{subsubsection.5.8.2.18}%
+\contentsline {subsubsection}{\numberline {5.8.2.19}SendPlantLoad()}{62}{subsubsection.5.8.2.19}%
+\contentsline {subsubsection}{\numberline {5.8.2.20}SendPlantLVDT()}{62}{subsubsection.5.8.2.20}%
+\contentsline {subsubsection}{\numberline {5.8.2.21}SendPosition()}{62}{subsubsection.5.8.2.21}%
+\contentsline {subsubsection}{\numberline {5.8.2.22}StopMach()}{62}{subsubsection.5.8.2.22}%
+\contentsline {subsubsection}{\numberline {5.8.2.23}update\_value()}{63}{subsubsection.5.8.2.23}%
+\contentsline {subsubsection}{\numberline {5.8.2.24}UpdatePlantLoad()}{63}{subsubsection.5.8.2.24}%
+\contentsline {subsubsection}{\numberline {5.8.2.25}UpdatePlantLVDT()}{63}{subsubsection.5.8.2.25}%
+\contentsline {subsection}{\numberline {5.8.3}Variable Documentation}{63}{subsection.5.8.3}%
+\contentsline {subsubsection}{\numberline {5.8.3.1}A0\_Temp}{63}{subsubsection.5.8.3.1}%
+\contentsline {subsubsection}{\numberline {5.8.3.2}A1\_Temp}{63}{subsubsection.5.8.3.2}%
+\contentsline {subsubsection}{\numberline {5.8.3.3}a1\_Temp}{63}{subsubsection.5.8.3.3}%
+\contentsline {subsubsection}{\numberline {5.8.3.4}A2\_Temp}{63}{subsubsection.5.8.3.4}%
+\contentsline {subsubsection}{\numberline {5.8.3.5}a2\_Temp}{64}{subsubsection.5.8.3.5}%
+\contentsline {subsubsection}{\numberline {5.8.3.6}A3\_Temp}{64}{subsubsection.5.8.3.6}%
+\contentsline {subsubsection}{\numberline {5.8.3.7}a3\_Temp}{64}{subsubsection.5.8.3.7}%
+\contentsline {subsubsection}{\numberline {5.8.3.8}A4\_Temp}{64}{subsubsection.5.8.3.8}%
+\contentsline {subsubsection}{\numberline {5.8.3.9}a4\_Temp}{64}{subsubsection.5.8.3.9}%
+\contentsline {subsubsection}{\numberline {5.8.3.10}byte\_to\_bit}{64}{subsubsection.5.8.3.10}%
+\contentsline {subsubsection}{\numberline {5.8.3.11}byte\_to\_bit\_op}{64}{subsubsection.5.8.3.11}%
+\contentsline {subsubsection}{\numberline {5.8.3.12}digi\_out}{64}{subsubsection.5.8.3.12}%
+\contentsline {subsubsection}{\numberline {5.8.3.13}sending}{65}{subsubsection.5.8.3.13}%
+\contentsline {section}{\numberline {5.9}Ethercat\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Manager.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h File Reference}{65}{section.5.9}%
+\contentsline {subsection}{\numberline {5.9.1}Function Documentation}{66}{subsection.5.9.1}%
+\contentsline {subsubsection}{\numberline {5.9.1.1}check\_states()}{66}{subsubsection.5.9.1.1}%
+\contentsline {subsubsection}{\numberline {5.9.1.2}emr\_checking\_ethercat()}{66}{subsubsection.5.9.1.2}%
+\contentsline {subsubsection}{\numberline {5.9.1.3}Ethercat\_Run()}{66}{subsubsection.5.9.1.3}%
+\contentsline {subsubsection}{\numberline {5.9.1.4}getLoad()}{66}{subsubsection.5.9.1.4}%
+\contentsline {subsubsection}{\numberline {5.9.1.5}getLVDT()}{66}{subsubsection.5.9.1.5}%
+\contentsline {subsubsection}{\numberline {5.9.1.6}getPlantActuator()}{66}{subsubsection.5.9.1.6}%
+\contentsline {subsubsection}{\numberline {5.9.1.7}getPlantLoad()}{66}{subsubsection.5.9.1.7}%
+\contentsline {subsubsection}{\numberline {5.9.1.8}getPlantLVDT()}{67}{subsubsection.5.9.1.8}%
+\contentsline {subsubsection}{\numberline {5.9.1.9}gettemperature()}{67}{subsubsection.5.9.1.9}%
+\contentsline {subsubsection}{\numberline {5.9.1.10}IDLE\_Ethercat\_Check()}{67}{subsubsection.5.9.1.10}%
+\contentsline {subsubsection}{\numberline {5.9.1.11}init\_ethercat()}{67}{subsubsection.5.9.1.11}%
+\contentsline {subsubsection}{\numberline {5.9.1.12}recv\_domain()}{67}{subsubsection.5.9.1.12}%
+\contentsline {subsubsection}{\numberline {5.9.1.13}send\_domain()}{67}{subsubsection.5.9.1.13}%
+\contentsline {subsubsection}{\numberline {5.9.1.14}SendLoad()}{67}{subsubsection.5.9.1.14}%
+\contentsline {subsubsection}{\numberline {5.9.1.15}SendLVDT()}{67}{subsubsection.5.9.1.15}%
+\contentsline {subsubsection}{\numberline {5.9.1.16}SendPlantLoad()}{68}{subsubsection.5.9.1.16}%
+\contentsline {subsubsection}{\numberline {5.9.1.17}SendPlantLVDT()}{68}{subsubsection.5.9.1.17}%
+\contentsline {subsubsection}{\numberline {5.9.1.18}SendPosition()}{68}{subsubsection.5.9.1.18}%
+\contentsline {subsubsection}{\numberline {5.9.1.19}StopMach()}{68}{subsubsection.5.9.1.19}%
+\contentsline {subsubsection}{\numberline {5.9.1.20}update\_value()}{68}{subsubsection.5.9.1.20}%
+\contentsline {subsubsection}{\numberline {5.9.1.21}UpdatePlantLoad()}{68}{subsubsection.5.9.1.21}%
+\contentsline {subsubsection}{\numberline {5.9.1.22}UpdatePlantLVDT()}{68}{subsubsection.5.9.1.22}%
+\contentsline {subsection}{\numberline {5.9.2}Variable Documentation}{68}{subsection.5.9.2}%
+\contentsline {subsubsection}{\numberline {5.9.2.1}EL1004\_3\_dt}{69}{subsubsection.5.9.2.1}%
+\contentsline {subsubsection}{\numberline {5.9.2.2}EL1004\_5\_dt}{69}{subsubsection.5.9.2.2}%
+\contentsline {subsubsection}{\numberline {5.9.2.3}EL1008\_dt}{69}{subsubsection.5.9.2.3}%
+\contentsline {subsubsection}{\numberline {5.9.2.4}EL1904\_dt}{69}{subsubsection.5.9.2.4}%
+\contentsline {subsubsection}{\numberline {5.9.2.5}EL2008\_dt}{69}{subsubsection.5.9.2.5}%
+\contentsline {subsubsection}{\numberline {5.9.2.6}EL3356\_dt}{69}{subsubsection.5.9.2.6}%
+\contentsline {subsubsection}{\numberline {5.9.2.7}EL3602\_dt}{69}{subsubsection.5.9.2.7}%
+\contentsline {subsubsection}{\numberline {5.9.2.8}EL3751\_dt}{69}{subsubsection.5.9.2.8}%
+\contentsline {subsubsection}{\numberline {5.9.2.9}sending}{70}{subsubsection.5.9.2.9}%
+\contentsline {section}{\numberline {5.10}Ethercat\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Manager.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{70}{section.5.10}%
+\contentsline {section}{\numberline {5.11}GUIInterface.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp File Reference}{72}{section.5.11}%
+\contentsline {subsection}{\numberline {5.11.1}Function Documentation}{72}{subsection.5.11.1}%
+\contentsline {subsubsection}{\numberline {5.11.1.1}GUI\_RUN\_MAIN()}{72}{subsubsection.5.11.1.1}%
+\contentsline {subsubsection}{\numberline {5.11.1.2}parse\_the\_cycles()}{72}{subsubsection.5.11.1.2}%
+\contentsline {subsection}{\numberline {5.11.2}Variable Documentation}{72}{subsection.5.11.2}%
+\contentsline {subsubsection}{\numberline {5.11.2.1}BufVal}{72}{subsubsection.5.11.2.1}%
+\contentsline {subsubsection}{\numberline {5.11.2.2}firsttime}{72}{subsubsection.5.11.2.2}%
+\contentsline {subsubsection}{\numberline {5.11.2.3}spline\_AC}{73}{subsubsection.5.11.2.3}%
+\contentsline {section}{\numberline {5.12}Mqttsendrecv.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp File Reference}{73}{section.5.12}%
+\contentsline {subsection}{\numberline {5.12.1}Function Documentation}{73}{subsection.5.12.1}%
+\contentsline {subsubsection}{\numberline {5.12.1.1}button\_feedback\_str()}{73}{subsubsection.5.12.1.1}%
+\contentsline {subsubsection}{\numberline {5.12.1.2}CountStart()}{73}{subsubsection.5.12.1.2}%
+\contentsline {subsubsection}{\numberline {5.12.1.3}emr\_updater()}{74}{subsubsection.5.12.1.3}%
+\contentsline {subsubsection}{\numberline {5.12.1.4}ethercat\_to\_str()}{74}{subsubsection.5.12.1.4}%
+\contentsline {subsubsection}{\numberline {5.12.1.5}getCurrentDateTimeWithNanoseconds()}{74}{subsubsection.5.12.1.5}%
+\contentsline {subsubsection}{\numberline {5.12.1.6}machine\_to\_str()}{74}{subsubsection.5.12.1.6}%
+\contentsline {subsubsection}{\numberline {5.12.1.7}running\_state()}{74}{subsubsection.5.12.1.7}%
+\contentsline {subsection}{\numberline {5.12.2}Variable Documentation}{74}{subsection.5.12.2}%
+\contentsline {subsubsection}{\numberline {5.12.2.1}client\_id2}{74}{subsubsection.5.12.2.1}%
+\contentsline {subsubsection}{\numberline {5.12.2.2}data}{74}{subsubsection.5.12.2.2}%
+\contentsline {subsubsection}{\numberline {5.12.2.3}prev\_COUNTER\_START}{75}{subsubsection.5.12.2.3}%
+\contentsline {subsubsection}{\numberline {5.12.2.4}prev\_data}{75}{subsubsection.5.12.2.4}%
+\contentsline {subsubsection}{\numberline {5.12.2.5}prev\_FINAL\_COUNT\_DATA}{75}{subsubsection.5.12.2.5}%
+\contentsline {subsubsection}{\numberline {5.12.2.6}prev\_LIMIT\_COUNT}{75}{subsubsection.5.12.2.6}%
+\contentsline {subsubsection}{\numberline {5.12.2.7}prev\_LIMT\_COUNTER\_DATA}{75}{subsubsection.5.12.2.7}%
+\contentsline {subsubsection}{\numberline {5.12.2.8}prev\_RUN\_COUNTER\_DATA}{75}{subsubsection.5.12.2.8}%
+\contentsline {subsubsection}{\numberline {5.12.2.9}publish\_topic2}{75}{subsubsection.5.12.2.9}%
+\contentsline {subsubsection}{\numberline {5.12.2.10}subscribe\_topic2}{75}{subsubsection.5.12.2.10}%
+\contentsline {section}{\numberline {5.13}Mqttsendrecv.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h File Reference}{76}{section.5.13}%
+\contentsline {subsection}{\numberline {5.13.1}Macro Definition Documentation}{76}{subsection.5.13.1}%
+\contentsline {subsubsection}{\numberline {5.13.1.1}ACTION\_CONTROL}{76}{subsubsection.5.13.1.1}%
+\contentsline {section}{\numberline {5.14}Mqttsendrecv.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{76}{section.5.14}%
+\contentsline {section}{\numberline {5.15}Plant\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Model.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp File Reference}{77}{section.5.15}%
+\contentsline {subsection}{\numberline {5.15.1}Function Documentation}{78}{subsection.5.15.1}%
+\contentsline {subsubsection}{\numberline {5.15.1.1}ActuatorBlock()}{78}{subsubsection.5.15.1.1}%
+\contentsline {subsubsection}{\numberline {5.15.1.2}ConvertionBlock01()}{78}{subsubsection.5.15.1.2}%
+\contentsline {subsubsection}{\numberline {5.15.1.3}ConvertionBlock02()}{78}{subsubsection.5.15.1.3}%
+\contentsline {subsubsection}{\numberline {5.15.1.4}ConvertionBlock03()}{78}{subsubsection.5.15.1.4}%
+\contentsline {subsubsection}{\numberline {5.15.1.5}LoadBlock()}{78}{subsubsection.5.15.1.5}%
+\contentsline {subsubsection}{\numberline {5.15.1.6}LVDTBlock()}{79}{subsubsection.5.15.1.6}%
+\contentsline {subsubsection}{\numberline {5.15.1.7}Plant\_model()}{79}{subsubsection.5.15.1.7}%
+\contentsline {subsection}{\numberline {5.15.2}Variable Documentation}{79}{subsection.5.15.2}%
+\contentsline {subsubsection}{\numberline {5.15.2.1}mA\_val}{79}{subsubsection.5.15.2.1}%
+\contentsline {subsubsection}{\numberline {5.15.2.2}pressure\_val}{79}{subsubsection.5.15.2.2}%
+\contentsline {section}{\numberline {5.16}State\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}machine.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp File Reference}{79}{section.5.16}%
+\contentsline {subsection}{\numberline {5.16.1}Function Documentation}{79}{subsection.5.16.1}%
+\contentsline {subsubsection}{\numberline {5.16.1.1}STEERING\_STATE\_MACHINE()}{79}{subsubsection.5.16.1.1}%
+\contentsline {section}{\numberline {5.17}main.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp File Reference}{80}{section.5.17}%
+\contentsline {subsection}{\numberline {5.17.1}Function Documentation}{80}{subsection.5.17.1}%
+\contentsline {subsubsection}{\numberline {5.17.1.1}CSThread()}{80}{subsubsection.5.17.1.1}%
+\contentsline {subsubsection}{\numberline {5.17.1.2}emr\_checker()}{80}{subsubsection.5.17.1.2}%
+\contentsline {subsubsection}{\numberline {5.17.1.3}EthercatThread()}{80}{subsubsection.5.17.1.3}%
+\contentsline {subsubsection}{\numberline {5.17.1.4}exec()}{81}{subsubsection.5.17.1.4}%
+\contentsline {subsubsection}{\numberline {5.17.1.5}GUIThread()}{81}{subsubsection.5.17.1.5}%
+\contentsline {subsubsection}{\numberline {5.17.1.6}main()}{81}{subsubsection.5.17.1.6}%
+\contentsline {subsubsection}{\numberline {5.17.1.7}MQTTThread()}{81}{subsubsection.5.17.1.7}%
+\contentsline {subsubsection}{\numberline {5.17.1.8}PlantThread()}{81}{subsubsection.5.17.1.8}%
+\contentsline {subsubsection}{\numberline {5.17.1.9}signal\_handler()}{81}{subsubsection.5.17.1.9}%
+\contentsline {subsection}{\numberline {5.17.2}Variable Documentation}{81}{subsection.5.17.2}%
+\contentsline {subsubsection}{\numberline {5.17.2.1}CS\_task}{82}{subsubsection.5.17.2.1}%
+\contentsline {subsubsection}{\numberline {5.17.2.2}Ethercat\_task}{82}{subsubsection.5.17.2.2}%
+\contentsline {subsubsection}{\numberline {5.17.2.3}GUI\_task}{82}{subsubsection.5.17.2.3}%
+\contentsline {subsubsection}{\numberline {5.17.2.4}MQTT\_task}{82}{subsubsection.5.17.2.4}%
+\contentsline {subsubsection}{\numberline {5.17.2.5}Plant\_task}{82}{subsubsection.5.17.2.5}%
+\contentsline {section}{\numberline {5.18}thread.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h File Reference}{82}{section.5.18}%
+\contentsline {subsection}{\numberline {5.18.1}Function Documentation}{82}{subsection.5.18.1}%
+\contentsline {subsubsection}{\numberline {5.18.1.1}thread\_create\_rt()}{82}{subsubsection.5.18.1.1}%
+\contentsline {section}{\numberline {5.19}thread.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{83}{section.5.19}%
+\contentsline {chapter}{Index}{85}{section*.43}%

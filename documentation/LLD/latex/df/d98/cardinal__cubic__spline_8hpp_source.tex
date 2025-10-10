@@ -1,0 +1,54 @@
+\hypertarget{cardinal__cubic__spline_8hpp_source}{}\doxysection{cardinal\+\_\+cubic\+\_\+spline.\+hpp}
+\label{cardinal__cubic__spline_8hpp_source}\index{cardinal\_cubic\_spline.hpp@{cardinal\_cubic\_spline.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{preprocessor}{\#include <iostream>}}
+\DoxyCodeLine{2 \textcolor{preprocessor}{\#include <bits/stdc++.h>}}
+\DoxyCodeLine{3 }
+\DoxyCodeLine{4 }
+\DoxyCodeLine{5 \textcolor{preprocessor}{\#ifndef CARDNIAL\_CUBIC\_SPLINE\_ERL}}
+\DoxyCodeLine{6 \textcolor{preprocessor}{\#define CARDNIAL\_CUBIC\_SPLINE\_ERL}}
+\DoxyCodeLine{7 \textcolor{keyword}{class }\mbox{\hyperlink{classspline__erl}{spline\_erl}}}
+\DoxyCodeLine{8 \{}
+\DoxyCodeLine{9     \textcolor{keyword}{private}:}
+\DoxyCodeLine{10 }
+\DoxyCodeLine{11         \textcolor{comment}{//std::vector<double,double> ErlSpline;}}
+\DoxyCodeLine{12         std::vector<std::pair<double, double>> ErlSpline;}
+\DoxyCodeLine{13 }
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15         \textcolor{keywordtype}{double} CS\_Interpolation(\textcolor{keywordtype}{double} pos,\textcolor{keywordtype}{double} X1,\textcolor{keywordtype}{double} X2,\textcolor{keywordtype}{double} Y1,\textcolor{keywordtype}{double} Y2)}
+\DoxyCodeLine{16         \{}
+\DoxyCodeLine{17             \textcolor{comment}{//std::cout<<"{}Pos ::"{}<<pos;}}
+\DoxyCodeLine{18             \textcolor{keywordflow}{return} (Y1+(((pos-\/X1)*(Y2-\/Y1))/(X2-\/X1)));}
+\DoxyCodeLine{19 }
+\DoxyCodeLine{20         \}}
+\DoxyCodeLine{21     \textcolor{keyword}{public}:}
+\DoxyCodeLine{22         \textcolor{keywordtype}{void} SplineInterpolator(\textcolor{keyword}{const} std::vector<double> x, \textcolor{keyword}{const} std::vector<double> y,std::vector<std::pair<double, double>>* ptrErlSpline)}
+\DoxyCodeLine{23         \{}
+\DoxyCodeLine{24             printf(\textcolor{stringliteral}{"{}Into the Interpolator\(\backslash\)n"{}});}
+\DoxyCodeLine{25             \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} i=0;i<(int)(x.size());i++)}
+\DoxyCodeLine{26             \{}
+\DoxyCodeLine{27                 printf(\textcolor{stringliteral}{"{}Into the X data loop\(\backslash\)n"{}});}
+\DoxyCodeLine{28                 \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int} j=1;j<101;j++)}
+\DoxyCodeLine{29                 \{}
+\DoxyCodeLine{30                     printf(\textcolor{stringliteral}{"{}Into the Y data loop\(\backslash\)n"{}});}
+\DoxyCodeLine{31                     \textcolor{keywordflow}{if}(i != (\textcolor{keywordtype}{int})(x.size())-\/1)}
+\DoxyCodeLine{32                     \{}
+\DoxyCodeLine{33                         printf(\textcolor{stringliteral}{"{}Into the IF data loop\(\backslash\)n"{}});}
+\DoxyCodeLine{34                         ptrErlSpline-\/>push\_back(std::make\_pair((\textcolor{keywordtype}{double})j/10000 + x[i], CS\_Interpolation((\textcolor{keywordtype}{double})j/1000 + x[i],x[i],x[i+1],y[i],y[i+1])));}
+\DoxyCodeLine{35                         printf(\textcolor{stringliteral}{"{}Time :: \%lf Data::\%lf\(\backslash\)n"{}},(\textcolor{keywordtype}{double})j/10000 + x[i],CS\_Interpolation((\textcolor{keywordtype}{double})j/1000 + x[i],x[i],x[i+1],y[i],y[i+1]));}
+\DoxyCodeLine{36                     \}}
+\DoxyCodeLine{37                     \textcolor{keywordflow}{else}}
+\DoxyCodeLine{38                     \{}
+\DoxyCodeLine{39                         printf(\textcolor{stringliteral}{"{}Into the ELSE data loop\(\backslash\)n"{}});}
+\DoxyCodeLine{40                         ptrErlSpline-\/>push\_back(std::make\_pair((\textcolor{keywordtype}{double})x[i],(\textcolor{keywordtype}{double})y[i]));}
+\DoxyCodeLine{41                         printf(\textcolor{stringliteral}{"{}Time :: \%lf Data::\%lf\(\backslash\)n"{}},(\textcolor{keywordtype}{double})j/10000 + x[i],CS\_Interpolation((\textcolor{keywordtype}{double})j/1000 + x[i],x[i],x[i+1],y[i],y[i+1]));}
+\DoxyCodeLine{42                         \textcolor{keywordflow}{break};}
+\DoxyCodeLine{43                     \}}
+\DoxyCodeLine{44                 \}}
+\DoxyCodeLine{45             \}}
+\DoxyCodeLine{46         \}}
+\DoxyCodeLine{47 \};}
+\DoxyCodeLine{48 \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

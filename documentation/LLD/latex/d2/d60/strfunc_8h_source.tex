@@ -1,0 +1,69 @@
+\hypertarget{strfunc_8h_source}{}\doxysection{strfunc.\+h}
+\label{strfunc_8h_source}\index{strfunc.h@{strfunc.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// Tencent is pleased to support the open source community by making RapidJSON available.}}
+\DoxyCodeLine{2 \textcolor{comment}{// }}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.}}
+\DoxyCodeLine{4 \textcolor{comment}{//}}
+\DoxyCodeLine{5 \textcolor{comment}{// Licensed under the MIT License (the "{}License"{}); you may not use this file except}}
+\DoxyCodeLine{6 \textcolor{comment}{// in compliance with the License. You may obtain a copy of the License at}}
+\DoxyCodeLine{7 \textcolor{comment}{//}}
+\DoxyCodeLine{8 \textcolor{comment}{// http://opensource.org/licenses/MIT}}
+\DoxyCodeLine{9 \textcolor{comment}{//}}
+\DoxyCodeLine{10 \textcolor{comment}{// Unless required by applicable law or agreed to in writing, software distributed }}
+\DoxyCodeLine{11 \textcolor{comment}{// under the License is distributed on an "{}AS IS"{} BASIS, WITHOUT WARRANTIES OR }}
+\DoxyCodeLine{12 \textcolor{comment}{// CONDITIONS OF ANY KIND, either express or implied. See the License for the }}
+\DoxyCodeLine{13 \textcolor{comment}{// specific language governing permissions and limitations under the License.}}
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_INTERNAL\_STRFUNC\_H\_}}
+\DoxyCodeLine{16 \textcolor{preprocessor}{\#define RAPIDJSON\_INTERNAL\_STRFUNC\_H\_}}
+\DoxyCodeLine{17 }
+\DoxyCodeLine{18 \textcolor{preprocessor}{\#include "{}../stream.h"{}}}
+\DoxyCodeLine{19 \textcolor{preprocessor}{\#include <cwchar>}}
+\DoxyCodeLine{20 }
+\DoxyCodeLine{21 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gad3806c8251fdc7da9618b7e922674ffc}{RAPIDJSON\_NAMESPACE\_BEGIN}}}
+\DoxyCodeLine{22 \textcolor{keyword}{namespace }internal \{}
+\DoxyCodeLine{23 }
+\DoxyCodeLine{25 }
+\DoxyCodeLine{30 \textcolor{keyword}{template} <\textcolor{keyword}{typename} Ch>}
+\DoxyCodeLine{31 \textcolor{keyword}{inline} \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}} StrLen(\textcolor{keyword}{const} Ch* s) \{}
+\DoxyCodeLine{32     \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(s != 0);}
+\DoxyCodeLine{33     \textcolor{keyword}{const} Ch* p = s;}
+\DoxyCodeLine{34     \textcolor{keywordflow}{while} (*p) ++p;}
+\DoxyCodeLine{35     \textcolor{keywordflow}{return} \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}}(p -\/ s);}
+\DoxyCodeLine{36 \}}
+\DoxyCodeLine{37 }
+\DoxyCodeLine{38 \textcolor{keyword}{template} <>}
+\DoxyCodeLine{39 \textcolor{keyword}{inline} \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}} StrLen(\textcolor{keyword}{const} \textcolor{keywordtype}{char}* s) \{}
+\DoxyCodeLine{40     \textcolor{keywordflow}{return} \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}}(std::strlen(s));}
+\DoxyCodeLine{41 \}}
+\DoxyCodeLine{42 }
+\DoxyCodeLine{43 \textcolor{keyword}{template} <>}
+\DoxyCodeLine{44 \textcolor{keyword}{inline} \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}} StrLen(\textcolor{keyword}{const} \textcolor{keywordtype}{wchar\_t}* s) \{}
+\DoxyCodeLine{45     \textcolor{keywordflow}{return} \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}}(std::wcslen(s));}
+\DoxyCodeLine{46 \}}
+\DoxyCodeLine{47 }
+\DoxyCodeLine{49 \textcolor{keyword}{template}<\textcolor{keyword}{typename} Encoding>}
+\DoxyCodeLine{50 \textcolor{keywordtype}{bool} CountStringCodePoint(\textcolor{keyword}{const} \textcolor{keyword}{typename} Encoding::Ch* s, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}} length, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}}* outCount) \{}
+\DoxyCodeLine{51     \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(s != 0);}
+\DoxyCodeLine{52     \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(outCount != 0);}
+\DoxyCodeLine{53     \mbox{\hyperlink{structGenericStringStream}{GenericStringStream<Encoding>}} is(s);}
+\DoxyCodeLine{54     \textcolor{keyword}{const} \textcolor{keyword}{typename} Encoding::Ch* end = s + length;}
+\DoxyCodeLine{55     \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}} count = 0;}
+\DoxyCodeLine{56     \textcolor{keywordflow}{while} (is.src\_ < end) \{}
+\DoxyCodeLine{57         \textcolor{keywordtype}{unsigned} codepoint;}
+\DoxyCodeLine{58         \textcolor{keywordflow}{if} (!Encoding::Decode(is, \&codepoint))}
+\DoxyCodeLine{59             \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{60         count++;}
+\DoxyCodeLine{61     \}}
+\DoxyCodeLine{62     *outCount = count;}
+\DoxyCodeLine{63     \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
+\DoxyCodeLine{64 \}}
+\DoxyCodeLine{65 }
+\DoxyCodeLine{66 \} \textcolor{comment}{// namespace internal}}
+\DoxyCodeLine{67 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gaf18f052a98b9f5df5448d39484b743c1}{RAPIDJSON\_NAMESPACE\_END}}}
+\DoxyCodeLine{68 }
+\DoxyCodeLine{69 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_INTERNAL\_STRFUNC\_H\_}}
+
+\end{DoxyCode}

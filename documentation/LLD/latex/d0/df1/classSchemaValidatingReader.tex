@@ -1,0 +1,127 @@
+\hypertarget{classSchemaValidatingReader}{}\doxysection{Schema\+Validating\+Reader\texorpdfstring{$<$}{<} parse\+Flags, Input\+Stream, Source\+Encoding, Schema\+Document\+Type, Stack\+Allocator \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classSchemaValidatingReader}\index{SchemaValidatingReader$<$ parseFlags, InputStream, SourceEncoding, SchemaDocumentType, StackAllocator $>$@{SchemaValidatingReader$<$ parseFlags, InputStream, SourceEncoding, SchemaDocumentType, StackAllocator $>$}}
+
+
+A helper class for parsing with validation.  
+
+
+
+
+{\ttfamily \#include $<$schema.\+h$>$}
+
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_a30ecf1b20ca5a1b79e0d5f4ceb3bf198}\label{classSchemaValidatingReader_a30ecf1b20ca5a1b79e0d5f4ceb3bf198}} 
+typedef Schema\+Document\+Type\+::\+Pointer\+Type {\bfseries Pointer\+Type}
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_a6eb6f887a49dbb400800ab4fc01f02c7}\label{classSchemaValidatingReader_a6eb6f887a49dbb400800ab4fc01f02c7}} 
+typedef Input\+Stream\+::\+Ch {\bfseries Ch}
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_af08b51fcef602c68d95769c35ae606be}\label{classSchemaValidatingReader_af08b51fcef602c68d95769c35ae606be}} 
+typedef \mbox{\hyperlink{classGenericValue}{Generic\+Value}}$<$ Source\+Encoding, Stack\+Allocator $>$ {\bfseries Value\+Type}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSchemaValidatingReader_ae7945b71687ad3dd13b9c3d096892eac}{Schema\+Validating\+Reader}} (Input\+Stream \&is, const Schema\+Document\+Type \&sd)
+\begin{DoxyCompactList}\small\item\em Constructor. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_a7135d8d53aacd850fbce2901cca4a4c3}\label{classSchemaValidatingReader_a7135d8d53aacd850fbce2901cca4a4c3}} 
+{\footnotesize template$<$typename \mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} $>$ }\\bool {\bfseries operator()} (\mbox{\hyperlink{classrapidjson_1_1Handler}{Handler}} \&handler)
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_acc40a173eed09563cb0abad84833e9b3}\label{classSchemaValidatingReader_acc40a173eed09563cb0abad84833e9b3}} 
+const \mbox{\hyperlink{structParseResult}{Parse\+Result}} \& {\bfseries Get\+Parse\+Result} () const
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_a3c04fa90a430a67a993a2b8876e89ff4}\label{classSchemaValidatingReader_a3c04fa90a430a67a993a2b8876e89ff4}} 
+bool {\bfseries Is\+Valid} () const
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_a5bdb2a12bfff9952f7b89069cae6905c}\label{classSchemaValidatingReader_a5bdb2a12bfff9952f7b89069cae6905c}} 
+const Pointer\+Type \& {\bfseries Get\+Invalid\+Schema\+Pointer} () const
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_aa1dbb9886be16ee82c91a7293f9614e5}\label{classSchemaValidatingReader_aa1dbb9886be16ee82c91a7293f9614e5}} 
+const Ch $\ast$ {\bfseries Get\+Invalid\+Schema\+Keyword} () const
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_a219ab1f4aa1623e0a8d67ff5d6cb54b9}\label{classSchemaValidatingReader_a219ab1f4aa1623e0a8d67ff5d6cb54b9}} 
+const Pointer\+Type \& {\bfseries Get\+Invalid\+Document\+Pointer} () const
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_ae9f1dde3317af2cf65ae165f060498b4}\label{classSchemaValidatingReader_ae9f1dde3317af2cf65ae165f060498b4}} 
+const \mbox{\hyperlink{classGenericValue}{Value\+Type}} \& {\bfseries Get\+Error} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_afef08820b573230fb30ffae3b084807f}\label{classSchemaValidatingReader_afef08820b573230fb30ffae3b084807f}} 
+Input\+Stream \& {\bfseries is\+\_\+}
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_a920ecfbd20bf519ef36af81239f97958}\label{classSchemaValidatingReader_a920ecfbd20bf519ef36af81239f97958}} 
+const Schema\+Document\+Type \& {\bfseries sd\+\_\+}
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_a8d246c6285362e5a2eb578a6f7cebf25}\label{classSchemaValidatingReader_a8d246c6285362e5a2eb578a6f7cebf25}} 
+\mbox{\hyperlink{structParseResult}{Parse\+Result}} {\bfseries parse\+Result\+\_\+}
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_a2ba358d223cd4ec6a413e64a84d3e568}\label{classSchemaValidatingReader_a2ba358d223cd4ec6a413e64a84d3e568}} 
+Pointer\+Type {\bfseries invalid\+Schema\+Pointer\+\_\+}
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_a3935c72075571724b2db127351eb39be}\label{classSchemaValidatingReader_a3935c72075571724b2db127351eb39be}} 
+const Ch $\ast$ {\bfseries invalid\+Schema\+Keyword\+\_\+}
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_ad4a32d0f16f800399813a1caab6e2453}\label{classSchemaValidatingReader_ad4a32d0f16f800399813a1caab6e2453}} 
+Pointer\+Type {\bfseries invalid\+Document\+Pointer\+\_\+}
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_a7bb53669e646c4a712780c0df55f75a5}\label{classSchemaValidatingReader_a7bb53669e646c4a712780c0df55f75a5}} 
+Stack\+Allocator {\bfseries allocator\+\_\+}
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_a1d948f949d9f946a03b35301cd6ec9be}\label{classSchemaValidatingReader_a1d948f949d9f946a03b35301cd6ec9be}} 
+\mbox{\hyperlink{classGenericValue}{Value\+Type}} {\bfseries error\+\_\+}
+\item 
+\mbox{\Hypertarget{classSchemaValidatingReader_a4e0dcf24425a3ac3954ac08bb5f9823c}\label{classSchemaValidatingReader_a4e0dcf24425a3ac3954ac08bb5f9823c}} 
+bool {\bfseries is\+Valid\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$unsigned parse\+Flags, typename Input\+Stream, typename Source\+Encoding, typename Schema\+Document\+Type = Schema\+Document, typename Stack\+Allocator = Crt\+Allocator$>$\newline
+class Schema\+Validating\+Reader$<$ parse\+Flags, Input\+Stream, Source\+Encoding, Schema\+Document\+Type, Stack\+Allocator $>$}
+A helper class for parsing with validation. 
+
+This helper class is a functor, designed as a parameter of \mbox{\hyperlink{classGenericDocument_ac30b4e8887974060b695be20c3ceb02c}{Generic\+Document\+::\+Populate()}}.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em parse\+Flags} & Combination of \mbox{\hyperlink{reader_8h_ab7be7dabe6ffcba60fad441505583450}{Parse\+Flag}}. \\
+\hline
+{\em Input\+Stream} & Type of input stream, implementing Stream concept. \\
+\hline
+{\em Source\+Encoding} & Encoding of the input stream. \\
+\hline
+{\em Schema\+Document\+Type} & Type of schema document. \\
+\hline
+{\em Stack\+Allocator} & Allocator type for stack. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classSchemaValidatingReader_ae7945b71687ad3dd13b9c3d096892eac}\label{classSchemaValidatingReader_ae7945b71687ad3dd13b9c3d096892eac}} 
+\index{SchemaValidatingReader$<$ parseFlags, InputStream, SourceEncoding, SchemaDocumentType, StackAllocator $>$@{SchemaValidatingReader$<$ parseFlags, InputStream, SourceEncoding, SchemaDocumentType, StackAllocator $>$}!SchemaValidatingReader@{SchemaValidatingReader}}
+\index{SchemaValidatingReader@{SchemaValidatingReader}!SchemaValidatingReader$<$ parseFlags, InputStream, SourceEncoding, SchemaDocumentType, StackAllocator $>$@{SchemaValidatingReader$<$ parseFlags, InputStream, SourceEncoding, SchemaDocumentType, StackAllocator $>$}}
+\doxysubsubsection{\texorpdfstring{SchemaValidatingReader()}{SchemaValidatingReader()}}
+{\footnotesize\ttfamily template$<$unsigned parse\+Flags, typename Input\+Stream , typename Source\+Encoding , typename Schema\+Document\+Type  = Schema\+Document, typename Stack\+Allocator  = Crt\+Allocator$>$ \\
+\mbox{\hyperlink{classSchemaValidatingReader}{Schema\+Validating\+Reader}}$<$ parse\+Flags, Input\+Stream, Source\+Encoding, Schema\+Document\+Type, Stack\+Allocator $>$\mbox{\hyperlink{classSchemaValidatingReader}{\+::\+Schema\+Validating\+Reader}} (\begin{DoxyParamCaption}\item[{Input\+Stream \&}]{is,  }\item[{const Schema\+Document\+Type \&}]{sd }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em is} & Input stream. \\
+\hline
+{\em sd} & Schema document. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+schema.\+h\end{DoxyCompactItemize}

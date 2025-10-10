@@ -1,0 +1,202 @@
+\hypertarget{allocators_8h_source}{}\doxysection{allocators.\+h}
+\label{allocators_8h_source}\index{allocators.h@{allocators.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// Tencent is pleased to support the open source community by making RapidJSON available.}}
+\DoxyCodeLine{2 \textcolor{comment}{// }}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.}}
+\DoxyCodeLine{4 \textcolor{comment}{//}}
+\DoxyCodeLine{5 \textcolor{comment}{// Licensed under the MIT License (the "{}License"{}); you may not use this file except}}
+\DoxyCodeLine{6 \textcolor{comment}{// in compliance with the License. You may obtain a copy of the License at}}
+\DoxyCodeLine{7 \textcolor{comment}{//}}
+\DoxyCodeLine{8 \textcolor{comment}{// http://opensource.org/licenses/MIT}}
+\DoxyCodeLine{9 \textcolor{comment}{//}}
+\DoxyCodeLine{10 \textcolor{comment}{// Unless required by applicable law or agreed to in writing, software distributed }}
+\DoxyCodeLine{11 \textcolor{comment}{// under the License is distributed on an "{}AS IS"{} BASIS, WITHOUT WARRANTIES OR }}
+\DoxyCodeLine{12 \textcolor{comment}{// CONDITIONS OF ANY KIND, either express or implied. See the License for the }}
+\DoxyCodeLine{13 \textcolor{comment}{// specific language governing permissions and limitations under the License.}}
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_ALLOCATORS\_H\_}}
+\DoxyCodeLine{16 \textcolor{preprocessor}{\#define RAPIDJSON\_ALLOCATORS\_H\_}}
+\DoxyCodeLine{17 }
+\DoxyCodeLine{18 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{rapidjson_8h}{rapidjson.h}}"{}}}
+\DoxyCodeLine{19 }
+\DoxyCodeLine{20 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gad3806c8251fdc7da9618b7e922674ffc}{RAPIDJSON\_NAMESPACE\_BEGIN}}}
+\DoxyCodeLine{21 }
+\DoxyCodeLine{23 \textcolor{comment}{// Allocator}}
+\DoxyCodeLine{24 }
+\DoxyCodeLine{63 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_ALLOCATOR\_DEFAULT\_CHUNK\_CAPACITY}}
+\DoxyCodeLine{64 \textcolor{preprocessor}{\#define RAPIDJSON\_ALLOCATOR\_DEFAULT\_CHUNK\_CAPACITY (64 * 1024)}}
+\DoxyCodeLine{65 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{66 }
+\DoxyCodeLine{67 }
+\DoxyCodeLine{69 \textcolor{comment}{// CrtAllocator}}
+\DoxyCodeLine{70 }
+\DoxyCodeLine{72 }
+\DoxyCodeLine{75 \textcolor{keyword}{class }\mbox{\hyperlink{classCrtAllocator}{CrtAllocator}} \{}
+\DoxyCodeLine{76 \textcolor{keyword}{public}:}
+\DoxyCodeLine{77     \textcolor{keyword}{static} \textcolor{keyword}{const} \textcolor{keywordtype}{bool} kNeedFree = \textcolor{keyword}{true};}
+\DoxyCodeLine{78     \textcolor{keywordtype}{void}* Malloc(\textcolor{keywordtype}{size\_t} size) \{ }
+\DoxyCodeLine{79         \textcolor{keywordflow}{if} (size) \textcolor{comment}{//  behavior of malloc(0) is implementation defined.}}
+\DoxyCodeLine{80             \textcolor{keywordflow}{return} \mbox{\hyperlink{rapidjson_8h_a047ad77d620d1ae97c1bc70a9f316f27}{RAPIDJSON\_MALLOC}}(size);}
+\DoxyCodeLine{81         \textcolor{keywordflow}{else}}
+\DoxyCodeLine{82             \textcolor{keywordflow}{return} NULL; \textcolor{comment}{// standardize to returning NULL.}}
+\DoxyCodeLine{83     \}}
+\DoxyCodeLine{84     \textcolor{keywordtype}{void}* Realloc(\textcolor{keywordtype}{void}* originalPtr, \textcolor{keywordtype}{size\_t} originalSize, \textcolor{keywordtype}{size\_t} newSize) \{}
+\DoxyCodeLine{85         (void)originalSize;}
+\DoxyCodeLine{86         \textcolor{keywordflow}{if} (newSize == 0) \{}
+\DoxyCodeLine{87             \mbox{\hyperlink{rapidjson_8h_aa6d5138eed2c5b311d9862d191393a5f}{RAPIDJSON\_FREE}}(originalPtr);}
+\DoxyCodeLine{88             \textcolor{keywordflow}{return} NULL;}
+\DoxyCodeLine{89         \}}
+\DoxyCodeLine{90         \textcolor{keywordflow}{return} \mbox{\hyperlink{rapidjson_8h_aa2c0f2121d7803191a43609ea5d8dd67}{RAPIDJSON\_REALLOC}}(originalPtr, newSize);}
+\DoxyCodeLine{91     \}}
+\DoxyCodeLine{92     \textcolor{keyword}{static} \textcolor{keywordtype}{void} Free(\textcolor{keywordtype}{void} *ptr) \{ \mbox{\hyperlink{rapidjson_8h_aa6d5138eed2c5b311d9862d191393a5f}{RAPIDJSON\_FREE}}(ptr); \}}
+\DoxyCodeLine{93 \};}
+\DoxyCodeLine{94 }
+\DoxyCodeLine{96 \textcolor{comment}{// MemoryPoolAllocator}}
+\DoxyCodeLine{97 }
+\DoxyCodeLine{99 }
+\DoxyCodeLine{114 \textcolor{keyword}{template} <\textcolor{keyword}{typename} BaseAllocator = CrtAllocator>}
+\DoxyCodeLine{115 \textcolor{keyword}{class }\mbox{\hyperlink{classMemoryPoolAllocator}{MemoryPoolAllocator}} \{}
+\DoxyCodeLine{116 \textcolor{keyword}{public}:}
+\DoxyCodeLine{117     \textcolor{keyword}{static} \textcolor{keyword}{const} \textcolor{keywordtype}{bool} \mbox{\hyperlink{classMemoryPoolAllocator_ab4c7c5c631e451689bc9da392a65194f}{kNeedFree}} = \textcolor{keyword}{false};    }
+\DoxyCodeLine{118 }
+\DoxyCodeLine{120 }
+\DoxyCodeLine{123     \mbox{\hyperlink{classMemoryPoolAllocator_aeec85ac657f242ac5620115141be5209}{MemoryPoolAllocator}}(\textcolor{keywordtype}{size\_t} chunkSize = \mbox{\hyperlink{classMemoryPoolAllocator_aa6db3ea4fb9c40174d77b3fe9b1cccf1}{kDefaultChunkCapacity}}, BaseAllocator* baseAllocator = 0) : }
+\DoxyCodeLine{124         \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}(0), \mbox{\hyperlink{classMemoryPoolAllocator_a67909468c193d429a227a74d35c4d8cb}{chunk\_capacity\_}}(chunkSize), \mbox{\hyperlink{classMemoryPoolAllocator_aa3c4d2503b12acc7d14e4a5da67ac46e}{userBuffer\_}}(0), \mbox{\hyperlink{classMemoryPoolAllocator_a628cd7f46e838fb37ceccf65dd17bce6}{baseAllocator\_}}(baseAllocator), \mbox{\hyperlink{classMemoryPoolAllocator_a3e1e1bf108de2e6985c6d38964f8e3b9}{ownBaseAllocator\_}}(0)}
+\DoxyCodeLine{125     \{}
+\DoxyCodeLine{126     \}}
+\DoxyCodeLine{127 }
+\DoxyCodeLine{129 }
+\DoxyCodeLine{138     \mbox{\hyperlink{classMemoryPoolAllocator_a1f0d865093fdb955d956b7a445a8ddbf}{MemoryPoolAllocator}}(\textcolor{keywordtype}{void} *buffer, \textcolor{keywordtype}{size\_t} size, \textcolor{keywordtype}{size\_t} chunkSize = \mbox{\hyperlink{classMemoryPoolAllocator_aa6db3ea4fb9c40174d77b3fe9b1cccf1}{kDefaultChunkCapacity}}, BaseAllocator* baseAllocator = 0) :}
+\DoxyCodeLine{139         \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}(0), \mbox{\hyperlink{classMemoryPoolAllocator_a67909468c193d429a227a74d35c4d8cb}{chunk\_capacity\_}}(chunkSize), \mbox{\hyperlink{classMemoryPoolAllocator_aa3c4d2503b12acc7d14e4a5da67ac46e}{userBuffer\_}}(buffer), \mbox{\hyperlink{classMemoryPoolAllocator_a628cd7f46e838fb37ceccf65dd17bce6}{baseAllocator\_}}(baseAllocator), \mbox{\hyperlink{classMemoryPoolAllocator_a3e1e1bf108de2e6985c6d38964f8e3b9}{ownBaseAllocator\_}}(0)}
+\DoxyCodeLine{140     \{}
+\DoxyCodeLine{141         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(buffer != 0);}
+\DoxyCodeLine{142         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(size > \textcolor{keyword}{sizeof}(\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{ChunkHeader}}));}
+\DoxyCodeLine{143         \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}} = \textcolor{keyword}{reinterpret\_cast<}\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{ChunkHeader}}*\textcolor{keyword}{>}(buffer);}
+\DoxyCodeLine{144         \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}-\/>\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_ae19df98bce5dd485a23f953112ecde5f}{capacity}} = size -\/ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{ChunkHeader}});}
+\DoxyCodeLine{145         \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}-\/>\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_ac9f3868f4cd36cdb7c712c9a48686680}{size}} = 0;}
+\DoxyCodeLine{146         \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}-\/>\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_a4d24357c177824b3af56ec1098d9d9dc}{next}} = 0;}
+\DoxyCodeLine{147     \}}
+\DoxyCodeLine{148 }
+\DoxyCodeLine{150 }
+\DoxyCodeLine{152     \mbox{\hyperlink{classMemoryPoolAllocator_ad4eee0ef3cfe8cda31034fbce98b7a9b}{\string~MemoryPoolAllocator}}() \{}
+\DoxyCodeLine{153         \mbox{\hyperlink{classMemoryPoolAllocator_a57bbc80e570db6110901b9a7e36dbda0}{Clear}}();}
+\DoxyCodeLine{154         \mbox{\hyperlink{rapidjson_8h_a52c941c3fdd646527cdcd42aa846a28a}{RAPIDJSON\_DELETE}}(\mbox{\hyperlink{classMemoryPoolAllocator_a3e1e1bf108de2e6985c6d38964f8e3b9}{ownBaseAllocator\_}});}
+\DoxyCodeLine{155     \}}
+\DoxyCodeLine{156 }
+\DoxyCodeLine{158     \textcolor{keywordtype}{void} \mbox{\hyperlink{classMemoryPoolAllocator_a57bbc80e570db6110901b9a7e36dbda0}{Clear}}() \{}
+\DoxyCodeLine{159         \textcolor{keywordflow}{while} (\mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}} \&\& \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}} != \mbox{\hyperlink{classMemoryPoolAllocator_aa3c4d2503b12acc7d14e4a5da67ac46e}{userBuffer\_}}) \{}
+\DoxyCodeLine{160             \mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{ChunkHeader}}* next = \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}-\/>\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_a4d24357c177824b3af56ec1098d9d9dc}{next}};}
+\DoxyCodeLine{161             \mbox{\hyperlink{classMemoryPoolAllocator_a628cd7f46e838fb37ceccf65dd17bce6}{baseAllocator\_}}-\/>Free(\mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}});}
+\DoxyCodeLine{162             \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}} = next;}
+\DoxyCodeLine{163         \}}
+\DoxyCodeLine{164         \textcolor{keywordflow}{if} (\mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}} \&\& \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}} == \mbox{\hyperlink{classMemoryPoolAllocator_aa3c4d2503b12acc7d14e4a5da67ac46e}{userBuffer\_}})}
+\DoxyCodeLine{165             \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}-\/>\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_ac9f3868f4cd36cdb7c712c9a48686680}{size}} = 0; \textcolor{comment}{// Clear user buffer}}
+\DoxyCodeLine{166     \}}
+\DoxyCodeLine{167 }
+\DoxyCodeLine{169 }
+\DoxyCodeLine{171     \textcolor{keywordtype}{size\_t} \mbox{\hyperlink{classMemoryPoolAllocator_a5672e0833fda2e71ce987911397489ed}{Capacity}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{172         \textcolor{keywordtype}{size\_t} capacity = 0;}
+\DoxyCodeLine{173         \textcolor{keywordflow}{for} (\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{ChunkHeader}}* c = \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}; c != 0; c = c-\/>\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_a4d24357c177824b3af56ec1098d9d9dc}{next}})}
+\DoxyCodeLine{174             capacity += c-\/>capacity;}
+\DoxyCodeLine{175         \textcolor{keywordflow}{return} capacity;}
+\DoxyCodeLine{176     \}}
+\DoxyCodeLine{177 }
+\DoxyCodeLine{179 }
+\DoxyCodeLine{181     \textcolor{keywordtype}{size\_t} \mbox{\hyperlink{classMemoryPoolAllocator_ae7fcf0341c13e899cf488bc7c8949956}{Size}}()\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{182         \textcolor{keywordtype}{size\_t} size = 0;}
+\DoxyCodeLine{183         \textcolor{keywordflow}{for} (\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{ChunkHeader}}* c = \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}; c != 0; c = c-\/>\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_a4d24357c177824b3af56ec1098d9d9dc}{next}})}
+\DoxyCodeLine{184             size += c-\/>size;}
+\DoxyCodeLine{185         \textcolor{keywordflow}{return} size;}
+\DoxyCodeLine{186     \}}
+\DoxyCodeLine{187 }
+\DoxyCodeLine{189     \textcolor{keywordtype}{void}* \mbox{\hyperlink{classMemoryPoolAllocator_a8d300531c1f556172aef1259ff55cb48}{Malloc}}(\textcolor{keywordtype}{size\_t} size) \{}
+\DoxyCodeLine{190         \textcolor{keywordflow}{if} (!size)}
+\DoxyCodeLine{191             \textcolor{keywordflow}{return} NULL;}
+\DoxyCodeLine{192 }
+\DoxyCodeLine{193         size = \mbox{\hyperlink{group__RAPIDJSON__CONFIG_ga583915242504c7fdb36e826f02f76242}{RAPIDJSON\_ALIGN}}(size);}
+\DoxyCodeLine{194         \textcolor{keywordflow}{if} (\mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}} == 0 || \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}-\/>\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_ac9f3868f4cd36cdb7c712c9a48686680}{size}} + size > \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}-\/>\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_ae19df98bce5dd485a23f953112ecde5f}{capacity}})}
+\DoxyCodeLine{195             \textcolor{keywordflow}{if} (!\mbox{\hyperlink{classMemoryPoolAllocator_a41bebe49979dc69921519c7556af18fc}{AddChunk}}(\mbox{\hyperlink{classMemoryPoolAllocator_a67909468c193d429a227a74d35c4d8cb}{chunk\_capacity\_}} > size ? \mbox{\hyperlink{classMemoryPoolAllocator_a67909468c193d429a227a74d35c4d8cb}{chunk\_capacity\_}} : size))}
+\DoxyCodeLine{196                 \textcolor{keywordflow}{return} NULL;}
+\DoxyCodeLine{197 }
+\DoxyCodeLine{198         \textcolor{keywordtype}{void} *buffer = \textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{char} *\textcolor{keyword}{>}(\mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}) + \mbox{\hyperlink{group__RAPIDJSON__CONFIG_ga583915242504c7fdb36e826f02f76242}{RAPIDJSON\_ALIGN}}(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{ChunkHeader}})) + \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}-\/>\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_ac9f3868f4cd36cdb7c712c9a48686680}{size}};}
+\DoxyCodeLine{199         \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}-\/>\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_ac9f3868f4cd36cdb7c712c9a48686680}{size}} += size;}
+\DoxyCodeLine{200         \textcolor{keywordflow}{return} buffer;}
+\DoxyCodeLine{201     \}}
+\DoxyCodeLine{202 }
+\DoxyCodeLine{204     \textcolor{keywordtype}{void}* \mbox{\hyperlink{classMemoryPoolAllocator_a7c273279d361b207ff622d4bdfc63074}{Realloc}}(\textcolor{keywordtype}{void}* originalPtr, \textcolor{keywordtype}{size\_t} originalSize, \textcolor{keywordtype}{size\_t} newSize) \{}
+\DoxyCodeLine{205         \textcolor{keywordflow}{if} (originalPtr == 0)}
+\DoxyCodeLine{206             \textcolor{keywordflow}{return} \mbox{\hyperlink{classMemoryPoolAllocator_a8d300531c1f556172aef1259ff55cb48}{Malloc}}(newSize);}
+\DoxyCodeLine{207 }
+\DoxyCodeLine{208         \textcolor{keywordflow}{if} (newSize == 0)}
+\DoxyCodeLine{209             \textcolor{keywordflow}{return} NULL;}
+\DoxyCodeLine{210 }
+\DoxyCodeLine{211         originalSize = \mbox{\hyperlink{group__RAPIDJSON__CONFIG_ga583915242504c7fdb36e826f02f76242}{RAPIDJSON\_ALIGN}}(originalSize);}
+\DoxyCodeLine{212         newSize = \mbox{\hyperlink{group__RAPIDJSON__CONFIG_ga583915242504c7fdb36e826f02f76242}{RAPIDJSON\_ALIGN}}(newSize);}
+\DoxyCodeLine{213 }
+\DoxyCodeLine{214         \textcolor{comment}{// Do not shrink if new size is smaller than original}}
+\DoxyCodeLine{215         \textcolor{keywordflow}{if} (originalSize >= newSize)}
+\DoxyCodeLine{216             \textcolor{keywordflow}{return} originalPtr;}
+\DoxyCodeLine{217 }
+\DoxyCodeLine{218         \textcolor{comment}{// Simply expand it if it is the last allocation and there is sufficient space}}
+\DoxyCodeLine{219         \textcolor{keywordflow}{if} (originalPtr == \textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{char} *\textcolor{keyword}{>}(\mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}) + \mbox{\hyperlink{group__RAPIDJSON__CONFIG_ga583915242504c7fdb36e826f02f76242}{RAPIDJSON\_ALIGN}}(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{ChunkHeader}})) + \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}-\/>\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_ac9f3868f4cd36cdb7c712c9a48686680}{size}} -\/ originalSize) \{}
+\DoxyCodeLine{220             \textcolor{keywordtype}{size\_t} increment = \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(newSize -\/ originalSize);}
+\DoxyCodeLine{221             \textcolor{keywordflow}{if} (\mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}-\/>\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_ac9f3868f4cd36cdb7c712c9a48686680}{size}} + increment <= chunkHead\_-\/>capacity) \{}
+\DoxyCodeLine{222                 \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}}-\/>\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_ac9f3868f4cd36cdb7c712c9a48686680}{size}} += increment;}
+\DoxyCodeLine{223                 \textcolor{keywordflow}{return} originalPtr;}
+\DoxyCodeLine{224             \}}
+\DoxyCodeLine{225         \}}
+\DoxyCodeLine{226 }
+\DoxyCodeLine{227         \textcolor{comment}{// Realloc process: allocate and copy memory, do not free original buffer.}}
+\DoxyCodeLine{228         \textcolor{keywordflow}{if} (\textcolor{keywordtype}{void}* newBuffer = \mbox{\hyperlink{classMemoryPoolAllocator_a8d300531c1f556172aef1259ff55cb48}{Malloc}}(newSize)) \{}
+\DoxyCodeLine{229             \textcolor{keywordflow}{if} (originalSize)}
+\DoxyCodeLine{230                 std::memcpy(newBuffer, originalPtr, originalSize);}
+\DoxyCodeLine{231             \textcolor{keywordflow}{return} newBuffer;}
+\DoxyCodeLine{232         \}}
+\DoxyCodeLine{233         \textcolor{keywordflow}{else}}
+\DoxyCodeLine{234             \textcolor{keywordflow}{return} NULL;}
+\DoxyCodeLine{235     \}}
+\DoxyCodeLine{236 }
+\DoxyCodeLine{238     \textcolor{keyword}{static} \textcolor{keywordtype}{void} \mbox{\hyperlink{classMemoryPoolAllocator_a6b180eb150451b4df8b70d827cd1191c}{Free}}(\textcolor{keywordtype}{void} *ptr) \{ (void)ptr; \} \textcolor{comment}{// Do nothing}}
+\DoxyCodeLine{239 }
+\DoxyCodeLine{240 \textcolor{keyword}{private}:}
+\DoxyCodeLine{242     \mbox{\hyperlink{classMemoryPoolAllocator_a7b1a55162ad268e8f9e9c4b77e44fe8a}{MemoryPoolAllocator}}(\textcolor{keyword}{const} \mbox{\hyperlink{classMemoryPoolAllocator}{MemoryPoolAllocator}}\& rhs) \textcolor{comment}{/* = delete */};}
+\DoxyCodeLine{244     \mbox{\hyperlink{classMemoryPoolAllocator}{MemoryPoolAllocator}}\& \mbox{\hyperlink{classMemoryPoolAllocator_adc200f162a774820fcd5ea73107c6c15}{operator=}}(\textcolor{keyword}{const} \mbox{\hyperlink{classMemoryPoolAllocator}{MemoryPoolAllocator}}\& rhs) \textcolor{comment}{/* = delete */};}
+\DoxyCodeLine{245 }
+\DoxyCodeLine{247 }
+\DoxyCodeLine{250     \textcolor{keywordtype}{bool} \mbox{\hyperlink{classMemoryPoolAllocator_a41bebe49979dc69921519c7556af18fc}{AddChunk}}(\textcolor{keywordtype}{size\_t} capacity) \{}
+\DoxyCodeLine{251         \textcolor{keywordflow}{if} (!\mbox{\hyperlink{classMemoryPoolAllocator_a628cd7f46e838fb37ceccf65dd17bce6}{baseAllocator\_}})}
+\DoxyCodeLine{252             \mbox{\hyperlink{classMemoryPoolAllocator_a3e1e1bf108de2e6985c6d38964f8e3b9}{ownBaseAllocator\_}} = \mbox{\hyperlink{classMemoryPoolAllocator_a628cd7f46e838fb37ceccf65dd17bce6}{baseAllocator\_}} = \mbox{\hyperlink{rapidjson_8h_abdc7cd7902748ffe6626d71c59a73c3b}{RAPIDJSON\_NEW}}(BaseAllocator)();}
+\DoxyCodeLine{253         \textcolor{keywordflow}{if} (\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{ChunkHeader}}* chunk = \textcolor{keyword}{reinterpret\_cast<}\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{ChunkHeader}}*\textcolor{keyword}{>}(\mbox{\hyperlink{classMemoryPoolAllocator_a628cd7f46e838fb37ceccf65dd17bce6}{baseAllocator\_}}-\/>Malloc(\mbox{\hyperlink{group__RAPIDJSON__CONFIG_ga583915242504c7fdb36e826f02f76242}{RAPIDJSON\_ALIGN}}(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{ChunkHeader}})) + capacity))) \{}
+\DoxyCodeLine{254             chunk-\/>capacity = capacity;}
+\DoxyCodeLine{255             chunk-\/>size = 0;}
+\DoxyCodeLine{256             chunk-\/>next = \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}};}
+\DoxyCodeLine{257             \mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}} =  chunk;}
+\DoxyCodeLine{258             \textcolor{keywordflow}{return} \textcolor{keyword}{true};}
+\DoxyCodeLine{259         \}}
+\DoxyCodeLine{260         \textcolor{keywordflow}{else}}
+\DoxyCodeLine{261             \textcolor{keywordflow}{return} \textcolor{keyword}{false};}
+\DoxyCodeLine{262     \}}
+\DoxyCodeLine{263 }
+\DoxyCodeLine{264     \textcolor{keyword}{static} \textcolor{keyword}{const} \textcolor{keywordtype}{int} \mbox{\hyperlink{classMemoryPoolAllocator_aa6db3ea4fb9c40174d77b3fe9b1cccf1}{kDefaultChunkCapacity}} = \mbox{\hyperlink{group__RAPIDJSON__CONFIG_ga860570d04d489be08b9835d2ec58bac5}{RAPIDJSON\_ALLOCATOR\_DEFAULT\_CHUNK\_CAPACITY}}; }
+\DoxyCodeLine{265 }
+\DoxyCodeLine{267 }
+\DoxyCodeLine{269     \textcolor{keyword}{struct }\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{ChunkHeader}} \{}
+\DoxyCodeLine{270         \textcolor{keywordtype}{size\_t} \mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_ae19df98bce5dd485a23f953112ecde5f}{capacity}};    }
+\DoxyCodeLine{271         \textcolor{keywordtype}{size\_t} \mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_ac9f3868f4cd36cdb7c712c9a48686680}{size}};        }
+\DoxyCodeLine{272         \mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{ChunkHeader}} *\mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader_a4d24357c177824b3af56ec1098d9d9dc}{next}};  }
+\DoxyCodeLine{273     \};}
+\DoxyCodeLine{274 }
+\DoxyCodeLine{275     \mbox{\hyperlink{structMemoryPoolAllocator_1_1ChunkHeader}{ChunkHeader}} *\mbox{\hyperlink{classMemoryPoolAllocator_a576a6419b3153d1649b36b3f0c74d8b0}{chunkHead\_}};    }
+\DoxyCodeLine{276     \textcolor{keywordtype}{size\_t} \mbox{\hyperlink{classMemoryPoolAllocator_a67909468c193d429a227a74d35c4d8cb}{chunk\_capacity\_}};     }
+\DoxyCodeLine{277     \textcolor{keywordtype}{void} *\mbox{\hyperlink{classMemoryPoolAllocator_aa3c4d2503b12acc7d14e4a5da67ac46e}{userBuffer\_}};          }
+\DoxyCodeLine{278     BaseAllocator* \mbox{\hyperlink{classMemoryPoolAllocator_a628cd7f46e838fb37ceccf65dd17bce6}{baseAllocator\_}};  }
+\DoxyCodeLine{279     BaseAllocator* \mbox{\hyperlink{classMemoryPoolAllocator_a3e1e1bf108de2e6985c6d38964f8e3b9}{ownBaseAllocator\_}};   }
+\DoxyCodeLine{280 \};}
+\DoxyCodeLine{281 }
+\DoxyCodeLine{282 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gaf18f052a98b9f5df5448d39484b743c1}{RAPIDJSON\_NAMESPACE\_END}}}
+\DoxyCodeLine{283 }
+\DoxyCodeLine{284 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_ENCODINGS\_H\_}}
+
+\end{DoxyCode}

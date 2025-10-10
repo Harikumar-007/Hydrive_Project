@@ -1,0 +1,166 @@
+\hypertarget{EthercatManager_8h_source}{}\doxysection{Ethercat\+Manager.\+h}
+\label{EthercatManager_8h_source}\index{EthercatManager.h@{EthercatManager.h}}
+\mbox{\hyperlink{EthercatManager_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{preprocessor}{\#include "{}../global.h"{}}}
+\DoxyCodeLine{2 }
+\DoxyCodeLine{3 \textcolor{preprocessor}{\#ifndef EtherCATManager}}
+\DoxyCodeLine{4 \textcolor{preprocessor}{\#define EtherCATManager}}
+\DoxyCodeLine{5 }
+\DoxyCodeLine{6 \textcolor{keywordtype}{int} \mbox{\hyperlink{EthercatManager_8h_a2e935f0caadc88987c05972e3eb0558a}{init\_ethercat}}();}
+\DoxyCodeLine{7 }
+\DoxyCodeLine{8 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_a8983317ca547575fb57aa889e6d6f358}{SendPosition}}(int16\_t angle);}
+\DoxyCodeLine{9 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_ad4f40cce2552a36b813f500a9a81f27e}{SendLoad}}();}
+\DoxyCodeLine{10 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_affa34451ab0907fcfa4d29361c7bcec9}{SendLVDT}}();}
+\DoxyCodeLine{11 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_acf13e74bca5745be199d207b116c4c9a}{IDLE\_Ethercat\_Check}}();}
+\DoxyCodeLine{12 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_a6182e06cceedb9f9a958e36f63c0d291}{Ethercat\_Run}}();}
+\DoxyCodeLine{13 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_ab8f9ae97d512248d0e0be4c0bbf3e415}{emr\_checking\_ethercat}}();}
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 int16\_t \mbox{\hyperlink{EthercatManager_8h_a7de4273fc07cb40c696d579c4b939cef}{gettemperature}}();}
+\DoxyCodeLine{16 int16\_t \mbox{\hyperlink{EthercatManager_8h_a479833f36c3daa9e8a73a319569302b2}{getPlantActuator}}();}
+\DoxyCodeLine{17 \textcolor{keywordtype}{int} \mbox{\hyperlink{EthercatManager_8h_a47f085928112e7016d2c1d40cb5a1d26}{getPlantLoad}}();}
+\DoxyCodeLine{18 \textcolor{keywordtype}{int} \mbox{\hyperlink{EthercatManager_8h_a2dae14e73e416f728b50924023c7662c}{getPlantLVDT}}();}
+\DoxyCodeLine{19 \textcolor{keywordtype}{int} \mbox{\hyperlink{EthercatManager_8h_aaf96fd3e0fec2e1c116621159a6be4db}{getLoad}}();}
+\DoxyCodeLine{20 \textcolor{keywordtype}{int} \mbox{\hyperlink{EthercatManager_8h_af63ce771fd0b35c0d7eb1c155044a327}{getLVDT}}();}
+\DoxyCodeLine{21 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_a7415023e22fb770248db750c3403876a}{recv\_domain}}();}
+\DoxyCodeLine{22 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_a99f2bad44383fe8ae1f845d7659960d2}{send\_domain}}();}
+\DoxyCodeLine{23 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_ad4f40cce2552a36b813f500a9a81f27e}{SendLoad}}();}
+\DoxyCodeLine{24 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_affa34451ab0907fcfa4d29361c7bcec9}{SendLVDT}}();}
+\DoxyCodeLine{25 }
+\DoxyCodeLine{26 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_aead40a2a17cdbe409de4360c618c1b52}{SendPlantLoad}}();}
+\DoxyCodeLine{27 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_a4b1b81f72c1e68b560d1efaac3596db5}{SendPlantLVDT}}();}
+\DoxyCodeLine{28 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_ab2c03c588a5e51b77674757c51b23b20}{StopMach}}();}
+\DoxyCodeLine{29 }
+\DoxyCodeLine{30 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_a63e48d462f0c76e2827054b218781e6e}{UpdatePlantLoad}}(\textcolor{keywordtype}{float} load\_val);}
+\DoxyCodeLine{31 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_aebbdeccd381fb5646fdafc01f2d2635f}{UpdatePlantLVDT}}(\textcolor{keywordtype}{float} displacement\_val);}
+\DoxyCodeLine{32 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_a717c768a671c29a5a23749f97e0c5530}{update\_value}}();}
+\DoxyCodeLine{33 \textcolor{keywordtype}{void} \mbox{\hyperlink{EthercatManager_8h_a1d3d79cc9575923c8921b1151b1e7ff5}{check\_states}}();}
+\DoxyCodeLine{34 \textcolor{keyword}{extern} \textcolor{keywordtype}{bool} \mbox{\hyperlink{EthercatManager_8h_a4a61f33453d494aff2ef03d6cf1d3221}{sending}};}
+\DoxyCodeLine{35 }
+\DoxyCodeLine{36 \textcolor{preprocessor}{\#pragma pack(1)}}
+\DoxyCodeLine{37 \textcolor{keyword}{typedef} \textcolor{keyword}{struct }\{}
+\DoxyCodeLine{38     uint8\_t \mbox{\hyperlink{structEL3751__t_aba8e13fbe3130ca79ce204d9a16cedc4}{No\_Of\_samp}};}
+\DoxyCodeLine{39     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL3751__t_aee0d481ef1b01216692d0b05dfb7a2b0}{error}} : 1;}
+\DoxyCodeLine{40     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL3751__t_ae723356465c34ab98309ff130f945715}{under\_range}} : 1;}
+\DoxyCodeLine{41     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL3751__t_a73d1497ce418aa914c8f0d3a3f8d14d6}{over\_range}} : 1;}
+\DoxyCodeLine{42     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL3751__t_a982c16503177112b1a98393ca311a1e0}{empty\_1}} : 1;}
+\DoxyCodeLine{43     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL3751__t_a6d499f1c9489410328bc5c882ab5749d}{diag}} : 1;}
+\DoxyCodeLine{44     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL3751__t_aad433340a91a43071df67ae220c76bb6}{TXpdo\_state}} : 1;}
+\DoxyCodeLine{45     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL3751__t_a7211749ac8a050da3ca2e0d32f3cd474}{input\_C\_C}} : 2;}
+\DoxyCodeLine{46     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL3751__t_a02becd89099f57edf2b410dd0c74e2a9}{empty\_2}} : 16;}
+\DoxyCodeLine{47     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL3751__t_a19f93e86b1437630252cd8907542e9fd}{sub\_Index\_001}} : 32;}
+\DoxyCodeLine{48     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL3751__t_a34f510d59abc2d7903f31b7bdf6679dc}{low}} : 32;}
+\DoxyCodeLine{49     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL3751__t_a1c81c899e8aaf85613235ee03c19d06c}{high}} : 32;}
+\DoxyCodeLine{50 \}\mbox{\hyperlink{structEL3751__t}{EL3751\_t}};}
+\DoxyCodeLine{51 }
+\DoxyCodeLine{52 \textcolor{keyword}{typedef} \textcolor{keyword}{struct}\{}
+\DoxyCodeLine{53     uint8\_t \mbox{\hyperlink{structEL1008__t_aba616cbc3e83e0818a6631dc2b08dc8f}{INPUT\_01}}:1;}
+\DoxyCodeLine{54     uint8\_t \mbox{\hyperlink{structEL1008__t_aab4d5e71c2446effcdc6ee63fa88013e}{INPUT\_02}}:1;}
+\DoxyCodeLine{55     uint8\_t \mbox{\hyperlink{structEL1008__t_aeaf954c99be8dd08dbf0b48a412f0950}{INPUT\_03}}:1;}
+\DoxyCodeLine{56     uint8\_t \mbox{\hyperlink{structEL1008__t_a4605d67243cb9e0f83a4b3e2f8e5a61d}{INPUT\_04}}:1;}
+\DoxyCodeLine{57     uint8\_t \mbox{\hyperlink{structEL1008__t_a35588b77c25768749e417f3cfdc99c83}{INPUT\_05}}:1;}
+\DoxyCodeLine{58     uint8\_t \mbox{\hyperlink{structEL1008__t_a10455cb32c344e51fb83d0058df9a0e2}{INPUT\_06}}:1;}
+\DoxyCodeLine{59     uint8\_t \mbox{\hyperlink{structEL1008__t_a9960db5df1210d843e7ba1f2e96b69fd}{INPUT\_07}}:1;}
+\DoxyCodeLine{60     uint8\_t \mbox{\hyperlink{structEL1008__t_a24127c6db8ed8954d1292ce953297917}{INPUT\_08}}:1;}
+\DoxyCodeLine{61 \}\mbox{\hyperlink{structEL1008__t}{EL1008\_t}};}
+\DoxyCodeLine{62 }
+\DoxyCodeLine{63 }
+\DoxyCodeLine{64 \textcolor{keyword}{typedef} \textcolor{keyword}{struct}\{}
+\DoxyCodeLine{65     uint8\_t \mbox{\hyperlink{structEL2008__t_ae41e6561aa1e256ba2a4c2626bc3bde1}{OUTPUT\_01}}:1;}
+\DoxyCodeLine{66     uint8\_t \mbox{\hyperlink{structEL2008__t_a363e6de7a05390a9e5ced96ad1e5d2e5}{OUTPUT\_02}}:1;}
+\DoxyCodeLine{67     uint8\_t \mbox{\hyperlink{structEL2008__t_a5150d095ec732b7e62e92357e095bf2b}{OUTPUT\_03}}:1;}
+\DoxyCodeLine{68     uint8\_t \mbox{\hyperlink{structEL2008__t_a8178380821472e044bf8d7dec53acfbd}{OUTPUT\_04}}:1;}
+\DoxyCodeLine{69     uint8\_t \mbox{\hyperlink{structEL2008__t_a14d320bfac26271d135dfe2501a55964}{OUTPUT\_05}}:1;}
+\DoxyCodeLine{70     uint8\_t \mbox{\hyperlink{structEL2008__t_a72241eb43895a99236ecf4b1a421b287}{OUTPUT\_06}}:1;}
+\DoxyCodeLine{71     uint8\_t \mbox{\hyperlink{structEL2008__t_ab3aa76841b172def517f8563248bc1f2}{OUTPUT\_07}}:1;}
+\DoxyCodeLine{72     uint8\_t \mbox{\hyperlink{structEL2008__t_a4550218c4a2963d6bbae2b9e6386f6c7}{OUTPUT\_08}}:1;}
+\DoxyCodeLine{73 \}\mbox{\hyperlink{structEL2008__t}{EL2008\_t}};}
+\DoxyCodeLine{74 }
+\DoxyCodeLine{75 \textcolor{keyword}{typedef} \textcolor{keyword}{struct }\{}
+\DoxyCodeLine{76     uint8\_t \mbox{\hyperlink{structEL1004__t_a739b0a3a5edb57ab215d0c7cb61277d7}{Input\_01}}:1;}
+\DoxyCodeLine{77     uint8\_t \mbox{\hyperlink{structEL1004__t_a86c4d2be0d8a99c3381a9977f302f0c0}{Input\_02}}:1;}
+\DoxyCodeLine{78     uint8\_t \mbox{\hyperlink{structEL1004__t_a81cc19d91628bbb3b128742024d3fcf2}{Input\_03}}:1;}
+\DoxyCodeLine{79     uint8\_t \mbox{\hyperlink{structEL1004__t_a09d016f029fea93da90dad059f541407}{Input\_04}}:1;}
+\DoxyCodeLine{80 \}\mbox{\hyperlink{structEL1004__t}{EL1004\_t}};}
+\DoxyCodeLine{81 }
+\DoxyCodeLine{82 \textcolor{keyword}{typedef} \textcolor{keyword}{struct }\{}
+\DoxyCodeLine{83     uint8\_t \mbox{\hyperlink{structEL1904__t_afb3790061f48df1063bfe6d9170b1d5b}{cmd}} : 8;}
+\DoxyCodeLine{84     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL1904__t_a52360aaa3017a0f4c19d10f586b8f5ca}{sub\_index\_1}} : 1;}
+\DoxyCodeLine{85     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL1904__t_af5a7cab974705368768ce4a76584113b}{sub\_index\_2}} : 1;}
+\DoxyCodeLine{86     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL1904__t_ac7717c9d694cadfc8e52bd7da67348f1}{sub\_index\_3}} : 1;}
+\DoxyCodeLine{87     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL1904__t_af1ac5f6c3db166c64da4d1955df9d608}{sub\_index\_4}} : 1;}
+\DoxyCodeLine{88     \textcolor{keywordtype}{int} \mbox{\hyperlink{structEL1904__t_a819543f88dff1661e4bbebd6767fd94e}{empty}} : 4;}
+\DoxyCodeLine{89     uint16\_t \mbox{\hyperlink{structEL1904__t_ada8001bc49e8c0c52fe42c8f8b787fd5}{CRC0}}:16;}
+\DoxyCodeLine{90     uint16\_t \mbox{\hyperlink{structEL1904__t_aa2bdbe07189aed72def11962e0654b5c}{Connection\_ID}}:16;}
+\DoxyCodeLine{91 \}\mbox{\hyperlink{structEL1904__t}{EL1904\_t}};}
+\DoxyCodeLine{92 }
+\DoxyCodeLine{93 }
+\DoxyCodeLine{94 \textcolor{keyword}{typedef} \textcolor{keyword}{struct}\{}
+\DoxyCodeLine{95     uint8\_t \mbox{\hyperlink{structEL3602__t_a32edd7eeabc4c5dfb8660249a68c66c6}{Underrange\_01}}:1;}
+\DoxyCodeLine{96     uint8\_t \mbox{\hyperlink{structEL3602__t_a61293d239f6c6049c4ad09f6d3a3d833}{Overrange\_01}}:1;}
+\DoxyCodeLine{97     uint8\_t \mbox{\hyperlink{structEL3602__t_acbf7c1402fb38509b3e167a1915827ce}{Limit\_1}}:2;}
+\DoxyCodeLine{98     uint8\_t \mbox{\hyperlink{structEL3602__t_a276fd18965ec72c3df934a1ce700c7c3}{Limit\_2}}:2;}
+\DoxyCodeLine{99     uint8\_t \mbox{\hyperlink{structEL3602__t_a469ae742e18718b816b7b33cb96c60e8}{Error\_01}}:1;}
+\DoxyCodeLine{100     uint8\_t \mbox{\hyperlink{structEL3602__t_ae9594a1d180b921d0e50ce441b9b46c8}{empty01}}:7;}
+\DoxyCodeLine{101     uint8\_t \mbox{\hyperlink{structEL3602__t_aff2376db1da5f05c1b5a4afd827c5835}{TxPDO\_State\_01}}:1;}
+\DoxyCodeLine{102     uint8\_t \mbox{\hyperlink{structEL3602__t_a92cacbfac4d89016c1b5b75de7e4eff2}{TxPDO\_Toggle\_01}}:1;}
+\DoxyCodeLine{103     int32\_t \mbox{\hyperlink{structEL3602__t_a90092491781410f32454023ba165f9ce}{Value\_01}};}
+\DoxyCodeLine{104     uint8\_t \mbox{\hyperlink{structEL3602__t_a36fe40c1dbb35a34eedd31b416805556}{Underrange\_02}}:1;}
+\DoxyCodeLine{105     uint8\_t \mbox{\hyperlink{structEL3602__t_ab58a4fb2b7c6db895e5eeac0f3c1a823}{Overrange\_02}}:1;}
+\DoxyCodeLine{106     uint8\_t \mbox{\hyperlink{structEL3602__t_a044549426fa254ea6996c1c3ba76dd99}{Limit1}}:2;}
+\DoxyCodeLine{107     uint8\_t \mbox{\hyperlink{structEL3602__t_aab63000c1706ff86d726ecbb382b1bf3}{Limit2}}:2;}
+\DoxyCodeLine{108     uint8\_t \mbox{\hyperlink{structEL3602__t_a6d8be84bea59951dfb0329f9737857fa}{Error\_02}}:1;}
+\DoxyCodeLine{109     uint8\_t \mbox{\hyperlink{structEL3602__t_aa32b076341a82028dc741861681ed451}{empty02}}:7;}
+\DoxyCodeLine{110     uint8\_t \mbox{\hyperlink{structEL3602__t_a8a53db6239dc05343e801e733f8d9751}{TxPDO\_State\_02}}:1;}
+\DoxyCodeLine{111     uint8\_t \mbox{\hyperlink{structEL3602__t_a5f5a94b9378ad050d9da28b8ff291d5e}{TxPDO\_Toggle\_02}}:1;}
+\DoxyCodeLine{112     int32\_t \mbox{\hyperlink{structEL3602__t_ade7161249130754b849f6b2fb699b746}{Value\_02}};}
+\DoxyCodeLine{113 \}\mbox{\hyperlink{structEL3602__t}{EL3602\_t}};}
+\DoxyCodeLine{114 }
+\DoxyCodeLine{115 }
+\DoxyCodeLine{134 \textcolor{keyword}{typedef} \textcolor{keyword}{struct}\{}
+\DoxyCodeLine{135     uint8\_t :1;}
+\DoxyCodeLine{136     uint8\_t \mbox{\hyperlink{structEL3356__t_ace13b0a2609090134baba017c310d183}{OverRange}}:1;}
+\DoxyCodeLine{137     uint8\_t :1;}
+\DoxyCodeLine{138     uint8\_t \mbox{\hyperlink{structEL3356__t_ae30df0c173740e0d503fa18fb284e8d9}{DataInvalid}}:1;}
+\DoxyCodeLine{139     uint8\_t :2;}
+\DoxyCodeLine{140     uint8\_t \mbox{\hyperlink{structEL3356__t_ad735c67f2a3440418fa8bb78bccd31d3}{Error}}:1;}
+\DoxyCodeLine{141     uint8\_t \mbox{\hyperlink{structEL3356__t_abd7c688a63cee79203f57abf1ee475e2}{CalibrationInProgress}}:1;}
+\DoxyCodeLine{142     uint8\_t \mbox{\hyperlink{structEL3356__t_a1724b982a24e7e4e9ffdee4bb187e67f}{SteadyState}}:1;}
+\DoxyCodeLine{143     uint8\_t :4;}
+\DoxyCodeLine{144     uint8\_t \mbox{\hyperlink{structEL3356__t_ab37f3042746c80f6f833966a577d9717}{SyncError}}:4;}
+\DoxyCodeLine{145     uint8\_t :1;}
+\DoxyCodeLine{146     uint8\_t \mbox{\hyperlink{structEL3356__t_a1bdbbee93c8c025a2f3935d1a88a59b6}{Toggle}}:1;}
+\DoxyCodeLine{147     uint32\_t \mbox{\hyperlink{structEL3356__t_aac67640fb474c06cd29f670be7627095}{Value}};}
+\DoxyCodeLine{148 \}\mbox{\hyperlink{structEL3356__t}{EL3356\_t}};}
+\DoxyCodeLine{149 }
+\DoxyCodeLine{150 \textcolor{keyword}{typedef} \textcolor{keyword}{struct}\{}
+\DoxyCodeLine{151     uint8\_t \mbox{\hyperlink{structIDLE__input__t_a5d2a32aa2b65cb6c63c379e3a33a3c69}{bit01}}:1;}
+\DoxyCodeLine{152     uint8\_t \mbox{\hyperlink{structIDLE__input__t_ad9197292b8bf3398c33b9d1bb62e174d}{bit02}}:1;}
+\DoxyCodeLine{153     uint8\_t \mbox{\hyperlink{structIDLE__input__t_adc26d015a50af28535cb7bd59b2ec0d0}{bit03}}:1;}
+\DoxyCodeLine{154     uint8\_t \mbox{\hyperlink{structIDLE__input__t_a3231b6e9d154c1ed399ef73d226c9282}{bit04}}:1;}
+\DoxyCodeLine{155     uint8\_t \mbox{\hyperlink{structIDLE__input__t_a5930bf3db30128e6f7c739e1fe0e2d91}{bit05}}:1;}
+\DoxyCodeLine{156     uint8\_t \mbox{\hyperlink{structIDLE__input__t_af0d3e6468f069b05190a8812507ee4cc}{bit06}}:1;}
+\DoxyCodeLine{157     uint8\_t \mbox{\hyperlink{structIDLE__input__t_a565b6ccc6850b6cd1657acfdcfc1d4a2}{bit07}}:1;}
+\DoxyCodeLine{158     uint8\_t \mbox{\hyperlink{structIDLE__input__t_a143e7529f1abb71a1d24fc10eb429140}{bit08}}:1;}
+\DoxyCodeLine{159 \}\mbox{\hyperlink{structIDLE__input__t}{IDLE\_input\_t}};}
+\DoxyCodeLine{160 }
+\DoxyCodeLine{161 \textcolor{keyword}{typedef} \textcolor{keyword}{union}}
+\DoxyCodeLine{162 \{}
+\DoxyCodeLine{163     \mbox{\hyperlink{structIDLE__input__t}{IDLE\_input\_t}} \mbox{\hyperlink{unionbyte__to__bit__t_ae4116d436c5bef1ee9209d7840bdcfbf}{IDLE\_dt}};}
+\DoxyCodeLine{164     uint8\_t \mbox{\hyperlink{unionbyte__to__bit__t_a199c0d2f7bd972d9fa6d7d0226792119}{data}};}
+\DoxyCodeLine{165 \}\mbox{\hyperlink{unionbyte__to__bit__t}{byte\_to\_bit\_t}};}
+\DoxyCodeLine{166 }
+\DoxyCodeLine{167 \textcolor{preprocessor}{\#pragma pack(0)}}
+\DoxyCodeLine{168 }
+\DoxyCodeLine{169 \textcolor{keyword}{extern} \mbox{\hyperlink{structEL3751__t}{EL3751\_t}} *\mbox{\hyperlink{EthercatManager_8h_a3ec97e78e07151cec7d7b42203bbfeb1}{EL3751\_dt}};}
+\DoxyCodeLine{170 \textcolor{keyword}{extern} \mbox{\hyperlink{structEL1904__t}{EL1904\_t}} *\mbox{\hyperlink{EthercatManager_8h_ab0b8cf413dcbe914ca6f4f3e1ee5a783}{EL1904\_dt}};}
+\DoxyCodeLine{171 \textcolor{keyword}{extern} \mbox{\hyperlink{structEL1004__t}{EL1004\_t}} *\mbox{\hyperlink{EthercatManager_8h_a38753ffa4dbb580a66ca1091dcad6afe}{EL1004\_3\_dt}};}
+\DoxyCodeLine{172 \textcolor{keyword}{extern} \mbox{\hyperlink{structEL1004__t}{EL1004\_t}} *\mbox{\hyperlink{EthercatManager_8h_a56053005e1b1b88090306b6d8feca758}{EL1004\_5\_dt}};}
+\DoxyCodeLine{173 \textcolor{keyword}{extern} \mbox{\hyperlink{structEL3602__t}{EL3602\_t}} *\mbox{\hyperlink{EthercatManager_8h_a9e42e45144bf20ebab4d460745d22b19}{EL3602\_dt}};}
+\DoxyCodeLine{174 \textcolor{keyword}{extern} \mbox{\hyperlink{structEL1008__t}{EL1008\_t}} *\mbox{\hyperlink{EthercatManager_8h_a5639bcada31c8275b3b51fbc0c023c46}{EL1008\_dt}};}
+\DoxyCodeLine{175 \textcolor{keyword}{extern} \mbox{\hyperlink{structEL2008__t}{EL2008\_t}} *\mbox{\hyperlink{EthercatManager_8h_a734eddd470f814ae87bb4c56b6c082d4}{EL2008\_dt}};}
+\DoxyCodeLine{176 \textcolor{keyword}{extern} \mbox{\hyperlink{structEL3356__t}{EL3356\_t}} *\mbox{\hyperlink{EthercatManager_8h_acc85bb867566ae3ebe8221e1ff5ebe2a}{EL3356\_dt}};}
+\DoxyCodeLine{177 }
+\DoxyCodeLine{178 \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

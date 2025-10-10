@@ -1,0 +1,4 @@
+<map id="Transcoder::Validate" name="Transcoder::Validate">
+<area shape="rect" id="node1" title="Validate one Unicode codepoint from an encoded stream." alt="" coords="5,5,159,32"/>
+<area shape="rect" id="node2" href="$d2/d28/structTranscoder.html#a0ea2edfe35784ebf1063921d2bd5fb66" title="Take one Unicode codepoint from source encoding, convert it to target encoding and put it to the outp..." alt="" coords="207,5,372,32"/>
+</map>

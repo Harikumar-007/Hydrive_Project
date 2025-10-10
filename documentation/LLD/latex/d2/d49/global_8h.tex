@@ -1,0 +1,746 @@
+\hypertarget{global_8h}{}\doxysection{global.\+h File Reference}
+\label{global_8h}\index{global.h@{global.h}}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structDigi__Input__t}{Digi\+\_\+\+Input\+\_\+t}}
+\item 
+union \mbox{\hyperlink{unionDigi__In__t}{Digi\+\_\+\+In\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7}{STATE\+\_\+t}} \{ \newline
+\mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7a214c9e7fe443ca99f79a7a00b745a734}{INIT\+\_\+\+STATE}}
+, \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7a883446737f9c95355bc40c5c960c17f8}{LEARNING\+\_\+\+STATE}}
+, \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7a92f7aabc0d91905a5365222a607901b8}{RUNNING\+\_\+\+STATE}}
+, \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7a632703483f1e185c4e14ecd9bbc2be0b}{JOG\+\_\+\+STATE}}
+, \newline
+\mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7afa75107a600b50809ae7ba4dd8480360}{EMR\+\_\+\+STATE}}
+, \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7aa809664cc775bc78f3ef60551c458177}{UPS\+\_\+\+STATE}}
+, \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7aeca4500f6f729608a014643f8c8f4003}{IDLE\+\_\+\+STATE}}
+, \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7a922c6d77789c9cc507283d5a3f6bc8f1}{LOCK\+\_\+\+STATE}}
+, \newline
+\mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7ae59a46346df78761d7d0c246a06a324c}{PAUSE\+\_\+\+STATE}}
+, \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7a53de990677d992d9cefb22394f297812}{STOP\+\_\+\+STATE}}
+ \}
+\item 
+enum \mbox{\hyperlink{global_8h_a08fdb870ec40c142abf7297bf421f228}{CONTROL\+\_\+feedback\+\_\+t}} \{ \newline
+\mbox{\hyperlink{global_8h_a08fdb870ec40c142abf7297bf421f228a0598f47c32a11cd579b09d158418ee3c}{POWER\+\_\+\+OFF\+\_\+C}}
+, \mbox{\hyperlink{global_8h_a08fdb870ec40c142abf7297bf421f228a0b3fb947e6432f74c4b1687531205157}{IDLE\+\_\+C}}
+, \mbox{\hyperlink{global_8h_a08fdb870ec40c142abf7297bf421f228a04e3c846019a3ea1998c50246ba3cdd6}{RESET\+\_\+C}}
+, \mbox{\hyperlink{global_8h_a08fdb870ec40c142abf7297bf421f228a0c12efb4b8d8a5365a55a7d03b965cd4}{EMR\+\_\+\+SW\+\_\+C}}
+, \newline
+\mbox{\hyperlink{global_8h_a08fdb870ec40c142abf7297bf421f228a8f68b191ad4e0e81701e3d27ddbbb096}{EMR\+\_\+\+STOP\+\_\+C}}
+, \mbox{\hyperlink{global_8h_a08fdb870ec40c142abf7297bf421f228a45dd78a762db44dcac3c843f0eb12084}{STOP\+\_\+C}}
+ \}
+\item 
+enum \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} \{ \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a716e49406c6ce18bf473910c247db2c7}{ON\+\_\+M}}
+, \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a194d5eac3d1cce31b4d89abdbf29a619}{OFF\+\_\+M}}
+ \}
+\item 
+enum \mbox{\hyperlink{global_8h_a96b13884aa6c4b49d5e07852f934c27a}{Ether\+CAT\+\_\+t}} \{ \mbox{\hyperlink{global_8h_a96b13884aa6c4b49d5e07852f934c27aa92c566e79ee343a86b039a7a5083015b}{SAFE\+\_\+\+OP}}
+, \mbox{\hyperlink{global_8h_a96b13884aa6c4b49d5e07852f934c27aa20548867389f002d7d4338fa85e40de7}{OPERATIONAL}}
+, \mbox{\hyperlink{global_8h_a96b13884aa6c4b49d5e07852f934c27aa1061be6c3fb88d32829cba6f6b2be304}{RUNNING}}
+ \}
+\item 
+enum \mbox{\hyperlink{global_8h_ae642704d073ff5c0ab02748eac31fad8}{RUNNING\+\_\+\+MODE\+\_\+t}} \{ \mbox{\hyperlink{global_8h_ae642704d073ff5c0ab02748eac31fad8a84b93cfa4b9f52ab6fefe290d2215561}{PLANT\+\_\+\+MODEL}}
+, \mbox{\hyperlink{global_8h_ae642704d073ff5c0ab02748eac31fad8ab00e7cc0bbbdbae2d8adf1985444326f}{LVDT\+\_\+\+MODE}}
+ \}
+\item 
+enum \mbox{\hyperlink{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8}{TIME\+\_\+\+SEQUENCE\+\_\+t}} \{ \newline
+\mbox{\hyperlink{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8a1ba1ccee3e465b466ddd4e330939a07b}{FIVE\+\_\+\+HUNDRED\+\_\+\+US}}
+, \mbox{\hyperlink{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8a8d32fd92a0e178a712ad2d179f0e9dbc}{ONE\+\_\+\+THOUSAND\+\_\+\+US}}
+, \mbox{\hyperlink{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8a1e89ed5eab17464d19e89c0c3efee79f}{TWO\+\_\+\+THOUSAND\+\_\+\+US}}
+, \mbox{\hyperlink{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8a3a7f24a29a7acf7726fcfedd63ff2dd1}{FIVE\+\_\+\+THOUSAND\+\_\+\+US}}
+, \newline
+\mbox{\hyperlink{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8ad61e4f2d7e6fa1187d8c2cb2bfa465ab}{TEN\+\_\+\+THOUSAND\+\_\+\+US}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{global_8h_a3802240252c719929b91bb4b9d7bf61e}{emr\+\_\+checker}} ()
+\item 
+void \mbox{\hyperlink{global_8h_a9019d175ecf003e09edef257b201e06d}{MAIN\+\_\+\+FAULT\+\_\+\+STATE}} ()
+\item 
+void \mbox{\hyperlink{global_8h_a2b7b88e75b8e80fe28e7f72b0b021d93}{MAIN\+\_\+\+EMR\+\_\+\+STATE}} ()
+\item 
+void \mbox{\hyperlink{global_8h_a0f4d6727579788fc0000b419c4cf43a6}{MAIN\+\_\+\+ABN\+\_\+\+STATE}} ()
+\item 
+void \mbox{\hyperlink{global_8h_a08dff8259417545fedf7063d48d6b675}{MAIN\+\_\+\+BACKUP\+\_\+\+RECOVERY\+\_\+\+STATE}} ()
+\item 
+void \mbox{\hyperlink{global_8h_a6ca255f294330f3a1f47cad749fd41f4}{MAIN\+\_\+\+BACKUP\+\_\+\+STATE}} ()
+\item 
+void \mbox{\hyperlink{global_8h_ab52e0fc4a2d9ead16835fcd78053dbec}{MAIN\+\_\+\+RUN\+\_\+\+STATE}} ()
+\item 
+void \mbox{\hyperlink{global_8h_a7e4cf32b9356295a01cfe48e4e6c3002}{MAIN\+\_\+\+READY\+\_\+\+STATE}} ()
+\item 
+void \mbox{\hyperlink{global_8h_a0353ec584d64f6ad57ccab17e6e1cd39}{MAIN\+\_\+\+LEARN\+\_\+\+STATE}} ()
+\item 
+void \mbox{\hyperlink{global_8h_addb28ff5c03fe85ceb8fbc5be0b7d903}{MAIN\+\_\+\+ON\+\_\+\+STATE}} ()
+\item 
+void \mbox{\hyperlink{global_8h_ac2cf3bde71fc70f8b2077681a8e39da0}{MAIN\+\_\+\+OFF\+\_\+\+STATE}} ()
+\item 
+void \mbox{\hyperlink{global_8h_a99ce3fae4326ee1073dac13d3b8dfbd0}{MAIN\+\_\+\+INIT\+\_\+\+STATE}} ()
+\item 
+std\+::string \mbox{\hyperlink{global_8h_a43b669bccb8bce8ea862a58a9dc116bd}{exec}} (const char $\ast$cmd)
+\item 
+void \mbox{\hyperlink{global_8h_a2571a514f252ab0cfd69c2dc6ade989d}{MAIN\+\_\+\+GAIN\+\_\+\+CHECK}} ()
+\item 
+void \mbox{\hyperlink{global_8h_a1bda9ef0280d19ada22bf552aef2ca8e}{STEERING\+\_\+\+STATE\+\_\+\+MACHINE}} (\mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7}{STATE\+\_\+t}} state)
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{global_8h_a828c15c6ae5774ac1cc3678f0c1b3973}{EXECUTE}}
+\item 
+bool \mbox{\hyperlink{global_8h_a7934077baa1f0b2bf1dc8524e8d8c214}{GAIN\+\_\+\+UPDATE}}
+\item 
+bool \mbox{\hyperlink{global_8h_a8ce389bcfea0f768978cdd67dc62b0e1}{SHUTDOWN}}
+\item 
+boost\+::math\+::interpolators\+::cardinal\+\_\+cubic\+\_\+b\+\_\+spline$<$ float $>$ \mbox{\hyperlink{global_8h_aa79a600018929ebf6d50672cde9611d7}{spline\+\_\+\+AC}}
+\item 
+\mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7}{STATE\+\_\+t}} \mbox{\hyperlink{global_8h_a461ab64c9baaa06ea17835f2f3eedbfd}{STATE}}
+\item 
+\mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7}{STATE\+\_\+t}} \mbox{\hyperlink{global_8h_a14b78b0390b197ec7fdd81fc307e6038}{PREV\+\_\+\+STATE}}
+\item 
+\mbox{\hyperlink{global_8h_ae642704d073ff5c0ab02748eac31fad8}{RUNNING\+\_\+\+MODE\+\_\+t}} \mbox{\hyperlink{global_8h_af275101a72b1957fec2c77a7d3a5e3f5}{RUNNING\+\_\+\+MODE}}
+\item 
+\mbox{\hyperlink{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8}{TIME\+\_\+\+SEQUENCE\+\_\+t}} \mbox{\hyperlink{global_8h_ac565807c3dc8dbb316ee060fe8502f24}{TIME\+\_\+\+SEQUENCE}}
+\item 
+int \mbox{\hyperlink{global_8h_a30f8fd9b1594242169885b6c7b066e15}{PREV\+\_\+\+JOG\+\_\+\+VALUE}}
+\item 
+int \mbox{\hyperlink{global_8h_a2b1b0bcb3612f366cc005abd24ce81ff}{JOG\+\_\+\+VALUE}}
+\item 
+int \mbox{\hyperlink{global_8h_ab013cca3a60f610d515d50b9558aad7c}{Encoder\+\_\+dt}}
+\item 
+int \mbox{\hyperlink{global_8h_a6e29f8d8c0afad1c1182e15e201d924b}{prev\+\_\+\+Encoder\+\_\+dt}}
+\item 
+bool \mbox{\hyperlink{global_8h_a9bcd6e668cf4a73fbcb6cd2b7c50ff9d}{COUNTER\+\_\+\+START}}
+\item 
+bool \mbox{\hyperlink{global_8h_a353a18ef51f875a50fb1aaad09bcb438}{SINGLE\+\_\+\+BUF}}
+\item 
+std\+::string \mbox{\hyperlink{global_8h_a8f5562bbbed142149ff607a823550e9e}{feedback\+\_\+file}}
+\item 
+int \mbox{\hyperlink{global_8h_a38ffe1079cab27390920a09ac93ba128}{RUN\+\_\+\+COUNTER\+\_\+\+DATA}}
+\item 
+int \mbox{\hyperlink{global_8h_afa8b921d1756cece281632b95109a6eb}{LIMT\+\_\+\+COUNTER\+\_\+\+DATA}}
+\item 
+int \mbox{\hyperlink{global_8h_a3403e4e34178f0406d95205fcbea39a7}{FINAL\+\_\+\+COUNT\+\_\+\+DATA}}
+\item 
+int \mbox{\hyperlink{global_8h_ae1c38ca9fb7f18a6e7e9686fa2286ce4}{LIMIT\+\_\+\+COUNT}}
+\item 
+float \mbox{\hyperlink{global_8h_aefc5495efbf57fe46300a9b526f599aa}{Time}} \mbox{[}2\mbox{]}\mbox{[}100\mbox{]}
+\item 
+float \mbox{\hyperlink{global_8h_a7e0cb79c59ca6e26b9d0623008452b8c}{Encoder\+\_\+data}} \mbox{[}2\mbox{]}\mbox{[}100\mbox{]}
+\item 
+float \mbox{\hyperlink{global_8h_ad904b166e9d7e0e641b2508c02199c6b}{Angle}} \mbox{[}2\mbox{]}\mbox{[}100\mbox{]}
+\item 
+float \mbox{\hyperlink{global_8h_a26a553989af2065e98f3e7f91b88e387}{Displacement}} \mbox{[}2\mbox{]}\mbox{[}100\mbox{]}
+\item 
+float \mbox{\hyperlink{global_8h_ad1dc35a8cf281fa26b867e980139ef7d}{Force}} \mbox{[}2\mbox{]}\mbox{[}100\mbox{]}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{global_8h_a3d79f7bd842cd7bb4dcc3ab348eacebe}{SC\+\_\+\+Number}} \mbox{[}2\mbox{]}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{global_8h_a8cd3b3ba417d914db6faf8fe5cf36c87}{SC\+\_\+\+Repeat}} \mbox{[}2\mbox{]}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{global_8h_a5ae320015c6a12b21d8f5cbde0868c73}{Pattern\+\_\+\+Number}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{global_8h_a533b004af825f49096591b1fdf3026de}{Pattern\+\_\+\+Repeat}}
+\item 
+int64\+\_\+t \mbox{\hyperlink{global_8h_affe43a998e2bf1b28e76565b7e2c1bfe}{Sample\+Time\+NS}}
+\item 
+float \mbox{\hyperlink{global_8h_ab23b154694cc9923bb807a7cdaf3b214}{CV\+\_\+\+Angle}} \mbox{[}2\mbox{]}\mbox{[}120000\mbox{]}
+\item 
+float \mbox{\hyperlink{global_8h_a0eb97cf8a2e6ea916eb2bab6afbca334}{CV\+\_\+\+Time}} \mbox{[}2\mbox{]}\mbox{[}120000\mbox{]}
+\item 
+GUIConnect \mbox{\hyperlink{global_8h_a485473784a2de9b44adc6bab75d82a97}{GUIConnect\+\_\+obj}}
+\item 
+\mbox{\hyperlink{global_8h_a08fdb870ec40c142abf7297bf421f228}{CONTROL\+\_\+feedback\+\_\+t}} \mbox{\hyperlink{global_8h_a8cb03da3ae4a82c7c0b613f6b1295f47}{CONTROL\+\_\+feedback}}
+\item 
+bool \mbox{\hyperlink{global_8h_a21401c506146c47bc3237854b218980c}{Cycle\+Completed}}
+\item 
+bool \mbox{\hyperlink{global_8h_a275271f395c28e2494ebfc740d0395ab}{release\+\_\+one}}
+\item 
+bool \mbox{\hyperlink{global_8h_ac626c9301d00eaa2b93db42f6586e0e2}{release\+\_\+two}}
+\item 
+int8\+\_\+t \mbox{\hyperlink{global_8h_a30df9c46b681d65f616de3615fd49f9b}{Final\+Buf\+Index}}
+\item 
+int8\+\_\+t \mbox{\hyperlink{global_8h_a8d11e4683735926aeed7cf1f53a40479}{Buffer\+Index}}
+\item 
+\mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} \mbox{\hyperlink{global_8h_a58d0ff4b8e78acb4ae02930b1f218810}{Motor}}
+\item 
+\mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} \mbox{\hyperlink{global_8h_ab6929fbe9a2e7d708ad6740d47301c5a}{Pressure}}
+\item 
+\mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} \mbox{\hyperlink{global_8h_a2b7b9c140649107710b18fc34009b9ec}{Encoder}}
+\item 
+\mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} \mbox{\hyperlink{global_8h_a0f3c57edb7fda75f2167cb7be0bef5d3}{LVDT}}
+\item 
+\mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} \mbox{\hyperlink{global_8h_a1c210c1a9a5a5da4d533e2bf4b43529d}{Load\+\_\+\+Cell}}
+\item 
+\mbox{\hyperlink{global_8h_a96b13884aa6c4b49d5e07852f934c27a}{Ether\+CAT\+\_\+t}} \mbox{\hyperlink{global_8h_a7dd69decbd99a4bca00c6d36e7d33c38}{Actuator}}
+\item 
+\mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} \mbox{\hyperlink{global_8h_ad26493c984b35782bfcc1fe3afc5ba36}{Oil\+\_\+\+Filter}}
+\item 
+\mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} \mbox{\hyperlink{global_8h_a4334868c7e15e1f1bee5d140ea9aa383}{Oil\+\_\+\+Level}}
+\item 
+\mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} \mbox{\hyperlink{global_8h_a8ae62ac923d797f8ece879bf041ddda9}{Oil\+\_\+\+Temperature}}
+\item 
+\mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} \mbox{\hyperlink{global_8h_a87ff8905dba0867469bee541e3aecf58}{Oil\+\_\+\+Current}}
+\item 
+\mbox{\hyperlink{unionDigi__In__t}{Digi\+\_\+\+In\+\_\+t}} \mbox{\hyperlink{global_8h_ac5ca670e8887281b6c24177e84fb487b}{Digi\+\_\+\+Input}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Enumeration Type Documentation}
+\mbox{\Hypertarget{global_8h_a08fdb870ec40c142abf7297bf421f228}\label{global_8h_a08fdb870ec40c142abf7297bf421f228}} 
+\index{global.h@{global.h}!CONTROL\_feedback\_t@{CONTROL\_feedback\_t}}
+\index{CONTROL\_feedback\_t@{CONTROL\_feedback\_t}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{CONTROL\_feedback\_t}{CONTROL\_feedback\_t}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{global_8h_a08fdb870ec40c142abf7297bf421f228}{CONTROL\+\_\+feedback\+\_\+t}}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{POWER\_OFF\_C@{POWER\_OFF\_C}!global.h@{global.h}}\index{global.h@{global.h}!POWER\_OFF\_C@{POWER\_OFF\_C}}}\mbox{\Hypertarget{global_8h_a08fdb870ec40c142abf7297bf421f228a0598f47c32a11cd579b09d158418ee3c}\label{global_8h_a08fdb870ec40c142abf7297bf421f228a0598f47c32a11cd579b09d158418ee3c}} 
+POWER\+\_\+\+OFF\+\_\+C&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IDLE\_C@{IDLE\_C}!global.h@{global.h}}\index{global.h@{global.h}!IDLE\_C@{IDLE\_C}}}\mbox{\Hypertarget{global_8h_a08fdb870ec40c142abf7297bf421f228a0b3fb947e6432f74c4b1687531205157}\label{global_8h_a08fdb870ec40c142abf7297bf421f228a0b3fb947e6432f74c4b1687531205157}} 
+IDLE\+\_\+C&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RESET\_C@{RESET\_C}!global.h@{global.h}}\index{global.h@{global.h}!RESET\_C@{RESET\_C}}}\mbox{\Hypertarget{global_8h_a08fdb870ec40c142abf7297bf421f228a04e3c846019a3ea1998c50246ba3cdd6}\label{global_8h_a08fdb870ec40c142abf7297bf421f228a04e3c846019a3ea1998c50246ba3cdd6}} 
+RESET\+\_\+C&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EMR\_SW\_C@{EMR\_SW\_C}!global.h@{global.h}}\index{global.h@{global.h}!EMR\_SW\_C@{EMR\_SW\_C}}}\mbox{\Hypertarget{global_8h_a08fdb870ec40c142abf7297bf421f228a0c12efb4b8d8a5365a55a7d03b965cd4}\label{global_8h_a08fdb870ec40c142abf7297bf421f228a0c12efb4b8d8a5365a55a7d03b965cd4}} 
+EMR\+\_\+\+SW\+\_\+C&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EMR\_STOP\_C@{EMR\_STOP\_C}!global.h@{global.h}}\index{global.h@{global.h}!EMR\_STOP\_C@{EMR\_STOP\_C}}}\mbox{\Hypertarget{global_8h_a08fdb870ec40c142abf7297bf421f228a8f68b191ad4e0e81701e3d27ddbbb096}\label{global_8h_a08fdb870ec40c142abf7297bf421f228a8f68b191ad4e0e81701e3d27ddbbb096}} 
+EMR\+\_\+\+STOP\+\_\+C&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{STOP\_C@{STOP\_C}!global.h@{global.h}}\index{global.h@{global.h}!STOP\_C@{STOP\_C}}}\mbox{\Hypertarget{global_8h_a08fdb870ec40c142abf7297bf421f228a45dd78a762db44dcac3c843f0eb12084}\label{global_8h_a08fdb870ec40c142abf7297bf421f228a45dd78a762db44dcac3c843f0eb12084}} 
+STOP\+\_\+C&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{global_8h_a96b13884aa6c4b49d5e07852f934c27a}\label{global_8h_a96b13884aa6c4b49d5e07852f934c27a}} 
+\index{global.h@{global.h}!EtherCAT\_t@{EtherCAT\_t}}
+\index{EtherCAT\_t@{EtherCAT\_t}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{EtherCAT\_t}{EtherCAT\_t}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{global_8h_a96b13884aa6c4b49d5e07852f934c27a}{Ether\+CAT\+\_\+t}}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SAFE\_OP@{SAFE\_OP}!global.h@{global.h}}\index{global.h@{global.h}!SAFE\_OP@{SAFE\_OP}}}\mbox{\Hypertarget{global_8h_a96b13884aa6c4b49d5e07852f934c27aa92c566e79ee343a86b039a7a5083015b}\label{global_8h_a96b13884aa6c4b49d5e07852f934c27aa92c566e79ee343a86b039a7a5083015b}} 
+SAFE\+\_\+\+OP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{OPERATIONAL@{OPERATIONAL}!global.h@{global.h}}\index{global.h@{global.h}!OPERATIONAL@{OPERATIONAL}}}\mbox{\Hypertarget{global_8h_a96b13884aa6c4b49d5e07852f934c27aa20548867389f002d7d4338fa85e40de7}\label{global_8h_a96b13884aa6c4b49d5e07852f934c27aa20548867389f002d7d4338fa85e40de7}} 
+OPERATIONAL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RUNNING@{RUNNING}!global.h@{global.h}}\index{global.h@{global.h}!RUNNING@{RUNNING}}}\mbox{\Hypertarget{global_8h_a96b13884aa6c4b49d5e07852f934c27aa1061be6c3fb88d32829cba6f6b2be304}\label{global_8h_a96b13884aa6c4b49d5e07852f934c27aa1061be6c3fb88d32829cba6f6b2be304}} 
+RUNNING&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}\label{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}} 
+\index{global.h@{global.h}!MACHINE\_t@{MACHINE\_t}}
+\index{MACHINE\_t@{MACHINE\_t}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{MACHINE\_t}{MACHINE\_t}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ON\_M@{ON\_M}!global.h@{global.h}}\index{global.h@{global.h}!ON\_M@{ON\_M}}}\mbox{\Hypertarget{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a716e49406c6ce18bf473910c247db2c7}\label{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a716e49406c6ce18bf473910c247db2c7}} 
+ON\+\_\+M&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{OFF\_M@{OFF\_M}!global.h@{global.h}}\index{global.h@{global.h}!OFF\_M@{OFF\_M}}}\mbox{\Hypertarget{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a194d5eac3d1cce31b4d89abdbf29a619}\label{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a194d5eac3d1cce31b4d89abdbf29a619}} 
+OFF\+\_\+M&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{global_8h_ae642704d073ff5c0ab02748eac31fad8}\label{global_8h_ae642704d073ff5c0ab02748eac31fad8}} 
+\index{global.h@{global.h}!RUNNING\_MODE\_t@{RUNNING\_MODE\_t}}
+\index{RUNNING\_MODE\_t@{RUNNING\_MODE\_t}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{RUNNING\_MODE\_t}{RUNNING\_MODE\_t}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{global_8h_ae642704d073ff5c0ab02748eac31fad8}{RUNNING\+\_\+\+MODE\+\_\+t}}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PLANT\_MODEL@{PLANT\_MODEL}!global.h@{global.h}}\index{global.h@{global.h}!PLANT\_MODEL@{PLANT\_MODEL}}}\mbox{\Hypertarget{global_8h_ae642704d073ff5c0ab02748eac31fad8a84b93cfa4b9f52ab6fefe290d2215561}\label{global_8h_ae642704d073ff5c0ab02748eac31fad8a84b93cfa4b9f52ab6fefe290d2215561}} 
+PLANT\+\_\+\+MODEL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LVDT\_MODE@{LVDT\_MODE}!global.h@{global.h}}\index{global.h@{global.h}!LVDT\_MODE@{LVDT\_MODE}}}\mbox{\Hypertarget{global_8h_ae642704d073ff5c0ab02748eac31fad8ab00e7cc0bbbdbae2d8adf1985444326f}\label{global_8h_ae642704d073ff5c0ab02748eac31fad8ab00e7cc0bbbdbae2d8adf1985444326f}} 
+LVDT\+\_\+\+MODE&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{global_8h_a3e0065a73e029c82cbea66a3785490c7}\label{global_8h_a3e0065a73e029c82cbea66a3785490c7}} 
+\index{global.h@{global.h}!STATE\_t@{STATE\_t}}
+\index{STATE\_t@{STATE\_t}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{STATE\_t}{STATE\_t}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7}{STATE\+\_\+t}}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{INIT\_STATE@{INIT\_STATE}!global.h@{global.h}}\index{global.h@{global.h}!INIT\_STATE@{INIT\_STATE}}}\mbox{\Hypertarget{global_8h_a3e0065a73e029c82cbea66a3785490c7a214c9e7fe443ca99f79a7a00b745a734}\label{global_8h_a3e0065a73e029c82cbea66a3785490c7a214c9e7fe443ca99f79a7a00b745a734}} 
+INIT\+\_\+\+STATE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LEARNING\_STATE@{LEARNING\_STATE}!global.h@{global.h}}\index{global.h@{global.h}!LEARNING\_STATE@{LEARNING\_STATE}}}\mbox{\Hypertarget{global_8h_a3e0065a73e029c82cbea66a3785490c7a883446737f9c95355bc40c5c960c17f8}\label{global_8h_a3e0065a73e029c82cbea66a3785490c7a883446737f9c95355bc40c5c960c17f8}} 
+LEARNING\+\_\+\+STATE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RUNNING\_STATE@{RUNNING\_STATE}!global.h@{global.h}}\index{global.h@{global.h}!RUNNING\_STATE@{RUNNING\_STATE}}}\mbox{\Hypertarget{global_8h_a3e0065a73e029c82cbea66a3785490c7a92f7aabc0d91905a5365222a607901b8}\label{global_8h_a3e0065a73e029c82cbea66a3785490c7a92f7aabc0d91905a5365222a607901b8}} 
+RUNNING\+\_\+\+STATE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{JOG\_STATE@{JOG\_STATE}!global.h@{global.h}}\index{global.h@{global.h}!JOG\_STATE@{JOG\_STATE}}}\mbox{\Hypertarget{global_8h_a3e0065a73e029c82cbea66a3785490c7a632703483f1e185c4e14ecd9bbc2be0b}\label{global_8h_a3e0065a73e029c82cbea66a3785490c7a632703483f1e185c4e14ecd9bbc2be0b}} 
+JOG\+\_\+\+STATE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EMR\_STATE@{EMR\_STATE}!global.h@{global.h}}\index{global.h@{global.h}!EMR\_STATE@{EMR\_STATE}}}\mbox{\Hypertarget{global_8h_a3e0065a73e029c82cbea66a3785490c7afa75107a600b50809ae7ba4dd8480360}\label{global_8h_a3e0065a73e029c82cbea66a3785490c7afa75107a600b50809ae7ba4dd8480360}} 
+EMR\+\_\+\+STATE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UPS\_STATE@{UPS\_STATE}!global.h@{global.h}}\index{global.h@{global.h}!UPS\_STATE@{UPS\_STATE}}}\mbox{\Hypertarget{global_8h_a3e0065a73e029c82cbea66a3785490c7aa809664cc775bc78f3ef60551c458177}\label{global_8h_a3e0065a73e029c82cbea66a3785490c7aa809664cc775bc78f3ef60551c458177}} 
+UPS\+\_\+\+STATE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IDLE\_STATE@{IDLE\_STATE}!global.h@{global.h}}\index{global.h@{global.h}!IDLE\_STATE@{IDLE\_STATE}}}\mbox{\Hypertarget{global_8h_a3e0065a73e029c82cbea66a3785490c7aeca4500f6f729608a014643f8c8f4003}\label{global_8h_a3e0065a73e029c82cbea66a3785490c7aeca4500f6f729608a014643f8c8f4003}} 
+IDLE\+\_\+\+STATE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LOCK\_STATE@{LOCK\_STATE}!global.h@{global.h}}\index{global.h@{global.h}!LOCK\_STATE@{LOCK\_STATE}}}\mbox{\Hypertarget{global_8h_a3e0065a73e029c82cbea66a3785490c7a922c6d77789c9cc507283d5a3f6bc8f1}\label{global_8h_a3e0065a73e029c82cbea66a3785490c7a922c6d77789c9cc507283d5a3f6bc8f1}} 
+LOCK\+\_\+\+STATE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PAUSE\_STATE@{PAUSE\_STATE}!global.h@{global.h}}\index{global.h@{global.h}!PAUSE\_STATE@{PAUSE\_STATE}}}\mbox{\Hypertarget{global_8h_a3e0065a73e029c82cbea66a3785490c7ae59a46346df78761d7d0c246a06a324c}\label{global_8h_a3e0065a73e029c82cbea66a3785490c7ae59a46346df78761d7d0c246a06a324c}} 
+PAUSE\+\_\+\+STATE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{STOP\_STATE@{STOP\_STATE}!global.h@{global.h}}\index{global.h@{global.h}!STOP\_STATE@{STOP\_STATE}}}\mbox{\Hypertarget{global_8h_a3e0065a73e029c82cbea66a3785490c7a53de990677d992d9cefb22394f297812}\label{global_8h_a3e0065a73e029c82cbea66a3785490c7a53de990677d992d9cefb22394f297812}} 
+STOP\+\_\+\+STATE&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8}\label{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8}} 
+\index{global.h@{global.h}!TIME\_SEQUENCE\_t@{TIME\_SEQUENCE\_t}}
+\index{TIME\_SEQUENCE\_t@{TIME\_SEQUENCE\_t}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{TIME\_SEQUENCE\_t}{TIME\_SEQUENCE\_t}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8}{TIME\+\_\+\+SEQUENCE\+\_\+t}}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FIVE\_HUNDRED\_US@{FIVE\_HUNDRED\_US}!global.h@{global.h}}\index{global.h@{global.h}!FIVE\_HUNDRED\_US@{FIVE\_HUNDRED\_US}}}\mbox{\Hypertarget{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8a1ba1ccee3e465b466ddd4e330939a07b}\label{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8a1ba1ccee3e465b466ddd4e330939a07b}} 
+FIVE\+\_\+\+HUNDRED\+\_\+\+US&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ONE\_THOUSAND\_US@{ONE\_THOUSAND\_US}!global.h@{global.h}}\index{global.h@{global.h}!ONE\_THOUSAND\_US@{ONE\_THOUSAND\_US}}}\mbox{\Hypertarget{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8a8d32fd92a0e178a712ad2d179f0e9dbc}\label{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8a8d32fd92a0e178a712ad2d179f0e9dbc}} 
+ONE\+\_\+\+THOUSAND\+\_\+\+US&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TWO\_THOUSAND\_US@{TWO\_THOUSAND\_US}!global.h@{global.h}}\index{global.h@{global.h}!TWO\_THOUSAND\_US@{TWO\_THOUSAND\_US}}}\mbox{\Hypertarget{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8a1e89ed5eab17464d19e89c0c3efee79f}\label{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8a1e89ed5eab17464d19e89c0c3efee79f}} 
+TWO\+\_\+\+THOUSAND\+\_\+\+US&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FIVE\_THOUSAND\_US@{FIVE\_THOUSAND\_US}!global.h@{global.h}}\index{global.h@{global.h}!FIVE\_THOUSAND\_US@{FIVE\_THOUSAND\_US}}}\mbox{\Hypertarget{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8a3a7f24a29a7acf7726fcfedd63ff2dd1}\label{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8a3a7f24a29a7acf7726fcfedd63ff2dd1}} 
+FIVE\+\_\+\+THOUSAND\+\_\+\+US&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TEN\_THOUSAND\_US@{TEN\_THOUSAND\_US}!global.h@{global.h}}\index{global.h@{global.h}!TEN\_THOUSAND\_US@{TEN\_THOUSAND\_US}}}\mbox{\Hypertarget{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8ad61e4f2d7e6fa1187d8c2cb2bfa465ab}\label{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8ad61e4f2d7e6fa1187d8c2cb2bfa465ab}} 
+TEN\+\_\+\+THOUSAND\+\_\+\+US&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{global_8h_a3802240252c719929b91bb4b9d7bf61e}\label{global_8h_a3802240252c719929b91bb4b9d7bf61e}} 
+\index{global.h@{global.h}!emr\_checker@{emr\_checker}}
+\index{emr\_checker@{emr\_checker}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{emr\_checker()}{emr\_checker()}}
+{\footnotesize\ttfamily void emr\+\_\+checker (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{global_8h_a43b669bccb8bce8ea862a58a9dc116bd}\label{global_8h_a43b669bccb8bce8ea862a58a9dc116bd}} 
+\index{global.h@{global.h}!exec@{exec}}
+\index{exec@{exec}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{exec()}{exec()}}
+{\footnotesize\ttfamily std\+::string exec (\begin{DoxyParamCaption}\item[{const char $\ast$}]{cmd }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{global_8h_a0f4d6727579788fc0000b419c4cf43a6}\label{global_8h_a0f4d6727579788fc0000b419c4cf43a6}} 
+\index{global.h@{global.h}!MAIN\_ABN\_STATE@{MAIN\_ABN\_STATE}}
+\index{MAIN\_ABN\_STATE@{MAIN\_ABN\_STATE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{MAIN\_ABN\_STATE()}{MAIN\_ABN\_STATE()}}
+{\footnotesize\ttfamily void MAIN\+\_\+\+ABN\+\_\+\+STATE (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{global_8h_a08dff8259417545fedf7063d48d6b675}\label{global_8h_a08dff8259417545fedf7063d48d6b675}} 
+\index{global.h@{global.h}!MAIN\_BACKUP\_RECOVERY\_STATE@{MAIN\_BACKUP\_RECOVERY\_STATE}}
+\index{MAIN\_BACKUP\_RECOVERY\_STATE@{MAIN\_BACKUP\_RECOVERY\_STATE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{MAIN\_BACKUP\_RECOVERY\_STATE()}{MAIN\_BACKUP\_RECOVERY\_STATE()}}
+{\footnotesize\ttfamily void MAIN\+\_\+\+BACKUP\+\_\+\+RECOVERY\+\_\+\+STATE (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{global_8h_a6ca255f294330f3a1f47cad749fd41f4}\label{global_8h_a6ca255f294330f3a1f47cad749fd41f4}} 
+\index{global.h@{global.h}!MAIN\_BACKUP\_STATE@{MAIN\_BACKUP\_STATE}}
+\index{MAIN\_BACKUP\_STATE@{MAIN\_BACKUP\_STATE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{MAIN\_BACKUP\_STATE()}{MAIN\_BACKUP\_STATE()}}
+{\footnotesize\ttfamily void MAIN\+\_\+\+BACKUP\+\_\+\+STATE (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{global_8h_a2b7b88e75b8e80fe28e7f72b0b021d93}\label{global_8h_a2b7b88e75b8e80fe28e7f72b0b021d93}} 
+\index{global.h@{global.h}!MAIN\_EMR\_STATE@{MAIN\_EMR\_STATE}}
+\index{MAIN\_EMR\_STATE@{MAIN\_EMR\_STATE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{MAIN\_EMR\_STATE()}{MAIN\_EMR\_STATE()}}
+{\footnotesize\ttfamily void MAIN\+\_\+\+EMR\+\_\+\+STATE (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{global_8h_a9019d175ecf003e09edef257b201e06d}\label{global_8h_a9019d175ecf003e09edef257b201e06d}} 
+\index{global.h@{global.h}!MAIN\_FAULT\_STATE@{MAIN\_FAULT\_STATE}}
+\index{MAIN\_FAULT\_STATE@{MAIN\_FAULT\_STATE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{MAIN\_FAULT\_STATE()}{MAIN\_FAULT\_STATE()}}
+{\footnotesize\ttfamily void MAIN\+\_\+\+FAULT\+\_\+\+STATE (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{global_8h_a2571a514f252ab0cfd69c2dc6ade989d}\label{global_8h_a2571a514f252ab0cfd69c2dc6ade989d}} 
+\index{global.h@{global.h}!MAIN\_GAIN\_CHECK@{MAIN\_GAIN\_CHECK}}
+\index{MAIN\_GAIN\_CHECK@{MAIN\_GAIN\_CHECK}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{MAIN\_GAIN\_CHECK()}{MAIN\_GAIN\_CHECK()}}
+{\footnotesize\ttfamily void MAIN\+\_\+\+GAIN\+\_\+\+CHECK (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{global_8h_a99ce3fae4326ee1073dac13d3b8dfbd0}\label{global_8h_a99ce3fae4326ee1073dac13d3b8dfbd0}} 
+\index{global.h@{global.h}!MAIN\_INIT\_STATE@{MAIN\_INIT\_STATE}}
+\index{MAIN\_INIT\_STATE@{MAIN\_INIT\_STATE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{MAIN\_INIT\_STATE()}{MAIN\_INIT\_STATE()}}
+{\footnotesize\ttfamily void MAIN\+\_\+\+INIT\+\_\+\+STATE (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{global_8h_a0353ec584d64f6ad57ccab17e6e1cd39}\label{global_8h_a0353ec584d64f6ad57ccab17e6e1cd39}} 
+\index{global.h@{global.h}!MAIN\_LEARN\_STATE@{MAIN\_LEARN\_STATE}}
+\index{MAIN\_LEARN\_STATE@{MAIN\_LEARN\_STATE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{MAIN\_LEARN\_STATE()}{MAIN\_LEARN\_STATE()}}
+{\footnotesize\ttfamily void MAIN\+\_\+\+LEARN\+\_\+\+STATE (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{global_8h_ac2cf3bde71fc70f8b2077681a8e39da0}\label{global_8h_ac2cf3bde71fc70f8b2077681a8e39da0}} 
+\index{global.h@{global.h}!MAIN\_OFF\_STATE@{MAIN\_OFF\_STATE}}
+\index{MAIN\_OFF\_STATE@{MAIN\_OFF\_STATE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{MAIN\_OFF\_STATE()}{MAIN\_OFF\_STATE()}}
+{\footnotesize\ttfamily void MAIN\+\_\+\+OFF\+\_\+\+STATE (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{global_8h_addb28ff5c03fe85ceb8fbc5be0b7d903}\label{global_8h_addb28ff5c03fe85ceb8fbc5be0b7d903}} 
+\index{global.h@{global.h}!MAIN\_ON\_STATE@{MAIN\_ON\_STATE}}
+\index{MAIN\_ON\_STATE@{MAIN\_ON\_STATE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{MAIN\_ON\_STATE()}{MAIN\_ON\_STATE()}}
+{\footnotesize\ttfamily void MAIN\+\_\+\+ON\+\_\+\+STATE (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{global_8h_a7e4cf32b9356295a01cfe48e4e6c3002}\label{global_8h_a7e4cf32b9356295a01cfe48e4e6c3002}} 
+\index{global.h@{global.h}!MAIN\_READY\_STATE@{MAIN\_READY\_STATE}}
+\index{MAIN\_READY\_STATE@{MAIN\_READY\_STATE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{MAIN\_READY\_STATE()}{MAIN\_READY\_STATE()}}
+{\footnotesize\ttfamily void MAIN\+\_\+\+READY\+\_\+\+STATE (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{global_8h_ab52e0fc4a2d9ead16835fcd78053dbec}\label{global_8h_ab52e0fc4a2d9ead16835fcd78053dbec}} 
+\index{global.h@{global.h}!MAIN\_RUN\_STATE@{MAIN\_RUN\_STATE}}
+\index{MAIN\_RUN\_STATE@{MAIN\_RUN\_STATE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{MAIN\_RUN\_STATE()}{MAIN\_RUN\_STATE()}}
+{\footnotesize\ttfamily void MAIN\+\_\+\+RUN\+\_\+\+STATE (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{global_8h_a1bda9ef0280d19ada22bf552aef2ca8e}\label{global_8h_a1bda9ef0280d19ada22bf552aef2ca8e}} 
+\index{global.h@{global.h}!STEERING\_STATE\_MACHINE@{STEERING\_STATE\_MACHINE}}
+\index{STEERING\_STATE\_MACHINE@{STEERING\_STATE\_MACHINE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{STEERING\_STATE\_MACHINE()}{STEERING\_STATE\_MACHINE()}}
+{\footnotesize\ttfamily void STEERING\+\_\+\+STATE\+\_\+\+MACHINE (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7}{STATE\+\_\+t}}}]{state }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{global_8h_a7dd69decbd99a4bca00c6d36e7d33c38}\label{global_8h_a7dd69decbd99a4bca00c6d36e7d33c38}} 
+\index{global.h@{global.h}!Actuator@{Actuator}}
+\index{Actuator@{Actuator}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Actuator}{Actuator}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_a96b13884aa6c4b49d5e07852f934c27a}{Ether\+CAT\+\_\+t}} Actuator\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_ad904b166e9d7e0e641b2508c02199c6b}\label{global_8h_ad904b166e9d7e0e641b2508c02199c6b}} 
+\index{global.h@{global.h}!Angle@{Angle}}
+\index{Angle@{Angle}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Angle}{Angle}}
+{\footnotesize\ttfamily float Angle\mbox{[}2\mbox{]}\mbox{[}100\mbox{]}\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a8d11e4683735926aeed7cf1f53a40479}\label{global_8h_a8d11e4683735926aeed7cf1f53a40479}} 
+\index{global.h@{global.h}!BufferIndex@{BufferIndex}}
+\index{BufferIndex@{BufferIndex}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{BufferIndex}{BufferIndex}}
+{\footnotesize\ttfamily int8\+\_\+t Buffer\+Index\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a8cb03da3ae4a82c7c0b613f6b1295f47}\label{global_8h_a8cb03da3ae4a82c7c0b613f6b1295f47}} 
+\index{global.h@{global.h}!CONTROL\_feedback@{CONTROL\_feedback}}
+\index{CONTROL\_feedback@{CONTROL\_feedback}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{CONTROL\_feedback}{CONTROL\_feedback}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_a08fdb870ec40c142abf7297bf421f228}{CONTROL\+\_\+feedback\+\_\+t}} CONTROL\+\_\+feedback\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a9bcd6e668cf4a73fbcb6cd2b7c50ff9d}\label{global_8h_a9bcd6e668cf4a73fbcb6cd2b7c50ff9d}} 
+\index{global.h@{global.h}!COUNTER\_START@{COUNTER\_START}}
+\index{COUNTER\_START@{COUNTER\_START}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{COUNTER\_START}{COUNTER\_START}}
+{\footnotesize\ttfamily bool COUNTER\+\_\+\+START\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_ab23b154694cc9923bb807a7cdaf3b214}\label{global_8h_ab23b154694cc9923bb807a7cdaf3b214}} 
+\index{global.h@{global.h}!CV\_Angle@{CV\_Angle}}
+\index{CV\_Angle@{CV\_Angle}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{CV\_Angle}{CV\_Angle}}
+{\footnotesize\ttfamily float CV\+\_\+\+Angle\mbox{[}2\mbox{]}\mbox{[}120000\mbox{]}\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a0eb97cf8a2e6ea916eb2bab6afbca334}\label{global_8h_a0eb97cf8a2e6ea916eb2bab6afbca334}} 
+\index{global.h@{global.h}!CV\_Time@{CV\_Time}}
+\index{CV\_Time@{CV\_Time}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{CV\_Time}{CV\_Time}}
+{\footnotesize\ttfamily float CV\+\_\+\+Time\mbox{[}2\mbox{]}\mbox{[}120000\mbox{]}\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a21401c506146c47bc3237854b218980c}\label{global_8h_a21401c506146c47bc3237854b218980c}} 
+\index{global.h@{global.h}!CycleCompleted@{CycleCompleted}}
+\index{CycleCompleted@{CycleCompleted}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{CycleCompleted}{CycleCompleted}}
+{\footnotesize\ttfamily bool Cycle\+Completed\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_ac5ca670e8887281b6c24177e84fb487b}\label{global_8h_ac5ca670e8887281b6c24177e84fb487b}} 
+\index{global.h@{global.h}!Digi\_Input@{Digi\_Input}}
+\index{Digi\_Input@{Digi\_Input}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Digi\_Input}{Digi\_Input}}
+{\footnotesize\ttfamily \mbox{\hyperlink{unionDigi__In__t}{Digi\+\_\+\+In\+\_\+t}} Digi\+\_\+\+Input\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a26a553989af2065e98f3e7f91b88e387}\label{global_8h_a26a553989af2065e98f3e7f91b88e387}} 
+\index{global.h@{global.h}!Displacement@{Displacement}}
+\index{Displacement@{Displacement}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Displacement}{Displacement}}
+{\footnotesize\ttfamily float Displacement\mbox{[}2\mbox{]}\mbox{[}100\mbox{]}\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a2b7b9c140649107710b18fc34009b9ec}\label{global_8h_a2b7b9c140649107710b18fc34009b9ec}} 
+\index{global.h@{global.h}!Encoder@{Encoder}}
+\index{Encoder@{Encoder}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Encoder}{Encoder}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} Encoder\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a7e0cb79c59ca6e26b9d0623008452b8c}\label{global_8h_a7e0cb79c59ca6e26b9d0623008452b8c}} 
+\index{global.h@{global.h}!Encoder\_data@{Encoder\_data}}
+\index{Encoder\_data@{Encoder\_data}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Encoder\_data}{Encoder\_data}}
+{\footnotesize\ttfamily float Encoder\+\_\+data\mbox{[}2\mbox{]}\mbox{[}100\mbox{]}\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_ab013cca3a60f610d515d50b9558aad7c}\label{global_8h_ab013cca3a60f610d515d50b9558aad7c}} 
+\index{global.h@{global.h}!Encoder\_dt@{Encoder\_dt}}
+\index{Encoder\_dt@{Encoder\_dt}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Encoder\_dt}{Encoder\_dt}}
+{\footnotesize\ttfamily int Encoder\+\_\+dt\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a828c15c6ae5774ac1cc3678f0c1b3973}\label{global_8h_a828c15c6ae5774ac1cc3678f0c1b3973}} 
+\index{global.h@{global.h}!EXECUTE@{EXECUTE}}
+\index{EXECUTE@{EXECUTE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{EXECUTE}{EXECUTE}}
+{\footnotesize\ttfamily bool EXECUTE\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a8f5562bbbed142149ff607a823550e9e}\label{global_8h_a8f5562bbbed142149ff607a823550e9e}} 
+\index{global.h@{global.h}!feedback\_file@{feedback\_file}}
+\index{feedback\_file@{feedback\_file}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{feedback\_file}{feedback\_file}}
+{\footnotesize\ttfamily std\+::string feedback\+\_\+file\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a3403e4e34178f0406d95205fcbea39a7}\label{global_8h_a3403e4e34178f0406d95205fcbea39a7}} 
+\index{global.h@{global.h}!FINAL\_COUNT\_DATA@{FINAL\_COUNT\_DATA}}
+\index{FINAL\_COUNT\_DATA@{FINAL\_COUNT\_DATA}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{FINAL\_COUNT\_DATA}{FINAL\_COUNT\_DATA}}
+{\footnotesize\ttfamily int FINAL\+\_\+\+COUNT\+\_\+\+DATA\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a30df9c46b681d65f616de3615fd49f9b}\label{global_8h_a30df9c46b681d65f616de3615fd49f9b}} 
+\index{global.h@{global.h}!FinalBufIndex@{FinalBufIndex}}
+\index{FinalBufIndex@{FinalBufIndex}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{FinalBufIndex}{FinalBufIndex}}
+{\footnotesize\ttfamily int8\+\_\+t Final\+Buf\+Index\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_ad1dc35a8cf281fa26b867e980139ef7d}\label{global_8h_ad1dc35a8cf281fa26b867e980139ef7d}} 
+\index{global.h@{global.h}!Force@{Force}}
+\index{Force@{Force}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Force}{Force}}
+{\footnotesize\ttfamily float Force\mbox{[}2\mbox{]}\mbox{[}100\mbox{]}\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a7934077baa1f0b2bf1dc8524e8d8c214}\label{global_8h_a7934077baa1f0b2bf1dc8524e8d8c214}} 
+\index{global.h@{global.h}!GAIN\_UPDATE@{GAIN\_UPDATE}}
+\index{GAIN\_UPDATE@{GAIN\_UPDATE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{GAIN\_UPDATE}{GAIN\_UPDATE}}
+{\footnotesize\ttfamily bool GAIN\+\_\+\+UPDATE\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a485473784a2de9b44adc6bab75d82a97}\label{global_8h_a485473784a2de9b44adc6bab75d82a97}} 
+\index{global.h@{global.h}!GUIConnect\_obj@{GUIConnect\_obj}}
+\index{GUIConnect\_obj@{GUIConnect\_obj}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{GUIConnect\_obj}{GUIConnect\_obj}}
+{\footnotesize\ttfamily GUIConnect GUIConnect\+\_\+obj\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a2b1b0bcb3612f366cc005abd24ce81ff}\label{global_8h_a2b1b0bcb3612f366cc005abd24ce81ff}} 
+\index{global.h@{global.h}!JOG\_VALUE@{JOG\_VALUE}}
+\index{JOG\_VALUE@{JOG\_VALUE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{JOG\_VALUE}{JOG\_VALUE}}
+{\footnotesize\ttfamily int JOG\+\_\+\+VALUE\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_ae1c38ca9fb7f18a6e7e9686fa2286ce4}\label{global_8h_ae1c38ca9fb7f18a6e7e9686fa2286ce4}} 
+\index{global.h@{global.h}!LIMIT\_COUNT@{LIMIT\_COUNT}}
+\index{LIMIT\_COUNT@{LIMIT\_COUNT}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{LIMIT\_COUNT}{LIMIT\_COUNT}}
+{\footnotesize\ttfamily int LIMIT\+\_\+\+COUNT\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_afa8b921d1756cece281632b95109a6eb}\label{global_8h_afa8b921d1756cece281632b95109a6eb}} 
+\index{global.h@{global.h}!LIMT\_COUNTER\_DATA@{LIMT\_COUNTER\_DATA}}
+\index{LIMT\_COUNTER\_DATA@{LIMT\_COUNTER\_DATA}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{LIMT\_COUNTER\_DATA}{LIMT\_COUNTER\_DATA}}
+{\footnotesize\ttfamily int LIMT\+\_\+\+COUNTER\+\_\+\+DATA\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a1c210c1a9a5a5da4d533e2bf4b43529d}\label{global_8h_a1c210c1a9a5a5da4d533e2bf4b43529d}} 
+\index{global.h@{global.h}!Load\_Cell@{Load\_Cell}}
+\index{Load\_Cell@{Load\_Cell}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Load\_Cell}{Load\_Cell}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} Load\+\_\+\+Cell\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a0f3c57edb7fda75f2167cb7be0bef5d3}\label{global_8h_a0f3c57edb7fda75f2167cb7be0bef5d3}} 
+\index{global.h@{global.h}!LVDT@{LVDT}}
+\index{LVDT@{LVDT}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{LVDT}{LVDT}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} LVDT\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a58d0ff4b8e78acb4ae02930b1f218810}\label{global_8h_a58d0ff4b8e78acb4ae02930b1f218810}} 
+\index{global.h@{global.h}!Motor@{Motor}}
+\index{Motor@{Motor}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Motor}{Motor}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} Motor\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a87ff8905dba0867469bee541e3aecf58}\label{global_8h_a87ff8905dba0867469bee541e3aecf58}} 
+\index{global.h@{global.h}!Oil\_Current@{Oil\_Current}}
+\index{Oil\_Current@{Oil\_Current}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Oil\_Current}{Oil\_Current}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} Oil\+\_\+\+Current\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_ad26493c984b35782bfcc1fe3afc5ba36}\label{global_8h_ad26493c984b35782bfcc1fe3afc5ba36}} 
+\index{global.h@{global.h}!Oil\_Filter@{Oil\_Filter}}
+\index{Oil\_Filter@{Oil\_Filter}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Oil\_Filter}{Oil\_Filter}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} Oil\+\_\+\+Filter\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a4334868c7e15e1f1bee5d140ea9aa383}\label{global_8h_a4334868c7e15e1f1bee5d140ea9aa383}} 
+\index{global.h@{global.h}!Oil\_Level@{Oil\_Level}}
+\index{Oil\_Level@{Oil\_Level}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Oil\_Level}{Oil\_Level}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} Oil\+\_\+\+Level\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a8ae62ac923d797f8ece879bf041ddda9}\label{global_8h_a8ae62ac923d797f8ece879bf041ddda9}} 
+\index{global.h@{global.h}!Oil\_Temperature@{Oil\_Temperature}}
+\index{Oil\_Temperature@{Oil\_Temperature}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Oil\_Temperature}{Oil\_Temperature}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} Oil\+\_\+\+Temperature\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a5ae320015c6a12b21d8f5cbde0868c73}\label{global_8h_a5ae320015c6a12b21d8f5cbde0868c73}} 
+\index{global.h@{global.h}!Pattern\_Number@{Pattern\_Number}}
+\index{Pattern\_Number@{Pattern\_Number}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Pattern\_Number}{Pattern\_Number}}
+{\footnotesize\ttfamily uint8\+\_\+t Pattern\+\_\+\+Number\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a533b004af825f49096591b1fdf3026de}\label{global_8h_a533b004af825f49096591b1fdf3026de}} 
+\index{global.h@{global.h}!Pattern\_Repeat@{Pattern\_Repeat}}
+\index{Pattern\_Repeat@{Pattern\_Repeat}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Pattern\_Repeat}{Pattern\_Repeat}}
+{\footnotesize\ttfamily uint8\+\_\+t Pattern\+\_\+\+Repeat\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_ab6929fbe9a2e7d708ad6740d47301c5a}\label{global_8h_ab6929fbe9a2e7d708ad6740d47301c5a}} 
+\index{global.h@{global.h}!Pressure@{Pressure}}
+\index{Pressure@{Pressure}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Pressure}{Pressure}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\+\_\+t}} Pressure\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a6e29f8d8c0afad1c1182e15e201d924b}\label{global_8h_a6e29f8d8c0afad1c1182e15e201d924b}} 
+\index{global.h@{global.h}!prev\_Encoder\_dt@{prev\_Encoder\_dt}}
+\index{prev\_Encoder\_dt@{prev\_Encoder\_dt}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{prev\_Encoder\_dt}{prev\_Encoder\_dt}}
+{\footnotesize\ttfamily int prev\+\_\+\+Encoder\+\_\+dt\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a30f8fd9b1594242169885b6c7b066e15}\label{global_8h_a30f8fd9b1594242169885b6c7b066e15}} 
+\index{global.h@{global.h}!PREV\_JOG\_VALUE@{PREV\_JOG\_VALUE}}
+\index{PREV\_JOG\_VALUE@{PREV\_JOG\_VALUE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{PREV\_JOG\_VALUE}{PREV\_JOG\_VALUE}}
+{\footnotesize\ttfamily int PREV\+\_\+\+JOG\+\_\+\+VALUE\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a14b78b0390b197ec7fdd81fc307e6038}\label{global_8h_a14b78b0390b197ec7fdd81fc307e6038}} 
+\index{global.h@{global.h}!PREV\_STATE@{PREV\_STATE}}
+\index{PREV\_STATE@{PREV\_STATE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{PREV\_STATE}{PREV\_STATE}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7}{STATE\+\_\+t}} PREV\+\_\+\+STATE\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a275271f395c28e2494ebfc740d0395ab}\label{global_8h_a275271f395c28e2494ebfc740d0395ab}} 
+\index{global.h@{global.h}!release\_one@{release\_one}}
+\index{release\_one@{release\_one}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{release\_one}{release\_one}}
+{\footnotesize\ttfamily bool release\+\_\+one\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_ac626c9301d00eaa2b93db42f6586e0e2}\label{global_8h_ac626c9301d00eaa2b93db42f6586e0e2}} 
+\index{global.h@{global.h}!release\_two@{release\_two}}
+\index{release\_two@{release\_two}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{release\_two}{release\_two}}
+{\footnotesize\ttfamily bool release\+\_\+two\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a38ffe1079cab27390920a09ac93ba128}\label{global_8h_a38ffe1079cab27390920a09ac93ba128}} 
+\index{global.h@{global.h}!RUN\_COUNTER\_DATA@{RUN\_COUNTER\_DATA}}
+\index{RUN\_COUNTER\_DATA@{RUN\_COUNTER\_DATA}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{RUN\_COUNTER\_DATA}{RUN\_COUNTER\_DATA}}
+{\footnotesize\ttfamily int RUN\+\_\+\+COUNTER\+\_\+\+DATA\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_af275101a72b1957fec2c77a7d3a5e3f5}\label{global_8h_af275101a72b1957fec2c77a7d3a5e3f5}} 
+\index{global.h@{global.h}!RUNNING\_MODE@{RUNNING\_MODE}}
+\index{RUNNING\_MODE@{RUNNING\_MODE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{RUNNING\_MODE}{RUNNING\_MODE}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_ae642704d073ff5c0ab02748eac31fad8}{RUNNING\+\_\+\+MODE\+\_\+t}} RUNNING\+\_\+\+MODE\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_affe43a998e2bf1b28e76565b7e2c1bfe}\label{global_8h_affe43a998e2bf1b28e76565b7e2c1bfe}} 
+\index{global.h@{global.h}!SampleTimeNS@{SampleTimeNS}}
+\index{SampleTimeNS@{SampleTimeNS}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{SampleTimeNS}{SampleTimeNS}}
+{\footnotesize\ttfamily int64\+\_\+t Sample\+Time\+NS\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a3d79f7bd842cd7bb4dcc3ab348eacebe}\label{global_8h_a3d79f7bd842cd7bb4dcc3ab348eacebe}} 
+\index{global.h@{global.h}!SC\_Number@{SC\_Number}}
+\index{SC\_Number@{SC\_Number}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{SC\_Number}{SC\_Number}}
+{\footnotesize\ttfamily uint8\+\_\+t SC\+\_\+\+Number\mbox{[}2\mbox{]}\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a8cd3b3ba417d914db6faf8fe5cf36c87}\label{global_8h_a8cd3b3ba417d914db6faf8fe5cf36c87}} 
+\index{global.h@{global.h}!SC\_Repeat@{SC\_Repeat}}
+\index{SC\_Repeat@{SC\_Repeat}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{SC\_Repeat}{SC\_Repeat}}
+{\footnotesize\ttfamily uint8\+\_\+t SC\+\_\+\+Repeat\mbox{[}2\mbox{]}\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a8ce389bcfea0f768978cdd67dc62b0e1}\label{global_8h_a8ce389bcfea0f768978cdd67dc62b0e1}} 
+\index{global.h@{global.h}!SHUTDOWN@{SHUTDOWN}}
+\index{SHUTDOWN@{SHUTDOWN}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{SHUTDOWN}{SHUTDOWN}}
+{\footnotesize\ttfamily bool SHUTDOWN\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a353a18ef51f875a50fb1aaad09bcb438}\label{global_8h_a353a18ef51f875a50fb1aaad09bcb438}} 
+\index{global.h@{global.h}!SINGLE\_BUF@{SINGLE\_BUF}}
+\index{SINGLE\_BUF@{SINGLE\_BUF}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{SINGLE\_BUF}{SINGLE\_BUF}}
+{\footnotesize\ttfamily bool SINGLE\+\_\+\+BUF\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_aa79a600018929ebf6d50672cde9611d7}\label{global_8h_aa79a600018929ebf6d50672cde9611d7}} 
+\index{global.h@{global.h}!spline\_AC@{spline\_AC}}
+\index{spline\_AC@{spline\_AC}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{spline\_AC}{spline\_AC}}
+{\footnotesize\ttfamily boost\+::math\+::interpolators\+::cardinal\+\_\+cubic\+\_\+b\+\_\+spline$<$float$>$ spline\+\_\+\+AC\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_a461ab64c9baaa06ea17835f2f3eedbfd}\label{global_8h_a461ab64c9baaa06ea17835f2f3eedbfd}} 
+\index{global.h@{global.h}!STATE@{STATE}}
+\index{STATE@{STATE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{STATE}{STATE}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7}{STATE\+\_\+t}} STATE\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_aefc5495efbf57fe46300a9b526f599aa}\label{global_8h_aefc5495efbf57fe46300a9b526f599aa}} 
+\index{global.h@{global.h}!Time@{Time}}
+\index{Time@{Time}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{Time}{Time}}
+{\footnotesize\ttfamily float Time\mbox{[}2\mbox{]}\mbox{[}100\mbox{]}\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{global_8h_ac565807c3dc8dbb316ee060fe8502f24}\label{global_8h_ac565807c3dc8dbb316ee060fe8502f24}} 
+\index{global.h@{global.h}!TIME\_SEQUENCE@{TIME\_SEQUENCE}}
+\index{TIME\_SEQUENCE@{TIME\_SEQUENCE}!global.h@{global.h}}
+\doxysubsubsection{\texorpdfstring{TIME\_SEQUENCE}{TIME\_SEQUENCE}}
+{\footnotesize\ttfamily \mbox{\hyperlink{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8}{TIME\+\_\+\+SEQUENCE\+\_\+t}} TIME\+\_\+\+SEQUENCE\hspace{0.3cm}{\ttfamily [extern]}}
+

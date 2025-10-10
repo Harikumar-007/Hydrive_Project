@@ -1,0 +1,57 @@
+\hypertarget{structec__master__state__t}{}\doxysection{ec\+\_\+master\+\_\+state\+\_\+t Struct Reference}
+\label{structec__master__state__t}\index{ec\_master\_state\_t@{ec\_master\_state\_t}}
+
+
+{\ttfamily \#include $<$ecrt.\+h$>$}
+
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+unsigned int \mbox{\hyperlink{structec__master__state__t_abd0384430bcfe9be73f7f0796210cbb1}{slaves\+\_\+responding}}
+\item 
+unsigned int \mbox{\hyperlink{structec__master__state__t_a3f7cdc7119df341803926360e65e3405}{al\+\_\+states}}\+: 4
+\item 
+unsigned int \mbox{\hyperlink{structec__master__state__t_abe6aef62585b16c0b08e2133d17c96d1}{link\+\_\+up}}\+: 1
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Master state.
+
+This is used for the output parameter of \mbox{\hyperlink{group__ApplicationInterface_ga277fbacbfff7870cbdb7a43008bd3b54}{ecrt\+\_\+master\+\_\+state()}}.
+
+\begin{DoxySeeAlso}{See also}
+\mbox{\hyperlink{group__ApplicationInterface_ga277fbacbfff7870cbdb7a43008bd3b54}{ecrt\+\_\+master\+\_\+state()}}. 
+\end{DoxySeeAlso}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structec__master__state__t_a3f7cdc7119df341803926360e65e3405}\label{structec__master__state__t_a3f7cdc7119df341803926360e65e3405}} 
+\index{ec\_master\_state\_t@{ec\_master\_state\_t}!al\_states@{al\_states}}
+\index{al\_states@{al\_states}!ec\_master\_state\_t@{ec\_master\_state\_t}}
+\doxysubsubsection{\texorpdfstring{al\_states}{al\_states}}
+{\footnotesize\ttfamily unsigned int ec\+\_\+master\+\_\+state\+\_\+t\+::al\+\_\+states}
+
+Application-\/layer states of all slaves. The states are coded in the lower 4 bits. If a bit is set, it means that at least one slave in the network is in the corresponding state\+:
+\begin{DoxyItemize}
+\item Bit 0\+: {\itshape INIT} 
+\item Bit 1\+: {\itshape PREOP} 
+\item Bit 2\+: {\itshape SAFEOP} 
+\item Bit 3\+: {\itshape OP} 
+\end{DoxyItemize}\mbox{\Hypertarget{structec__master__state__t_abe6aef62585b16c0b08e2133d17c96d1}\label{structec__master__state__t_abe6aef62585b16c0b08e2133d17c96d1}} 
+\index{ec\_master\_state\_t@{ec\_master\_state\_t}!link\_up@{link\_up}}
+\index{link\_up@{link\_up}!ec\_master\_state\_t@{ec\_master\_state\_t}}
+\doxysubsubsection{\texorpdfstring{link\_up}{link\_up}}
+{\footnotesize\ttfamily unsigned int ec\+\_\+master\+\_\+state\+\_\+t\+::link\+\_\+up}
+
+{\itshape true}, if at least one Ethernet link is up. \mbox{\Hypertarget{structec__master__state__t_abd0384430bcfe9be73f7f0796210cbb1}\label{structec__master__state__t_abd0384430bcfe9be73f7f0796210cbb1}} 
+\index{ec\_master\_state\_t@{ec\_master\_state\_t}!slaves\_responding@{slaves\_responding}}
+\index{slaves\_responding@{slaves\_responding}!ec\_master\_state\_t@{ec\_master\_state\_t}}
+\doxysubsubsection{\texorpdfstring{slaves\_responding}{slaves\_responding}}
+{\footnotesize\ttfamily unsigned int ec\+\_\+master\+\_\+state\+\_\+t\+::slaves\+\_\+responding}
+
+Sum of responding slaves on all Ethernet devices. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{ecrt_8h}{ecrt.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,4 @@
+<map id="GenericDocument::HasParseError" name="GenericDocument::HasParseError">
+<area shape="rect" id="node1" title="Whether a parse error has occurred in the last parsing." alt="" coords="5,5,212,47"/>
+<area shape="rect" id="node2" href="$dc/dbb/structParseResult.html#adfe0ef5b994e82f8aa9ebf0b30c924b1" title="Whether the result is an error." alt="" coords="260,13,408,39"/>
+</map>

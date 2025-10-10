@@ -1,0 +1,1205 @@
+\begin{theindex}
+
+  \item {\_\_pad0\_\_}
+    \subitem {EL3356\_t}, \hyperpage{16}
+  \item {\_\_pad1\_\_}
+    \subitem {EL3356\_t}, \hyperpage{16}
+  \item {\_\_pad2\_\_}
+    \subitem {EL3356\_t}, \hyperpage{16}
+  \item {\_\_pad3\_\_}
+    \subitem {EL3356\_t}, \hyperpage{16}
+  \item {\_\_pad4\_\_}
+    \subitem {EL3356\_t}, \hyperpage{16}
+  \item {\_mqtt}
+    \subitem {declare.h}, \hyperpage{30}
+    \subitem {global\_02.h}, \hyperpage{55}
+  \item {$\sim$Mqttsendrecv}
+    \subitem {Mqttsendrecv}, \hyperpage{25}
+
+  \indexspace
+
+  \item {A0\_Temp}
+    \subitem {EthercatManager.cpp}, \hyperpage{63}
+  \item {A1\_Temp}
+    \subitem {EthercatManager.cpp}, \hyperpage{63}
+  \item {a1\_Temp}
+    \subitem {EthercatManager.cpp}, \hyperpage{63}
+  \item {A2\_Temp}
+    \subitem {EthercatManager.cpp}, \hyperpage{63}
+  \item {a2\_Temp}
+    \subitem {EthercatManager.cpp}, \hyperpage{63}
+  \item {A3\_Temp}
+    \subitem {EthercatManager.cpp}, \hyperpage{64}
+  \item {a3\_Temp}
+    \subitem {EthercatManager.cpp}, \hyperpage{64}
+  \item {A4\_Temp}
+    \subitem {EthercatManager.cpp}, \hyperpage{64}
+  \item {a4\_Temp}
+    \subitem {EthercatManager.cpp}, \hyperpage{64}
+  \item {ACTION\_CONTROL}
+    \subitem {Mqttsendrecv.h}, \hyperpage{76}
+  \item {Actuator}
+    \subitem {declare.h}, \hyperpage{33}
+    \subitem {global.h}, \hyperpage{46}
+  \item {ActuatorBlock}
+    \subitem {PlantModel.cpp}, \hyperpage{78}
+  \item {Angle}
+    \subitem {declare.h}, \hyperpage{33}
+    \subitem {global.h}, \hyperpage{46}
+
+  \indexspace
+
+  \item {bit01}
+    \subitem {IDLE\_input\_t}, \hyperpage{23}
+  \item {bit02}
+    \subitem {IDLE\_input\_t}, \hyperpage{23}
+  \item {bit03}
+    \subitem {IDLE\_input\_t}, \hyperpage{23}
+  \item {bit04}
+    \subitem {IDLE\_input\_t}, \hyperpage{24}
+  \item {bit05}
+    \subitem {IDLE\_input\_t}, \hyperpage{24}
+  \item {bit06}
+    \subitem {IDLE\_input\_t}, \hyperpage{24}
+  \item {bit07}
+    \subitem {IDLE\_input\_t}, \hyperpage{24}
+  \item {bit08}
+    \subitem {IDLE\_input\_t}, \hyperpage{24}
+  \item {BufferIndex}
+    \subitem {declare.h}, \hyperpage{33}
+    \subitem {global.h}, \hyperpage{46}
+  \item {BufVal}
+    \subitem {GUIInterface.cpp}, \hyperpage{72}
+  \item {button\_feedback\_str}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{73}
+  \item {byte\_to\_bit}
+    \subitem {EthercatManager.cpp}, \hyperpage{64}
+  \item {byte\_to\_bit\_op}
+    \subitem {EthercatManager.cpp}, \hyperpage{64}
+  \item {byte\_to\_bit\_t}, \hyperpage{7}
+    \subitem {data}, \hyperpage{7}
+    \subitem {IDLE\_dt}, \hyperpage{7}
+
+  \indexspace
+
+  \item {CalibrationInProgress}
+    \subitem {EL3356\_t}, \hyperpage{16}
+  \item {check\_domain1\_state}
+    \subitem {EthercatManager.cpp}, \hyperpage{59}
+  \item {check\_master\_state}
+    \subitem {EthercatManager.cpp}, \hyperpage{60}
+  \item {check\_slave\_config\_states}
+    \subitem {EthercatManager.cpp}, \hyperpage{60}
+  \item {check\_states}
+    \subitem {EthercatManager.cpp}, \hyperpage{60}
+    \subitem {EthercatManager.h}, \hyperpage{66}
+  \item {client\_id2}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{74}
+  \item {cmd}
+    \subitem {EL1904\_t}, \hyperpage{13}
+  \item {Connection\_ID}
+    \subitem {EL1904\_t}, \hyperpage{13}
+  \item {CONTROL\_feedback}
+    \subitem {declare.h}, \hyperpage{33}
+    \subitem {global.h}, \hyperpage{46}
+  \item {CONTROL\_feedback\_t}
+    \subitem {global.h}, \hyperpage{42}
+  \item {ControlSystem.cpp}, \hyperpage{55}
+    \subitem {CS\_Interpolation}, \hyperpage{56}
+    \subitem {CS\_LOGIC}, \hyperpage{56}
+    \subitem {CS\_RUN\_MAIN}, \hyperpage{56}
+    \subitem {LC\_PID}, \hyperpage{56}
+    \subitem {load\_data\_to\_mqtt\_buffer}, \hyperpage{57}
+    \subitem {LVDT\_Mode\_Run}, \hyperpage{57}
+    \subitem {LVDT\_PID}, \hyperpage{57}
+    \subitem {PID\_Controller}, \hyperpage{57}
+    \subitem {Plant\_Mode\_Run}, \hyperpage{57}
+    \subitem {prev\_error}, \hyperpage{58}
+    \subitem {start\_tm}, \hyperpage{58}
+    \subitem {threadAddTimespecByNs}, \hyperpage{57}
+    \subitem {TIME}, \hyperpage{56}
+    \subitem {total\_error}, \hyperpage{58}
+  \item {ConvertionBlock01}
+    \subitem {PlantModel.cpp}, \hyperpage{78}
+  \item {ConvertionBlock02}
+    \subitem {PlantModel.cpp}, \hyperpage{78}
+  \item {ConvertionBlock03}
+    \subitem {PlantModel.cpp}, \hyperpage{78}
+  \item {COUNTER\_START}
+    \subitem {declare.h}, \hyperpage{33}
+    \subitem {global.h}, \hyperpage{47}
+  \item {CountStart}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{73}
+  \item {CRC0}
+    \subitem {EL1904\_t}, \hyperpage{13}
+  \item {CS\_Interpolation}
+    \subitem {ControlSystem.cpp}, \hyperpage{56}
+  \item {CS\_LOGIC}
+    \subitem {ControlSystem.cpp}, \hyperpage{56}
+  \item {CS\_RUN\_MAIN}
+    \subitem {ControlSystem.cpp}, \hyperpage{56}
+    \subitem {declare.h}, \hyperpage{30}
+  \item {CS\_task}
+    \subitem {main.cpp}, \hyperpage{81}
+  \item {CSThread}
+    \subitem {main.cpp}, \hyperpage{80}
+  \item {CV\_Angle}
+    \subitem {declare.h}, \hyperpage{34}
+    \subitem {global.h}, \hyperpage{47}
+  \item {CV\_Time}
+    \subitem {declare.h}, \hyperpage{34}
+    \subitem {global.h}, \hyperpage{47}
+  \item {CycleCompleted}
+    \subitem {declare.h}, \hyperpage{34}
+    \subitem {global.h}, \hyperpage{47}
+
+  \indexspace
+
+  \item {data}
+    \subitem {byte\_to\_bit\_t}, \hyperpage{7}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{74}
+  \item {DataInvalid}
+    \subitem {EL3356\_t}, \hyperpage{17}
+  \item {declare.h}, \hyperpage{29}, \hyperpage{39}
+    \subitem {\_mqtt}, \hyperpage{30}
+    \subitem {Actuator}, \hyperpage{33}
+    \subitem {Angle}, \hyperpage{33}
+    \subitem {BufferIndex}, \hyperpage{33}
+    \subitem {CONTROL\_feedback}, \hyperpage{33}
+    \subitem {COUNTER\_START}, \hyperpage{33}
+    \subitem {CS\_RUN\_MAIN}, \hyperpage{30}
+    \subitem {CV\_Angle}, \hyperpage{34}
+    \subitem {CV\_Time}, \hyperpage{34}
+    \subitem {CycleCompleted}, \hyperpage{34}
+    \subitem {Digi\_Input}, \hyperpage{34}
+    \subitem {Displacement}, \hyperpage{34}
+    \subitem {emr\_checker}, \hyperpage{31}
+    \subitem {Encoder}, \hyperpage{34}
+    \subitem {Encoder\_data}, \hyperpage{34}
+    \subitem {Encoder\_dt}, \hyperpage{34}
+    \subitem {exec}, \hyperpage{31}
+    \subitem {EXECUTE}, \hyperpage{35}
+    \subitem {feedback\_file}, \hyperpage{35}
+    \subitem {FINAL\_COUNT\_DATA}, \hyperpage{35}
+    \subitem {FinalBufIndex}, \hyperpage{35}
+    \subitem {Force}, \hyperpage{35}
+    \subitem {GAIN\_UPDATE}, \hyperpage{35}
+    \subitem {GUI\_RUN\_MAIN}, \hyperpage{31}
+    \subitem {GUIConnect\_obj}, \hyperpage{35}
+    \subitem {JOG\_VALUE}, \hyperpage{35}
+    \subitem {LIMIT\_COUNT}, \hyperpage{36}
+    \subitem {LIMT\_COUNTER\_DATA}, \hyperpage{36}
+    \subitem {Load\_Cell}, \hyperpage{36}
+    \subitem {LVDT}, \hyperpage{36}
+    \subitem {MAIN\_ABN\_STATE}, \hyperpage{31}
+    \subitem {MAIN\_BACKUP\_RECOVERY\_STATE}, \hyperpage{31}
+    \subitem {MAIN\_BACKUP\_STATE}, \hyperpage{31}
+    \subitem {MAIN\_EMR\_STATE}, \hyperpage{31}
+    \subitem {MAIN\_FAULT\_STATE}, \hyperpage{32}
+    \subitem {MAIN\_GAIN\_CHECK}, \hyperpage{32}
+    \subitem {MAIN\_INIT\_STATE}, \hyperpage{32}
+    \subitem {MAIN\_LEARN\_STATE}, \hyperpage{32}
+    \subitem {MAIN\_OFF\_STATE}, \hyperpage{32}
+    \subitem {MAIN\_ON\_STATE}, \hyperpage{32}
+    \subitem {MAIN\_READY\_STATE}, \hyperpage{32}
+    \subitem {MAIN\_RUN\_STATE}, \hyperpage{32}
+    \subitem {Motor}, \hyperpage{36}
+    \subitem {Oil\_Current}, \hyperpage{36}
+    \subitem {Oil\_Filter}, \hyperpage{36}
+    \subitem {Oil\_Level}, \hyperpage{36}
+    \subitem {Oil\_Temperature}, \hyperpage{37}
+    \subitem {Pattern\_Number}, \hyperpage{37}
+    \subitem {Pattern\_Repeat}, \hyperpage{37}
+    \subitem {Plant\_model}, \hyperpage{33}
+    \subitem {Pressure}, \hyperpage{37}
+    \subitem {prev\_Encoder\_dt}, \hyperpage{37}
+    \subitem {PREV\_JOG\_VALUE}, \hyperpage{37}
+    \subitem {PREV\_STATE}, \hyperpage{37}
+    \subitem {release\_one}, \hyperpage{37}
+    \subitem {release\_two}, \hyperpage{38}
+    \subitem {RUN\_COUNTER\_DATA}, \hyperpage{38}
+    \subitem {RUNNING\_MODE}, \hyperpage{38}
+    \subitem {SampleTimeNS}, \hyperpage{38}
+    \subitem {SC\_Number}, \hyperpage{38}
+    \subitem {SC\_Repeat}, \hyperpage{38}
+    \subitem {SHUTDOWN}, \hyperpage{38}
+    \subitem {SINGLE\_BUF}, \hyperpage{38}
+    \subitem {STATE}, \hyperpage{39}
+    \subitem {STEERING\_STATE\_MACHINE}, \hyperpage{33}
+    \subitem {Time}, \hyperpage{39}
+    \subitem {TIME\_SEQUENCE}, \hyperpage{39}
+  \item {dg}
+    \subitem {Digi\_In\_t}, \hyperpage{8}
+  \item {dgi}
+    \subitem {Digi\_In\_t}, \hyperpage{8}
+  \item {diag}
+    \subitem {EL3751\_t}, \hyperpage{21}
+  \item {Digi\_In\_t}, \hyperpage{7}
+    \subitem {dg}, \hyperpage{8}
+    \subitem {dgi}, \hyperpage{8}
+  \item {Digi\_Input}
+    \subitem {declare.h}, \hyperpage{34}
+    \subitem {global.h}, \hyperpage{47}
+  \item {Digi\_Input\_t}, \hyperpage{8}
+    \subitem {Emr\_SW}, \hyperpage{8}
+    \subitem {Error\_In\_SW}, \hyperpage{9}
+    \subitem {Filter\_SW}, \hyperpage{9}
+    \subitem {MOTOR\_ON\_SW}, \hyperpage{9}
+    \subitem {Oil\_Level\_SW}, \hyperpage{9}
+    \subitem {Over\_Current\_SW}, \hyperpage{9}
+    \subitem {Pressure\_up\_SW}, \hyperpage{9}
+    \subitem {RESET\_SW}, \hyperpage{9}
+  \item {digi\_out}
+    \subitem {EthercatManager.cpp}, \hyperpage{64}
+  \item {Displacement}
+    \subitem {declare.h}, \hyperpage{34}
+    \subitem {global.h}, \hyperpage{47}
+
+  \indexspace
+
+  \item {EL1004\_3\_dt}
+    \subitem {EthercatManager.h}, \hyperpage{68}
+  \item {EL1004\_5\_dt}
+    \subitem {EthercatManager.h}, \hyperpage{69}
+  \item {EL1004\_t}, \hyperpage{10}
+    \subitem {Input\_01}, \hyperpage{10}
+    \subitem {Input\_02}, \hyperpage{10}
+    \subitem {Input\_03}, \hyperpage{10}
+    \subitem {Input\_04}, \hyperpage{10}
+  \item {EL1008\_dt}
+    \subitem {EthercatManager.h}, \hyperpage{69}
+  \item {EL1008\_t}, \hyperpage{11}
+    \subitem {INPUT\_01}, \hyperpage{11}
+    \subitem {INPUT\_02}, \hyperpage{11}
+    \subitem {INPUT\_03}, \hyperpage{11}
+    \subitem {INPUT\_04}, \hyperpage{11}
+    \subitem {INPUT\_05}, \hyperpage{12}
+    \subitem {INPUT\_06}, \hyperpage{12}
+    \subitem {INPUT\_07}, \hyperpage{12}
+    \subitem {INPUT\_08}, \hyperpage{12}
+  \item {EL1904\_dt}
+    \subitem {EthercatManager.h}, \hyperpage{69}
+  \item {EL1904\_t}, \hyperpage{12}
+    \subitem {cmd}, \hyperpage{13}
+    \subitem {Connection\_ID}, \hyperpage{13}
+    \subitem {CRC0}, \hyperpage{13}
+    \subitem {empty}, \hyperpage{13}
+    \subitem {sub\_index\_1}, \hyperpage{13}
+    \subitem {sub\_index\_2}, \hyperpage{13}
+    \subitem {sub\_index\_3}, \hyperpage{13}
+    \subitem {sub\_index\_4}, \hyperpage{13}
+  \item {EL2008\_dt}
+    \subitem {EthercatManager.h}, \hyperpage{69}
+  \item {EL2008\_t}, \hyperpage{14}
+    \subitem {OUTPUT\_01}, \hyperpage{14}
+    \subitem {OUTPUT\_02}, \hyperpage{14}
+    \subitem {OUTPUT\_03}, \hyperpage{14}
+    \subitem {OUTPUT\_04}, \hyperpage{14}
+    \subitem {OUTPUT\_05}, \hyperpage{15}
+    \subitem {OUTPUT\_06}, \hyperpage{15}
+    \subitem {OUTPUT\_07}, \hyperpage{15}
+    \subitem {OUTPUT\_08}, \hyperpage{15}
+  \item {EL3356\_dt}
+    \subitem {EthercatManager.h}, \hyperpage{69}
+  \item {EL3356\_t}, \hyperpage{15}
+    \subitem {\_\_pad0\_\_}, \hyperpage{16}
+    \subitem {\_\_pad1\_\_}, \hyperpage{16}
+    \subitem {\_\_pad2\_\_}, \hyperpage{16}
+    \subitem {\_\_pad3\_\_}, \hyperpage{16}
+    \subitem {\_\_pad4\_\_}, \hyperpage{16}
+    \subitem {CalibrationInProgress}, \hyperpage{16}
+    \subitem {DataInvalid}, \hyperpage{17}
+    \subitem {Error}, \hyperpage{17}
+    \subitem {OverRange}, \hyperpage{17}
+    \subitem {SteadyState}, \hyperpage{17}
+    \subitem {SyncError}, \hyperpage{17}
+    \subitem {Toggle}, \hyperpage{17}
+    \subitem {Value}, \hyperpage{17}
+  \item {EL3602\_dt}
+    \subitem {EthercatManager.h}, \hyperpage{69}
+  \item {EL3602\_t}, \hyperpage{18}
+    \subitem {empty01}, \hyperpage{18}
+    \subitem {empty02}, \hyperpage{18}
+    \subitem {Error\_01}, \hyperpage{18}
+    \subitem {Error\_02}, \hyperpage{19}
+    \subitem {Limit1}, \hyperpage{19}
+    \subitem {Limit2}, \hyperpage{19}
+    \subitem {Limit\_1}, \hyperpage{19}
+    \subitem {Limit\_2}, \hyperpage{19}
+    \subitem {Overrange\_01}, \hyperpage{19}
+    \subitem {Overrange\_02}, \hyperpage{19}
+    \subitem {TxPDO\_State\_01}, \hyperpage{19}
+    \subitem {TxPDO\_State\_02}, \hyperpage{20}
+    \subitem {TxPDO\_Toggle\_01}, \hyperpage{20}
+    \subitem {TxPDO\_Toggle\_02}, \hyperpage{20}
+    \subitem {Underrange\_01}, \hyperpage{20}
+    \subitem {Underrange\_02}, \hyperpage{20}
+    \subitem {Value\_01}, \hyperpage{20}
+    \subitem {Value\_02}, \hyperpage{20}
+  \item {EL3751\_dt}
+    \subitem {EthercatManager.h}, \hyperpage{69}
+  \item {EL3751\_t}, \hyperpage{21}
+    \subitem {diag}, \hyperpage{21}
+    \subitem {empty\_1}, \hyperpage{21}
+    \subitem {empty\_2}, \hyperpage{21}
+    \subitem {error}, \hyperpage{22}
+    \subitem {high}, \hyperpage{22}
+    \subitem {input\_C\_C}, \hyperpage{22}
+    \subitem {low}, \hyperpage{22}
+    \subitem {No\_Of\_samp}, \hyperpage{22}
+    \subitem {over\_range}, \hyperpage{22}
+    \subitem {sub\_Index\_001}, \hyperpage{22}
+    \subitem {TXpdo\_state}, \hyperpage{22}
+    \subitem {under\_range}, \hyperpage{23}
+  \item {empty}
+    \subitem {EL1904\_t}, \hyperpage{13}
+  \item {empty01}
+    \subitem {EL3602\_t}, \hyperpage{18}
+  \item {empty02}
+    \subitem {EL3602\_t}, \hyperpage{18}
+  \item {empty\_1}
+    \subitem {EL3751\_t}, \hyperpage{21}
+  \item {empty\_2}
+    \subitem {EL3751\_t}, \hyperpage{21}
+  \item {emr\_checker}
+    \subitem {declare.h}, \hyperpage{31}
+    \subitem {global.h}, \hyperpage{44}
+    \subitem {main.cpp}, \hyperpage{80}
+  \item {emr\_checking\_ethercat}
+    \subitem {EthercatManager.cpp}, \hyperpage{60}
+    \subitem {EthercatManager.h}, \hyperpage{66}
+  \item {EMR\_STATE}
+    \subitem {global.h}, \hyperpage{43}
+  \item {EMR\_STOP\_C}
+    \subitem {global.h}, \hyperpage{42}
+  \item {Emr\_SW}
+    \subitem {Digi\_Input\_t}, \hyperpage{8}
+  \item {EMR\_SW\_C}
+    \subitem {global.h}, \hyperpage{42}
+  \item {emr\_updater}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{73}
+  \item {Encoder}
+    \subitem {declare.h}, \hyperpage{34}
+    \subitem {global.h}, \hyperpage{47}
+  \item {Encoder\_data}
+    \subitem {declare.h}, \hyperpage{34}
+    \subitem {global.h}, \hyperpage{47}
+  \item {Encoder\_dt}
+    \subitem {declare.h}, \hyperpage{34}
+    \subitem {global.h}, \hyperpage{48}
+  \item {Error}
+    \subitem {EL3356\_t}, \hyperpage{17}
+  \item {error}
+    \subitem {EL3751\_t}, \hyperpage{22}
+  \item {Error\_01}
+    \subitem {EL3602\_t}, \hyperpage{18}
+  \item {Error\_02}
+    \subitem {EL3602\_t}, \hyperpage{19}
+  \item {Error\_In\_SW}
+    \subitem {Digi\_Input\_t}, \hyperpage{9}
+  \item {Ethercat\_Run}
+    \subitem {EthercatManager.cpp}, \hyperpage{60}
+    \subitem {EthercatManager.h}, \hyperpage{66}
+  \item {EtherCAT\_t}
+    \subitem {global.h}, \hyperpage{42}
+  \item {Ethercat\_task}
+    \subitem {main.cpp}, \hyperpage{82}
+  \item {ethercat\_to\_str}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{74}
+  \item {EthercatManager.cpp}, \hyperpage{58}
+    \subitem {A0\_Temp}, \hyperpage{63}
+    \subitem {A1\_Temp}, \hyperpage{63}
+    \subitem {a1\_Temp}, \hyperpage{63}
+    \subitem {A2\_Temp}, \hyperpage{63}
+    \subitem {a2\_Temp}, \hyperpage{63}
+    \subitem {A3\_Temp}, \hyperpage{64}
+    \subitem {a3\_Temp}, \hyperpage{64}
+    \subitem {A4\_Temp}, \hyperpage{64}
+    \subitem {a4\_Temp}, \hyperpage{64}
+    \subitem {byte\_to\_bit}, \hyperpage{64}
+    \subitem {byte\_to\_bit\_op}, \hyperpage{64}
+    \subitem {check\_domain1\_state}, \hyperpage{59}
+    \subitem {check\_master\_state}, \hyperpage{60}
+    \subitem {check\_slave\_config\_states}, \hyperpage{60}
+    \subitem {check\_states}, \hyperpage{60}
+    \subitem {digi\_out}, \hyperpage{64}
+    \subitem {emr\_checking\_ethercat}, \hyperpage{60}
+    \subitem {Ethercat\_Run}, \hyperpage{60}
+    \subitem {getLoad}, \hyperpage{60}
+    \subitem {getLVDT}, \hyperpage{60}
+    \subitem {getPlantActuator}, \hyperpage{61}
+    \subitem {getPlantLoad}, \hyperpage{61}
+    \subitem {getPlantLVDT}, \hyperpage{61}
+    \subitem {gettemperature}, \hyperpage{61}
+    \subitem {IDLE\_Ethercat\_Check}, \hyperpage{61}
+    \subitem {init\_ethercat}, \hyperpage{61}
+    \subitem {PRODUCT\_CODE\_01}, \hyperpage{59}
+    \subitem {PRODUCT\_CODE\_02}, \hyperpage{59}
+    \subitem {recv\_domain}, \hyperpage{61}
+    \subitem {RESOLUTION}, \hyperpage{59}
+    \subitem {send\_domain}, \hyperpage{61}
+    \subitem {sending}, \hyperpage{64}
+    \subitem {SendLoad}, \hyperpage{62}
+    \subitem {SendLVDT}, \hyperpage{62}
+    \subitem {SendPlantLoad}, \hyperpage{62}
+    \subitem {SendPlantLVDT}, \hyperpage{62}
+    \subitem {SendPosition}, \hyperpage{62}
+    \subitem {StopMach}, \hyperpage{62}
+    \subitem {update\_value}, \hyperpage{62}
+    \subitem {UpdatePlantLoad}, \hyperpage{63}
+    \subitem {UpdatePlantLVDT}, \hyperpage{63}
+    \subitem {VENDOR\_ID}, \hyperpage{59}
+  \item {EthercatManager.h}, \hyperpage{65}, \hyperpage{70}
+    \subitem {check\_states}, \hyperpage{66}
+    \subitem {EL1004\_3\_dt}, \hyperpage{68}
+    \subitem {EL1004\_5\_dt}, \hyperpage{69}
+    \subitem {EL1008\_dt}, \hyperpage{69}
+    \subitem {EL1904\_dt}, \hyperpage{69}
+    \subitem {EL2008\_dt}, \hyperpage{69}
+    \subitem {EL3356\_dt}, \hyperpage{69}
+    \subitem {EL3602\_dt}, \hyperpage{69}
+    \subitem {EL3751\_dt}, \hyperpage{69}
+    \subitem {emr\_checking\_ethercat}, \hyperpage{66}
+    \subitem {Ethercat\_Run}, \hyperpage{66}
+    \subitem {getLoad}, \hyperpage{66}
+    \subitem {getLVDT}, \hyperpage{66}
+    \subitem {getPlantActuator}, \hyperpage{66}
+    \subitem {getPlantLoad}, \hyperpage{66}
+    \subitem {getPlantLVDT}, \hyperpage{66}
+    \subitem {gettemperature}, \hyperpage{67}
+    \subitem {IDLE\_Ethercat\_Check}, \hyperpage{67}
+    \subitem {init\_ethercat}, \hyperpage{67}
+    \subitem {recv\_domain}, \hyperpage{67}
+    \subitem {send\_domain}, \hyperpage{67}
+    \subitem {sending}, \hyperpage{69}
+    \subitem {SendLoad}, \hyperpage{67}
+    \subitem {SendLVDT}, \hyperpage{67}
+    \subitem {SendPlantLoad}, \hyperpage{67}
+    \subitem {SendPlantLVDT}, \hyperpage{68}
+    \subitem {SendPosition}, \hyperpage{68}
+    \subitem {StopMach}, \hyperpage{68}
+    \subitem {update\_value}, \hyperpage{68}
+    \subitem {UpdatePlantLoad}, \hyperpage{68}
+    \subitem {UpdatePlantLVDT}, \hyperpage{68}
+  \item {EthercatThread}
+    \subitem {main.cpp}, \hyperpage{80}
+  \item {exec}
+    \subitem {declare.h}, \hyperpage{31}
+    \subitem {global.h}, \hyperpage{44}
+    \subitem {main.cpp}, \hyperpage{80}
+  \item {EXECUTE}
+    \subitem {declare.h}, \hyperpage{35}
+    \subitem {global.h}, \hyperpage{48}
+
+  \indexspace
+
+  \item {feedback\_file}
+    \subitem {declare.h}, \hyperpage{35}
+    \subitem {global.h}, \hyperpage{48}
+  \item {Filter\_SW}
+    \subitem {Digi\_Input\_t}, \hyperpage{9}
+  \item {FINAL\_COUNT\_DATA}
+    \subitem {declare.h}, \hyperpage{35}
+    \subitem {global.h}, \hyperpage{48}
+  \item {FinalBufIndex}
+    \subitem {declare.h}, \hyperpage{35}
+    \subitem {global.h}, \hyperpage{48}
+  \item {firing}
+    \subitem {Mqttsendrecv}, \hyperpage{25}
+  \item {firsttime}
+    \subitem {GUIInterface.cpp}, \hyperpage{72}
+  \item {FIVE\_HUNDRED\_US}
+    \subitem {global.h}, \hyperpage{44}
+  \item {FIVE\_THOUSAND\_US}
+    \subitem {global.h}, \hyperpage{44}
+  \item {Force}
+    \subitem {declare.h}, \hyperpage{35}
+    \subitem {global.h}, \hyperpage{48}
+
+  \indexspace
+
+  \item {GAIN\_UPDATE}
+    \subitem {declare.h}, \hyperpage{35}
+    \subitem {global.h}, \hyperpage{48}
+  \item {getCurrentDateTimeWithNanoseconds}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{74}
+  \item {getLoad}
+    \subitem {EthercatManager.cpp}, \hyperpage{60}
+    \subitem {EthercatManager.h}, \hyperpage{66}
+  \item {getLVDT}
+    \subitem {EthercatManager.cpp}, \hyperpage{60}
+    \subitem {EthercatManager.h}, \hyperpage{66}
+  \item {getPlantActuator}
+    \subitem {EthercatManager.cpp}, \hyperpage{61}
+    \subitem {EthercatManager.h}, \hyperpage{66}
+  \item {getPlantLoad}
+    \subitem {EthercatManager.cpp}, \hyperpage{61}
+    \subitem {EthercatManager.h}, \hyperpage{66}
+  \item {getPlantLVDT}
+    \subitem {EthercatManager.cpp}, \hyperpage{61}
+    \subitem {EthercatManager.h}, \hyperpage{66}
+  \item {gettemperature}
+    \subitem {EthercatManager.cpp}, \hyperpage{61}
+    \subitem {EthercatManager.h}, \hyperpage{67}
+  \item {global.h}, \hyperpage{40}, \hyperpage{53}
+    \subitem {Actuator}, \hyperpage{46}
+    \subitem {Angle}, \hyperpage{46}
+    \subitem {BufferIndex}, \hyperpage{46}
+    \subitem {CONTROL\_feedback}, \hyperpage{46}
+    \subitem {CONTROL\_feedback\_t}, \hyperpage{42}
+    \subitem {COUNTER\_START}, \hyperpage{47}
+    \subitem {CV\_Angle}, \hyperpage{47}
+    \subitem {CV\_Time}, \hyperpage{47}
+    \subitem {CycleCompleted}, \hyperpage{47}
+    \subitem {Digi\_Input}, \hyperpage{47}
+    \subitem {Displacement}, \hyperpage{47}
+    \subitem {emr\_checker}, \hyperpage{44}
+    \subitem {EMR\_STATE}, \hyperpage{43}
+    \subitem {EMR\_STOP\_C}, \hyperpage{42}
+    \subitem {EMR\_SW\_C}, \hyperpage{42}
+    \subitem {Encoder}, \hyperpage{47}
+    \subitem {Encoder\_data}, \hyperpage{47}
+    \subitem {Encoder\_dt}, \hyperpage{48}
+    \subitem {EtherCAT\_t}, \hyperpage{42}
+    \subitem {exec}, \hyperpage{44}
+    \subitem {EXECUTE}, \hyperpage{48}
+    \subitem {feedback\_file}, \hyperpage{48}
+    \subitem {FINAL\_COUNT\_DATA}, \hyperpage{48}
+    \subitem {FinalBufIndex}, \hyperpage{48}
+    \subitem {FIVE\_HUNDRED\_US}, \hyperpage{44}
+    \subitem {FIVE\_THOUSAND\_US}, \hyperpage{44}
+    \subitem {Force}, \hyperpage{48}
+    \subitem {GAIN\_UPDATE}, \hyperpage{48}
+    \subitem {GUIConnect\_obj}, \hyperpage{48}
+    \subitem {IDLE\_C}, \hyperpage{42}
+    \subitem {IDLE\_STATE}, \hyperpage{44}
+    \subitem {INIT\_STATE}, \hyperpage{43}
+    \subitem {JOG\_STATE}, \hyperpage{43}
+    \subitem {JOG\_VALUE}, \hyperpage{49}
+    \subitem {LEARNING\_STATE}, \hyperpage{43}
+    \subitem {LIMIT\_COUNT}, \hyperpage{49}
+    \subitem {LIMT\_COUNTER\_DATA}, \hyperpage{49}
+    \subitem {Load\_Cell}, \hyperpage{49}
+    \subitem {LOCK\_STATE}, \hyperpage{44}
+    \subitem {LVDT}, \hyperpage{49}
+    \subitem {LVDT\_MODE}, \hyperpage{43}
+    \subitem {MACHINE\_t}, \hyperpage{43}
+    \subitem {MAIN\_ABN\_STATE}, \hyperpage{44}
+    \subitem {MAIN\_BACKUP\_RECOVERY\_STATE}, \hyperpage{44}
+    \subitem {MAIN\_BACKUP\_STATE}, \hyperpage{45}
+    \subitem {MAIN\_EMR\_STATE}, \hyperpage{45}
+    \subitem {MAIN\_FAULT\_STATE}, \hyperpage{45}
+    \subitem {MAIN\_GAIN\_CHECK}, \hyperpage{45}
+    \subitem {MAIN\_INIT\_STATE}, \hyperpage{45}
+    \subitem {MAIN\_LEARN\_STATE}, \hyperpage{45}
+    \subitem {MAIN\_OFF\_STATE}, \hyperpage{45}
+    \subitem {MAIN\_ON\_STATE}, \hyperpage{45}
+    \subitem {MAIN\_READY\_STATE}, \hyperpage{46}
+    \subitem {MAIN\_RUN\_STATE}, \hyperpage{46}
+    \subitem {Motor}, \hyperpage{49}
+    \subitem {OFF\_M}, \hyperpage{43}
+    \subitem {Oil\_Current}, \hyperpage{49}
+    \subitem {Oil\_Filter}, \hyperpage{49}
+    \subitem {Oil\_Level}, \hyperpage{50}
+    \subitem {Oil\_Temperature}, \hyperpage{50}
+    \subitem {ON\_M}, \hyperpage{43}
+    \subitem {ONE\_THOUSAND\_US}, \hyperpage{44}
+    \subitem {OPERATIONAL}, \hyperpage{43}
+    \subitem {Pattern\_Number}, \hyperpage{50}
+    \subitem {Pattern\_Repeat}, \hyperpage{50}
+    \subitem {PAUSE\_STATE}, \hyperpage{44}
+    \subitem {PLANT\_MODEL}, \hyperpage{43}
+    \subitem {POWER\_OFF\_C}, \hyperpage{42}
+    \subitem {Pressure}, \hyperpage{50}
+    \subitem {prev\_Encoder\_dt}, \hyperpage{50}
+    \subitem {PREV\_JOG\_VALUE}, \hyperpage{50}
+    \subitem {PREV\_STATE}, \hyperpage{50}
+    \subitem {release\_one}, \hyperpage{51}
+    \subitem {release\_two}, \hyperpage{51}
+    \subitem {RESET\_C}, \hyperpage{42}
+    \subitem {RUN\_COUNTER\_DATA}, \hyperpage{51}
+    \subitem {RUNNING}, \hyperpage{43}
+    \subitem {RUNNING\_MODE}, \hyperpage{51}
+    \subitem {RUNNING\_MODE\_t}, \hyperpage{43}
+    \subitem {RUNNING\_STATE}, \hyperpage{43}
+    \subitem {SAFE\_OP}, \hyperpage{43}
+    \subitem {SampleTimeNS}, \hyperpage{51}
+    \subitem {SC\_Number}, \hyperpage{51}
+    \subitem {SC\_Repeat}, \hyperpage{51}
+    \subitem {SHUTDOWN}, \hyperpage{51}
+    \subitem {SINGLE\_BUF}, \hyperpage{52}
+    \subitem {spline\_AC}, \hyperpage{52}
+    \subitem {STATE}, \hyperpage{52}
+    \subitem {STATE\_t}, \hyperpage{43}
+    \subitem {STEERING\_STATE\_MACHINE}, \hyperpage{46}
+    \subitem {STOP\_C}, \hyperpage{42}
+    \subitem {STOP\_STATE}, \hyperpage{44}
+    \subitem {TEN\_THOUSAND\_US}, \hyperpage{44}
+    \subitem {Time}, \hyperpage{52}
+    \subitem {TIME\_SEQUENCE}, \hyperpage{52}
+    \subitem {TIME\_SEQUENCE\_t}, \hyperpage{44}
+    \subitem {TWO\_THOUSAND\_US}, \hyperpage{44}
+    \subitem {UPS\_STATE}, \hyperpage{43}
+  \item {global\_02.h}, \hyperpage{55}
+    \subitem {\_mqtt}, \hyperpage{55}
+  \item {GUI\_RUN\_MAIN}
+    \subitem {declare.h}, \hyperpage{31}
+    \subitem {GUIInterface.cpp}, \hyperpage{72}
+  \item {GUI\_task}
+    \subitem {main.cpp}, \hyperpage{82}
+  \item {GUIConnect\_obj}
+    \subitem {declare.h}, \hyperpage{35}
+    \subitem {global.h}, \hyperpage{48}
+  \item {GUIInterface.cpp}, \hyperpage{72}
+    \subitem {BufVal}, \hyperpage{72}
+    \subitem {firsttime}, \hyperpage{72}
+    \subitem {GUI\_RUN\_MAIN}, \hyperpage{72}
+    \subitem {parse\_the\_cycles}, \hyperpage{72}
+    \subitem {spline\_AC}, \hyperpage{72}
+  \item {GUIThread}
+    \subitem {main.cpp}, \hyperpage{81}
+
+  \indexspace
+
+  \item {HeartBeatSender}
+    \subitem {Mqttsendrecv}, \hyperpage{25}
+  \item {high}
+    \subitem {EL3751\_t}, \hyperpage{22}
+
+  \indexspace
+
+  \item {IDLE\_C}
+    \subitem {global.h}, \hyperpage{42}
+  \item {IDLE\_dt}
+    \subitem {byte\_to\_bit\_t}, \hyperpage{7}
+  \item {IDLE\_Ethercat\_Check}
+    \subitem {EthercatManager.cpp}, \hyperpage{61}
+    \subitem {EthercatManager.h}, \hyperpage{67}
+  \item {IDLE\_input\_t}, \hyperpage{23}
+    \subitem {bit01}, \hyperpage{23}
+    \subitem {bit02}, \hyperpage{23}
+    \subitem {bit03}, \hyperpage{23}
+    \subitem {bit04}, \hyperpage{24}
+    \subitem {bit05}, \hyperpage{24}
+    \subitem {bit06}, \hyperpage{24}
+    \subitem {bit07}, \hyperpage{24}
+    \subitem {bit08}, \hyperpage{24}
+  \item {IDLE\_STATE}
+    \subitem {global.h}, \hyperpage{44}
+  \item {init\_ethercat}
+    \subitem {EthercatManager.cpp}, \hyperpage{61}
+    \subitem {EthercatManager.h}, \hyperpage{67}
+  \item {INIT\_STATE}
+    \subitem {global.h}, \hyperpage{43}
+  \item {initialization}
+    \subitem {Mqttsendrecv}, \hyperpage{25}
+  \item {INPUT\_01}
+    \subitem {EL1008\_t}, \hyperpage{11}
+  \item {Input\_01}
+    \subitem {EL1004\_t}, \hyperpage{10}
+  \item {INPUT\_02}
+    \subitem {EL1008\_t}, \hyperpage{11}
+  \item {Input\_02}
+    \subitem {EL1004\_t}, \hyperpage{10}
+  \item {INPUT\_03}
+    \subitem {EL1008\_t}, \hyperpage{11}
+  \item {Input\_03}
+    \subitem {EL1004\_t}, \hyperpage{10}
+  \item {INPUT\_04}
+    \subitem {EL1008\_t}, \hyperpage{11}
+  \item {Input\_04}
+    \subitem {EL1004\_t}, \hyperpage{10}
+  \item {INPUT\_05}
+    \subitem {EL1008\_t}, \hyperpage{12}
+  \item {INPUT\_06}
+    \subitem {EL1008\_t}, \hyperpage{12}
+  \item {INPUT\_07}
+    \subitem {EL1008\_t}, \hyperpage{12}
+  \item {INPUT\_08}
+    \subitem {EL1008\_t}, \hyperpage{12}
+  \item {input\_C\_C}
+    \subitem {EL3751\_t}, \hyperpage{22}
+
+  \indexspace
+
+  \item {JOG\_STATE}
+    \subitem {global.h}, \hyperpage{43}
+  \item {JOG\_VALUE}
+    \subitem {declare.h}, \hyperpage{35}
+    \subitem {global.h}, \hyperpage{49}
+
+  \indexspace
+
+  \item {LC\_PID}
+    \subitem {ControlSystem.cpp}, \hyperpage{56}
+  \item {LEARNING\_STATE}
+    \subitem {global.h}, \hyperpage{43}
+  \item {Limit1}
+    \subitem {EL3602\_t}, \hyperpage{19}
+  \item {Limit2}
+    \subitem {EL3602\_t}, \hyperpage{19}
+  \item {Limit\_1}
+    \subitem {EL3602\_t}, \hyperpage{19}
+  \item {Limit\_2}
+    \subitem {EL3602\_t}, \hyperpage{19}
+  \item {LIMIT\_COUNT}
+    \subitem {declare.h}, \hyperpage{36}
+    \subitem {global.h}, \hyperpage{49}
+  \item {LIMT\_COUNTER\_DATA}
+    \subitem {declare.h}, \hyperpage{36}
+    \subitem {global.h}, \hyperpage{49}
+  \item {Load\_Cell}
+    \subitem {declare.h}, \hyperpage{36}
+    \subitem {global.h}, \hyperpage{49}
+  \item {load\_data\_to\_mqtt\_buffer}
+    \subitem {ControlSystem.cpp}, \hyperpage{57}
+  \item {LoadBlock}
+    \subitem {PlantModel.cpp}, \hyperpage{78}
+  \item {LOCK\_STATE}
+    \subitem {global.h}, \hyperpage{44}
+  \item {low}
+    \subitem {EL3751\_t}, \hyperpage{22}
+  \item {LVDT}
+    \subitem {declare.h}, \hyperpage{36}
+    \subitem {global.h}, \hyperpage{49}
+  \item {LVDT\_MODE}
+    \subitem {global.h}, \hyperpage{43}
+  \item {LVDT\_Mode\_Run}
+    \subitem {ControlSystem.cpp}, \hyperpage{57}
+  \item {LVDT\_PID}
+    \subitem {ControlSystem.cpp}, \hyperpage{57}
+  \item {LVDTBlock}
+    \subitem {PlantModel.cpp}, \hyperpage{78}
+
+  \indexspace
+
+  \item {mA\_val}
+    \subitem {PlantModel.cpp}, \hyperpage{79}
+  \item {MACHINE\_t}
+    \subitem {global.h}, \hyperpage{43}
+  \item {machine\_to\_str}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{74}
+  \item {main}
+    \subitem {main.cpp}, \hyperpage{81}
+  \item {main.cpp}, \hyperpage{80}
+    \subitem {CS\_task}, \hyperpage{81}
+    \subitem {CSThread}, \hyperpage{80}
+    \subitem {emr\_checker}, \hyperpage{80}
+    \subitem {Ethercat\_task}, \hyperpage{82}
+    \subitem {EthercatThread}, \hyperpage{80}
+    \subitem {exec}, \hyperpage{80}
+    \subitem {GUI\_task}, \hyperpage{82}
+    \subitem {GUIThread}, \hyperpage{81}
+    \subitem {main}, \hyperpage{81}
+    \subitem {MQTT\_task}, \hyperpage{82}
+    \subitem {MQTTThread}, \hyperpage{81}
+    \subitem {Plant\_task}, \hyperpage{82}
+    \subitem {PlantThread}, \hyperpage{81}
+    \subitem {signal\_handler}, \hyperpage{81}
+  \item {MAIN\_ABN\_STATE}
+    \subitem {declare.h}, \hyperpage{31}
+    \subitem {global.h}, \hyperpage{44}
+  \item {MAIN\_BACKUP\_RECOVERY\_STATE}
+    \subitem {declare.h}, \hyperpage{31}
+    \subitem {global.h}, \hyperpage{44}
+  \item {MAIN\_BACKUP\_STATE}
+    \subitem {declare.h}, \hyperpage{31}
+    \subitem {global.h}, \hyperpage{45}
+  \item {MAIN\_EMR\_STATE}
+    \subitem {declare.h}, \hyperpage{31}
+    \subitem {global.h}, \hyperpage{45}
+  \item {MAIN\_FAULT\_STATE}
+    \subitem {declare.h}, \hyperpage{32}
+    \subitem {global.h}, \hyperpage{45}
+  \item {MAIN\_GAIN\_CHECK}
+    \subitem {declare.h}, \hyperpage{32}
+    \subitem {global.h}, \hyperpage{45}
+  \item {MAIN\_INIT\_STATE}
+    \subitem {declare.h}, \hyperpage{32}
+    \subitem {global.h}, \hyperpage{45}
+  \item {MAIN\_LEARN\_STATE}
+    \subitem {declare.h}, \hyperpage{32}
+    \subitem {global.h}, \hyperpage{45}
+  \item {MAIN\_OFF\_STATE}
+    \subitem {declare.h}, \hyperpage{32}
+    \subitem {global.h}, \hyperpage{45}
+  \item {MAIN\_ON\_STATE}
+    \subitem {declare.h}, \hyperpage{32}
+    \subitem {global.h}, \hyperpage{45}
+  \item {MAIN\_READY\_STATE}
+    \subitem {declare.h}, \hyperpage{32}
+    \subitem {global.h}, \hyperpage{46}
+  \item {MAIN\_RUN\_STATE}
+    \subitem {declare.h}, \hyperpage{32}
+    \subitem {global.h}, \hyperpage{46}
+  \item {message\_arrived}
+    \subitem {MyCallback}, \hyperpage{27}
+  \item {Motor}
+    \subitem {declare.h}, \hyperpage{36}
+    \subitem {global.h}, \hyperpage{49}
+  \item {MOTOR\_ON\_SW}
+    \subitem {Digi\_Input\_t}, \hyperpage{9}
+  \item {MQTT\_task}
+    \subitem {main.cpp}, \hyperpage{82}
+  \item {Mqttsendrecv}, \hyperpage{24}
+    \subitem {$\sim$Mqttsendrecv}, \hyperpage{25}
+    \subitem {firing}, \hyperpage{25}
+    \subitem {HeartBeatSender}, \hyperpage{25}
+    \subitem {initialization}, \hyperpage{25}
+    \subitem {Mqttsendrecv}, \hyperpage{25}
+    \subitem {pattern\_repeat}, \hyperpage{26}
+    \subitem {Pattern\_Repeat\_Status}, \hyperpage{26}
+    \subitem {recv\_values}, \hyperpage{26}
+    \subitem {send\_heartbeat}, \hyperpage{26}
+    \subitem {subcycle\_repeat}, \hyperpage{26}
+    \subitem {SubCycle\_Repeat\_Status}, \hyperpage{26}
+  \item {Mqttsendrecv.cpp}, \hyperpage{73}
+    \subitem {button\_feedback\_str}, \hyperpage{73}
+    \subitem {client\_id2}, \hyperpage{74}
+    \subitem {CountStart}, \hyperpage{73}
+    \subitem {data}, \hyperpage{74}
+    \subitem {emr\_updater}, \hyperpage{73}
+    \subitem {ethercat\_to\_str}, \hyperpage{74}
+    \subitem {getCurrentDateTimeWithNanoseconds}, \hyperpage{74}
+    \subitem {machine\_to\_str}, \hyperpage{74}
+    \subitem {prev\_COUNTER\_START}, \hyperpage{74}
+    \subitem {prev\_data}, \hyperpage{75}
+    \subitem {prev\_FINAL\_COUNT\_DATA}, \hyperpage{75}
+    \subitem {prev\_LIMIT\_COUNT}, \hyperpage{75}
+    \subitem {prev\_LIMT\_COUNTER\_DATA}, \hyperpage{75}
+    \subitem {prev\_RUN\_COUNTER\_DATA}, \hyperpage{75}
+    \subitem {publish\_topic2}, \hyperpage{75}
+    \subitem {running\_state}, \hyperpage{74}
+    \subitem {subscribe\_topic2}, \hyperpage{75}
+  \item {Mqttsendrecv.h}, \hyperpage{76}
+    \subitem {ACTION\_CONTROL}, \hyperpage{76}
+  \item {MQTTThread}
+    \subitem {main.cpp}, \hyperpage{81}
+  \item {MyCallback}, \hyperpage{27}
+    \subitem {message\_arrived}, \hyperpage{27}
+
+  \indexspace
+
+  \item {No\_Of\_samp}
+    \subitem {EL3751\_t}, \hyperpage{22}
+
+  \indexspace
+
+  \item {OFF\_M}
+    \subitem {global.h}, \hyperpage{43}
+  \item {Oil\_Current}
+    \subitem {declare.h}, \hyperpage{36}
+    \subitem {global.h}, \hyperpage{49}
+  \item {Oil\_Filter}
+    \subitem {declare.h}, \hyperpage{36}
+    \subitem {global.h}, \hyperpage{49}
+  \item {Oil\_Level}
+    \subitem {declare.h}, \hyperpage{36}
+    \subitem {global.h}, \hyperpage{50}
+  \item {Oil\_Level\_SW}
+    \subitem {Digi\_Input\_t}, \hyperpage{9}
+  \item {Oil\_Temperature}
+    \subitem {declare.h}, \hyperpage{37}
+    \subitem {global.h}, \hyperpage{50}
+  \item {ON\_M}
+    \subitem {global.h}, \hyperpage{43}
+  \item {ONE\_THOUSAND\_US}
+    \subitem {global.h}, \hyperpage{44}
+  \item {OPERATIONAL}
+    \subitem {global.h}, \hyperpage{43}
+  \item {OUTPUT\_01}
+    \subitem {EL2008\_t}, \hyperpage{14}
+  \item {OUTPUT\_02}
+    \subitem {EL2008\_t}, \hyperpage{14}
+  \item {OUTPUT\_03}
+    \subitem {EL2008\_t}, \hyperpage{14}
+  \item {OUTPUT\_04}
+    \subitem {EL2008\_t}, \hyperpage{14}
+  \item {OUTPUT\_05}
+    \subitem {EL2008\_t}, \hyperpage{15}
+  \item {OUTPUT\_06}
+    \subitem {EL2008\_t}, \hyperpage{15}
+  \item {OUTPUT\_07}
+    \subitem {EL2008\_t}, \hyperpage{15}
+  \item {OUTPUT\_08}
+    \subitem {EL2008\_t}, \hyperpage{15}
+  \item {Over\_Current\_SW}
+    \subitem {Digi\_Input\_t}, \hyperpage{9}
+  \item {over\_range}
+    \subitem {EL3751\_t}, \hyperpage{22}
+  \item {OverRange}
+    \subitem {EL3356\_t}, \hyperpage{17}
+  \item {Overrange\_01}
+    \subitem {EL3602\_t}, \hyperpage{19}
+  \item {Overrange\_02}
+    \subitem {EL3602\_t}, \hyperpage{19}
+
+  \indexspace
+
+  \item {parse\_the\_cycles}
+    \subitem {GUIInterface.cpp}, \hyperpage{72}
+  \item {Pattern\_Number}
+    \subitem {declare.h}, \hyperpage{37}
+    \subitem {global.h}, \hyperpage{50}
+  \item {Pattern\_Repeat}
+    \subitem {declare.h}, \hyperpage{37}
+    \subitem {global.h}, \hyperpage{50}
+  \item {pattern\_repeat}
+    \subitem {Mqttsendrecv}, \hyperpage{26}
+  \item {Pattern\_Repeat\_Status}
+    \subitem {Mqttsendrecv}, \hyperpage{26}
+  \item {PAUSE\_STATE}
+    \subitem {global.h}, \hyperpage{44}
+  \item {PID\_Controller}
+    \subitem {ControlSystem.cpp}, \hyperpage{57}
+  \item {Plant\_Mode\_Run}
+    \subitem {ControlSystem.cpp}, \hyperpage{57}
+  \item {PLANT\_MODEL}
+    \subitem {global.h}, \hyperpage{43}
+  \item {Plant\_model}
+    \subitem {declare.h}, \hyperpage{33}
+    \subitem {PlantModel.cpp}, \hyperpage{79}
+  \item {Plant\_task}
+    \subitem {main.cpp}, \hyperpage{82}
+  \item {PlantModel.cpp}, \hyperpage{77}
+    \subitem {ActuatorBlock}, \hyperpage{78}
+    \subitem {ConvertionBlock01}, \hyperpage{78}
+    \subitem {ConvertionBlock02}, \hyperpage{78}
+    \subitem {ConvertionBlock03}, \hyperpage{78}
+    \subitem {LoadBlock}, \hyperpage{78}
+    \subitem {LVDTBlock}, \hyperpage{78}
+    \subitem {mA\_val}, \hyperpage{79}
+    \subitem {Plant\_model}, \hyperpage{79}
+    \subitem {pressure\_val}, \hyperpage{79}
+  \item {PlantThread}
+    \subitem {main.cpp}, \hyperpage{81}
+  \item {POWER\_OFF\_C}
+    \subitem {global.h}, \hyperpage{42}
+  \item {Pressure}
+    \subitem {declare.h}, \hyperpage{37}
+    \subitem {global.h}, \hyperpage{50}
+  \item {Pressure\_up\_SW}
+    \subitem {Digi\_Input\_t}, \hyperpage{9}
+  \item {pressure\_val}
+    \subitem {PlantModel.cpp}, \hyperpage{79}
+  \item {prev\_COUNTER\_START}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{74}
+  \item {prev\_data}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{75}
+  \item {prev\_Encoder\_dt}
+    \subitem {declare.h}, \hyperpage{37}
+    \subitem {global.h}, \hyperpage{50}
+  \item {prev\_error}
+    \subitem {ControlSystem.cpp}, \hyperpage{58}
+  \item {prev\_FINAL\_COUNT\_DATA}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{75}
+  \item {PREV\_JOG\_VALUE}
+    \subitem {declare.h}, \hyperpage{37}
+    \subitem {global.h}, \hyperpage{50}
+  \item {prev\_LIMIT\_COUNT}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{75}
+  \item {prev\_LIMT\_COUNTER\_DATA}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{75}
+  \item {prev\_RUN\_COUNTER\_DATA}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{75}
+  \item {PREV\_STATE}
+    \subitem {declare.h}, \hyperpage{37}
+    \subitem {global.h}, \hyperpage{50}
+  \item {PRODUCT\_CODE\_01}
+    \subitem {EthercatManager.cpp}, \hyperpage{59}
+  \item {PRODUCT\_CODE\_02}
+    \subitem {EthercatManager.cpp}, \hyperpage{59}
+  \item {publish\_topic2}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{75}
+
+  \indexspace
+
+  \item {recv\_domain}
+    \subitem {EthercatManager.cpp}, \hyperpage{61}
+    \subitem {EthercatManager.h}, \hyperpage{67}
+  \item {recv\_values}
+    \subitem {Mqttsendrecv}, \hyperpage{26}
+  \item {release\_one}
+    \subitem {declare.h}, \hyperpage{37}
+    \subitem {global.h}, \hyperpage{51}
+  \item {release\_two}
+    \subitem {declare.h}, \hyperpage{38}
+    \subitem {global.h}, \hyperpage{51}
+  \item {RESET\_C}
+    \subitem {global.h}, \hyperpage{42}
+  \item {RESET\_SW}
+    \subitem {Digi\_Input\_t}, \hyperpage{9}
+  \item {RESOLUTION}
+    \subitem {EthercatManager.cpp}, \hyperpage{59}
+  \item {RUN\_COUNTER\_DATA}
+    \subitem {declare.h}, \hyperpage{38}
+    \subitem {global.h}, \hyperpage{51}
+  \item {RUNNING}
+    \subitem {global.h}, \hyperpage{43}
+  \item {RUNNING\_MODE}
+    \subitem {declare.h}, \hyperpage{38}
+    \subitem {global.h}, \hyperpage{51}
+  \item {RUNNING\_MODE\_t}
+    \subitem {global.h}, \hyperpage{43}
+  \item {RUNNING\_STATE}
+    \subitem {global.h}, \hyperpage{43}
+  \item {running\_state}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{74}
+
+  \indexspace
+
+  \item {SAFE\_OP}
+    \subitem {global.h}, \hyperpage{43}
+  \item {SampleTimeNS}
+    \subitem {declare.h}, \hyperpage{38}
+    \subitem {global.h}, \hyperpage{51}
+  \item {SC\_Number}
+    \subitem {declare.h}, \hyperpage{38}
+    \subitem {global.h}, \hyperpage{51}
+  \item {SC\_Repeat}
+    \subitem {declare.h}, \hyperpage{38}
+    \subitem {global.h}, \hyperpage{51}
+  \item {send\_domain}
+    \subitem {EthercatManager.cpp}, \hyperpage{61}
+    \subitem {EthercatManager.h}, \hyperpage{67}
+  \item {send\_heartbeat}
+    \subitem {Mqttsendrecv}, \hyperpage{26}
+  \item {sending}
+    \subitem {EthercatManager.cpp}, \hyperpage{64}
+    \subitem {EthercatManager.h}, \hyperpage{69}
+  \item {SendLoad}
+    \subitem {EthercatManager.cpp}, \hyperpage{62}
+    \subitem {EthercatManager.h}, \hyperpage{67}
+  \item {SendLVDT}
+    \subitem {EthercatManager.cpp}, \hyperpage{62}
+    \subitem {EthercatManager.h}, \hyperpage{67}
+  \item {SendPlantLoad}
+    \subitem {EthercatManager.cpp}, \hyperpage{62}
+    \subitem {EthercatManager.h}, \hyperpage{67}
+  \item {SendPlantLVDT}
+    \subitem {EthercatManager.cpp}, \hyperpage{62}
+    \subitem {EthercatManager.h}, \hyperpage{68}
+  \item {SendPosition}
+    \subitem {EthercatManager.cpp}, \hyperpage{62}
+    \subitem {EthercatManager.h}, \hyperpage{68}
+  \item {SHUTDOWN}
+    \subitem {declare.h}, \hyperpage{38}
+    \subitem {global.h}, \hyperpage{51}
+  \item {signal\_handler}
+    \subitem {main.cpp}, \hyperpage{81}
+  \item {SINGLE\_BUF}
+    \subitem {declare.h}, \hyperpage{38}
+    \subitem {global.h}, \hyperpage{52}
+  \item {spline\_AC}
+    \subitem {global.h}, \hyperpage{52}
+    \subitem {GUIInterface.cpp}, \hyperpage{72}
+  \item {start\_tm}
+    \subitem {ControlSystem.cpp}, \hyperpage{58}
+  \item {STATE}
+    \subitem {declare.h}, \hyperpage{39}
+    \subitem {global.h}, \hyperpage{52}
+  \item {State\_machine.cpp}, \hyperpage{79}
+    \subitem {STEERING\_STATE\_MACHINE}, \hyperpage{79}
+  \item {STATE\_t}
+    \subitem {global.h}, \hyperpage{43}
+  \item {SteadyState}
+    \subitem {EL3356\_t}, \hyperpage{17}
+  \item {STEERING\_STATE\_MACHINE}
+    \subitem {declare.h}, \hyperpage{33}
+    \subitem {global.h}, \hyperpage{46}
+    \subitem {State\_machine.cpp}, \hyperpage{79}
+  \item {STOP\_C}
+    \subitem {global.h}, \hyperpage{42}
+  \item {STOP\_STATE}
+    \subitem {global.h}, \hyperpage{44}
+  \item {StopMach}
+    \subitem {EthercatManager.cpp}, \hyperpage{62}
+    \subitem {EthercatManager.h}, \hyperpage{68}
+  \item {sub\_Index\_001}
+    \subitem {EL3751\_t}, \hyperpage{22}
+  \item {sub\_index\_1}
+    \subitem {EL1904\_t}, \hyperpage{13}
+  \item {sub\_index\_2}
+    \subitem {EL1904\_t}, \hyperpage{13}
+  \item {sub\_index\_3}
+    \subitem {EL1904\_t}, \hyperpage{13}
+  \item {sub\_index\_4}
+    \subitem {EL1904\_t}, \hyperpage{13}
+  \item {subcycle\_repeat}
+    \subitem {Mqttsendrecv}, \hyperpage{26}
+  \item {SubCycle\_Repeat\_Status}
+    \subitem {Mqttsendrecv}, \hyperpage{26}
+  \item {subscribe\_topic2}
+    \subitem {Mqttsendrecv.cpp}, \hyperpage{75}
+  \item {SyncError}
+    \subitem {EL3356\_t}, \hyperpage{17}
+
+  \indexspace
+
+  \item {TEN\_THOUSAND\_US}
+    \subitem {global.h}, \hyperpage{44}
+  \item {thread.h}, \hyperpage{82, 83}
+    \subitem {thread\_create\_rt}, \hyperpage{82}
+  \item {thread\_create\_rt}
+    \subitem {thread.h}, \hyperpage{82}
+  \item {threadAddTimespecByNs}
+    \subitem {ControlSystem.cpp}, \hyperpage{57}
+  \item {TIME}
+    \subitem {ControlSystem.cpp}, \hyperpage{56}
+  \item {Time}
+    \subitem {declare.h}, \hyperpage{39}
+    \subitem {global.h}, \hyperpage{52}
+  \item {TIME\_SEQUENCE}
+    \subitem {declare.h}, \hyperpage{39}
+    \subitem {global.h}, \hyperpage{52}
+  \item {TIME\_SEQUENCE\_t}
+    \subitem {global.h}, \hyperpage{44}
+  \item {Toggle}
+    \subitem {EL3356\_t}, \hyperpage{17}
+  \item {total\_error}
+    \subitem {ControlSystem.cpp}, \hyperpage{58}
+  \item {TWO\_THOUSAND\_US}
+    \subitem {global.h}, \hyperpage{44}
+  \item {TXpdo\_state}
+    \subitem {EL3751\_t}, \hyperpage{22}
+  \item {TxPDO\_State\_01}
+    \subitem {EL3602\_t}, \hyperpage{19}
+  \item {TxPDO\_State\_02}
+    \subitem {EL3602\_t}, \hyperpage{20}
+  \item {TxPDO\_Toggle\_01}
+    \subitem {EL3602\_t}, \hyperpage{20}
+  \item {TxPDO\_Toggle\_02}
+    \subitem {EL3602\_t}, \hyperpage{20}
+
+  \indexspace
+
+  \item {under\_range}
+    \subitem {EL3751\_t}, \hyperpage{23}
+  \item {Underrange\_01}
+    \subitem {EL3602\_t}, \hyperpage{20}
+  \item {Underrange\_02}
+    \subitem {EL3602\_t}, \hyperpage{20}
+  \item {update\_value}
+    \subitem {EthercatManager.cpp}, \hyperpage{62}
+    \subitem {EthercatManager.h}, \hyperpage{68}
+  \item {UpdatePlantLoad}
+    \subitem {EthercatManager.cpp}, \hyperpage{63}
+    \subitem {EthercatManager.h}, \hyperpage{68}
+  \item {UpdatePlantLVDT}
+    \subitem {EthercatManager.cpp}, \hyperpage{63}
+    \subitem {EthercatManager.h}, \hyperpage{68}
+  \item {UPS\_STATE}
+    \subitem {global.h}, \hyperpage{43}
+
+  \indexspace
+
+  \item {Value}
+    \subitem {EL3356\_t}, \hyperpage{17}
+  \item {Value\_01}
+    \subitem {EL3602\_t}, \hyperpage{20}
+  \item {Value\_02}
+    \subitem {EL3602\_t}, \hyperpage{20}
+  \item {VENDOR\_ID}
+    \subitem {EthercatManager.cpp}, \hyperpage{59}
+
+\end{theindex}

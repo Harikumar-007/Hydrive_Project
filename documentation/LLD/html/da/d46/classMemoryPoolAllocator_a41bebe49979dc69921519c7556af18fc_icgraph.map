@@ -1,0 +1,5 @@
+<map id="MemoryPoolAllocator::AddChunk" name="MemoryPoolAllocator::AddChunk">
+<area shape="rect" id="node1" title="Creates a new chunk." alt="" coords="427,5,589,47"/>
+<area shape="rect" id="node2" href="$da/d46/classMemoryPoolAllocator.html#a8d300531c1f556172aef1259ff55cb48" title="Allocates a memory block. (concept Allocator)" alt="" coords="216,5,379,47"/>
+<area shape="rect" id="node3" href="$da/d46/classMemoryPoolAllocator.html#a7c273279d361b207ff622d4bdfc63074" title="Resizes a memory block (concept Allocator)" alt="" coords="5,5,168,47"/>
+</map>

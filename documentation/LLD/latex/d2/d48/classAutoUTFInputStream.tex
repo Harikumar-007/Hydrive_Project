@@ -1,0 +1,128 @@
+\hypertarget{classAutoUTFInputStream}{}\doxysection{Auto\+UTFInput\+Stream\texorpdfstring{$<$}{<} Char\+Type, Input\+Byte\+Stream \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classAutoUTFInputStream}\index{AutoUTFInputStream$<$ CharType, InputByteStream $>$@{AutoUTFInputStream$<$ CharType, InputByteStream $>$}}
+
+
+Input stream wrapper with dynamically bound encoding and automatic encoding detection.  
+
+
+
+
+{\ttfamily \#include $<$encodedstream.\+h$>$}
+
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_a3bb3eb46f2c20404a7ac21963cfe348f}\label{classAutoUTFInputStream_a3bb3eb46f2c20404a7ac21963cfe348f}} 
+typedef Char\+Type {\bfseries Ch}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAutoUTFInputStream_a83837fced0971ba26dd9a8ec1575abb0}{Auto\+UTFInput\+Stream}} (Input\+Byte\+Stream \&is, UTFType type=k\+UTF8)
+\begin{DoxyCompactList}\small\item\em Constructor. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_ad8e8b71e852db11a841fbba40431c5d1}\label{classAutoUTFInputStream_ad8e8b71e852db11a841fbba40431c5d1}} 
+UTFType {\bfseries Get\+Type} () const
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_a8831def623c28a3ec1d59b75abe5b20e}\label{classAutoUTFInputStream_a8831def623c28a3ec1d59b75abe5b20e}} 
+bool {\bfseries Has\+BOM} () const
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_a616fbe24878a2026fbc7743acb50438c}\label{classAutoUTFInputStream_a616fbe24878a2026fbc7743acb50438c}} 
+Ch {\bfseries Peek} () const
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_a652cd1ae8bd848a5ecce4efa1ebd0f38}\label{classAutoUTFInputStream_a652cd1ae8bd848a5ecce4efa1ebd0f38}} 
+Ch {\bfseries Take} ()
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_a6b847c75309e4ed36957f232b9ce88d1}\label{classAutoUTFInputStream_a6b847c75309e4ed36957f232b9ce88d1}} 
+size\+\_\+t {\bfseries Tell} () const
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_a5ea730d1ab715f58ce4f9e3dcd77810a}\label{classAutoUTFInputStream_a5ea730d1ab715f58ce4f9e3dcd77810a}} 
+void {\bfseries Put} (Ch)
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_aecc08f52794d761fc1b729907a83dcf8}\label{classAutoUTFInputStream_aecc08f52794d761fc1b729907a83dcf8}} 
+void {\bfseries Flush} ()
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_a5ed99e5f59547e83575b7f65cb4ea643}\label{classAutoUTFInputStream_a5ed99e5f59547e83575b7f65cb4ea643}} 
+Ch $\ast$ {\bfseries Put\+Begin} ()
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_a41bd66602f82d344383792feac34f9f7}\label{classAutoUTFInputStream_a41bd66602f82d344383792feac34f9f7}} 
+size\+\_\+t {\bfseries Put\+End} (Ch $\ast$)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_a106a0af4b098cc88e1dba285b8f563ae}\label{classAutoUTFInputStream_a106a0af4b098cc88e1dba285b8f563ae}} 
+typedef Ch($\ast$ {\bfseries Take\+Func}) (Input\+Byte\+Stream \&is)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_a74f5efc9cfc9e9978d81a3282abf17da}\label{classAutoUTFInputStream_a74f5efc9cfc9e9978d81a3282abf17da}} 
+{\bfseries RAPIDJSON\+\_\+\+STATIC\+\_\+\+ASSERT} (sizeof(typename Input\+Byte\+Stream\+::\+Ch)==1)
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_a54001615e50304edf4a4ac1b2931f5d7}\label{classAutoUTFInputStream_a54001615e50304edf4a4ac1b2931f5d7}} 
+{\bfseries Auto\+UTFInput\+Stream} (const \mbox{\hyperlink{classAutoUTFInputStream}{Auto\+UTFInput\+Stream}} \&)
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_a6e4e37102334a8a055787e59209ea012}\label{classAutoUTFInputStream_a6e4e37102334a8a055787e59209ea012}} 
+\mbox{\hyperlink{classAutoUTFInputStream}{Auto\+UTFInput\+Stream}} \& {\bfseries operator=} (const \mbox{\hyperlink{classAutoUTFInputStream}{Auto\+UTFInput\+Stream}} \&)
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_ae7ec4841acf560cdaee9204d6ad5dec8}\label{classAutoUTFInputStream_ae7ec4841acf560cdaee9204d6ad5dec8}} 
+void {\bfseries Detect\+Type} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_aee206b352000902d02dac147761a61dc}\label{classAutoUTFInputStream_aee206b352000902d02dac147761a61dc}} 
+Input\+Byte\+Stream $\ast$ {\bfseries is\+\_\+}
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_aef307895f82bc15a7a37ded277aefe2e}\label{classAutoUTFInputStream_aef307895f82bc15a7a37ded277aefe2e}} 
+UTFType {\bfseries type\+\_\+}
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_a1b89f7dca4c3c462347bf7bc066a2fe1}\label{classAutoUTFInputStream_a1b89f7dca4c3c462347bf7bc066a2fe1}} 
+Ch {\bfseries current\+\_\+}
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_a8996755d783dcae9049d9f1ad96391fb}\label{classAutoUTFInputStream_a8996755d783dcae9049d9f1ad96391fb}} 
+Take\+Func {\bfseries take\+Func\+\_\+}
+\item 
+\mbox{\Hypertarget{classAutoUTFInputStream_ac329c186f5b0dc82433effecaaf1bf46}\label{classAutoUTFInputStream_ac329c186f5b0dc82433effecaaf1bf46}} 
+bool {\bfseries has\+BOM\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Char\+Type, typename Input\+Byte\+Stream$>$\newline
+class Auto\+UTFInput\+Stream$<$ Char\+Type, Input\+Byte\+Stream $>$}
+Input stream wrapper with dynamically bound encoding and automatic encoding detection. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Char\+Type} & Type of character for reading. \\
+\hline
+{\em Input\+Byte\+Stream} & type of input byte stream to be wrapped. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classAutoUTFInputStream_a83837fced0971ba26dd9a8ec1575abb0}\label{classAutoUTFInputStream_a83837fced0971ba26dd9a8ec1575abb0}} 
+\index{AutoUTFInputStream$<$ CharType, InputByteStream $>$@{AutoUTFInputStream$<$ CharType, InputByteStream $>$}!AutoUTFInputStream@{AutoUTFInputStream}}
+\index{AutoUTFInputStream@{AutoUTFInputStream}!AutoUTFInputStream$<$ CharType, InputByteStream $>$@{AutoUTFInputStream$<$ CharType, InputByteStream $>$}}
+\doxysubsubsection{\texorpdfstring{AutoUTFInputStream()}{AutoUTFInputStream()}}
+{\footnotesize\ttfamily template$<$typename Char\+Type , typename Input\+Byte\+Stream $>$ \\
+\mbox{\hyperlink{classAutoUTFInputStream}{Auto\+UTFInput\+Stream}}$<$ Char\+Type, Input\+Byte\+Stream $>$\mbox{\hyperlink{classAutoUTFInputStream}{\+::\+Auto\+UTFInput\+Stream}} (\begin{DoxyParamCaption}\item[{Input\+Byte\+Stream \&}]{is,  }\item[{UTFType}]{type = {\ttfamily kUTF8} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em is} & input stream to be wrapped. \\
+\hline
+{\em type} & UTF encoding type if it is not detected from the stream. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+encodedstream.\+h\end{DoxyCompactItemize}

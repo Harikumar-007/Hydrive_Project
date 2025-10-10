@@ -1,0 +1,84 @@
+\hypertarget{classFileWriteStream}{}\doxysection{File\+Write\+Stream Class Reference}
+\label{classFileWriteStream}\index{FileWriteStream@{FileWriteStream}}
+
+
+Wrapper of C file stream for output using fwrite().  
+
+
+
+
+{\ttfamily \#include $<$filewritestream.\+h$>$}
+
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classFileWriteStream_abc16aeb69ad4176263ddfcb837fb7b49}\label{classFileWriteStream_abc16aeb69ad4176263ddfcb837fb7b49}} 
+typedef char {\bfseries Ch}
+\begin{DoxyCompactList}\small\item\em Character type. Only support char. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classFileWriteStream_a553ea3e7377a7f7cace2daa3cc90e1a1}\label{classFileWriteStream_a553ea3e7377a7f7cace2daa3cc90e1a1}} 
+{\bfseries File\+Write\+Stream} (std\+::\+FILE $\ast$fp, char $\ast$buffer, size\+\_\+t buffer\+Size)
+\item 
+\mbox{\Hypertarget{classFileWriteStream_af6a6061d0accd939fa475b9b34427d85}\label{classFileWriteStream_af6a6061d0accd939fa475b9b34427d85}} 
+void {\bfseries Put} (char c)
+\item 
+\mbox{\Hypertarget{classFileWriteStream_ad9ec108b24316a2c1c83c6ddc75d308a}\label{classFileWriteStream_ad9ec108b24316a2c1c83c6ddc75d308a}} 
+void {\bfseries PutN} (char c, size\+\_\+t n)
+\item 
+\mbox{\Hypertarget{classFileWriteStream_a939fbf183ba36464c5e0837df4329d37}\label{classFileWriteStream_a939fbf183ba36464c5e0837df4329d37}} 
+void {\bfseries Flush} ()
+\item 
+\mbox{\Hypertarget{classFileWriteStream_ab556c7e26346ddff0e579a53c09c3a13}\label{classFileWriteStream_ab556c7e26346ddff0e579a53c09c3a13}} 
+char {\bfseries Peek} () const
+\item 
+\mbox{\Hypertarget{classFileWriteStream_ac927a0ae09a85eaba58a74ceb04b40ed}\label{classFileWriteStream_ac927a0ae09a85eaba58a74ceb04b40ed}} 
+char {\bfseries Take} ()
+\item 
+\mbox{\Hypertarget{classFileWriteStream_a06272de32d6ac4d10c9bd5deb79a0234}\label{classFileWriteStream_a06272de32d6ac4d10c9bd5deb79a0234}} 
+size\+\_\+t {\bfseries Tell} () const
+\item 
+\mbox{\Hypertarget{classFileWriteStream_a3805559e228703c94d1165f0653e1f64}\label{classFileWriteStream_a3805559e228703c94d1165f0653e1f64}} 
+char $\ast$ {\bfseries Put\+Begin} ()
+\item 
+\mbox{\Hypertarget{classFileWriteStream_a54b14047e4c998db0594290605f8f0dc}\label{classFileWriteStream_a54b14047e4c998db0594290605f8f0dc}} 
+size\+\_\+t {\bfseries Put\+End} (char $\ast$)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classFileWriteStream_a62cc69f885b946b6bc2935f40c970cbb}\label{classFileWriteStream_a62cc69f885b946b6bc2935f40c970cbb}} 
+{\bfseries File\+Write\+Stream} (const \mbox{\hyperlink{classFileWriteStream}{File\+Write\+Stream}} \&)
+\item 
+\mbox{\Hypertarget{classFileWriteStream_a41ed06dc63f576bbab6dd323c6f4056c}\label{classFileWriteStream_a41ed06dc63f576bbab6dd323c6f4056c}} 
+\mbox{\hyperlink{classFileWriteStream}{File\+Write\+Stream}} \& {\bfseries operator=} (const \mbox{\hyperlink{classFileWriteStream}{File\+Write\+Stream}} \&)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classFileWriteStream_aac23a58bdaa601d276c57b5bcf5b0246}\label{classFileWriteStream_aac23a58bdaa601d276c57b5bcf5b0246}} 
+std\+::\+FILE $\ast$ {\bfseries fp\+\_\+}
+\item 
+\mbox{\Hypertarget{classFileWriteStream_a6a1f0fed15eb38f22935f11af493972f}\label{classFileWriteStream_a6a1f0fed15eb38f22935f11af493972f}} 
+char $\ast$ {\bfseries buffer\+\_\+}
+\item 
+\mbox{\Hypertarget{classFileWriteStream_a1f30d1c653f30ca6e069cefb80881c75}\label{classFileWriteStream_a1f30d1c653f30ca6e069cefb80881c75}} 
+char $\ast$ {\bfseries buffer\+End\+\_\+}
+\item 
+\mbox{\Hypertarget{classFileWriteStream_a3b3ba8e5deef1b12f0662e9031f05c71}\label{classFileWriteStream_a3b3ba8e5deef1b12f0662e9031f05c71}} 
+char $\ast$ {\bfseries current\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Wrapper of C file stream for output using fwrite(). 
+
+\begin{DoxyNote}{Note}
+implements Stream concept 
+\end{DoxyNote}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+filewritestream.\+h\end{DoxyCompactItemize}

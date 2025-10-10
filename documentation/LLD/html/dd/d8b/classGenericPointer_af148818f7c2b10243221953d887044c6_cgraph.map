@@ -1,0 +1,4 @@
+<map id="GenericPointer::Swap" name="GenericPointer::Swap">
+<area shape="rect" id="node1" title="Swap the content of this pointer with an other." alt="" coords="5,5,167,32"/>
+<area shape="rect" id="node2" href="$d5/d40/namespaceinternal.html#a72b2c71d36273b9691487f58c671ce04" title="Custom swap() to avoid dependency on C++ &lt;algorithm&gt; header." alt="" coords="215,5,329,32"/>
+</map>

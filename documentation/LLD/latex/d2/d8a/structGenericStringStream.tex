@@ -1,0 +1,69 @@
+\hypertarget{structGenericStringStream}{}\doxysection{Generic\+String\+Stream\texorpdfstring{$<$}{<} Encoding \texorpdfstring{$>$}{>} Struct Template Reference}
+\label{structGenericStringStream}\index{GenericStringStream$<$ Encoding $>$@{GenericStringStream$<$ Encoding $>$}}
+
+
+Read-\/only string stream.  
+
+
+
+
+{\ttfamily \#include $<$stream.\+h$>$}
+
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{structGenericStringStream_a4289aca895330084ff3168e37e4f08bd}\label{structGenericStringStream_a4289aca895330084ff3168e37e4f08bd}} 
+typedef Encoding\+::\+Ch {\bfseries Ch}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{structGenericStringStream_a6b20885ed64e33f5d081a1e83b07da06}\label{structGenericStringStream_a6b20885ed64e33f5d081a1e83b07da06}} 
+{\bfseries Generic\+String\+Stream} (const Ch $\ast$src)
+\item 
+\mbox{\Hypertarget{structGenericStringStream_a0c8fea9c2740c2953af9b3bb28bd469b}\label{structGenericStringStream_a0c8fea9c2740c2953af9b3bb28bd469b}} 
+Ch {\bfseries Peek} () const
+\item 
+\mbox{\Hypertarget{structGenericStringStream_a0d26e3e77e4fca64a87c2d71f48ac5e5}\label{structGenericStringStream_a0d26e3e77e4fca64a87c2d71f48ac5e5}} 
+Ch {\bfseries Take} ()
+\item 
+\mbox{\Hypertarget{structGenericStringStream_abc73d04baf4c7c58f383bc52536e8ac4}\label{structGenericStringStream_abc73d04baf4c7c58f383bc52536e8ac4}} 
+size\+\_\+t {\bfseries Tell} () const
+\item 
+\mbox{\Hypertarget{structGenericStringStream_a546c370fa1ea14a89a0bd717e1932c06}\label{structGenericStringStream_a546c370fa1ea14a89a0bd717e1932c06}} 
+Ch $\ast$ {\bfseries Put\+Begin} ()
+\item 
+\mbox{\Hypertarget{structGenericStringStream_aaa59dc5313151a4125bf7840f87a33eb}\label{structGenericStringStream_aaa59dc5313151a4125bf7840f87a33eb}} 
+void {\bfseries Put} (Ch)
+\item 
+\mbox{\Hypertarget{structGenericStringStream_a5ff1a870d9334cd054cf4ca34c86ddc3}\label{structGenericStringStream_a5ff1a870d9334cd054cf4ca34c86ddc3}} 
+void {\bfseries Flush} ()
+\item 
+\mbox{\Hypertarget{structGenericStringStream_a07b942bacda494afb3b2f7629cef14af}\label{structGenericStringStream_a07b942bacda494afb3b2f7629cef14af}} 
+size\+\_\+t {\bfseries Put\+End} (Ch $\ast$)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{structGenericStringStream_aeda813798e3f2d6bfdac86afc11b6b80}\label{structGenericStringStream_aeda813798e3f2d6bfdac86afc11b6b80}} 
+const Ch $\ast$ {\bfseries src\+\_\+}
+\begin{DoxyCompactList}\small\item\em Current read position. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{structGenericStringStream_a3c86ef1e1f0655028cb8a3afce11ee4f}\label{structGenericStringStream_a3c86ef1e1f0655028cb8a3afce11ee4f}} 
+const Ch $\ast$ {\bfseries head\+\_\+}
+\begin{DoxyCompactList}\small\item\em Original head of the string. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename \mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}}$>$\newline
+struct Generic\+String\+Stream$<$ Encoding $>$}
+Read-\/only string stream. 
+
+\begin{DoxyNote}{Note}
+implements Stream concept 
+\end{DoxyNote}
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+fwd.\+h\item 
+stream.\+h\end{DoxyCompactItemize}

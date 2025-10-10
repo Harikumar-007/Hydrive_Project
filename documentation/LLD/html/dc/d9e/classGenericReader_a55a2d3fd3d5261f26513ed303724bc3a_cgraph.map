@@ -1,0 +1,10 @@
+<map id="GenericReader::IterativeParse" name="GenericReader::IterativeParse">
+<area shape="rect" id="node1" title=" " alt="" coords="5,74,187,115"/>
+<area shape="rect" id="node2" href="$dc/dbb/structParseResult.html#a88b6d44f052a19e6436ae6aadc2c40b4" title="Reset error code." alt="" coords="266,5,406,32"/>
+<area shape="rect" id="node4" href="$dc/d9e/classGenericReader.html#a46660019ff1ed42bc192d9b5f9119b0f" title=" " alt="" coords="235,56,437,83"/>
+<area shape="rect" id="node7" href="$dc/d9e/classGenericReader.html#ad0be8224856167550255d2c9d09f4278" title=" " alt="" coords="251,107,421,133"/>
+<area shape="rect" id="node8" href="$dc/d9e/classGenericReader.html#a0871b9653ca8283d92ac753bf63e33ce" title=" " alt="" coords="245,157,427,184"/>
+<area shape="rect" id="node3" href="$dc/dbb/structParseResult.html#aa81b4a7b776b77216cb752385203a8c1" title="Update error code and offset." alt="" coords="531,5,657,32"/>
+<area shape="rect" id="node5" href="$dc/d9e/classGenericReader.html#ac417441794477ea747b63adb6d3653a9" title="Whether a parse error has occurred in the last parsing." alt="" coords="485,56,703,83"/>
+<area shape="rect" id="node6" href="$dc/dbb/structParseResult.html#adfe0ef5b994e82f8aa9ebf0b30c924b1" title="Whether the result is an error." alt="" coords="751,56,899,83"/>
+</map>

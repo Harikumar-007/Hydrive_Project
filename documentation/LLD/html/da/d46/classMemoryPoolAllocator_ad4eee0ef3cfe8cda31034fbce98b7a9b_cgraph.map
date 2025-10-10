@@ -1,0 +1,4 @@
+<map id="MemoryPoolAllocator::~MemoryPoolAllocator" name="MemoryPoolAllocator::~MemoryPoolAllocator">
+<area shape="rect" id="node1" title="Destructor." alt="" coords="5,5,187,47"/>
+<area shape="rect" id="node2" href="$da/d46/classMemoryPoolAllocator.html#a57bbc80e570db6110901b9a7e36dbda0" title="Deallocates all memory chunks, excluding the user&#45;supplied buffer." alt="" coords="235,5,397,47"/>
+</map>

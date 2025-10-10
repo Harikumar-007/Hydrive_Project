@@ -1,0 +1,59 @@
+\hypertarget{structec__master__info__t}{}\doxysection{ec\+\_\+master\+\_\+info\+\_\+t Struct Reference}
+\label{structec__master__info__t}\index{ec\_master\_info\_t@{ec\_master\_info\_t}}
+
+
+{\ttfamily \#include $<$ecrt.\+h$>$}
+
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+unsigned int \mbox{\hyperlink{structec__master__info__t_a4dd59e6219e9a77861649b8ee088f22d}{slave\+\_\+count}}
+\item 
+unsigned int \mbox{\hyperlink{structec__master__info__t_af04f490338e344e2c9de516cabe5251b}{link\+\_\+up}}\+: 1
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structec__master__info__t_ab9fa75d1beeda493a5c47fd2e4897896}{scan\+\_\+busy}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structec__master__info__t_aa7c135f6d6247323c05c7c88baf118ba}{app\+\_\+time}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Master information.
+
+This is used as an output parameter of \mbox{\hyperlink{group__ApplicationInterface_ga9dd69ef70ee098d196ea649dfb96c1b6}{ecrt\+\_\+master()}}.
+
+\begin{DoxySeeAlso}{See also}
+\mbox{\hyperlink{group__ApplicationInterface_ga9dd69ef70ee098d196ea649dfb96c1b6}{ecrt\+\_\+master()}}. 
+\end{DoxySeeAlso}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structec__master__info__t_aa7c135f6d6247323c05c7c88baf118ba}\label{structec__master__info__t_aa7c135f6d6247323c05c7c88baf118ba}} 
+\index{ec\_master\_info\_t@{ec\_master\_info\_t}!app\_time@{app\_time}}
+\index{app\_time@{app\_time}!ec\_master\_info\_t@{ec\_master\_info\_t}}
+\doxysubsubsection{\texorpdfstring{app\_time}{app\_time}}
+{\footnotesize\ttfamily uint64\+\_\+t ec\+\_\+master\+\_\+info\+\_\+t\+::app\+\_\+time}
+
+Application time. \mbox{\Hypertarget{structec__master__info__t_af04f490338e344e2c9de516cabe5251b}\label{structec__master__info__t_af04f490338e344e2c9de516cabe5251b}} 
+\index{ec\_master\_info\_t@{ec\_master\_info\_t}!link\_up@{link\_up}}
+\index{link\_up@{link\_up}!ec\_master\_info\_t@{ec\_master\_info\_t}}
+\doxysubsubsection{\texorpdfstring{link\_up}{link\_up}}
+{\footnotesize\ttfamily unsigned int ec\+\_\+master\+\_\+info\+\_\+t\+::link\+\_\+up}
+
+{\itshape true}, if the network link is up. \mbox{\Hypertarget{structec__master__info__t_ab9fa75d1beeda493a5c47fd2e4897896}\label{structec__master__info__t_ab9fa75d1beeda493a5c47fd2e4897896}} 
+\index{ec\_master\_info\_t@{ec\_master\_info\_t}!scan\_busy@{scan\_busy}}
+\index{scan\_busy@{scan\_busy}!ec\_master\_info\_t@{ec\_master\_info\_t}}
+\doxysubsubsection{\texorpdfstring{scan\_busy}{scan\_busy}}
+{\footnotesize\ttfamily uint8\+\_\+t ec\+\_\+master\+\_\+info\+\_\+t\+::scan\+\_\+busy}
+
+{\itshape true}, while the master is scanning the network. \mbox{\Hypertarget{structec__master__info__t_a4dd59e6219e9a77861649b8ee088f22d}\label{structec__master__info__t_a4dd59e6219e9a77861649b8ee088f22d}} 
+\index{ec\_master\_info\_t@{ec\_master\_info\_t}!slave\_count@{slave\_count}}
+\index{slave\_count@{slave\_count}!ec\_master\_info\_t@{ec\_master\_info\_t}}
+\doxysubsubsection{\texorpdfstring{slave\_count}{slave\_count}}
+{\footnotesize\ttfamily unsigned int ec\+\_\+master\+\_\+info\+\_\+t\+::slave\+\_\+count}
+
+Number of slaves in the network. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{ecrt_8h}{ecrt.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,37 @@
+<map id="PutUnsafe" name="PutUnsafe">
+<area shape="rect" id="node1" title="Write character to a stream, presuming buffer is reserved." alt="" coords="691,351,780,377"/>
+<area shape="rect" id="node2" href="$dd/dd8/structUTF8.html#aac6bdaf03c114265384b2ae3e425e7a8" title=" " alt="" coords="455,5,612,32"/>
+<area shape="rect" id="node3" href="$d2/d54/structUTF16.html#aa67661e756c273871b574e7133b7fc63" title=" " alt="" coords="451,56,616,83"/>
+<area shape="rect" id="node4" href="$d9/d0f/structUTF32.html#ae50dd8dff92c36ee184c6d4eccb1961e" title=" " alt="" coords="451,107,616,133"/>
+<area shape="rect" id="node5" href="$d3/d64/structASCII.html#afeb90d6f04771067b83b35a0f366af46" title=" " alt="" coords="455,157,612,184"/>
+<area shape="rect" id="node6" href="$d8/d95/stream_8h.html#aacdd569be6f98c9d7d9ef71f79ef0fc0" title="Put N copies of a character to a stream." alt="" coords="507,208,560,235"/>
+<area shape="rect" id="node7" href="$d4/dcf/structTranscoder_3_01Encoding_00_01Encoding_01_4.html#addf67decfff7d0de510c47842eb53cef" title=" " alt="" coords="424,259,643,301"/>
+<area shape="rect" id="node8" href="$d0/d88/classWriter.html#a42ad68b6950431bb8ca0199568546eaf" title=" " alt="" coords="466,325,601,352"/>
+<area shape="rect" id="node11" href="$d0/d88/classWriter.html#ae7a0fc4740681d845d92c1213bd25aa1" title=" " alt="" coords="458,376,609,403"/>
+<area shape="rect" id="node14" href="$d0/d88/classWriter.html#a31d0feda654ca245c41462be7dc59998" title=" " alt="" coords="472,427,595,453"/>
+<area shape="rect" id="node17" href="$d0/d88/classWriter.html#aa58d3f80c06394648de5055ecfb41587" title=" " alt="" coords="464,477,603,504"/>
+<area shape="rect" id="node20" href="$d0/d88/classWriter.html#a44862b3eba8d84b909c69aba875c9f4d" title=" " alt="" coords="468,579,599,605"/>
+<area shape="rect" id="node23" href="$d0/d88/classWriter.html#acda4412ef5f4cac6e89f9544e4b10f70" title=" " alt="" coords="462,731,605,757"/>
+<area shape="rect" id="node30" href="$d0/d88/classWriter.html#a2861227e93707d1478d2cf56644dca3b" title=" " alt="" coords="467,883,599,909"/>
+<area shape="rect" id="node33" href="$d0/d88/classWriter.html#ad07b325157220e3aa791c1c8c904021e" title=" " alt="" coords="459,984,607,1011"/>
+<area shape="rect" id="node9" href="$de/d4f/classPrettyWriter.html#a6e765ee7ada5ed40f317c78a98f6f90b" title=" " alt="" coords="212,173,351,200"/>
+<area shape="rect" id="node10" href="$d0/d88/classWriter.html#ad7491f4dedb02e7456b240b23ef8c1ad" title=" " alt="" coords="232,224,331,251"/>
+<area shape="rect" id="node12" href="$de/d4f/classPrettyWriter.html#ad9d592e86b985da666665926e87db415" title=" " alt="" coords="204,275,359,301"/>
+<area shape="rect" id="node13" href="$d0/d88/classWriter.html#a22a43e8a7193105deec6b808736f7a1a" title="Writes the given double value to the stream." alt="" coords="223,325,339,352"/>
+<area shape="rect" id="node15" href="$de/d4f/classPrettyWriter.html#aa1815263e61cb7af3b6dfba480a0f481" title=" " alt="" coords="218,376,345,403"/>
+<area shape="rect" id="node16" href="$d0/d88/classWriter.html#ad471415aa7741e732bab0bcfbb9522a8" title=" " alt="" coords="238,427,325,453"/>
+<area shape="rect" id="node18" href="$de/d4f/classPrettyWriter.html#ad42b797429f4ee19efdce610f5aff976" title=" " alt="" coords="210,477,353,504"/>
+<area shape="rect" id="node19" href="$d0/d88/classWriter.html#a4144d7086ed9d3d807c373de242bde45" title=" " alt="" coords="230,528,333,555"/>
+<area shape="rect" id="node21" href="$de/d4f/classPrettyWriter.html#aa144f2d0f0c3c69248cdbe957349528c" title=" " alt="" coords="214,579,349,605"/>
+<area shape="rect" id="node22" href="$d0/d88/classWriter.html#af700ed03c8810d48a4aaa3c5baeaf26c" title=" " alt="" coords="233,629,329,656"/>
+<area shape="rect" id="node24" href="$de/d4f/classPrettyWriter.html#a3941bc21d6a261ca8a86eff330db30ef" title=" " alt="" coords="187,680,376,707"/>
+<area shape="rect" id="node25" href="$d0/d88/classWriter.html#ad462dc606fddea0f34fc0e190c3bdaee" title=" " alt="" coords="206,731,357,757"/>
+<area shape="rect" id="node26" href="$de/d4f/classPrettyWriter.html#ae544ccfe35dd7e80ed694873062409f6" title=" " alt="" coords="208,781,355,808"/>
+<area shape="rect" id="node28" href="$d0/d88/classWriter.html#a8b4dc44f471403a83c9959575796ceab" title=" " alt="" coords="227,832,335,859"/>
+<area shape="rect" id="node27" href="$de/d4f/classPrettyWriter.html#a20ecbe1d31a871e4da4a3899b40ad3cd" title=" " alt="" coords="5,781,139,808"/>
+<area shape="rect" id="node29" href="$d0/d88/classWriter.html#a19096d2ccb90761f63ab1240337bf90a" title=" " alt="" coords="25,832,119,859"/>
+<area shape="rect" id="node31" href="$de/d4f/classPrettyWriter.html#a8c82302877a5588eae77eb7d042c49ef" title=" " alt="" coords="213,883,349,909"/>
+<area shape="rect" id="node32" href="$d0/d88/classWriter.html#a5fb0c3228f89f6f9bef15f3e6e6f1739" title=" " alt="" coords="233,933,330,960"/>
+<area shape="rect" id="node34" href="$de/d4f/classPrettyWriter.html#aba75ac1f13c2629b2a55ffbf3d8a116c" title=" " alt="" coords="205,984,357,1011"/>
+<area shape="rect" id="node35" href="$d0/d88/classWriter.html#a55bb9f286ecdaf4cdb07bddb02e0cb2d" title=" " alt="" coords="225,1035,338,1061"/>
+</map>

@@ -1,0 +1,90 @@
+\hypertarget{classBasicOStreamWrapper}{}\doxysection{Basic\+OStream\+Wrapper\texorpdfstring{$<$}{<} Stream\+Type \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classBasicOStreamWrapper}\index{BasicOStreamWrapper$<$ StreamType $>$@{BasicOStreamWrapper$<$ StreamType $>$}}
+
+
+Wrapper of {\ttfamily std\+::basic\+\_\+ostream} into Rapid\+JSON\textquotesingle{}s Stream concept.  
+
+
+
+
+{\ttfamily \#include $<$ostreamwrapper.\+h$>$}
+
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classBasicOStreamWrapper_aafc6276f1f5cc0b8d45d137584d380bb}\label{classBasicOStreamWrapper_aafc6276f1f5cc0b8d45d137584d380bb}} 
+typedef Stream\+Type\+::char\+\_\+type {\bfseries Ch}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classBasicOStreamWrapper_a067a516c13b7c9d4dacef598d32779ef}\label{classBasicOStreamWrapper_a067a516c13b7c9d4dacef598d32779ef}} 
+{\bfseries Basic\+OStream\+Wrapper} (Stream\+Type \&stream)
+\item 
+\mbox{\Hypertarget{classBasicOStreamWrapper_a7d3ba9d651fbe27fe05387f512154ea8}\label{classBasicOStreamWrapper_a7d3ba9d651fbe27fe05387f512154ea8}} 
+void {\bfseries Put} (Ch c)
+\item 
+\mbox{\Hypertarget{classBasicOStreamWrapper_a1c48a8b7520b0ab6ca34e665b928b56d}\label{classBasicOStreamWrapper_a1c48a8b7520b0ab6ca34e665b928b56d}} 
+void {\bfseries Flush} ()
+\item 
+\mbox{\Hypertarget{classBasicOStreamWrapper_a6dc18ded82487d41a2d123e21a9e050b}\label{classBasicOStreamWrapper_a6dc18ded82487d41a2d123e21a9e050b}} 
+char {\bfseries Peek} () const
+\item 
+\mbox{\Hypertarget{classBasicOStreamWrapper_a54be63e8d24f4d82329b860a907f65fe}\label{classBasicOStreamWrapper_a54be63e8d24f4d82329b860a907f65fe}} 
+char {\bfseries Take} ()
+\item 
+\mbox{\Hypertarget{classBasicOStreamWrapper_a62f214649fbfb8380a69fe92b864a61b}\label{classBasicOStreamWrapper_a62f214649fbfb8380a69fe92b864a61b}} 
+size\+\_\+t {\bfseries Tell} () const
+\item 
+\mbox{\Hypertarget{classBasicOStreamWrapper_a730569bd680f2f08ee71b891ebea101a}\label{classBasicOStreamWrapper_a730569bd680f2f08ee71b891ebea101a}} 
+char $\ast$ {\bfseries Put\+Begin} ()
+\item 
+\mbox{\Hypertarget{classBasicOStreamWrapper_a1da108e43a5a517c4484821fced1fca0}\label{classBasicOStreamWrapper_a1da108e43a5a517c4484821fced1fca0}} 
+size\+\_\+t {\bfseries Put\+End} (char $\ast$)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classBasicOStreamWrapper_a3afe69cbc61a45e824392ca9b691c063}\label{classBasicOStreamWrapper_a3afe69cbc61a45e824392ca9b691c063}} 
+{\bfseries Basic\+OStream\+Wrapper} (const \mbox{\hyperlink{classBasicOStreamWrapper}{Basic\+OStream\+Wrapper}} \&)
+\item 
+\mbox{\Hypertarget{classBasicOStreamWrapper_ad590fa534ed63ac6a0c5fce52ab20900}\label{classBasicOStreamWrapper_ad590fa534ed63ac6a0c5fce52ab20900}} 
+\mbox{\hyperlink{classBasicOStreamWrapper}{Basic\+OStream\+Wrapper}} \& {\bfseries operator=} (const \mbox{\hyperlink{classBasicOStreamWrapper}{Basic\+OStream\+Wrapper}} \&)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classBasicOStreamWrapper_a21f88a6682bed5b3168baca2a0802736}\label{classBasicOStreamWrapper_a21f88a6682bed5b3168baca2a0802736}} 
+Stream\+Type \& {\bfseries stream\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Stream\+Type$>$\newline
+class Basic\+OStream\+Wrapper$<$ Stream\+Type $>$}
+Wrapper of {\ttfamily std\+::basic\+\_\+ostream} into Rapid\+JSON\textquotesingle{}s Stream concept. 
+
+The classes can be wrapped including but not limited to\+:
+
+
+\begin{DoxyItemize}
+\item {\ttfamily std\+::ostringstream} 
+\item {\ttfamily std\+::stringstream} 
+\item {\ttfamily std\+::wpstringstream} 
+\item {\ttfamily std\+::wstringstream} 
+\item {\ttfamily std\+::ifstream} 
+\item {\ttfamily std\+::fstream} 
+\item {\ttfamily std\+::wofstream} 
+\item {\ttfamily std\+::wfstream} 
+\end{DoxyItemize}
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Stream\+Type} & Class derived from {\ttfamily std\+::basic\+\_\+ostream}. \\
+\hline
+\end{DoxyTemplParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+ostreamwrapper.\+h\end{DoxyCompactItemize}

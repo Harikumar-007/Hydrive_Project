@@ -1,0 +1,314 @@
+\hypertarget{classGenericPointer}{}\doxysection{Generic\+Pointer\texorpdfstring{$<$}{<} Value\+Type, Allocator \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classGenericPointer}\index{GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}}
+
+
+Represents a JSON Pointer. Use Pointer for \mbox{\hyperlink{structUTF8}{UTF8}} encoding and default allocator.  
+
+
+
+
+{\ttfamily \#include $<$pointer.\+h$>$}
+
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classGenericPointer_1_1PercentEncodeStream}{Percent\+Encode\+Stream}}
+\begin{DoxyCompactList}\small\item\em A helper stream to encode character (UTF-\/8 code unit) into percent-\/encoded sequence. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structGenericPointer_1_1Token}{Token}}
+\begin{DoxyCompactList}\small\item\em A token is the basic units of internal representation. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericPointer_a4b802da797a7a0b615fd9611cedb7c3b}\label{classGenericPointer_a4b802da797a7a0b615fd9611cedb7c3b}} 
+typedef Value\+Type\+::\+Encoding\+Type {\bfseries Encoding\+Type}
+\begin{DoxyCompactList}\small\item\em Encoding type from Value. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericPointer_ab292356c11b4015c98d21b966b11f285}\label{classGenericPointer_ab292356c11b4015c98d21b966b11f285}} 
+typedef Value\+Type\+::\+Ch {\bfseries Ch}
+\begin{DoxyCompactList}\small\item\em Character type from Value. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Append token}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericPointer_aeb61ba8e67260b43090791eeca8b90e0}\label{classGenericPointer_aeb61ba8e67260b43090791eeca8b90e0}} 
+\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$ {\bfseries allocator}
+\item 
+\mbox{\Hypertarget{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}\label{classGenericPointer_a331cffeec161b80ea18ac3f1562851bf}} 
+\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$ {\bfseries allocator\+\_\+}
+\begin{DoxyCompactList}\small\item\em The current allocator. It is either user-\/supplied or equal to own\+Allocator\+\_\+. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericPointer_a99b51c07419ee17d57e97774d8ee63ab}\label{classGenericPointer_a99b51c07419ee17d57e97774d8ee63ab}} 
+\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$ {\bfseries own\+Allocator\+\_\+}
+\begin{DoxyCompactList}\small\item\em Allocator owned by this Pointer. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}\label{classGenericPointer_a2fd627c663483ad08e4f26707ea5ad86}} 
+\mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} $\ast$ {\bfseries name\+Buffer\+\_\+}
+\begin{DoxyCompactList}\small\item\em A buffer containing all names in tokens. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericPointer_a997793c66ea1a264089c37c8731eb138}\label{classGenericPointer_a997793c66ea1a264089c37c8731eb138}} 
+\mbox{\hyperlink{structGenericPointer_1_1Token}{Token}} $\ast$ {\bfseries tokens\+\_\+}
+\begin{DoxyCompactList}\small\item\em A list of tokens. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}\label{classGenericPointer_a7051cf59af6622542a050bd0ff0340f8}} 
+size\+\_\+t {\bfseries token\+Count\+\_\+}
+\begin{DoxyCompactList}\small\item\em Number of tokens in tokens\+\_\+. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}\label{classGenericPointer_ad103ed62e206319f1f0f4aa271866e37}} 
+size\+\_\+t {\bfseries parse\+Error\+Offset\+\_\+}
+\begin{DoxyCompactList}\small\item\em Offset in code unit when parsing fail. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}\label{classGenericPointer_a8898ec432dc40b28f79db78dc4ca83e0}} 
+\mbox{\hyperlink{group__RAPIDJSON__ERRORS_gacb2e274f33e54d91b96e9883a99a98be}{Pointer\+Parse\+Error\+Code}} {\bfseries parse\+Error\+Code\+\_\+}
+\begin{DoxyCompactList}\small\item\em Parsing error code. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} \mbox{\hyperlink{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}{Append}} (const \mbox{\hyperlink{structGenericPointer_1_1Token}{Token}} \&token, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$allocator=0) const
+\begin{DoxyCompactList}\small\item\em Append a token and return a new Pointer. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} \mbox{\hyperlink{classGenericPointer_a9f8a1711f5b8e0d951c25c6c65326f77}{Append}} (const \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} $\ast$name, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$allocator=0) const
+\begin{DoxyCompactList}\small\item\em Append a name token with length, and return a new Pointer. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T $>$ }\\\mbox{\hyperlink{classGenericPointer_aaf4d7d852098878d24188d134182d42f}{RAPIDJSON\+\_\+\+DISABLEIF\+\_\+\+RETURN}} ((internal\+::\+Not\+Expr$<$ internal\+::\+Is\+Same$<$ typename internal\+::\+Remove\+Const$<$ T $>$\mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7}{\+::\+Type}}, \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} $>$ $>$),(\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}})) \mbox{\hyperlink{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}{Append}}(T $\ast$name
+\begin{DoxyCompactList}\small\item\em Append a name token without length, and return a new Pointer. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Constructors and destructor.}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classGenericPointer_a5d85b7dc82719643e8f7adccd5a74fbe}\label{classGenericPointer_a5d85b7dc82719643e8f7adccd5a74fbe}} 
+{\bfseries Generic\+Pointer} (\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$allocator=0)
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classGenericPointer_a4ad549b8a826c3c2dedf03fcc07be9b0}{Generic\+Pointer}} (const \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} $\ast$source, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$allocator=0)
+\begin{DoxyCompactList}\small\item\em Constructor that parses a string or URI fragment representation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classGenericPointer_a9c05684ea95306aac7626e70cb3946cc}{Generic\+Pointer}} (const \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} $\ast$source, size\+\_\+t length, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$allocator=0)
+\begin{DoxyCompactList}\small\item\em Constructor that parses a string or URI fragment representation, with length of the source string. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classGenericPointer_a524a9921eff68f389a817a20ca7f1d84}{Generic\+Pointer}} (const \mbox{\hyperlink{structGenericPointer_1_1Token}{Token}} $\ast$tokens, size\+\_\+t token\+Count)
+\begin{DoxyCompactList}\small\item\em Constructor with user-\/supplied tokens. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericPointer_a7803645e8f7f349ee09c7d50351e9432}\label{classGenericPointer_a7803645e8f7f349ee09c7d50351e9432}} 
+{\bfseries Generic\+Pointer} (const \mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} \&rhs)
+\begin{DoxyCompactList}\small\item\em Copy constructor. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericPointer_a4395ca3f5c646e47cc9b93d21d1660ae}\label{classGenericPointer_a4395ca3f5c646e47cc9b93d21d1660ae}} 
+{\bfseries Generic\+Pointer} (const \mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} \&rhs, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$allocator)
+\begin{DoxyCompactList}\small\item\em Copy constructor. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericPointer_acf3eb2f7c4ebf9256f638aafa17534cb}\label{classGenericPointer_acf3eb2f7c4ebf9256f638aafa17534cb}} 
+{\bfseries $\sim$\+Generic\+Pointer} ()
+\begin{DoxyCompactList}\small\item\em Destructor. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classGenericPointer_ae1b46fbcab2c8557825f7be842acbfe7}\label{classGenericPointer_ae1b46fbcab2c8557825f7be842acbfe7}} 
+\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} \& {\bfseries operator=} (const \mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} \&rhs)
+\begin{DoxyCompactList}\small\item\em Assignment operator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} \& \mbox{\hyperlink{classGenericPointer_af148818f7c2b10243221953d887044c6}{Swap}} (\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} \&other) RAPIDJSON\+\_\+\+NOEXCEPT
+\begin{DoxyCompactList}\small\item\em Swap the content of this pointer with an other. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classGenericPointer_a249c61b5d4bed20c3f8972c57f46a937}{swap}} (\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} \&a, \mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} \&b) RAPIDJSON\+\_\+\+NOEXCEPT
+\begin{DoxyCompactList}\small\item\em free-\/standing swap function helper \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Value\+Type, typename \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} = Crt\+Allocator$>$\newline
+class Generic\+Pointer$<$ Value\+Type, Allocator $>$}
+Represents a JSON Pointer. Use Pointer for \mbox{\hyperlink{structUTF8}{UTF8}} encoding and default allocator. 
+
+This class implements RFC 6901 \char`\"{}\+Java\+Script Object Notation (\+JSON) Pointer\char`\"{} (\href{https://tools.ietf.org/html/rfc6901}{\texttt{ https\+://tools.\+ietf.\+org/html/rfc6901}}).
+
+A JSON pointer is for identifying a specific value in a JSON document (\mbox{\hyperlink{classGenericDocument}{Generic\+Document}}). It can simplify coding of DOM tree manipulation, because it can access multiple-\/level depth of DOM tree with single API call.
+
+After it parses a string representation (e.\+g. \char`\"{}/foo/0\char`\"{} or URI fragment representation (e.\+g. \char`\"{}\#/foo/0\char`\"{}) into its internal representation (tokens), it can be used to resolve a specific value in multiple documents, or sub-\/tree of documents.
+
+Contrary to \mbox{\hyperlink{classGenericValue}{Generic\+Value}}, Pointer can be copy constructed and copy assigned. Apart from assignment, a Pointer cannot be modified after construction.
+
+Although Pointer is very convenient, please aware that constructing Pointer involves parsing and dynamic memory allocation. A special constructor with user-\/ supplied tokens eliminates these.
+
+\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} depends on \mbox{\hyperlink{classGenericDocument}{Generic\+Document}} and \mbox{\hyperlink{classGenericValue}{Generic\+Value}}.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Value\+Type} & The value type of the DOM tree. E.\+g. \mbox{\hyperlink{classGenericValue}{Generic\+Value}}\texorpdfstring{$<$}{<}UTF8$<$$>$ \texorpdfstring{$>$}{>} \\
+\hline
+{\em Allocator} & The allocator type for allocating memory for internal representation.\\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyNote}{Note}
+\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} uses same encoding of Value\+Type. However, Allocator of \mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} is independent of Allocator of Value. 
+\end{DoxyNote}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classGenericPointer_a4ad549b8a826c3c2dedf03fcc07be9b0}\label{classGenericPointer_a4ad549b8a826c3c2dedf03fcc07be9b0}} 
+\index{GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}!GenericPointer@{GenericPointer}}
+\index{GenericPointer@{GenericPointer}!GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{GenericPointer()}{GenericPointer()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily template$<$typename Value\+Type , typename \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}  = Crt\+Allocator$>$ \\
+\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}}$<$ Value\+Type, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$\mbox{\hyperlink{classGenericPointer}{\+::\+Generic\+Pointer}} (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} $\ast$}]{source,  }\item[{\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$}]{allocator = {\ttfamily 0} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructor that parses a string or URI fragment representation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em source} & A null-\/terminated, string or URI fragment representation of JSON pointer. \\
+\hline
+{\em allocator} & User supplied allocator for this pointer. If no allocator is provided, it creates a self-\/owned one. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classGenericPointer_a9c05684ea95306aac7626e70cb3946cc}\label{classGenericPointer_a9c05684ea95306aac7626e70cb3946cc}} 
+\index{GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}!GenericPointer@{GenericPointer}}
+\index{GenericPointer@{GenericPointer}!GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{GenericPointer()}{GenericPointer()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily template$<$typename Value\+Type , typename \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}  = Crt\+Allocator$>$ \\
+\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}}$<$ Value\+Type, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$\mbox{\hyperlink{classGenericPointer}{\+::\+Generic\+Pointer}} (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} $\ast$}]{source,  }\item[{size\+\_\+t}]{length,  }\item[{\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$}]{allocator = {\ttfamily 0} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor that parses a string or URI fragment representation, with length of the source string. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em source} & A string or URI fragment representation of JSON pointer. \\
+\hline
+{\em length} & Length of source. \\
+\hline
+{\em allocator} & User supplied allocator for this pointer. If no allocator is provided, it creates a self-\/owned one. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Slightly faster than the overload without length. 
+\end{DoxyNote}
+\mbox{\Hypertarget{classGenericPointer_a524a9921eff68f389a817a20ca7f1d84}\label{classGenericPointer_a524a9921eff68f389a817a20ca7f1d84}} 
+\index{GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}!GenericPointer@{GenericPointer}}
+\index{GenericPointer@{GenericPointer}!GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{GenericPointer()}{GenericPointer()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily template$<$typename Value\+Type , typename \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}  = Crt\+Allocator$>$ \\
+\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}}$<$ Value\+Type, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$\mbox{\hyperlink{classGenericPointer}{\+::\+Generic\+Pointer}} (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGenericPointer_1_1Token}{Token}} $\ast$}]{tokens,  }\item[{size\+\_\+t}]{token\+Count }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor with user-\/supplied tokens. 
+
+This constructor let user supplies const array of tokens. This prevents the parsing process and eliminates allocation. This is preferred for memory constrained environments.
+
+
+\begin{DoxyParams}{Parameters}
+{\em tokens} & An constant array of tokens representing the JSON pointer. \\
+\hline
+{\em token\+Count} & Number of tokens.\\
+\hline
+\end{DoxyParams}
+{\bfseries{Example}} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define NAME(s) \{ s, sizeof(s) / sizeof(s[0]) -\/ 1, kPointerInvalidIndex \}}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define INDEX(i) \{ \#i, sizeof(\#i) -\/ 1, i \}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{structGenericPointer_1_1Token}{Pointer::Token}} kTokens[] = \{ NAME(\textcolor{stringliteral}{"{}foo"{}}), INDEX(123) \};}
+\DoxyCodeLine{\textcolor{keyword}{static} \textcolor{keyword}{const} \mbox{\hyperlink{classGenericPointer}{Pointer}} p(kTokens, \textcolor{keyword}{sizeof}(kTokens) / \textcolor{keyword}{sizeof}(kTokens[0]));}
+\DoxyCodeLine{\textcolor{comment}{// Equivalent to static const Pointer p("{}/foo/123"{});}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{preprocessor}{\#undef NAME}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#undef INDEX}}
+
+\end{DoxyCode}
+ 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classGenericPointer_a9f8a1711f5b8e0d951c25c6c65326f77}\label{classGenericPointer_a9f8a1711f5b8e0d951c25c6c65326f77}} 
+\index{GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}!Append@{Append}}
+\index{Append@{Append}!GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{Append()}{Append()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$typename Value\+Type , typename \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}  = Crt\+Allocator$>$ \\
+\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} \mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}}$<$ Value\+Type, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$\+::\+Append (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} $\ast$}]{name,  }\item[{\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}}}]{length,  }\item[{\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$}]{allocator = {\ttfamily 0} }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Append a name token with length, and return a new Pointer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & Name to be appended. \\
+\hline
+{\em length} & Length of name. \\
+\hline
+{\em allocator} & Allocator for the newly return Pointer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A new Pointer with appended token. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}\label{classGenericPointer_aa8f86c0f330807f337351a95ae254b78}} 
+\index{GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}!Append@{Append}}
+\index{Append@{Append}!GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{Append()}{Append()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$typename Value\+Type , typename \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}  = Crt\+Allocator$>$ \\
+\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} \mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}}$<$ Value\+Type, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$\+::\+Append (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGenericPointer_1_1Token}{Token}} \&}]{token,  }\item[{\mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $\ast$}]{allocator = {\ttfamily 0} }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Append a token and return a new Pointer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em token} & \mbox{\hyperlink{structGenericPointer_1_1Token}{Token}} to be appended. \\
+\hline
+{\em allocator} & Allocator for the newly return Pointer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A new Pointer with appended token. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGenericPointer_aaf4d7d852098878d24188d134182d42f}\label{classGenericPointer_aaf4d7d852098878d24188d134182d42f}} 
+\index{GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}!RAPIDJSON\_DISABLEIF\_RETURN@{RAPIDJSON\_DISABLEIF\_RETURN}}
+\index{RAPIDJSON\_DISABLEIF\_RETURN@{RAPIDJSON\_DISABLEIF\_RETURN}!GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{RAPIDJSON\_DISABLEIF\_RETURN()}{RAPIDJSON\_DISABLEIF\_RETURN()}}
+{\footnotesize\ttfamily template$<$typename Value\+Type , typename \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}  = Crt\+Allocator$>$ \\
+template$<$typename T $>$ \\
+\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}}$<$ Value\+Type, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$\+::\+RAPIDJSON\+\_\+\+DISABLEIF\+\_\+\+RETURN (\begin{DoxyParamCaption}\item[{(internal\+::\+Not\+Expr$<$ internal\+::\+Is\+Same$<$ typename internal\+::\+Remove\+Const$<$ T $>$\mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7}{\+::\+Type}}, \mbox{\hyperlink{classGenericPointer_ab292356c11b4015c98d21b966b11f285}{Ch}} $>$ $>$)}]{,  }\item[{(\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}}$<$ Value\+Type, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$)}]{ }\end{DoxyParamCaption})}
+
+
+
+Append a name token without length, and return a new Pointer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & Name (const Ch$\ast$) to be appended. \\
+\hline
+{\em allocator} & Allocator for the newly return Pointer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A new Pointer with appended token. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGenericPointer_af148818f7c2b10243221953d887044c6}\label{classGenericPointer_af148818f7c2b10243221953d887044c6}} 
+\index{GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}!Swap@{Swap}}
+\index{Swap@{Swap}!GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{Swap()}{Swap()}}
+{\footnotesize\ttfamily template$<$typename Value\+Type , typename \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}  = Crt\+Allocator$>$ \\
+\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}} \& \mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}}$<$ Value\+Type, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$\+::\+Swap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}}$<$ Value\+Type, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ \&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Swap the content of this pointer with an other. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The pointer to swap with. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Constant complexity. 
+\end{DoxyNote}
+
+
+\doxysubsection{Friends And Related Function Documentation}
+\mbox{\Hypertarget{classGenericPointer_a249c61b5d4bed20c3f8972c57f46a937}\label{classGenericPointer_a249c61b5d4bed20c3f8972c57f46a937}} 
+\index{GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}!swap@{swap}}
+\index{swap@{swap}!GenericPointer$<$ ValueType, Allocator $>$@{GenericPointer$<$ ValueType, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{swap}{swap}}
+{\footnotesize\ttfamily template$<$typename Value\+Type , typename \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}}  = Crt\+Allocator$>$ \\
+void swap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}}$<$ Value\+Type, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ \&}]{a,  }\item[{\mbox{\hyperlink{classGenericPointer}{Generic\+Pointer}}$<$ Value\+Type, \mbox{\hyperlink{classrapidjson_1_1Allocator}{Allocator}} $>$ \&}]{b }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+free-\/standing swap function helper 
+
+Helper function to enable support for common swap implementation pattern based on {\ttfamily std\+::swap\+:} 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordtype}{void} \mbox{\hyperlink{classGenericPointer_a249c61b5d4bed20c3f8972c57f46a937}{swap}}(MyClass\& a, MyClass\& b) \{}
+\DoxyCodeLine{    \textcolor{keyword}{using }std::swap;}
+\DoxyCodeLine{    \mbox{\hyperlink{classGenericPointer_a249c61b5d4bed20c3f8972c57f46a937}{swap}}(a.pointer, b.pointer);}
+\DoxyCodeLine{    \textcolor{comment}{// ...}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+ \begin{DoxySeeAlso}{See also}
+\mbox{\hyperlink{classGenericPointer_af148818f7c2b10243221953d887044c6}{Swap()}} 
+\end{DoxySeeAlso}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+fwd.\+h\item 
+pointer.\+h\end{DoxyCompactItemize}

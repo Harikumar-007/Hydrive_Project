@@ -1,0 +1,114 @@
+\hypertarget{classFileReadStream}{}\doxysection{File\+Read\+Stream Class Reference}
+\label{classFileReadStream}\index{FileReadStream@{FileReadStream}}
+
+
+File byte stream for input using fread().  
+
+
+
+
+{\ttfamily \#include $<$filereadstream.\+h$>$}
+
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classFileReadStream_ae1f83d9ca3c76d1d151af0b6c427f046}\label{classFileReadStream_ae1f83d9ca3c76d1d151af0b6c427f046}} 
+typedef char {\bfseries Ch}
+\begin{DoxyCompactList}\small\item\em Character type (byte). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classFileReadStream_adf91191843d50b900f43cb4f35f16f67}{File\+Read\+Stream}} (std\+::\+FILE $\ast$fp, char $\ast$buffer, size\+\_\+t buffer\+Size)
+\begin{DoxyCompactList}\small\item\em Constructor. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classFileReadStream_ab7d47da8952d3fe5856a261ec3c020c9}\label{classFileReadStream_ab7d47da8952d3fe5856a261ec3c020c9}} 
+\mbox{\hyperlink{classFileReadStream_ae1f83d9ca3c76d1d151af0b6c427f046}{Ch}} {\bfseries Peek} () const
+\item 
+\mbox{\Hypertarget{classFileReadStream_addcbccc9d86ccbbe6d8e876ba595dbcb}\label{classFileReadStream_addcbccc9d86ccbbe6d8e876ba595dbcb}} 
+\mbox{\hyperlink{classFileReadStream_ae1f83d9ca3c76d1d151af0b6c427f046}{Ch}} {\bfseries Take} ()
+\item 
+\mbox{\Hypertarget{classFileReadStream_ae82cfaafe347286b3af8976548bedf86}\label{classFileReadStream_ae82cfaafe347286b3af8976548bedf86}} 
+size\+\_\+t {\bfseries Tell} () const
+\item 
+\mbox{\Hypertarget{classFileReadStream_a4f2eac5b08033b1527bff517be657a36}\label{classFileReadStream_a4f2eac5b08033b1527bff517be657a36}} 
+void {\bfseries Put} (\mbox{\hyperlink{classFileReadStream_ae1f83d9ca3c76d1d151af0b6c427f046}{Ch}})
+\item 
+\mbox{\Hypertarget{classFileReadStream_acd031e3f578b23bc2a792ac41e1e95ae}\label{classFileReadStream_acd031e3f578b23bc2a792ac41e1e95ae}} 
+void {\bfseries Flush} ()
+\item 
+\mbox{\Hypertarget{classFileReadStream_a21421afa5b1f41f7349f633f290aa223}\label{classFileReadStream_a21421afa5b1f41f7349f633f290aa223}} 
+\mbox{\hyperlink{classFileReadStream_ae1f83d9ca3c76d1d151af0b6c427f046}{Ch}} $\ast$ {\bfseries Put\+Begin} ()
+\item 
+\mbox{\Hypertarget{classFileReadStream_a886660c89f698ff913d641d61466108f}\label{classFileReadStream_a886660c89f698ff913d641d61466108f}} 
+size\+\_\+t {\bfseries Put\+End} (\mbox{\hyperlink{classFileReadStream_ae1f83d9ca3c76d1d151af0b6c427f046}{Ch}} $\ast$)
+\item 
+\mbox{\Hypertarget{classFileReadStream_a1989429ffa42111e6f56ee14a3916cac}\label{classFileReadStream_a1989429ffa42111e6f56ee14a3916cac}} 
+const \mbox{\hyperlink{classFileReadStream_ae1f83d9ca3c76d1d151af0b6c427f046}{Ch}} $\ast$ {\bfseries Peek4} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classFileReadStream_a9213039798b7a07275a451f96a42361a}\label{classFileReadStream_a9213039798b7a07275a451f96a42361a}} 
+void {\bfseries Read} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classFileReadStream_a47dc4f7f100bcc02a02e619f9b494a62}\label{classFileReadStream_a47dc4f7f100bcc02a02e619f9b494a62}} 
+std\+::\+FILE $\ast$ {\bfseries fp\+\_\+}
+\item 
+\mbox{\Hypertarget{classFileReadStream_a1b5563bcaa959d95f9bc3511a73ebbad}\label{classFileReadStream_a1b5563bcaa959d95f9bc3511a73ebbad}} 
+\mbox{\hyperlink{classFileReadStream_ae1f83d9ca3c76d1d151af0b6c427f046}{Ch}} $\ast$ {\bfseries buffer\+\_\+}
+\item 
+\mbox{\Hypertarget{classFileReadStream_af65abe97e76c94c7f0f6419f94e9105f}\label{classFileReadStream_af65abe97e76c94c7f0f6419f94e9105f}} 
+size\+\_\+t {\bfseries buffer\+Size\+\_\+}
+\item 
+\mbox{\Hypertarget{classFileReadStream_a5affa127604e77646d7acc94432c7e59}\label{classFileReadStream_a5affa127604e77646d7acc94432c7e59}} 
+\mbox{\hyperlink{classFileReadStream_ae1f83d9ca3c76d1d151af0b6c427f046}{Ch}} $\ast$ {\bfseries buffer\+Last\+\_\+}
+\item 
+\mbox{\Hypertarget{classFileReadStream_a0c7b4824d8742960eba2ac81c1e6b662}\label{classFileReadStream_a0c7b4824d8742960eba2ac81c1e6b662}} 
+\mbox{\hyperlink{classFileReadStream_ae1f83d9ca3c76d1d151af0b6c427f046}{Ch}} $\ast$ {\bfseries current\+\_\+}
+\item 
+\mbox{\Hypertarget{classFileReadStream_a1b1a7cadb599e83b1f781c0b16d4ed50}\label{classFileReadStream_a1b1a7cadb599e83b1f781c0b16d4ed50}} 
+size\+\_\+t {\bfseries read\+Count\+\_\+}
+\item 
+\mbox{\Hypertarget{classFileReadStream_a55018d0ad821b9ea01e0ec5001008ab2}\label{classFileReadStream_a55018d0ad821b9ea01e0ec5001008ab2}} 
+size\+\_\+t {\bfseries count\+\_\+}
+\begin{DoxyCompactList}\small\item\em Number of characters read. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classFileReadStream_a02a64d8fc7a4df830834f756b8ac08af}\label{classFileReadStream_a02a64d8fc7a4df830834f756b8ac08af}} 
+bool {\bfseries eof\+\_\+}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+File byte stream for input using fread(). 
+
+\begin{DoxyNote}{Note}
+implements Stream concept 
+\end{DoxyNote}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classFileReadStream_adf91191843d50b900f43cb4f35f16f67}\label{classFileReadStream_adf91191843d50b900f43cb4f35f16f67}} 
+\index{FileReadStream@{FileReadStream}!FileReadStream@{FileReadStream}}
+\index{FileReadStream@{FileReadStream}!FileReadStream@{FileReadStream}}
+\doxysubsubsection{\texorpdfstring{FileReadStream()}{FileReadStream()}}
+{\footnotesize\ttfamily File\+Read\+Stream\+::\+File\+Read\+Stream (\begin{DoxyParamCaption}\item[{std\+::\+FILE $\ast$}]{fp,  }\item[{char $\ast$}]{buffer,  }\item[{size\+\_\+t}]{buffer\+Size }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fp} & File pointer opened for read. \\
+\hline
+{\em buffer} & user-\/supplied buffer. \\
+\hline
+{\em buffer\+Size} & size of buffer in bytes. Must \texorpdfstring{$>$}{>}=4 bytes. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+filereadstream.\+h\end{DoxyCompactItemize}

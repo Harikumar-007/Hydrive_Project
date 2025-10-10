@@ -1,0 +1,58 @@
+\hypertarget{RapidJsonParser_8h_source}{}\doxysection{Rapid\+Json\+Parser.\+h}
+\label{RapidJsonParser_8h_source}\index{RapidJsonParser.h@{RapidJsonParser.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 }
+\DoxyCodeLine{2 \textcolor{comment}{// Include Files here}}
+\DoxyCodeLine{3 \textcolor{preprocessor}{\#include<stdio.h>}}
+\DoxyCodeLine{4 \textcolor{preprocessor}{\#include<iostream>}}
+\DoxyCodeLine{5 \textcolor{preprocessor}{\#include <stdint.h>}}
+\DoxyCodeLine{6 \textcolor{preprocessor}{\#include <vector>}}
+\DoxyCodeLine{7 \textcolor{preprocessor}{\#include "{}../code/global.h"{}}}
+\DoxyCodeLine{8 \textcolor{preprocessor}{\#ifndef \_GUICONNECT\_}}
+\DoxyCodeLine{9 \textcolor{preprocessor}{\#define \_GUICONNECT\_}}
+\DoxyCodeLine{10 }
+\DoxyCodeLine{11 }
+\DoxyCodeLine{12 \textcolor{keyword}{extern} std::vector<float> CV\_Angle\_SP;}
+\DoxyCodeLine{13 }
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 \textcolor{keyword}{typedef} \textcolor{keyword}{struct }}
+\DoxyCodeLine{16 \{}
+\DoxyCodeLine{17     uint16\_t subCycleGId[100];}
+\DoxyCodeLine{18     uint16\_t subCycleMax;}
+\DoxyCodeLine{19     uint16\_t subCycleRepatCount[100];}
+\DoxyCodeLine{20 \}\mbox{\hyperlink{structstructWavePattern}{structWavePattern}};}
+\DoxyCodeLine{21 }
+\DoxyCodeLine{22 \textcolor{keyword}{typedef} \textcolor{keyword}{struct }}
+\DoxyCodeLine{23 \{}
+\DoxyCodeLine{24     uint16\_t wPatternId[100];}
+\DoxyCodeLine{25     uint16\_t wPatternMax;}
+\DoxyCodeLine{26     uint16\_t wPatternRepeatCount[100];}
+\DoxyCodeLine{27     \mbox{\hyperlink{structstructWavePattern}{structWavePattern}} wavePatternSC[100];}
+\DoxyCodeLine{28 \}\mbox{\hyperlink{structstructMasterCycle}{structMasterCycle}};}
+\DoxyCodeLine{29 }
+\DoxyCodeLine{30 }
+\DoxyCodeLine{31 \textcolor{keyword}{extern} \textcolor{keywordtype}{int} CycleRepeatCount[2];}
+\DoxyCodeLine{32 \textcolor{keyword}{extern} \textcolor{keywordtype}{int} CycleDuration[2];}
+\DoxyCodeLine{33 \textcolor{keyword}{extern} \mbox{\hyperlink{structstructMasterCycle}{structMasterCycle}} masterCycle;}
+\DoxyCodeLine{34 }
+\DoxyCodeLine{35 }
+\DoxyCodeLine{36 \textcolor{keyword}{class }\mbox{\hyperlink{classGUIConnect}{GUIConnect}}}
+\DoxyCodeLine{37 \{}
+\DoxyCodeLine{38 }
+\DoxyCodeLine{39     \textcolor{keyword}{private}: }
+\DoxyCodeLine{40         uint64\_t cycleCount;}
+\DoxyCodeLine{41         uint64\_t cycleParseCount;}
+\DoxyCodeLine{42         \textcolor{keywordtype}{int} GUIStart;}
+\DoxyCodeLine{43 }
+\DoxyCodeLine{44     \textcolor{keyword}{public}:}
+\DoxyCodeLine{45         \mbox{\hyperlink{classGUIConnect}{GUIConnect}}();}
+\DoxyCodeLine{46         \mbox{\hyperlink{classGUIConnect}{\string~GUIConnect}}();}
+\DoxyCodeLine{47         \textcolor{keywordtype}{int} ParseJsonUpdateBuffer(\textcolor{keywordtype}{int} bufIndex, uint8\_t SubCycleID,std::vector<float> *CV\_Angle\_v);}
+\DoxyCodeLine{48         \textcolor{keywordtype}{int} ParseMasterCycle();}
+\DoxyCodeLine{49         \textcolor{keywordtype}{int} ParseSignals(\textcolor{keywordtype}{int} patternMaxCount);}
+\DoxyCodeLine{50         \textcolor{keywordtype}{int} ReadLimitJSON();}
+\DoxyCodeLine{51 \};}
+\DoxyCodeLine{52 \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

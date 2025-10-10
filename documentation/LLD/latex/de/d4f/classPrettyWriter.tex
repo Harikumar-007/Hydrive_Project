@@ -1,0 +1,232 @@
+\hypertarget{classPrettyWriter}{}\doxysection{Pretty\+Writer\texorpdfstring{$<$}{<} Output\+Stream, Source\+Encoding, Target\+Encoding, Stack\+Allocator, write\+Flags \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classPrettyWriter}\index{PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$@{PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$}}
+
+
+\mbox{\hyperlink{classWriter}{Writer}} with indentation and spacing.  
+
+
+
+
+{\ttfamily \#include $<$prettywriter.\+h$>$}
+
+Inheritance diagram for Pretty\+Writer\texorpdfstring{$<$}{<} Output\+Stream, Source\+Encoding, Target\+Encoding, Stack\+Allocator, write\+Flags \texorpdfstring{$>$}{>}\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{de/d4f/classPrettyWriter}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classPrettyWriter_a6eecc5c896dcdaffca739dcd39d13a17}\label{classPrettyWriter_a6eecc5c896dcdaffca739dcd39d13a17}} 
+typedef \mbox{\hyperlink{classWriter}{Writer}}$<$ Output\+Stream, Source\+Encoding, Target\+Encoding, Stack\+Allocator, write\+Flags $>$ {\bfseries Base}
+\item 
+\mbox{\Hypertarget{classPrettyWriter_ae35c89bda4c5d59d3ff6efcf2fea45a3}\label{classPrettyWriter_ae35c89bda4c5d59d3ff6efcf2fea45a3}} 
+typedef Base\+::\+Ch {\bfseries Ch}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classPrettyWriter_a928ac2a5235b8877048ebdd5f35a556f}{Pretty\+Writer}} (Output\+Stream \&os, Stack\+Allocator $\ast$allocator=0, size\+\_\+t level\+Depth=Base\+::k\+Default\+Level\+Depth)
+\begin{DoxyCompactList}\small\item\em Constructor. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classPrettyWriter_a4a9077e0300c6b0e1c830a58c1e738d2}\label{classPrettyWriter_a4a9077e0300c6b0e1c830a58c1e738d2}} 
+{\bfseries Pretty\+Writer} (Stack\+Allocator $\ast$allocator=0, size\+\_\+t level\+Depth=Base\+::k\+Default\+Level\+Depth)
+\item 
+\mbox{\hyperlink{classPrettyWriter}{Pretty\+Writer}} \& \mbox{\hyperlink{classPrettyWriter_abbdc83ce02cf4a811a7355aa3879b45a}{Set\+Indent}} (Ch indent\+Char, unsigned indent\+Char\+Count)
+\begin{DoxyCompactList}\small\item\em Set custom indentation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classPrettyWriter}{Pretty\+Writer}} \& \mbox{\hyperlink{classPrettyWriter_aade3381a128071f1da060f5f3075de10}{Set\+Format\+Options}} (Pretty\+Format\+Options options)
+\begin{DoxyCompactList}\small\item\em Set pretty writer formatting options. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{Indent}\textbf{ Implementation of Handler}\par
+{\em \begin{DoxySeeAlso}{See also}
+Handler 
+\end{DoxySeeAlso}
+}\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classPrettyWriter_aa144f2d0f0c3c69248cdbe957349528c}\label{classPrettyWriter_aa144f2d0f0c3c69248cdbe957349528c}} 
+bool {\bfseries Null} ()
+\item 
+\mbox{\Hypertarget{classPrettyWriter_a6e765ee7ada5ed40f317c78a98f6f90b}\label{classPrettyWriter_a6e765ee7ada5ed40f317c78a98f6f90b}} 
+bool {\bfseries Bool} (bool b)
+\item 
+\mbox{\Hypertarget{classPrettyWriter_aa1815263e61cb7af3b6dfba480a0f481}\label{classPrettyWriter_aa1815263e61cb7af3b6dfba480a0f481}} 
+bool {\bfseries Int} (int i)
+\item 
+\mbox{\Hypertarget{classPrettyWriter_a8c82302877a5588eae77eb7d042c49ef}\label{classPrettyWriter_a8c82302877a5588eae77eb7d042c49ef}} 
+bool {\bfseries Uint} (unsigned u)
+\item 
+\mbox{\Hypertarget{classPrettyWriter_ad42b797429f4ee19efdce610f5aff976}\label{classPrettyWriter_ad42b797429f4ee19efdce610f5aff976}} 
+bool {\bfseries Int64} (int64\+\_\+t i64)
+\item 
+\mbox{\Hypertarget{classPrettyWriter_aba75ac1f13c2629b2a55ffbf3d8a116c}\label{classPrettyWriter_aba75ac1f13c2629b2a55ffbf3d8a116c}} 
+bool {\bfseries Uint64} (uint64\+\_\+t u64)
+\item 
+\mbox{\Hypertarget{classPrettyWriter_ad9d592e86b985da666665926e87db415}\label{classPrettyWriter_ad9d592e86b985da666665926e87db415}} 
+bool {\bfseries Double} (double d)
+\item 
+\mbox{\Hypertarget{classPrettyWriter_a3941bc21d6a261ca8a86eff330db30ef}\label{classPrettyWriter_a3941bc21d6a261ca8a86eff330db30ef}} 
+bool {\bfseries Raw\+Number} (const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length, bool copy=false)
+\item 
+\mbox{\Hypertarget{classPrettyWriter_ae544ccfe35dd7e80ed694873062409f6}\label{classPrettyWriter_ae544ccfe35dd7e80ed694873062409f6}} 
+bool {\bfseries String} (const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length, bool copy=false)
+\item 
+\mbox{\Hypertarget{classPrettyWriter_a27bdda225dc152b8974e44c1df7525b7}\label{classPrettyWriter_a27bdda225dc152b8974e44c1df7525b7}} 
+bool {\bfseries Start\+Object} ()
+\item 
+\mbox{\Hypertarget{classPrettyWriter_a20ecbe1d31a871e4da4a3899b40ad3cd}\label{classPrettyWriter_a20ecbe1d31a871e4da4a3899b40ad3cd}} 
+bool {\bfseries Key} (const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length, bool copy=false)
+\item 
+\mbox{\Hypertarget{classPrettyWriter_a6bfdfa4193193ef763cce5c592c4d20c}\label{classPrettyWriter_a6bfdfa4193193ef763cce5c592c4d20c}} 
+bool {\bfseries End\+Object} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} member\+Count=0)
+\item 
+\mbox{\Hypertarget{classPrettyWriter_aec7fdf4798a3af5e31c147633f4798ed}\label{classPrettyWriter_aec7fdf4798a3af5e31c147633f4798ed}} 
+bool {\bfseries Start\+Array} ()
+\item 
+\mbox{\Hypertarget{classPrettyWriter_a1e9d97fc950d349f55abd864c787ff37}\label{classPrettyWriter_a1e9d97fc950d349f55abd864c787ff37}} 
+bool {\bfseries End\+Array} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} member\+Count=0)
+\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsection*{Convenience extensions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classPrettyWriter_aaa3f6380daa8466a5101ed18fc33bf04}\label{classPrettyWriter_aaa3f6380daa8466a5101ed18fc33bf04}} 
+Ch {\bfseries indent\+Char\+\_\+}
+\item 
+\mbox{\Hypertarget{classPrettyWriter_a7d00b9716ef3cd7e34ae1b744c968f13}\label{classPrettyWriter_a7d00b9716ef3cd7e34ae1b744c968f13}} 
+unsigned {\bfseries indent\+Char\+Count\+\_\+}
+\item 
+\mbox{\Hypertarget{classPrettyWriter_a15505ed4ea0fa85d339b3a987f1a3aaf}\label{classPrettyWriter_a15505ed4ea0fa85d339b3a987f1a3aaf}} 
+Pretty\+Format\+Options {\bfseries format\+Options\+\_\+}
+\item 
+\mbox{\Hypertarget{classPrettyWriter_a7e85689355a827d273f272c26b447225}\label{classPrettyWriter_a7e85689355a827d273f272c26b447225}} 
+bool {\bfseries String} (const Ch $\ast$str)
+\begin{DoxyCompactList}\small\item\em Simpler but slower overload. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classPrettyWriter_a4b2a2a6eef02c12d7a3fd77966bd4499}\label{classPrettyWriter_a4b2a2a6eef02c12d7a3fd77966bd4499}} 
+bool {\bfseries Key} (const Ch $\ast$str)
+\item 
+bool \mbox{\hyperlink{classPrettyWriter_a440890a72408a150ef46edda6becdc94}{Raw\+Value}} (const Ch $\ast$json, size\+\_\+t length, \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7}{Type}} type)
+\begin{DoxyCompactList}\small\item\em Write a raw JSON value. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classPrettyWriter_a09709ffa3b545e007631ecfd35029843}\label{classPrettyWriter_a09709ffa3b545e007631ecfd35029843}} 
+void {\bfseries Pretty\+Prefix} (\mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7}{Type}} type)
+\item 
+\mbox{\Hypertarget{classPrettyWriter_a6f244ecc94fd5b134d424033b1574b7e}\label{classPrettyWriter_a6f244ecc94fd5b134d424033b1574b7e}} 
+void {\bfseries Write\+Indent} ()
+\item 
+\mbox{\Hypertarget{classPrettyWriter_af573bc27031d90fbc03aab668b099faa}\label{classPrettyWriter_af573bc27031d90fbc03aab668b099faa}} 
+{\bfseries Pretty\+Writer} (const \mbox{\hyperlink{classPrettyWriter}{Pretty\+Writer}} \&)
+\item 
+\mbox{\Hypertarget{classPrettyWriter_ae2fa01c806e051a833fc225003c2520e}\label{classPrettyWriter_ae2fa01c806e051a833fc225003c2520e}} 
+\mbox{\hyperlink{classPrettyWriter}{Pretty\+Writer}} \& {\bfseries operator=} (const \mbox{\hyperlink{classPrettyWriter}{Pretty\+Writer}} \&)
+\end{DoxyCompactItemize}
+\doxysubsection*{Additional Inherited Members}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Output\+Stream, typename Source\+Encoding = UTF8$<$$>$, typename Target\+Encoding = UTF8$<$$>$, typename Stack\+Allocator = Crt\+Allocator, unsigned write\+Flags = k\+Write\+Default\+Flags$>$\newline
+class Pretty\+Writer$<$ Output\+Stream, Source\+Encoding, Target\+Encoding, Stack\+Allocator, write\+Flags $>$}
+\mbox{\hyperlink{classWriter}{Writer}} with indentation and spacing. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Output\+Stream} & Type of output os. \\
+\hline
+{\em Source\+Encoding} & Encoding of source string. \\
+\hline
+{\em Target\+Encoding} & Encoding of output stream. \\
+\hline
+{\em Stack\+Allocator} & Type of allocator for allocating memory of stack. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classPrettyWriter_a928ac2a5235b8877048ebdd5f35a556f}\label{classPrettyWriter_a928ac2a5235b8877048ebdd5f35a556f}} 
+\index{PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$@{PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$}!PrettyWriter@{PrettyWriter}}
+\index{PrettyWriter@{PrettyWriter}!PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$@{PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$}}
+\doxysubsubsection{\texorpdfstring{PrettyWriter()}{PrettyWriter()}}
+{\footnotesize\ttfamily template$<$typename Output\+Stream , typename Source\+Encoding  = UTF8$<$$>$, typename Target\+Encoding  = UTF8$<$$>$, typename Stack\+Allocator  = Crt\+Allocator, unsigned write\+Flags = k\+Write\+Default\+Flags$>$ \\
+\mbox{\hyperlink{classPrettyWriter}{Pretty\+Writer}}$<$ Output\+Stream, Source\+Encoding, Target\+Encoding, Stack\+Allocator, write\+Flags $>$\mbox{\hyperlink{classPrettyWriter}{\+::\+Pretty\+Writer}} (\begin{DoxyParamCaption}\item[{Output\+Stream \&}]{os,  }\item[{Stack\+Allocator $\ast$}]{allocator = {\ttfamily 0},  }\item[{size\+\_\+t}]{level\+Depth = {\ttfamily Base\+:\+:kDefaultLevelDepth} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em os} & Output stream. \\
+\hline
+{\em allocator} & User supplied allocator. If it is null, it will create a private one. \\
+\hline
+{\em level\+Depth} & Initial capacity of stack. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classPrettyWriter_a440890a72408a150ef46edda6becdc94}\label{classPrettyWriter_a440890a72408a150ef46edda6becdc94}} 
+\index{PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$@{PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$}!RawValue@{RawValue}}
+\index{RawValue@{RawValue}!PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$@{PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$}}
+\doxysubsubsection{\texorpdfstring{RawValue()}{RawValue()}}
+{\footnotesize\ttfamily template$<$typename Output\+Stream , typename Source\+Encoding  = UTF8$<$$>$, typename Target\+Encoding  = UTF8$<$$>$, typename Stack\+Allocator  = Crt\+Allocator, unsigned write\+Flags = k\+Write\+Default\+Flags$>$ \\
+bool \mbox{\hyperlink{classPrettyWriter}{Pretty\+Writer}}$<$ Output\+Stream, Source\+Encoding, Target\+Encoding, Stack\+Allocator, write\+Flags $>$\+::\+Raw\+Value (\begin{DoxyParamCaption}\item[{const Ch $\ast$}]{json,  }\item[{size\+\_\+t}]{length,  }\item[{\mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7}{Type}}}]{type }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Write a raw JSON value. 
+
+For user to write a stringified JSON as a value.
+
+
+\begin{DoxyParams}{Parameters}
+{\em json} & A well-\/formed JSON value. It should not contain null character within \mbox{[}0, length -\/ 1\mbox{]} range. \\
+\hline
+{\em length} & Length of the json. \\
+\hline
+{\em type} & Type of the root of json. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+When using \mbox{\hyperlink{classPrettyWriter_a440890a72408a150ef46edda6becdc94}{Pretty\+Writer\+::\+Raw\+Value()}}, the result json may not be indented correctly. 
+\end{DoxyNote}
+\mbox{\Hypertarget{classPrettyWriter_aade3381a128071f1da060f5f3075de10}\label{classPrettyWriter_aade3381a128071f1da060f5f3075de10}} 
+\index{PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$@{PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$}!SetFormatOptions@{SetFormatOptions}}
+\index{SetFormatOptions@{SetFormatOptions}!PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$@{PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$}}
+\doxysubsubsection{\texorpdfstring{SetFormatOptions()}{SetFormatOptions()}}
+{\footnotesize\ttfamily template$<$typename Output\+Stream , typename Source\+Encoding  = UTF8$<$$>$, typename Target\+Encoding  = UTF8$<$$>$, typename Stack\+Allocator  = Crt\+Allocator, unsigned write\+Flags = k\+Write\+Default\+Flags$>$ \\
+\mbox{\hyperlink{classPrettyWriter}{Pretty\+Writer}} \& \mbox{\hyperlink{classPrettyWriter}{Pretty\+Writer}}$<$ Output\+Stream, Source\+Encoding, Target\+Encoding, Stack\+Allocator, write\+Flags $>$\+::\+Set\+Format\+Options (\begin{DoxyParamCaption}\item[{Pretty\+Format\+Options}]{options }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Set pretty writer formatting options. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em options} & Formatting options. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classPrettyWriter_abbdc83ce02cf4a811a7355aa3879b45a}\label{classPrettyWriter_abbdc83ce02cf4a811a7355aa3879b45a}} 
+\index{PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$@{PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$}!SetIndent@{SetIndent}}
+\index{SetIndent@{SetIndent}!PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$@{PrettyWriter$<$ OutputStream, SourceEncoding, TargetEncoding, StackAllocator, writeFlags $>$}}
+\doxysubsubsection{\texorpdfstring{SetIndent()}{SetIndent()}}
+{\footnotesize\ttfamily template$<$typename Output\+Stream , typename Source\+Encoding  = UTF8$<$$>$, typename Target\+Encoding  = UTF8$<$$>$, typename Stack\+Allocator  = Crt\+Allocator, unsigned write\+Flags = k\+Write\+Default\+Flags$>$ \\
+\mbox{\hyperlink{classPrettyWriter}{Pretty\+Writer}} \& \mbox{\hyperlink{classPrettyWriter}{Pretty\+Writer}}$<$ Output\+Stream, Source\+Encoding, Target\+Encoding, Stack\+Allocator, write\+Flags $>$\+::\+Set\+Indent (\begin{DoxyParamCaption}\item[{Ch}]{indent\+Char,  }\item[{unsigned}]{indent\+Char\+Count }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Set custom indentation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em indent\+Char} & Character for indentation. Must be whitespace character (\textquotesingle{} \textquotesingle{}, \textquotesingle{}\textbackslash{}t\textquotesingle{}, \textquotesingle{}\textbackslash{}n\textquotesingle{}, \textquotesingle{}\textbackslash{}r\textquotesingle{}). \\
+\hline
+{\em indent\+Char\+Count} & Number of indent characters for each indentation level. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+The default indentation is 4 spaces. 
+\end{DoxyNote}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+fwd.\+h\item 
+prettywriter.\+h\end{DoxyCompactItemize}

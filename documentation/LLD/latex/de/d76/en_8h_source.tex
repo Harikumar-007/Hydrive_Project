@@ -1,0 +1,73 @@
+\hypertarget{en_8h_source}{}\doxysection{en.\+h}
+\label{en_8h_source}\index{en.h@{en.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// Tencent is pleased to support the open source community by making RapidJSON available.}}
+\DoxyCodeLine{2 \textcolor{comment}{// }}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.}}
+\DoxyCodeLine{4 \textcolor{comment}{//}}
+\DoxyCodeLine{5 \textcolor{comment}{// Licensed under the MIT License (the "{}License"{}); you may not use this file except}}
+\DoxyCodeLine{6 \textcolor{comment}{// in compliance with the License. You may obtain a copy of the License at}}
+\DoxyCodeLine{7 \textcolor{comment}{//}}
+\DoxyCodeLine{8 \textcolor{comment}{// http://opensource.org/licenses/MIT}}
+\DoxyCodeLine{9 \textcolor{comment}{//}}
+\DoxyCodeLine{10 \textcolor{comment}{// Unless required by applicable law or agreed to in writing, software distributed }}
+\DoxyCodeLine{11 \textcolor{comment}{// under the License is distributed on an "{}AS IS"{} BASIS, WITHOUT WARRANTIES OR }}
+\DoxyCodeLine{12 \textcolor{comment}{// CONDITIONS OF ANY KIND, either express or implied. See the License for the }}
+\DoxyCodeLine{13 \textcolor{comment}{// specific language governing permissions and limitations under the License.}}
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_ERROR\_EN\_H\_}}
+\DoxyCodeLine{16 \textcolor{preprocessor}{\#define RAPIDJSON\_ERROR\_EN\_H\_}}
+\DoxyCodeLine{17 }
+\DoxyCodeLine{18 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{error_8h}{error.h}}"{}}}
+\DoxyCodeLine{19 }
+\DoxyCodeLine{20 \textcolor{preprocessor}{\#ifdef \_\_clang\_\_}}
+\DoxyCodeLine{21 RAPIDJSON\_DIAG\_PUSH}
+\DoxyCodeLine{22 RAPIDJSON\_DIAG\_OFF(\textcolor{keywordflow}{switch}-\/\textcolor{keyword}{enum})}
+\DoxyCodeLine{23 RAPIDJSON\_DIAG\_OFF(covered-\/switch-\/default)}
+\DoxyCodeLine{24 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{25 }
+\DoxyCodeLine{26 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gad3806c8251fdc7da9618b7e922674ffc}{RAPIDJSON\_NAMESPACE\_BEGIN}}}
+\DoxyCodeLine{27 }
+\DoxyCodeLine{29 }
+\DoxyCodeLine{36 \textcolor{keyword}{inline} \textcolor{keyword}{const} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ga7e4636fd48d0148f102b8a13f0539d8c}{RAPIDJSON\_ERROR\_CHARTYPE}}* \mbox{\hyperlink{group__RAPIDJSON__ERRORS_ga28835eb93d2c3c07bbea13515eb31415}{GetParseError\_En}}(\mbox{\hyperlink{group__RAPIDJSON__ERRORS_ga8d4b32dfc45840bca189ade2bbcb6ba7}{ParseErrorCode}} parseErrorCode) \{}
+\DoxyCodeLine{37     \textcolor{keywordflow}{switch} (parseErrorCode) \{}
+\DoxyCodeLine{38         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7ac0856bac4945cbd1d09e9502fd8f852f}{kParseErrorNone}}:                           \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}No error."{}});}
+\DoxyCodeLine{39 }
+\DoxyCodeLine{40         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7a04b368d184e84b50580be2faa55f738a}{kParseErrorDocumentEmpty}}:                  \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}The document is empty."{}});}
+\DoxyCodeLine{41         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7a2293b39033220f4c2a568482c497dab5}{kParseErrorDocumentRootNotSingular}}:        \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}The document root must not be followed by other values."{}});}
+\DoxyCodeLine{42     }
+\DoxyCodeLine{43         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7a20a50e257aab726699ab02192db72ba9}{kParseErrorValueInvalid}}:                   \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Invalid value."{}});}
+\DoxyCodeLine{44     }
+\DoxyCodeLine{45         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7ae3142fbadf2c4cdfd0c7200d7b6b8ed3}{kParseErrorObjectMissName}}:                 \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Missing a name for object member."{}});}
+\DoxyCodeLine{46         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7a55cda7eb30436986ab42a61e06caf017}{kParseErrorObjectMissColon}}:                \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Missing a colon after a name of object member."{}});}
+\DoxyCodeLine{47         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7a34f70d7ed2fa121954f5fc5b5113d05f}{kParseErrorObjectMissCommaOrCurlyBracket}}:  \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Missing a comma or '\}' after an object member."{}});}
+\DoxyCodeLine{48     }
+\DoxyCodeLine{49         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7abfdd2bd90134fec4fe6a22762d16a5f5}{kParseErrorArrayMissCommaOrSquareBracket}}:  \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Missing a comma or ']' after an array element."{}});}
+\DoxyCodeLine{50 }
+\DoxyCodeLine{51         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7afc65ea941a0a26812f0f258d2429e5d2}{kParseErrorStringUnicodeEscapeInvalidHex}}:  \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Incorrect hex digit after \(\backslash\)\(\backslash\)u escape in string."{}});}
+\DoxyCodeLine{52         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7ad9fced6763a06435ca448626c74e5c72}{kParseErrorStringUnicodeSurrogateInvalid}}:  \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}The surrogate pair in string is invalid."{}});}
+\DoxyCodeLine{53         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7a98bb3f3b1e12fdb7f278b9fa4029306f}{kParseErrorStringEscapeInvalid}}:            \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Invalid escape character in string."{}});}
+\DoxyCodeLine{54         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7a6369e5b4e4922720cbc45c5941efc4af}{kParseErrorStringMissQuotationMark}}:        \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Missing a closing quotation mark in string."{}});}
+\DoxyCodeLine{55         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7a17ecb2ed1524b513d64a93f4a7a8b456}{kParseErrorStringInvalidEncoding}}:          \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Invalid encoding in string."{}});}
+\DoxyCodeLine{56 }
+\DoxyCodeLine{57         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7ae52aaa70fde46e4cc422420309700b82}{kParseErrorNumberTooBig}}:                   \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Number too big to be stored in double."{}});}
+\DoxyCodeLine{58         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7a08a2cc2b4cacfba1673ed536eee229ce}{kParseErrorNumberMissFraction}}:             \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Miss fraction part in number."{}});}
+\DoxyCodeLine{59         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7a82cdbd740e22b819a70d05e585c2a442}{kParseErrorNumberMissExponent}}:             \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Miss exponent in number."{}});}
+\DoxyCodeLine{60 }
+\DoxyCodeLine{61         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7a6fed2d9a15f88540a1ba785f0de2cbe6}{kParseErrorTermination}}:                    \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Terminate parsing due to Handler error."{}});}
+\DoxyCodeLine{62         \textcolor{keywordflow}{case} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gga8d4b32dfc45840bca189ade2bbcb6ba7a2bec6b26bddd3e093a37fc0d6399e0be}{kParseErrorUnspecificSyntaxError}}:          \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Unspecific syntax error."{}});}
+\DoxyCodeLine{63 }
+\DoxyCodeLine{64         \textcolor{keywordflow}{default}:                                        \textcolor{keywordflow}{return} \mbox{\hyperlink{group__RAPIDJSON__ERRORS_gabe2e1bd1349e5a7d6c1af78c05a98f0d}{RAPIDJSON\_ERROR\_STRING}}(\textcolor{stringliteral}{"{}Unknown error."{}});}
+\DoxyCodeLine{65     \}}
+\DoxyCodeLine{66 \}}
+\DoxyCodeLine{67 }
+\DoxyCodeLine{68 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gaf18f052a98b9f5df5448d39484b743c1}{RAPIDJSON\_NAMESPACE\_END}}}
+\DoxyCodeLine{69 }
+\DoxyCodeLine{70 \textcolor{preprocessor}{\#ifdef \_\_clang\_\_}}
+\DoxyCodeLine{71 RAPIDJSON\_DIAG\_POP}
+\DoxyCodeLine{72 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{73 }
+\DoxyCodeLine{74 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_ERROR\_EN\_H\_}}
+
+\end{DoxyCode}

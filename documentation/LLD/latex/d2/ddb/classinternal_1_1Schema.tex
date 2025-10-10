@@ -1,0 +1,311 @@
+\hypertarget{classinternal_1_1Schema}{}\doxysection{internal\+::Schema\texorpdfstring{$<$}{<} Schema\+Document\+Type \texorpdfstring{$>$}{>} Class Template Reference}
+\label{classinternal_1_1Schema}\index{internal::Schema$<$ SchemaDocumentType $>$@{internal::Schema$<$ SchemaDocumentType $>$}}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structinternal_1_1Schema_1_1PatternProperty}{Pattern\+Property}}
+\item 
+struct \mbox{\hyperlink{structinternal_1_1Schema_1_1Property}{Property}}
+\item 
+struct \mbox{\hyperlink{structinternal_1_1Schema_1_1SchemaArray}{Schema\+Array}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a8976b6d7e2a885483d0b51d941019340}\label{classinternal_1_1Schema_a8976b6d7e2a885483d0b51d941019340}} 
+typedef Schema\+Document\+Type\+::\+Value\+Type {\bfseries Value\+Type}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a7af392edd81e610754cd2e6b4f82761c}\label{classinternal_1_1Schema_a7af392edd81e610754cd2e6b4f82761c}} 
+typedef Schema\+Document\+Type\+::\+Allocator\+Type {\bfseries Allocator\+Type}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a13d7dbba6e4a77b10862546777c5aae8}\label{classinternal_1_1Schema_a13d7dbba6e4a77b10862546777c5aae8}} 
+typedef Schema\+Document\+Type\+::\+Pointer\+Type {\bfseries Pointer\+Type}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a9ea269c3ca8099c2a14b6519fe34efb1}\label{classinternal_1_1Schema_a9ea269c3ca8099c2a14b6519fe34efb1}} 
+typedef Value\+Type\+::\+Encoding\+Type {\bfseries Encoding\+Type}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a98043fca39adbf8b42e7472e3d80d6fa}\label{classinternal_1_1Schema_a98043fca39adbf8b42e7472e3d80d6fa}} 
+typedef Encoding\+Type\+::\+Ch {\bfseries Ch}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ac3f54abfefe300c5610c1205869cfd66}\label{classinternal_1_1Schema_ac3f54abfefe300c5610c1205869cfd66}} 
+typedef \mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Schema\+Validation\+Context}}$<$ Schema\+Document\+Type $>$ {\bfseries Context}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ac2556ebf7a7db971e1c1c0f76eb5786e}\label{classinternal_1_1Schema_ac2556ebf7a7db971e1c1c0f76eb5786e}} 
+typedef \mbox{\hyperlink{classinternal_1_1Schema}{Schema}}$<$ Schema\+Document\+Type $>$ {\bfseries Schema\+Type}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ab3a07540a27d4cc2b0e260290c5c5771}\label{classinternal_1_1Schema_ab3a07540a27d4cc2b0e260290c5c5771}} 
+typedef \mbox{\hyperlink{classGenericValue}{Generic\+Value}}$<$ Encoding\+Type, Allocator\+Type $>$ {\bfseries SValue}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a2f8b106324878cdfc614df855e8bc6cc}\label{classinternal_1_1Schema_a2f8b106324878cdfc614df855e8bc6cc}} 
+typedef \mbox{\hyperlink{classinternal_1_1IValidationErrorHandler}{IValidation\+Error\+Handler}}$<$ \mbox{\hyperlink{classinternal_1_1Schema}{Schema}} $>$ {\bfseries Error\+Handler}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a31cbb5eaff43df83253f57d51585dc1d}\label{classinternal_1_1Schema_a31cbb5eaff43df83253f57d51585dc1d}} 
+{\bfseries Schema} (Schema\+Document\+Type $\ast$schema\+Document, const Pointer\+Type \&p, const Value\+Type \&value, const Value\+Type \&document, Allocator\+Type $\ast$allocator)
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ace15922d253d6d299159a76f57179803}\label{classinternal_1_1Schema_ace15922d253d6d299159a76f57179803}} 
+const \mbox{\hyperlink{classGenericValue}{SValue}} \& {\bfseries Get\+URI} () const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a8d5ce15875e498c8c5f3512a5cadb65e}\label{classinternal_1_1Schema_a8d5ce15875e498c8c5f3512a5cadb65e}} 
+const Pointer\+Type \& {\bfseries Get\+Pointer} () const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ae978defa6c4210365bdb3571643a0d40}\label{classinternal_1_1Schema_ae978defa6c4210365bdb3571643a0d40}} 
+bool {\bfseries Begin\+Value} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_afced5d191620cfdf0971fdd30b004686}\label{classinternal_1_1Schema_afced5d191620cfdf0971fdd30b004686}} 
+RAPIDJSON\+\_\+\+FORCEINLINE bool {\bfseries End\+Value} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_acd4fa9c33c9ef22a26ba160fdc1d78da}\label{classinternal_1_1Schema_acd4fa9c33c9ef22a26ba160fdc1d78da}} 
+bool {\bfseries Null} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ab3d266cf235cf2f165952c0b8891a962}\label{classinternal_1_1Schema_ab3d266cf235cf2f165952c0b8891a962}} 
+bool {\bfseries Bool} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, bool) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a1e3a87b01db90408be438dd4f5b8ee28}\label{classinternal_1_1Schema_a1e3a87b01db90408be438dd4f5b8ee28}} 
+bool {\bfseries Int} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, int i) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_abd42af9c38c9a02cda760567751fb00f}\label{classinternal_1_1Schema_abd42af9c38c9a02cda760567751fb00f}} 
+bool {\bfseries Uint} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, unsigned u) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a0190028fee83533e2b93f19ff5a99902}\label{classinternal_1_1Schema_a0190028fee83533e2b93f19ff5a99902}} 
+bool {\bfseries Int64} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, int64\+\_\+t i) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a1f80b1a9502b71530a98694e7b54987d}\label{classinternal_1_1Schema_a1f80b1a9502b71530a98694e7b54987d}} 
+bool {\bfseries Uint64} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, uint64\+\_\+t u) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a8336bcea8d0e802c4b070da18e04f1dd}\label{classinternal_1_1Schema_a8336bcea8d0e802c4b070da18e04f1dd}} 
+bool {\bfseries Double} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, double d) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a8e652cbc67fa34181c3fd813c38d5280}\label{classinternal_1_1Schema_a8e652cbc67fa34181c3fd813c38d5280}} 
+bool {\bfseries String} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} length, bool) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a124c90c0b46d8a06ae5c0314467b6363}\label{classinternal_1_1Schema_a124c90c0b46d8a06ae5c0314467b6363}} 
+bool {\bfseries Start\+Object} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_abdd4db48f1b6deb7881777ddc539709a}\label{classinternal_1_1Schema_abdd4db48f1b6deb7881777ddc539709a}} 
+bool {\bfseries Key} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} len, bool) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a5f74464dae5d41d5cbf626c8d6729d8a}\label{classinternal_1_1Schema_a5f74464dae5d41d5cbf626c8d6729d8a}} 
+bool {\bfseries End\+Object} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} member\+Count) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a094fbac3c04493aae304ef3011866f34}\label{classinternal_1_1Schema_a094fbac3c04493aae304ef3011866f34}} 
+bool {\bfseries Start\+Array} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a7cae24caa7c2de31e7c5c07d23c737b3}\label{classinternal_1_1Schema_a7cae24caa7c2de31e7c5c07d23c737b3}} 
+bool {\bfseries End\+Array} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} element\+Count) const
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_af45f73b2656b8878656190cb1fda4adb}\label{classinternal_1_1Schema_af45f73b2656b8878656190cb1fda4adb}} 
+enum {\bfseries Schema\+Value\+Type} \{ \newline
+{\bfseries k\+Null\+Schema\+Type}
+, {\bfseries k\+Boolean\+Schema\+Type}
+, {\bfseries k\+Object\+Schema\+Type}
+, {\bfseries k\+Array\+Schema\+Type}
+, \newline
+{\bfseries k\+String\+Schema\+Type}
+, {\bfseries k\+Number\+Schema\+Type}
+, {\bfseries k\+Integer\+Schema\+Type}
+, {\bfseries k\+Total\+Schema\+Type}
+ \}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a78fd42fda3cecdad0ee56559b4e3cec6}\label{classinternal_1_1Schema_a78fd42fda3cecdad0ee56559b4e3cec6}} 
+typedef \mbox{\hyperlink{classinternal_1_1GenericRegex}{internal\+::\+Generic\+Regex}}$<$ Encoding\+Type, Allocator\+Type $>$ {\bfseries Regex\+Type}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a948f4dbe9b9b70ba6b6e33abeb4b1e4f}\label{classinternal_1_1Schema_a948f4dbe9b9b70ba6b6e33abeb4b1e4f}} 
+{\footnotesize template$<$typename V1 , typename V2 $>$ }\\void {\bfseries Add\+Unique\+Element} (V1 \&a, const V2 \&v)
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_aee68581c6e47937e50766af1e7ed29be}\label{classinternal_1_1Schema_aee68581c6e47937e50766af1e7ed29be}} 
+void {\bfseries Assign\+If\+Exist} (\mbox{\hyperlink{structinternal_1_1Schema_1_1SchemaArray}{Schema\+Array}} \&out, Schema\+Document\+Type \&schema\+Document, const Pointer\+Type \&p, const Value\+Type \&value, const Value\+Type \&name, const Value\+Type \&document)
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a7b103d0636c3b6d042272d43dc86107d}\label{classinternal_1_1Schema_a7b103d0636c3b6d042272d43dc86107d}} 
+{\footnotesize template$<$typename Value\+Type $>$ }\\\mbox{\hyperlink{classinternal_1_1GenericRegex}{Regex\+Type}} $\ast$ {\bfseries Create\+Pattern} (const Value\+Type \&value)
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a472b5cecb9cddc7b4ef0dcdedeb005ba}\label{classinternal_1_1Schema_a472b5cecb9cddc7b4ef0dcdedeb005ba}} 
+void {\bfseries Add\+Type} (const Value\+Type \&type)
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a8591e7af5ca64435afe99a4777bda2a1}\label{classinternal_1_1Schema_a8591e7af5ca64435afe99a4777bda2a1}} 
+bool {\bfseries Create\+Parallel\+Validator} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a0468a42e3f347761b9cc1f9a6fab121d}\label{classinternal_1_1Schema_a0468a42e3f347761b9cc1f9a6fab121d}} 
+void {\bfseries Create\+Schema\+Validators} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, const \mbox{\hyperlink{structinternal_1_1Schema_1_1SchemaArray}{Schema\+Array}} \&schemas) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a25af17593efefc57468dad9daee0c26a}\label{classinternal_1_1Schema_a25af17593efefc57468dad9daee0c26a}} 
+bool {\bfseries Find\+Property\+Index} (const Value\+Type \&name, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} $\ast$out\+Index) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a6d1f3ada8d8151319b1db505352651e6}\label{classinternal_1_1Schema_a6d1f3ada8d8151319b1db505352651e6}} 
+bool {\bfseries Check\+Int} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, int64\+\_\+t i) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a0ac91a6f4d1e3d6267fb9656d84f275a}\label{classinternal_1_1Schema_a0ac91a6f4d1e3d6267fb9656d84f275a}} 
+bool {\bfseries Check\+Uint} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, uint64\+\_\+t i) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a5f20099e94e0212a83844e3431c40672}\label{classinternal_1_1Schema_a5f20099e94e0212a83844e3431c40672}} 
+bool {\bfseries Check\+Double\+Minimum} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, double d) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a941437c7594d2d1a66aab371c08dcd4a}\label{classinternal_1_1Schema_a941437c7594d2d1a66aab371c08dcd4a}} 
+bool {\bfseries Check\+Double\+Maximum} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, double d) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a37661b410dacee6924261631e4a1a2c9}\label{classinternal_1_1Schema_a37661b410dacee6924261631e4a1a2c9}} 
+bool {\bfseries Check\+Double\+Multiple\+Of} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, double d) const
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a6c88cbcc1abfdfdafdf893662118564e}\label{classinternal_1_1Schema_a6c88cbcc1abfdfdafdf893662118564e}} 
+void {\bfseries Disallowed\+Type} (\mbox{\hyperlink{structinternal_1_1SchemaValidationContext}{Context}} \&context, const Value\+Type \&actual\+Type) const
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a9fa91f66ab9ff599bc4a4a96e151410c}\label{classinternal_1_1Schema_a9fa91f66ab9ff599bc4a4a96e151410c}} 
+static const Value\+Type $\ast$ {\bfseries Get\+Member} (const Value\+Type \&value, const Value\+Type \&name)
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a46ccbd17094962256ae9ea12c31f4f92}\label{classinternal_1_1Schema_a46ccbd17094962256ae9ea12c31f4f92}} 
+static void {\bfseries Assign\+If\+Exist} (bool \&out, const Value\+Type \&value, const Value\+Type \&name)
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a2dd176fa402942fd45301efcc6bb0e3f}\label{classinternal_1_1Schema_a2dd176fa402942fd45301efcc6bb0e3f}} 
+static void {\bfseries Assign\+If\+Exist} (\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} \&out, const Value\+Type \&value, const Value\+Type \&name)
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a60f7d6fe83273d9d46d4f59a59fc0593}\label{classinternal_1_1Schema_a60f7d6fe83273d9d46d4f59a59fc0593}} 
+static bool {\bfseries Is\+Pattern\+Match} (const \mbox{\hyperlink{classinternal_1_1GenericRegex}{Regex\+Type}} $\ast$pattern, const Ch $\ast$str, \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}})
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a28852d2f2ba03b1a11b5f5ed2f4a9c61}\label{classinternal_1_1Schema_a28852d2f2ba03b1a11b5f5ed2f4a9c61}} 
+Allocator\+Type $\ast$ {\bfseries allocator\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_acbf2f4096e77de8ab7c5209771a6d04a}\label{classinternal_1_1Schema_acbf2f4096e77de8ab7c5209771a6d04a}} 
+\mbox{\hyperlink{classGenericValue}{SValue}} {\bfseries uri\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_abfed25bfe24ed5e6d60f8dd63b8d0617}\label{classinternal_1_1Schema_abfed25bfe24ed5e6d60f8dd63b8d0617}} 
+Pointer\+Type {\bfseries pointer\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a78fab4d04b9aa76db745a22b03933211}\label{classinternal_1_1Schema_a78fab4d04b9aa76db745a22b03933211}} 
+const \mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} $\ast$ {\bfseries typeless\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ae989bb191c95a0b50743316a7548cffc}\label{classinternal_1_1Schema_ae989bb191c95a0b50743316a7548cffc}} 
+uint64\+\_\+t $\ast$ {\bfseries enum\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a94ad1eac19009e6c16c5d64eda88ac9a}\label{classinternal_1_1Schema_a94ad1eac19009e6c16c5d64eda88ac9a}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries enum\+Count\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_aa0f884654352daad6a8fffb428baa441}\label{classinternal_1_1Schema_aa0f884654352daad6a8fffb428baa441}} 
+\mbox{\hyperlink{structinternal_1_1Schema_1_1SchemaArray}{Schema\+Array}} {\bfseries all\+Of\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_affddbc7b95ae4af1731068816aece735}\label{classinternal_1_1Schema_affddbc7b95ae4af1731068816aece735}} 
+\mbox{\hyperlink{structinternal_1_1Schema_1_1SchemaArray}{Schema\+Array}} {\bfseries any\+Of\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a38d1cc94496af0a9de549822e2619a2f}\label{classinternal_1_1Schema_a38d1cc94496af0a9de549822e2619a2f}} 
+\mbox{\hyperlink{structinternal_1_1Schema_1_1SchemaArray}{Schema\+Array}} {\bfseries one\+Of\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ab40b8c0a5712328b606d2e64102a1ed6}\label{classinternal_1_1Schema_ab40b8c0a5712328b606d2e64102a1ed6}} 
+const \mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} $\ast$ {\bfseries not\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a8cb3b7bb26a233adfea17d80ba64aeef}\label{classinternal_1_1Schema_a8cb3b7bb26a233adfea17d80ba64aeef}} 
+unsigned {\bfseries type\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a33da447b04096e0188476f4cf7f1585a}\label{classinternal_1_1Schema_a33da447b04096e0188476f4cf7f1585a}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries validator\+Count\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a07e918a892902e0280312f33aa5d539e}\label{classinternal_1_1Schema_a07e918a892902e0280312f33aa5d539e}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries not\+Validator\+Index\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a6a74a3682659e92f73c4e70a91e4ec1c}\label{classinternal_1_1Schema_a6a74a3682659e92f73c4e70a91e4ec1c}} 
+\mbox{\hyperlink{structinternal_1_1Schema_1_1Property}{Property}} $\ast$ {\bfseries properties\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a8129106a08ec66709237f4ee42c55690}\label{classinternal_1_1Schema_a8129106a08ec66709237f4ee42c55690}} 
+const \mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} $\ast$ {\bfseries additional\+Properties\+Schema\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a9d9511472763ee8bff186d524e5f74a8}\label{classinternal_1_1Schema_a9d9511472763ee8bff186d524e5f74a8}} 
+\mbox{\hyperlink{structinternal_1_1Schema_1_1PatternProperty}{Pattern\+Property}} $\ast$ {\bfseries pattern\+Properties\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ad0deaa0bc5e23815d1e5d937694d110a}\label{classinternal_1_1Schema_ad0deaa0bc5e23815d1e5d937694d110a}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries pattern\+Property\+Count\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_adf582d05aa0e8692b610f129134dbae1}\label{classinternal_1_1Schema_adf582d05aa0e8692b610f129134dbae1}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries property\+Count\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_aafacefd65ac029a9be75fd0e4df8f6f4}\label{classinternal_1_1Schema_aafacefd65ac029a9be75fd0e4df8f6f4}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries min\+Properties\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a6a1a5b6f69650dc2d3766427544f8e94}\label{classinternal_1_1Schema_a6a1a5b6f69650dc2d3766427544f8e94}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries max\+Properties\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a1aa6a6276158b7b41e8a2aa553d701be}\label{classinternal_1_1Schema_a1aa6a6276158b7b41e8a2aa553d701be}} 
+bool {\bfseries additional\+Properties\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ae918428f55f1ad36a94ec377e1436e5c}\label{classinternal_1_1Schema_ae918428f55f1ad36a94ec377e1436e5c}} 
+bool {\bfseries has\+Dependencies\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ad6cb5137e20f36267efc52373ffcd53c}\label{classinternal_1_1Schema_ad6cb5137e20f36267efc52373ffcd53c}} 
+bool {\bfseries has\+Required\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ab1f5c3de1e83368f044b08f571186a9c}\label{classinternal_1_1Schema_ab1f5c3de1e83368f044b08f571186a9c}} 
+bool {\bfseries has\+Schema\+Dependencies\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a89b93a67c2038b6211a44f9f87acce67}\label{classinternal_1_1Schema_a89b93a67c2038b6211a44f9f87acce67}} 
+const \mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} $\ast$ {\bfseries additional\+Items\+Schema\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_af6c4e6c38199aaf9d63bca9fc4f2c211}\label{classinternal_1_1Schema_af6c4e6c38199aaf9d63bca9fc4f2c211}} 
+const \mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} $\ast$ {\bfseries items\+List\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ab4071c6507dc111c8041e66e744e2267}\label{classinternal_1_1Schema_ab4071c6507dc111c8041e66e744e2267}} 
+const \mbox{\hyperlink{classinternal_1_1Schema}{Schema\+Type}} $\ast$$\ast$ {\bfseries items\+Tuple\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ad043d5e6e6221e007ea308bb7187eb62}\label{classinternal_1_1Schema_ad043d5e6e6221e007ea308bb7187eb62}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries items\+Tuple\+Count\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a3e435762d5a3ef4696782c25c43c127d}\label{classinternal_1_1Schema_a3e435762d5a3ef4696782c25c43c127d}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries min\+Items\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ac1fbdc93dbd6d951f8c2768373331285}\label{classinternal_1_1Schema_ac1fbdc93dbd6d951f8c2768373331285}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries max\+Items\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a54a7c267fb131596bfab2efca431d247}\label{classinternal_1_1Schema_a54a7c267fb131596bfab2efca431d247}} 
+bool {\bfseries additional\+Items\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a1fc820127a8aca75e2b6a9de75ed3116}\label{classinternal_1_1Schema_a1fc820127a8aca75e2b6a9de75ed3116}} 
+bool {\bfseries unique\+Items\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ae69698bd9f1f38bf8aac747ed7441d79}\label{classinternal_1_1Schema_ae69698bd9f1f38bf8aac747ed7441d79}} 
+\mbox{\hyperlink{classinternal_1_1GenericRegex}{Regex\+Type}} $\ast$ {\bfseries pattern\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_ab8d01cad4b23cc422c312c31683a9500}\label{classinternal_1_1Schema_ab8d01cad4b23cc422c312c31683a9500}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries min\+Length\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a25a018785d49a41be097b694020f603d}\label{classinternal_1_1Schema_a25a018785d49a41be097b694020f603d}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries max\+Length\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a99647ee0d10cc4fcc6220d89db1fa6bc}\label{classinternal_1_1Schema_a99647ee0d10cc4fcc6220d89db1fa6bc}} 
+\mbox{\hyperlink{classGenericValue}{SValue}} {\bfseries minimum\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a35abdff691fd5653b0a2e66b1058486f}\label{classinternal_1_1Schema_a35abdff691fd5653b0a2e66b1058486f}} 
+\mbox{\hyperlink{classGenericValue}{SValue}} {\bfseries maximum\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_af016f3427aaec08d588229bd83a56339}\label{classinternal_1_1Schema_af016f3427aaec08d588229bd83a56339}} 
+\mbox{\hyperlink{classGenericValue}{SValue}} {\bfseries multiple\+Of\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a1b7d339fa1a476e34ac8d22da8bac654}\label{classinternal_1_1Schema_a1b7d339fa1a476e34ac8d22da8bac654}} 
+bool {\bfseries exclusive\+Minimum\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a06adaa450915074920fad46362f7fe5f}\label{classinternal_1_1Schema_a06adaa450915074920fad46362f7fe5f}} 
+bool {\bfseries exclusive\+Maximum\+\_\+}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a81be31a924b213b0d3a74aa9483f7fb1}\label{classinternal_1_1Schema_a81be31a924b213b0d3a74aa9483f7fb1}} 
+\mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{Size\+Type}} {\bfseries default\+Value\+Length\+\_\+}
+\end{DoxyCompactItemize}
+\doxysubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classinternal_1_1Schema_a04f1d1acd0a5a7fda069c115970d52b3}\label{classinternal_1_1Schema_a04f1d1acd0a5a7fda069c115970d52b3}} 
+class {\bfseries Generic\+Schema\+Document$<$ Value\+Type, Allocator\+Type $>$}
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+schema.\+h\end{DoxyCompactItemize}

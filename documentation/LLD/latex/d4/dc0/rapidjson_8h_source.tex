@@ -1,0 +1,458 @@
+\hypertarget{rapidjson_8h_source}{}\doxysection{rapidjson.\+h}
+\label{rapidjson_8h_source}\index{rapidjson.h@{rapidjson.h}}
+\mbox{\hyperlink{rapidjson_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// Tencent is pleased to support the open source community by making RapidJSON available.}}
+\DoxyCodeLine{2 \textcolor{comment}{// }}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.}}
+\DoxyCodeLine{4 \textcolor{comment}{//}}
+\DoxyCodeLine{5 \textcolor{comment}{// Licensed under the MIT License (the "{}License"{}); you may not use this file except}}
+\DoxyCodeLine{6 \textcolor{comment}{// in compliance with the License. You may obtain a copy of the License at}}
+\DoxyCodeLine{7 \textcolor{comment}{//}}
+\DoxyCodeLine{8 \textcolor{comment}{// http://opensource.org/licenses/MIT}}
+\DoxyCodeLine{9 \textcolor{comment}{//}}
+\DoxyCodeLine{10 \textcolor{comment}{// Unless required by applicable law or agreed to in writing, software distributed }}
+\DoxyCodeLine{11 \textcolor{comment}{// under the License is distributed on an "{}AS IS"{} BASIS, WITHOUT WARRANTIES OR }}
+\DoxyCodeLine{12 \textcolor{comment}{// CONDITIONS OF ANY KIND, either express or implied. See the License for the }}
+\DoxyCodeLine{13 \textcolor{comment}{// specific language governing permissions and limitations under the License.}}
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_RAPIDJSON\_H\_}}
+\DoxyCodeLine{16 \textcolor{preprocessor}{\#define RAPIDJSON\_RAPIDJSON\_H\_}}
+\DoxyCodeLine{17 }
+\DoxyCodeLine{39 \textcolor{preprocessor}{\#include <cstdlib>}  \textcolor{comment}{// malloc(), realloc(), free(), size\_t}}
+\DoxyCodeLine{40 \textcolor{preprocessor}{\#include <cstring>}  \textcolor{comment}{// memset(), memcpy(), memmove(), memcmp()}}
+\DoxyCodeLine{41 }
+\DoxyCodeLine{43 \textcolor{comment}{// RAPIDJSON\_VERSION\_STRING}}
+\DoxyCodeLine{44 \textcolor{comment}{//}}
+\DoxyCodeLine{45 \textcolor{comment}{// ALWAYS synchronize the following 3 macros with corresponding variables in /CMakeLists.txt.}}
+\DoxyCodeLine{46 \textcolor{comment}{//}}
+\DoxyCodeLine{47 }
+\DoxyCodeLine{49 \textcolor{comment}{// token stringification}}
+\DoxyCodeLine{50 \textcolor{preprocessor}{\#define RAPIDJSON\_STRINGIFY(x) RAPIDJSON\_DO\_STRINGIFY(x)}}
+\DoxyCodeLine{51 \textcolor{preprocessor}{\#define RAPIDJSON\_DO\_STRINGIFY(x) \#x}}
+\DoxyCodeLine{52 }
+\DoxyCodeLine{53 \textcolor{comment}{// token concatenation}}
+\DoxyCodeLine{54 \textcolor{preprocessor}{\#define RAPIDJSON\_JOIN(X, Y) RAPIDJSON\_DO\_JOIN(X, Y)}}
+\DoxyCodeLine{55 \textcolor{preprocessor}{\#define RAPIDJSON\_DO\_JOIN(X, Y) RAPIDJSON\_DO\_JOIN2(X, Y)}}
+\DoxyCodeLine{56 \textcolor{preprocessor}{\#define RAPIDJSON\_DO\_JOIN2(X, Y) X\#\#Y}}
+\DoxyCodeLine{58 }
+\DoxyCodeLine{75 \textcolor{preprocessor}{\#define RAPIDJSON\_MAJOR\_VERSION 1}}
+\DoxyCodeLine{76 \textcolor{preprocessor}{\#define RAPIDJSON\_MINOR\_VERSION 1}}
+\DoxyCodeLine{77 \textcolor{preprocessor}{\#define RAPIDJSON\_PATCH\_VERSION 0}}
+\DoxyCodeLine{78 \textcolor{preprocessor}{\#define RAPIDJSON\_VERSION\_STRING \(\backslash\)}}
+\DoxyCodeLine{79 \textcolor{preprocessor}{    RAPIDJSON\_STRINGIFY(RAPIDJSON\_MAJOR\_VERSION.RAPIDJSON\_MINOR\_VERSION.RAPIDJSON\_PATCH\_VERSION)}}
+\DoxyCodeLine{80 }
+\DoxyCodeLine{82 \textcolor{comment}{// RAPIDJSON\_NAMESPACE\_(BEGIN|END)}}
+\DoxyCodeLine{117 \textcolor{comment}{}\textcolor{preprocessor}{\#ifndef RAPIDJSON\_NAMESPACE}}
+\DoxyCodeLine{118 \textcolor{preprocessor}{\#define RAPIDJSON\_NAMESPACE rapidjson}}
+\DoxyCodeLine{119 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{120 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_NAMESPACE\_BEGIN}}
+\DoxyCodeLine{121 \textcolor{preprocessor}{\#define RAPIDJSON\_NAMESPACE\_BEGIN namespace RAPIDJSON\_NAMESPACE \{}}
+\DoxyCodeLine{122 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{123 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_NAMESPACE\_END}}
+\DoxyCodeLine{124 \textcolor{preprocessor}{\#define RAPIDJSON\_NAMESPACE\_END \}}}
+\DoxyCodeLine{125 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{126 }
+\DoxyCodeLine{128 \textcolor{comment}{// RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{129 }
+\DoxyCodeLine{130 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{131 \textcolor{preprocessor}{\#ifdef RAPIDJSON\_DOXYGEN\_RUNNING}}
+\DoxyCodeLine{132 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_STDSTRING 1 }\textcolor{comment}{// force generation of documentation}}
+\DoxyCodeLine{133 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{134 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_STDSTRING 0 }\textcolor{comment}{// no std::string support by default}}
+\DoxyCodeLine{135 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{146 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// !defined(RAPIDJSON\_HAS\_STDSTRING)}}
+\DoxyCodeLine{147 }
+\DoxyCodeLine{148 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{149 \textcolor{preprocessor}{\#include <string>}}
+\DoxyCodeLine{150 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_HAS\_STDSTRING}}
+\DoxyCodeLine{151 }
+\DoxyCodeLine{153 \textcolor{comment}{// RAPIDJSON\_NO\_INT64DEFINE}}
+\DoxyCodeLine{154 }
+\DoxyCodeLine{165 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_NO\_INT64DEFINE}}
+\DoxyCodeLine{167 \textcolor{preprocessor}{\#if defined(\_MSC\_VER) \&\& (\_MSC\_VER < 1800)  }\textcolor{comment}{// Visual Studio 2013}}
+\DoxyCodeLine{168 \textcolor{preprocessor}{\#include "{}msinttypes/stdint.h"{}}}
+\DoxyCodeLine{169 \textcolor{preprocessor}{\#include "{}msinttypes/inttypes.h"{}}}
+\DoxyCodeLine{170 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{171 \textcolor{comment}{// Other compilers should have this.}}
+\DoxyCodeLine{172 \textcolor{preprocessor}{\#include <stdint.h>}}
+\DoxyCodeLine{173 \textcolor{preprocessor}{\#include <inttypes.h>}}
+\DoxyCodeLine{174 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{176 \textcolor{preprocessor}{\#ifdef RAPIDJSON\_DOXYGEN\_RUNNING}}
+\DoxyCodeLine{177 \textcolor{preprocessor}{\#define RAPIDJSON\_NO\_INT64DEFINE}}
+\DoxyCodeLine{178 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{179 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_NO\_INT64TYPEDEF}}
+\DoxyCodeLine{180 }
+\DoxyCodeLine{182 \textcolor{comment}{// RAPIDJSON\_FORCEINLINE}}
+\DoxyCodeLine{183 }
+\DoxyCodeLine{184 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_FORCEINLINE}}
+\DoxyCodeLine{186 \textcolor{preprocessor}{\#if defined(\_MSC\_VER) \&\& defined(NDEBUG)}}
+\DoxyCodeLine{187 \textcolor{preprocessor}{\#define RAPIDJSON\_FORCEINLINE \_\_forceinline}}
+\DoxyCodeLine{188 \textcolor{preprocessor}{\#elif defined(\_\_GNUC\_\_) \&\& \_\_GNUC\_\_ >= 4 \&\& defined(NDEBUG)}}
+\DoxyCodeLine{189 \textcolor{preprocessor}{\#define RAPIDJSON\_FORCEINLINE \_\_attribute\_\_((always\_inline))}}
+\DoxyCodeLine{190 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{191 \textcolor{preprocessor}{\#define RAPIDJSON\_FORCEINLINE}}
+\DoxyCodeLine{192 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{194 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_FORCEINLINE}}
+\DoxyCodeLine{195 }
+\DoxyCodeLine{197 \textcolor{comment}{// RAPIDJSON\_ENDIAN}}
+\DoxyCodeLine{198 \textcolor{preprocessor}{\#define RAPIDJSON\_LITTLEENDIAN  0   }}
+\DoxyCodeLine{199 \textcolor{preprocessor}{\#define RAPIDJSON\_BIGENDIAN     1   }}
+\DoxyCodeLine{200 }
+\DoxyCodeLine{202 }
+\DoxyCodeLine{214 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_ENDIAN}}
+\DoxyCodeLine{215 \textcolor{comment}{// Detect with GCC 4.6's macro}}
+\DoxyCodeLine{216 \textcolor{preprocessor}{\#  ifdef \_\_BYTE\_ORDER\_\_}}
+\DoxyCodeLine{217 \textcolor{preprocessor}{\#    if \_\_BYTE\_ORDER\_\_ == \_\_ORDER\_LITTLE\_ENDIAN\_\_}}
+\DoxyCodeLine{218 \textcolor{preprocessor}{\#      define RAPIDJSON\_ENDIAN RAPIDJSON\_LITTLEENDIAN}}
+\DoxyCodeLine{219 \textcolor{preprocessor}{\#    elif \_\_BYTE\_ORDER\_\_ == \_\_ORDER\_BIG\_ENDIAN\_\_}}
+\DoxyCodeLine{220 \textcolor{preprocessor}{\#      define RAPIDJSON\_ENDIAN RAPIDJSON\_BIGENDIAN}}
+\DoxyCodeLine{221 \textcolor{preprocessor}{\#    else}}
+\DoxyCodeLine{222 \textcolor{preprocessor}{\#      error Unknown machine endianness detected. User needs to define RAPIDJSON\_ENDIAN.}}
+\DoxyCodeLine{223 \textcolor{preprocessor}{\#    endif }\textcolor{comment}{// \_\_BYTE\_ORDER\_\_}}
+\DoxyCodeLine{224 \textcolor{comment}{// Detect with GLIBC's endian.h}}
+\DoxyCodeLine{225 \textcolor{preprocessor}{\#  elif defined(\_\_GLIBC\_\_)}}
+\DoxyCodeLine{226 \textcolor{preprocessor}{\#    include <endian.h>}}
+\DoxyCodeLine{227 \textcolor{preprocessor}{\#    if (\_\_BYTE\_ORDER == \_\_LITTLE\_ENDIAN)}}
+\DoxyCodeLine{228 \textcolor{preprocessor}{\#      define RAPIDJSON\_ENDIAN RAPIDJSON\_LITTLEENDIAN}}
+\DoxyCodeLine{229 \textcolor{preprocessor}{\#    elif (\_\_BYTE\_ORDER == \_\_BIG\_ENDIAN)}}
+\DoxyCodeLine{230 \textcolor{preprocessor}{\#      define RAPIDJSON\_ENDIAN RAPIDJSON\_BIGENDIAN}}
+\DoxyCodeLine{231 \textcolor{preprocessor}{\#    else}}
+\DoxyCodeLine{232 \textcolor{preprocessor}{\#      error Unknown machine endianness detected. User needs to define RAPIDJSON\_ENDIAN.}}
+\DoxyCodeLine{233 \textcolor{preprocessor}{\#   endif }\textcolor{comment}{// \_\_GLIBC\_\_}}
+\DoxyCodeLine{234 \textcolor{comment}{// Detect with \_LITTLE\_ENDIAN and \_BIG\_ENDIAN macro}}
+\DoxyCodeLine{235 \textcolor{preprocessor}{\#  elif defined(\_LITTLE\_ENDIAN) \&\& !defined(\_BIG\_ENDIAN)}}
+\DoxyCodeLine{236 \textcolor{preprocessor}{\#    define RAPIDJSON\_ENDIAN RAPIDJSON\_LITTLEENDIAN}}
+\DoxyCodeLine{237 \textcolor{preprocessor}{\#  elif defined(\_BIG\_ENDIAN) \&\& !defined(\_LITTLE\_ENDIAN)}}
+\DoxyCodeLine{238 \textcolor{preprocessor}{\#    define RAPIDJSON\_ENDIAN RAPIDJSON\_BIGENDIAN}}
+\DoxyCodeLine{239 \textcolor{comment}{// Detect with architecture macros}}
+\DoxyCodeLine{240 \textcolor{preprocessor}{\#  elif defined(\_\_sparc) || defined(\_\_sparc\_\_) || defined(\_POWER) || defined(\_\_powerpc\_\_) || defined(\_\_ppc\_\_) || defined(\_\_hpux) || defined(\_\_hppa) || defined(\_MIPSEB) || defined(\_POWER) || defined(\_\_s390\_\_)}}
+\DoxyCodeLine{241 \textcolor{preprocessor}{\#    define RAPIDJSON\_ENDIAN RAPIDJSON\_BIGENDIAN}}
+\DoxyCodeLine{242 \textcolor{preprocessor}{\#  elif defined(\_\_i386\_\_) || defined(\_\_alpha\_\_) || defined(\_\_ia64) || defined(\_\_ia64\_\_) || defined(\_M\_IX86) || defined(\_M\_IA64) || defined(\_M\_ALPHA) || defined(\_\_amd64) || defined(\_\_amd64\_\_) || defined(\_M\_AMD64) || defined(\_\_x86\_64) || defined(\_\_x86\_64\_\_) || defined(\_M\_X64) || defined(\_\_bfin\_\_)}}
+\DoxyCodeLine{243 \textcolor{preprocessor}{\#    define RAPIDJSON\_ENDIAN RAPIDJSON\_LITTLEENDIAN}}
+\DoxyCodeLine{244 \textcolor{preprocessor}{\#  elif defined(\_MSC\_VER) \&\& (defined(\_M\_ARM) || defined(\_M\_ARM64))}}
+\DoxyCodeLine{245 \textcolor{preprocessor}{\#    define RAPIDJSON\_ENDIAN RAPIDJSON\_LITTLEENDIAN}}
+\DoxyCodeLine{246 \textcolor{preprocessor}{\#  elif defined(RAPIDJSON\_DOXYGEN\_RUNNING)}}
+\DoxyCodeLine{247 \textcolor{preprocessor}{\#    define RAPIDJSON\_ENDIAN}}
+\DoxyCodeLine{248 \textcolor{preprocessor}{\#  else}}
+\DoxyCodeLine{249 \textcolor{preprocessor}{\#    error Unknown machine endianness detected. User needs to define RAPIDJSON\_ENDIAN.   }}
+\DoxyCodeLine{250 \textcolor{preprocessor}{\#  endif}}
+\DoxyCodeLine{251 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_ENDIAN}}
+\DoxyCodeLine{252 }
+\DoxyCodeLine{254 \textcolor{comment}{// RAPIDJSON\_64BIT}}
+\DoxyCodeLine{255 }
+\DoxyCodeLine{257 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_64BIT}}
+\DoxyCodeLine{258 \textcolor{preprocessor}{\#if defined(\_\_LP64\_\_) || (defined(\_\_x86\_64\_\_) \&\& defined(\_\_ILP32\_\_)) || defined(\_WIN64) || defined(\_\_EMSCRIPTEN\_\_)}}
+\DoxyCodeLine{259 \textcolor{preprocessor}{\#define RAPIDJSON\_64BIT 1}}
+\DoxyCodeLine{260 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{261 \textcolor{preprocessor}{\#define RAPIDJSON\_64BIT 0}}
+\DoxyCodeLine{262 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{263 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_64BIT}}
+\DoxyCodeLine{264 }
+\DoxyCodeLine{266 \textcolor{comment}{// RAPIDJSON\_ALIGN}}
+\DoxyCodeLine{267 }
+\DoxyCodeLine{269 }
+\DoxyCodeLine{275 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_ALIGN}}
+\DoxyCodeLine{276 \textcolor{preprocessor}{\#define RAPIDJSON\_ALIGN(x) (((x) + static\_cast<size\_t>(7u)) \& \string~static\_cast<size\_t>(7u))}}
+\DoxyCodeLine{277 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{278 }
+\DoxyCodeLine{280 \textcolor{comment}{// RAPIDJSON\_UINT64\_C2}}
+\DoxyCodeLine{281 }
+\DoxyCodeLine{283 }
+\DoxyCodeLine{288 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_UINT64\_C2}}
+\DoxyCodeLine{289 \textcolor{preprocessor}{\#define RAPIDJSON\_UINT64\_C2(high32, low32) ((static\_cast<uint64\_t>(high32) << 32) | static\_cast<uint64\_t>(low32))}}
+\DoxyCodeLine{290 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{291 }
+\DoxyCodeLine{293 \textcolor{comment}{// RAPIDJSON\_48BITPOINTER\_OPTIMIZATION}}
+\DoxyCodeLine{294 }
+\DoxyCodeLine{296 }
+\DoxyCodeLine{303 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_48BITPOINTER\_OPTIMIZATION}}
+\DoxyCodeLine{304 \textcolor{preprocessor}{\#if defined(\_\_amd64\_\_) || defined(\_\_amd64) || defined(\_\_x86\_64\_\_) || defined(\_\_x86\_64) || defined(\_M\_X64) || defined(\_M\_AMD64)}}
+\DoxyCodeLine{305 \textcolor{preprocessor}{\#define RAPIDJSON\_48BITPOINTER\_OPTIMIZATION 1}}
+\DoxyCodeLine{306 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{307 \textcolor{preprocessor}{\#define RAPIDJSON\_48BITPOINTER\_OPTIMIZATION 0}}
+\DoxyCodeLine{308 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{309 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_48BITPOINTER\_OPTIMIZATION}}
+\DoxyCodeLine{310 }
+\DoxyCodeLine{311 \textcolor{preprocessor}{\#if RAPIDJSON\_48BITPOINTER\_OPTIMIZATION == 1}}
+\DoxyCodeLine{312 \textcolor{preprocessor}{\#if RAPIDJSON\_64BIT != 1}}
+\DoxyCodeLine{313 \textcolor{preprocessor}{\#error RAPIDJSON\_48BITPOINTER\_OPTIMIZATION can only be set to 1 when RAPIDJSON\_64BIT=1}}
+\DoxyCodeLine{314 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{315 \textcolor{preprocessor}{\#define RAPIDJSON\_SETPOINTER(type, p, x) (p = reinterpret\_cast<type *>((reinterpret\_cast<uintptr\_t>(p) \& static\_cast<uintptr\_t>(RAPIDJSON\_UINT64\_C2(0xFFFF0000, 0x00000000))) | reinterpret\_cast<uintptr\_t>(reinterpret\_cast<const void*>(x))))}}
+\DoxyCodeLine{316 \textcolor{preprocessor}{\#define RAPIDJSON\_GETPOINTER(type, p) (reinterpret\_cast<type *>(reinterpret\_cast<uintptr\_t>(p) \& static\_cast<uintptr\_t>(RAPIDJSON\_UINT64\_C2(0x0000FFFF, 0xFFFFFFFF))))}}
+\DoxyCodeLine{317 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{318 \textcolor{preprocessor}{\#define RAPIDJSON\_SETPOINTER(type, p, x) (p = (x))}}
+\DoxyCodeLine{319 \textcolor{preprocessor}{\#define RAPIDJSON\_GETPOINTER(type, p) (p)}}
+\DoxyCodeLine{320 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{321 }
+\DoxyCodeLine{323 \textcolor{comment}{// RAPIDJSON\_SSE2/RAPIDJSON\_SSE42/RAPIDJSON\_NEON/RAPIDJSON\_SIMD}}
+\DoxyCodeLine{324 }
+\DoxyCodeLine{351 \textcolor{preprocessor}{\#if defined(RAPIDJSON\_SSE2) || defined(RAPIDJSON\_SSE42) \(\backslash\)}}
+\DoxyCodeLine{352 \textcolor{preprocessor}{    || defined(RAPIDJSON\_NEON) || defined(RAPIDJSON\_DOXYGEN\_RUNNING)}}
+\DoxyCodeLine{353 \textcolor{preprocessor}{\#define RAPIDJSON\_SIMD}}
+\DoxyCodeLine{354 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{355 }
+\DoxyCodeLine{357 \textcolor{comment}{// RAPIDJSON\_NO\_SIZETYPEDEFINE}}
+\DoxyCodeLine{358 }
+\DoxyCodeLine{359 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_NO\_SIZETYPEDEFINE}}
+\DoxyCodeLine{375 \textcolor{preprocessor}{\#ifdef RAPIDJSON\_DOXYGEN\_RUNNING}}
+\DoxyCodeLine{376 \textcolor{preprocessor}{\#define RAPIDJSON\_NO\_SIZETYPEDEFINE}}
+\DoxyCodeLine{377 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{378 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gad3806c8251fdc7da9618b7e922674ffc}{RAPIDJSON\_NAMESPACE\_BEGIN}}}
+\DoxyCodeLine{380 }
+\DoxyCodeLine{384 \textcolor{keyword}{typedef} \textcolor{keywordtype}{unsigned} \mbox{\hyperlink{rapidjson_8h_a5ed6e6e67250fadbd041127e6386dcb5}{SizeType}};}
+\DoxyCodeLine{385 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gaf18f052a98b9f5df5448d39484b743c1}{RAPIDJSON\_NAMESPACE\_END}}}
+\DoxyCodeLine{386 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{387 }
+\DoxyCodeLine{388 \textcolor{comment}{// always import std::size\_t to rapidjson namespace}}
+\DoxyCodeLine{389 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gad3806c8251fdc7da9618b7e922674ffc}{RAPIDJSON\_NAMESPACE\_BEGIN}}}
+\DoxyCodeLine{390 \textcolor{keyword}{using }std::size\_t;}
+\DoxyCodeLine{391 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gaf18f052a98b9f5df5448d39484b743c1}{RAPIDJSON\_NAMESPACE\_END}}}
+\DoxyCodeLine{392 }
+\DoxyCodeLine{394 \textcolor{comment}{// RAPIDJSON\_ASSERT}}
+\DoxyCodeLine{395 }
+\DoxyCodeLine{397 }
+\DoxyCodeLine{404 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_ASSERT}}
+\DoxyCodeLine{405 \textcolor{preprocessor}{\#include <cassert>}}
+\DoxyCodeLine{406 \textcolor{preprocessor}{\#define RAPIDJSON\_ASSERT(x) assert(x)}}
+\DoxyCodeLine{407 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_ASSERT}}
+\DoxyCodeLine{408 }
+\DoxyCodeLine{410 \textcolor{comment}{// RAPIDJSON\_STATIC\_ASSERT}}
+\DoxyCodeLine{411 }
+\DoxyCodeLine{412 \textcolor{comment}{// Prefer C++11 static\_assert, if available}}
+\DoxyCodeLine{413 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_STATIC\_ASSERT}}
+\DoxyCodeLine{414 \textcolor{preprocessor}{\#if \_\_cplusplus >= 201103L || ( defined(\_MSC\_VER) \&\& \_MSC\_VER >= 1800 )}}
+\DoxyCodeLine{415 \textcolor{preprocessor}{\#define RAPIDJSON\_STATIC\_ASSERT(x) \(\backslash\)}}
+\DoxyCodeLine{416 \textcolor{preprocessor}{   static\_assert(x, RAPIDJSON\_STRINGIFY(x))}}
+\DoxyCodeLine{417 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// C++11}}
+\DoxyCodeLine{418 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_STATIC\_ASSERT}}
+\DoxyCodeLine{419 }
+\DoxyCodeLine{420 \textcolor{comment}{// Adopt C++03 implementation from boost}}
+\DoxyCodeLine{421 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_STATIC\_ASSERT}}
+\DoxyCodeLine{422 \textcolor{preprocessor}{\#ifndef \_\_clang\_\_}}
+\DoxyCodeLine{424 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{425 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gad3806c8251fdc7da9618b7e922674ffc}{RAPIDJSON\_NAMESPACE\_BEGIN}}}
+\DoxyCodeLine{426 \textcolor{keyword}{template} <\textcolor{keywordtype}{bool} x> \textcolor{keyword}{struct }STATIC\_ASSERTION\_FAILURE;}
+\DoxyCodeLine{427 \textcolor{keyword}{template} <> \textcolor{keyword}{struct }STATIC\_ASSERTION\_FAILURE<true> \{ \textcolor{keyword}{enum} \{ value = 1 \}; \};}
+\DoxyCodeLine{428 \textcolor{keyword}{template} <\textcolor{keywordtype}{size\_t} x> \textcolor{keyword}{struct }StaticAssertTest \{\};}
+\DoxyCodeLine{429 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gaf18f052a98b9f5df5448d39484b743c1}{RAPIDJSON\_NAMESPACE\_END}}}
+\DoxyCodeLine{430 }
+\DoxyCodeLine{431 \textcolor{preprocessor}{\#if defined(\_\_GNUC\_\_) || defined(\_\_clang\_\_)}}
+\DoxyCodeLine{432 \textcolor{preprocessor}{\#define RAPIDJSON\_STATIC\_ASSERT\_UNUSED\_ATTRIBUTE \_\_attribute\_\_((unused))}}
+\DoxyCodeLine{433 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{434 \textcolor{preprocessor}{\#define RAPIDJSON\_STATIC\_ASSERT\_UNUSED\_ATTRIBUTE }}
+\DoxyCodeLine{435 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{436 \textcolor{preprocessor}{\#ifndef \_\_clang\_\_}}
+\DoxyCodeLine{438 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{439 }
+\DoxyCodeLine{445 \textcolor{preprocessor}{\#define RAPIDJSON\_STATIC\_ASSERT(x) \(\backslash\)}}
+\DoxyCodeLine{446 \textcolor{preprocessor}{    typedef ::RAPIDJSON\_NAMESPACE::StaticAssertTest< \(\backslash\)}}
+\DoxyCodeLine{447 \textcolor{preprocessor}{      sizeof(::RAPIDJSON\_NAMESPACE::STATIC\_ASSERTION\_FAILURE<bool(x) >)> \(\backslash\)}}
+\DoxyCodeLine{448 \textcolor{preprocessor}{    RAPIDJSON\_JOIN(StaticAssertTypedef, \_\_LINE\_\_) RAPIDJSON\_STATIC\_ASSERT\_UNUSED\_ATTRIBUTE}}
+\DoxyCodeLine{449 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_STATIC\_ASSERT}}
+\DoxyCodeLine{450 }
+\DoxyCodeLine{452 \textcolor{comment}{// RAPIDJSON\_LIKELY, RAPIDJSON\_UNLIKELY}}
+\DoxyCodeLine{453 }
+\DoxyCodeLine{455 }
+\DoxyCodeLine{459 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_LIKELY}}
+\DoxyCodeLine{460 \textcolor{preprocessor}{\#if defined(\_\_GNUC\_\_) || defined(\_\_clang\_\_)}}
+\DoxyCodeLine{461 \textcolor{preprocessor}{\#define RAPIDJSON\_LIKELY(x) \_\_builtin\_expect(!!(x), 1)}}
+\DoxyCodeLine{462 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{463 \textcolor{preprocessor}{\#define RAPIDJSON\_LIKELY(x) (x)}}
+\DoxyCodeLine{464 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{465 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{466 }
+\DoxyCodeLine{468 }
+\DoxyCodeLine{472 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_UNLIKELY}}
+\DoxyCodeLine{473 \textcolor{preprocessor}{\#if defined(\_\_GNUC\_\_) || defined(\_\_clang\_\_)}}
+\DoxyCodeLine{474 \textcolor{preprocessor}{\#define RAPIDJSON\_UNLIKELY(x) \_\_builtin\_expect(!!(x), 0)}}
+\DoxyCodeLine{475 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{476 \textcolor{preprocessor}{\#define RAPIDJSON\_UNLIKELY(x) (x)}}
+\DoxyCodeLine{477 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{478 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{479 }
+\DoxyCodeLine{481 \textcolor{comment}{// Helpers}}
+\DoxyCodeLine{482 }
+\DoxyCodeLine{484 }
+\DoxyCodeLine{485 \textcolor{preprocessor}{\#define RAPIDJSON\_MULTILINEMACRO\_BEGIN do \{  }}
+\DoxyCodeLine{486 \textcolor{preprocessor}{\#define RAPIDJSON\_MULTILINEMACRO\_END \(\backslash\)}}
+\DoxyCodeLine{487 \textcolor{preprocessor}{\} while((void)0, 0)}}
+\DoxyCodeLine{488 }
+\DoxyCodeLine{489 \textcolor{comment}{// adopted from Boost}}
+\DoxyCodeLine{490 \textcolor{preprocessor}{\#define RAPIDJSON\_VERSION\_CODE(x,y,z) \(\backslash\)}}
+\DoxyCodeLine{491 \textcolor{preprocessor}{  (((x)*100000) + ((y)*100) + (z))}}
+\DoxyCodeLine{492 }
+\DoxyCodeLine{493 \textcolor{preprocessor}{\#if defined(\_\_has\_builtin)}}
+\DoxyCodeLine{494 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_BUILTIN(x) \_\_has\_builtin(x)}}
+\DoxyCodeLine{495 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{496 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_BUILTIN(x) 0}}
+\DoxyCodeLine{497 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{498 }
+\DoxyCodeLine{500 \textcolor{comment}{// RAPIDJSON\_DIAG\_PUSH/POP, RAPIDJSON\_DIAG\_OFF}}
+\DoxyCodeLine{501 }
+\DoxyCodeLine{502 \textcolor{preprocessor}{\#if defined(\_\_GNUC\_\_)}}
+\DoxyCodeLine{503 \textcolor{preprocessor}{\#define RAPIDJSON\_GNUC \(\backslash\)}}
+\DoxyCodeLine{504 \textcolor{preprocessor}{    RAPIDJSON\_VERSION\_CODE(\_\_GNUC\_\_,\_\_GNUC\_MINOR\_\_,\_\_GNUC\_PATCHLEVEL\_\_)}}
+\DoxyCodeLine{505 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{506 }
+\DoxyCodeLine{507 \textcolor{preprocessor}{\#if defined(\_\_clang\_\_) || (defined(RAPIDJSON\_GNUC) \&\& RAPIDJSON\_GNUC >= RAPIDJSON\_VERSION\_CODE(4,2,0))}}
+\DoxyCodeLine{508 }
+\DoxyCodeLine{509 \textcolor{preprocessor}{\#define RAPIDJSON\_PRAGMA(x) \_Pragma(RAPIDJSON\_STRINGIFY(x))}}
+\DoxyCodeLine{510 \textcolor{preprocessor}{\#define RAPIDJSON\_DIAG\_PRAGMA(x) RAPIDJSON\_PRAGMA(GCC diagnostic x)}}
+\DoxyCodeLine{511 \textcolor{preprocessor}{\#define RAPIDJSON\_DIAG\_OFF(x) \(\backslash\)}}
+\DoxyCodeLine{512 \textcolor{preprocessor}{    RAPIDJSON\_DIAG\_PRAGMA(ignored RAPIDJSON\_STRINGIFY(RAPIDJSON\_JOIN(-\/W,x)))}}
+\DoxyCodeLine{513 }
+\DoxyCodeLine{514 \textcolor{comment}{// push/pop support in Clang and GCC>=4.6}}
+\DoxyCodeLine{515 \textcolor{preprocessor}{\#if defined(\_\_clang\_\_) || (defined(RAPIDJSON\_GNUC) \&\& RAPIDJSON\_GNUC >= RAPIDJSON\_VERSION\_CODE(4,6,0))}}
+\DoxyCodeLine{516 \textcolor{preprocessor}{\#define RAPIDJSON\_DIAG\_PUSH RAPIDJSON\_DIAG\_PRAGMA(push)}}
+\DoxyCodeLine{517 \textcolor{preprocessor}{\#define RAPIDJSON\_DIAG\_POP  RAPIDJSON\_DIAG\_PRAGMA(pop)}}
+\DoxyCodeLine{518 \textcolor{preprocessor}{\#else }\textcolor{comment}{// GCC >= 4.2, < 4.6}}
+\DoxyCodeLine{519 \textcolor{preprocessor}{\#define RAPIDJSON\_DIAG\_PUSH }\textcolor{comment}{/* ignored */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{520 \textcolor{preprocessor}{\#define RAPIDJSON\_DIAG\_POP }\textcolor{comment}{/* ignored */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{521 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{522 }
+\DoxyCodeLine{523 \textcolor{preprocessor}{\#elif defined(\_MSC\_VER)}}
+\DoxyCodeLine{524 }
+\DoxyCodeLine{525 \textcolor{comment}{// pragma (MSVC specific)}}
+\DoxyCodeLine{526 \textcolor{preprocessor}{\#define RAPIDJSON\_PRAGMA(x) \_\_pragma(x)}}
+\DoxyCodeLine{527 \textcolor{preprocessor}{\#define RAPIDJSON\_DIAG\_PRAGMA(x) RAPIDJSON\_PRAGMA(warning(x))}}
+\DoxyCodeLine{528 }
+\DoxyCodeLine{529 \textcolor{preprocessor}{\#define RAPIDJSON\_DIAG\_OFF(x) RAPIDJSON\_DIAG\_PRAGMA(disable: x)}}
+\DoxyCodeLine{530 \textcolor{preprocessor}{\#define RAPIDJSON\_DIAG\_PUSH RAPIDJSON\_DIAG\_PRAGMA(push)}}
+\DoxyCodeLine{531 \textcolor{preprocessor}{\#define RAPIDJSON\_DIAG\_POP  RAPIDJSON\_DIAG\_PRAGMA(pop)}}
+\DoxyCodeLine{532 }
+\DoxyCodeLine{533 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{534 }
+\DoxyCodeLine{535 \textcolor{preprocessor}{\#define RAPIDJSON\_DIAG\_OFF(x) }\textcolor{comment}{/* ignored */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{536 \textcolor{preprocessor}{\#define RAPIDJSON\_DIAG\_PUSH   }\textcolor{comment}{/* ignored */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{537 \textcolor{preprocessor}{\#define RAPIDJSON\_DIAG\_POP    }\textcolor{comment}{/* ignored */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{538 }
+\DoxyCodeLine{539 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_DIAG\_*}}
+\DoxyCodeLine{540 }
+\DoxyCodeLine{542 \textcolor{comment}{// C++11 features}}
+\DoxyCodeLine{543 }
+\DoxyCodeLine{544 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_HAS\_CXX11\_RVALUE\_REFS}}
+\DoxyCodeLine{545 \textcolor{preprocessor}{\#if defined(\_\_clang\_\_)}}
+\DoxyCodeLine{546 \textcolor{preprocessor}{\#if \_\_has\_feature(cxx\_rvalue\_references) \&\& \(\backslash\)}}
+\DoxyCodeLine{547 \textcolor{preprocessor}{    (defined(\_MSC\_VER) || defined(\_LIBCPP\_VERSION) || defined(\_\_GLIBCXX\_\_) \&\& \_\_GLIBCXX\_\_ >= 20080306)}}
+\DoxyCodeLine{548 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_CXX11\_RVALUE\_REFS 1}}
+\DoxyCodeLine{549 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{550 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_CXX11\_RVALUE\_REFS 0}}
+\DoxyCodeLine{551 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{552 \textcolor{preprocessor}{\#elif (defined(RAPIDJSON\_GNUC) \&\& (RAPIDJSON\_GNUC >= RAPIDJSON\_VERSION\_CODE(4,3,0)) \&\& defined(\_\_GXX\_EXPERIMENTAL\_CXX0X\_\_)) || \(\backslash\)}}
+\DoxyCodeLine{553 \textcolor{preprocessor}{      (defined(\_MSC\_VER) \&\& \_MSC\_VER >= 1600) || \(\backslash\)}}
+\DoxyCodeLine{554 \textcolor{preprocessor}{      (defined(\_\_SUNPRO\_CC) \&\& \_\_SUNPRO\_CC >= 0x5140 \&\& defined(\_\_GXX\_EXPERIMENTAL\_CXX0X\_\_))}}
+\DoxyCodeLine{555 }
+\DoxyCodeLine{556 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_CXX11\_RVALUE\_REFS 1}}
+\DoxyCodeLine{557 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{558 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_CXX11\_RVALUE\_REFS 0}}
+\DoxyCodeLine{559 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{560 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_HAS\_CXX11\_RVALUE\_REFS}}
+\DoxyCodeLine{561 }
+\DoxyCodeLine{562 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_HAS\_CXX11\_NOEXCEPT}}
+\DoxyCodeLine{563 \textcolor{preprocessor}{\#if defined(\_\_clang\_\_)}}
+\DoxyCodeLine{564 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_CXX11\_NOEXCEPT \_\_has\_feature(cxx\_noexcept)}}
+\DoxyCodeLine{565 \textcolor{preprocessor}{\#elif (defined(RAPIDJSON\_GNUC) \&\& (RAPIDJSON\_GNUC >= RAPIDJSON\_VERSION\_CODE(4,6,0)) \&\& defined(\_\_GXX\_EXPERIMENTAL\_CXX0X\_\_)) || \(\backslash\)}}
+\DoxyCodeLine{566 \textcolor{preprocessor}{    (defined(\_MSC\_VER) \&\& \_MSC\_VER >= 1900) || \(\backslash\)}}
+\DoxyCodeLine{567 \textcolor{preprocessor}{    (defined(\_\_SUNPRO\_CC) \&\& \_\_SUNPRO\_CC >= 0x5140 \&\& defined(\_\_GXX\_EXPERIMENTAL\_CXX0X\_\_))}}
+\DoxyCodeLine{568 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_CXX11\_NOEXCEPT 1}}
+\DoxyCodeLine{569 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{570 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_CXX11\_NOEXCEPT 0}}
+\DoxyCodeLine{571 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{572 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{573 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_CXX11\_NOEXCEPT}}
+\DoxyCodeLine{574 \textcolor{preprocessor}{\#define RAPIDJSON\_NOEXCEPT noexcept}}
+\DoxyCodeLine{575 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{576 \textcolor{preprocessor}{\#define RAPIDJSON\_NOEXCEPT }\textcolor{comment}{/* noexcept */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{577 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_HAS\_CXX11\_NOEXCEPT}}
+\DoxyCodeLine{578 }
+\DoxyCodeLine{579 \textcolor{comment}{// no automatic detection, yet}}
+\DoxyCodeLine{580 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_HAS\_CXX11\_TYPETRAITS}}
+\DoxyCodeLine{581 \textcolor{preprocessor}{\#if (defined(\_MSC\_VER) \&\& \_MSC\_VER >= 1700)}}
+\DoxyCodeLine{582 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_CXX11\_TYPETRAITS 1}}
+\DoxyCodeLine{583 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{584 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_CXX11\_TYPETRAITS 0}}
+\DoxyCodeLine{585 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{586 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{587 }
+\DoxyCodeLine{588 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_HAS\_CXX11\_RANGE\_FOR}}
+\DoxyCodeLine{589 \textcolor{preprocessor}{\#if defined(\_\_clang\_\_)}}
+\DoxyCodeLine{590 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_CXX11\_RANGE\_FOR \_\_has\_feature(cxx\_range\_for)}}
+\DoxyCodeLine{591 \textcolor{preprocessor}{\#elif (defined(RAPIDJSON\_GNUC) \&\& (RAPIDJSON\_GNUC >= RAPIDJSON\_VERSION\_CODE(4,6,0)) \&\& defined(\_\_GXX\_EXPERIMENTAL\_CXX0X\_\_)) || \(\backslash\)}}
+\DoxyCodeLine{592 \textcolor{preprocessor}{      (defined(\_MSC\_VER) \&\& \_MSC\_VER >= 1700) || \(\backslash\)}}
+\DoxyCodeLine{593 \textcolor{preprocessor}{      (defined(\_\_SUNPRO\_CC) \&\& \_\_SUNPRO\_CC >= 0x5140 \&\& defined(\_\_GXX\_EXPERIMENTAL\_CXX0X\_\_))}}
+\DoxyCodeLine{594 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_CXX11\_RANGE\_FOR 1}}
+\DoxyCodeLine{595 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{596 \textcolor{preprocessor}{\#define RAPIDJSON\_HAS\_CXX11\_RANGE\_FOR 0}}
+\DoxyCodeLine{597 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{598 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_HAS\_CXX11\_RANGE\_FOR}}
+\DoxyCodeLine{599 }
+\DoxyCodeLine{601 \textcolor{comment}{// C++17 features}}
+\DoxyCodeLine{602 }
+\DoxyCodeLine{603 \textcolor{preprocessor}{\#if defined(\_\_has\_cpp\_attribute)}}
+\DoxyCodeLine{604 \textcolor{preprocessor}{\# if \_\_has\_cpp\_attribute(fallthrough)}}
+\DoxyCodeLine{605 \textcolor{preprocessor}{\#  define RAPIDJSON\_DELIBERATE\_FALLTHROUGH [[fallthrough]]}}
+\DoxyCodeLine{606 \textcolor{preprocessor}{\# else}}
+\DoxyCodeLine{607 \textcolor{preprocessor}{\#  define RAPIDJSON\_DELIBERATE\_FALLTHROUGH}}
+\DoxyCodeLine{608 \textcolor{preprocessor}{\# endif}}
+\DoxyCodeLine{609 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{610 \textcolor{preprocessor}{\# define RAPIDJSON\_DELIBERATE\_FALLTHROUGH}}
+\DoxyCodeLine{611 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{612 }
+\DoxyCodeLine{614 }
+\DoxyCodeLine{616 }
+\DoxyCodeLine{627 \textcolor{comment}{// RAPIDJSON\_NOEXCEPT\_ASSERT}}
+\DoxyCodeLine{628 }
+\DoxyCodeLine{629 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_NOEXCEPT\_ASSERT}}
+\DoxyCodeLine{630 \textcolor{preprocessor}{\#ifdef RAPIDJSON\_ASSERT\_THROWS}}
+\DoxyCodeLine{631 \textcolor{preprocessor}{\#if RAPIDJSON\_HAS\_CXX11\_NOEXCEPT}}
+\DoxyCodeLine{632 \textcolor{preprocessor}{\#define RAPIDJSON\_NOEXCEPT\_ASSERT(x)}}
+\DoxyCodeLine{633 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{634 \textcolor{preprocessor}{\#include <cassert>}}
+\DoxyCodeLine{635 \textcolor{preprocessor}{\#define RAPIDJSON\_NOEXCEPT\_ASSERT(x) assert(x)}}
+\DoxyCodeLine{636 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_HAS\_CXX11\_NOEXCEPT}}
+\DoxyCodeLine{637 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{638 \textcolor{preprocessor}{\#define RAPIDJSON\_NOEXCEPT\_ASSERT(x) RAPIDJSON\_ASSERT(x)}}
+\DoxyCodeLine{639 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_ASSERT\_THROWS}}
+\DoxyCodeLine{640 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_NOEXCEPT\_ASSERT}}
+\DoxyCodeLine{641 }
+\DoxyCodeLine{643 \textcolor{comment}{// malloc/realloc/free}}
+\DoxyCodeLine{644 }
+\DoxyCodeLine{645 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_MALLOC}}
+\DoxyCodeLine{647 \textcolor{preprocessor}{\#define RAPIDJSON\_MALLOC(size) std::malloc(size)}}
+\DoxyCodeLine{648 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{649 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_REALLOC}}
+\DoxyCodeLine{651 \textcolor{preprocessor}{\#define RAPIDJSON\_REALLOC(ptr, new\_size) std::realloc(ptr, new\_size)}}
+\DoxyCodeLine{652 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{653 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_FREE}}
+\DoxyCodeLine{655 \textcolor{preprocessor}{\#define RAPIDJSON\_FREE(ptr) std::free(ptr)}}
+\DoxyCodeLine{656 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{657 }
+\DoxyCodeLine{659 \textcolor{comment}{// new/delete}}
+\DoxyCodeLine{660 }
+\DoxyCodeLine{661 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_NEW}}
+\DoxyCodeLine{663 \textcolor{preprocessor}{\#define RAPIDJSON\_NEW(TypeName) new TypeName}}
+\DoxyCodeLine{664 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{665 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_DELETE}}
+\DoxyCodeLine{667 \textcolor{preprocessor}{\#define RAPIDJSON\_DELETE(x) delete x}}
+\DoxyCodeLine{668 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{669 }
+\DoxyCodeLine{671 \textcolor{comment}{// Type}}
+\DoxyCodeLine{672 }
+\DoxyCodeLine{677 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gad3806c8251fdc7da9618b7e922674ffc}{RAPIDJSON\_NAMESPACE\_BEGIN}}}
+\DoxyCodeLine{678 }
+\DoxyCodeLine{680 \textcolor{keyword}{enum} \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7}{Type}} \{}
+\DoxyCodeLine{681     \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7aa09befbfb4f2e1409f237817979d8087}{kNullType}} = 0,      }
+\DoxyCodeLine{682     \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7a062b8296274a258acf0e142868684c54}{kFalseType}} = 1,     }
+\DoxyCodeLine{683     \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7a209434e5edd66630011ca19d710d7cd6}{kTrueType}} = 2,      }
+\DoxyCodeLine{684     \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7a146f46700e905e8df96a6a90b5c7640f}{kObjectType}} = 3,    }
+\DoxyCodeLine{685     \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7af41527d6925efa3c5c3dadb23dfef7c8}{kArrayType}} = 4,     }
+\DoxyCodeLine{686     \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7a2d823b89b055bc743d05c03183d3f338}{kStringType}} = 5,    }
+\DoxyCodeLine{687     \mbox{\hyperlink{rapidjson_8h_a1d1cfd8ffb84e947f82999c682b666a7afc9f813b7aaf71911bdae20a86b2702d}{kNumberType}} = 6     }
+\DoxyCodeLine{688 \};}
+\DoxyCodeLine{689 }
+\DoxyCodeLine{690 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gaf18f052a98b9f5df5448d39484b743c1}{RAPIDJSON\_NAMESPACE\_END}}}
+\DoxyCodeLine{691 }
+\DoxyCodeLine{692 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_RAPIDJSON\_H\_}}
+
+\end{DoxyCode}

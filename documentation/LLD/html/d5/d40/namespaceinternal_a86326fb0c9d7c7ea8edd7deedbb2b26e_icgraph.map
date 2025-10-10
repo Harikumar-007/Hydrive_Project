@@ -1,0 +1,9 @@
+<map id="internal::StrLen" name="internal::StrLen">
+<area shape="rect" id="node1" title="Custom strlen() which works on different character types." alt="" coords="276,184,397,211"/>
+<area shape="rect" id="node2" href="$dd/d8b/classGenericPointer.html#a4ad549b8a826c3c2dedf03fcc07be9b0" title="Constructor that parses a string or URI fragment representation." alt="" coords="5,5,228,32"/>
+<area shape="rect" id="node3" href="$d0/d88/classWriter.html#ab6057b7fa9737edb4da55a7afefa966d" title=" " alt="" coords="69,80,164,107"/>
+<area shape="rect" id="node4" href="$de/d4f/classPrettyWriter.html#a4b2a2a6eef02c12d7a3fd77966bd4499" title=" " alt="" coords="50,155,183,181"/>
+<area shape="rect" id="node5" href="$d4/de3/structGenericStringRef.html#af51482556048c13920f5564a48e8ad7d" title=" " alt="" coords="23,206,211,247"/>
+<area shape="rect" id="node6" href="$d0/d88/classWriter.html#a2a2c6f51644b2013471aec4dac0d7466" title="Simpler but slower overload." alt="" coords="63,296,171,323"/>
+<area shape="rect" id="node7" href="$de/d4f/classPrettyWriter.html#a7e85689355a827d273f272c26b447225" title="Simpler but slower overload." alt="" coords="43,371,190,397"/>
+</map>

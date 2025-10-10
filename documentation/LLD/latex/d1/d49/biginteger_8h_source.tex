@@ -1,0 +1,296 @@
+\hypertarget{biginteger_8h_source}{}\doxysection{biginteger.\+h}
+\label{biginteger_8h_source}\index{biginteger.h@{biginteger.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// Tencent is pleased to support the open source community by making RapidJSON available.}}
+\DoxyCodeLine{2 \textcolor{comment}{// }}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.}}
+\DoxyCodeLine{4 \textcolor{comment}{//}}
+\DoxyCodeLine{5 \textcolor{comment}{// Licensed under the MIT License (the "{}License"{}); you may not use this file except}}
+\DoxyCodeLine{6 \textcolor{comment}{// in compliance with the License. You may obtain a copy of the License at}}
+\DoxyCodeLine{7 \textcolor{comment}{//}}
+\DoxyCodeLine{8 \textcolor{comment}{// http://opensource.org/licenses/MIT}}
+\DoxyCodeLine{9 \textcolor{comment}{//}}
+\DoxyCodeLine{10 \textcolor{comment}{// Unless required by applicable law or agreed to in writing, software distributed }}
+\DoxyCodeLine{11 \textcolor{comment}{// under the License is distributed on an "{}AS IS"{} BASIS, WITHOUT WARRANTIES OR }}
+\DoxyCodeLine{12 \textcolor{comment}{// CONDITIONS OF ANY KIND, either express or implied. See the License for the }}
+\DoxyCodeLine{13 \textcolor{comment}{// specific language governing permissions and limitations under the License.}}
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_BIGINTEGER\_H\_}}
+\DoxyCodeLine{16 \textcolor{preprocessor}{\#define RAPIDJSON\_BIGINTEGER\_H\_}}
+\DoxyCodeLine{17 }
+\DoxyCodeLine{18 \textcolor{preprocessor}{\#include "{}../rapidjson.h"{}}}
+\DoxyCodeLine{19 }
+\DoxyCodeLine{20 \textcolor{preprocessor}{\#if defined(\_MSC\_VER) \&\& !defined(\_\_INTEL\_COMPILER) \&\& defined(\_M\_AMD64)}}
+\DoxyCodeLine{21 \textcolor{preprocessor}{\#include <intrin.h>} \textcolor{comment}{// for \_umul128}}
+\DoxyCodeLine{22 \textcolor{preprocessor}{\#pragma intrinsic(\_umul128)}}
+\DoxyCodeLine{23 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{24 }
+\DoxyCodeLine{25 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gad3806c8251fdc7da9618b7e922674ffc}{RAPIDJSON\_NAMESPACE\_BEGIN}}}
+\DoxyCodeLine{26 \textcolor{keyword}{namespace }internal \{}
+\DoxyCodeLine{27 }
+\DoxyCodeLine{28 \textcolor{keyword}{class }\mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}} \{}
+\DoxyCodeLine{29 \textcolor{keyword}{public}:}
+\DoxyCodeLine{30     \textcolor{keyword}{typedef} uint64\_t Type;}
+\DoxyCodeLine{31 }
+\DoxyCodeLine{32     \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}(\textcolor{keyword}{const} \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}\& rhs) : count\_(rhs.count\_) \{}
+\DoxyCodeLine{33         std::memcpy(digits\_, rhs.digits\_, count\_ * \textcolor{keyword}{sizeof}(Type));}
+\DoxyCodeLine{34     \}}
+\DoxyCodeLine{35 }
+\DoxyCodeLine{36     \textcolor{keyword}{explicit} \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}(uint64\_t u) : count\_(1) \{}
+\DoxyCodeLine{37         digits\_[0] = u;}
+\DoxyCodeLine{38     \}}
+\DoxyCodeLine{39 }
+\DoxyCodeLine{40     \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}(\textcolor{keyword}{const} \textcolor{keywordtype}{char}* decimals, \textcolor{keywordtype}{size\_t} length) : count\_(1) \{}
+\DoxyCodeLine{41         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(length > 0);}
+\DoxyCodeLine{42         digits\_[0] = 0;}
+\DoxyCodeLine{43         \textcolor{keywordtype}{size\_t} i = 0;}
+\DoxyCodeLine{44         \textcolor{keyword}{const} \textcolor{keywordtype}{size\_t} kMaxDigitPerIteration = 19;  \textcolor{comment}{// 2\string^64 = 18446744073709551616 > 10\string^19}}
+\DoxyCodeLine{45         \textcolor{keywordflow}{while} (length >= kMaxDigitPerIteration) \{}
+\DoxyCodeLine{46             AppendDecimal64(decimals + i, decimals + i + kMaxDigitPerIteration);}
+\DoxyCodeLine{47             length -\/= kMaxDigitPerIteration;}
+\DoxyCodeLine{48             i += kMaxDigitPerIteration;}
+\DoxyCodeLine{49         \}}
+\DoxyCodeLine{50 }
+\DoxyCodeLine{51         \textcolor{keywordflow}{if} (length > 0)}
+\DoxyCodeLine{52             AppendDecimal64(decimals + i, decimals + i + length);}
+\DoxyCodeLine{53     \}}
+\DoxyCodeLine{54     }
+\DoxyCodeLine{55     \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}\& operator=(\textcolor{keyword}{const} \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}} \&rhs)}
+\DoxyCodeLine{56     \{}
+\DoxyCodeLine{57         \textcolor{keywordflow}{if} (\textcolor{keyword}{this} != \&rhs) \{}
+\DoxyCodeLine{58             count\_ = rhs.count\_;}
+\DoxyCodeLine{59             std::memcpy(digits\_, rhs.digits\_, count\_ * \textcolor{keyword}{sizeof}(Type));}
+\DoxyCodeLine{60         \}}
+\DoxyCodeLine{61         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{62     \}}
+\DoxyCodeLine{63     }
+\DoxyCodeLine{64     \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}\& operator=(uint64\_t u) \{}
+\DoxyCodeLine{65         digits\_[0] = u;            }
+\DoxyCodeLine{66         count\_ = 1;}
+\DoxyCodeLine{67         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{68     \}}
+\DoxyCodeLine{69 }
+\DoxyCodeLine{70     \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}\& operator+=(uint64\_t u) \{}
+\DoxyCodeLine{71         Type backup = digits\_[0];}
+\DoxyCodeLine{72         digits\_[0] += u;}
+\DoxyCodeLine{73         \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 0; i < count\_ -\/ 1; i++) \{}
+\DoxyCodeLine{74             \textcolor{keywordflow}{if} (digits\_[i] >= backup)}
+\DoxyCodeLine{75                 \textcolor{keywordflow}{return} *\textcolor{keyword}{this}; \textcolor{comment}{// no carry}}
+\DoxyCodeLine{76             backup = digits\_[i + 1];}
+\DoxyCodeLine{77             digits\_[i + 1] += 1;}
+\DoxyCodeLine{78         \}}
+\DoxyCodeLine{79 }
+\DoxyCodeLine{80         \textcolor{comment}{// Last carry}}
+\DoxyCodeLine{81         \textcolor{keywordflow}{if} (digits\_[count\_ -\/ 1] < backup)}
+\DoxyCodeLine{82             PushBack(1);}
+\DoxyCodeLine{83 }
+\DoxyCodeLine{84         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{85     \}}
+\DoxyCodeLine{86 }
+\DoxyCodeLine{87     \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}\& operator*=(uint64\_t u) \{}
+\DoxyCodeLine{88         \textcolor{keywordflow}{if} (u == 0) \textcolor{keywordflow}{return} *\textcolor{keyword}{this} = 0;}
+\DoxyCodeLine{89         \textcolor{keywordflow}{if} (u == 1) \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{90         \textcolor{keywordflow}{if} (*\textcolor{keyword}{this} == 1) \textcolor{keywordflow}{return} *\textcolor{keyword}{this} = u;}
+\DoxyCodeLine{91 }
+\DoxyCodeLine{92         uint64\_t k = 0;}
+\DoxyCodeLine{93         \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 0; i < count\_; i++) \{}
+\DoxyCodeLine{94             uint64\_t hi;}
+\DoxyCodeLine{95             digits\_[i] = MulAdd64(digits\_[i], u, k, \&hi);}
+\DoxyCodeLine{96             k = hi;}
+\DoxyCodeLine{97         \}}
+\DoxyCodeLine{98         }
+\DoxyCodeLine{99         \textcolor{keywordflow}{if} (k > 0)}
+\DoxyCodeLine{100             PushBack(k);}
+\DoxyCodeLine{101 }
+\DoxyCodeLine{102         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{103     \}}
+\DoxyCodeLine{104 }
+\DoxyCodeLine{105     \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}\& operator*=(uint32\_t u) \{}
+\DoxyCodeLine{106         \textcolor{keywordflow}{if} (u == 0) \textcolor{keywordflow}{return} *\textcolor{keyword}{this} = 0;}
+\DoxyCodeLine{107         \textcolor{keywordflow}{if} (u == 1) \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{108         \textcolor{keywordflow}{if} (*\textcolor{keyword}{this} == 1) \textcolor{keywordflow}{return} *\textcolor{keyword}{this} = u;}
+\DoxyCodeLine{109 }
+\DoxyCodeLine{110         uint64\_t k = 0;}
+\DoxyCodeLine{111         \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 0; i < count\_; i++) \{}
+\DoxyCodeLine{112             \textcolor{keyword}{const} uint64\_t c = digits\_[i] >> 32;}
+\DoxyCodeLine{113             \textcolor{keyword}{const} uint64\_t d = digits\_[i] \& 0xFFFFFFFF;}
+\DoxyCodeLine{114             \textcolor{keyword}{const} uint64\_t uc = u * c;}
+\DoxyCodeLine{115             \textcolor{keyword}{const} uint64\_t ud = u * d;}
+\DoxyCodeLine{116             \textcolor{keyword}{const} uint64\_t p0 = ud + k;}
+\DoxyCodeLine{117             \textcolor{keyword}{const} uint64\_t p1 = uc + (p0 >> 32);}
+\DoxyCodeLine{118             digits\_[i] = (p0 \& 0xFFFFFFFF) | (p1 << 32);}
+\DoxyCodeLine{119             k = p1 >> 32;}
+\DoxyCodeLine{120         \}}
+\DoxyCodeLine{121         }
+\DoxyCodeLine{122         \textcolor{keywordflow}{if} (k > 0)}
+\DoxyCodeLine{123             PushBack(k);}
+\DoxyCodeLine{124 }
+\DoxyCodeLine{125         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{126     \}}
+\DoxyCodeLine{127 }
+\DoxyCodeLine{128     \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}\& operator<<=(\textcolor{keywordtype}{size\_t} shift) \{}
+\DoxyCodeLine{129         \textcolor{keywordflow}{if} (IsZero() || shift == 0) \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{130 }
+\DoxyCodeLine{131         \textcolor{keywordtype}{size\_t} offset = shift / kTypeBit;}
+\DoxyCodeLine{132         \textcolor{keywordtype}{size\_t} interShift = shift \% kTypeBit;}
+\DoxyCodeLine{133         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(count\_ + offset <= kCapacity);}
+\DoxyCodeLine{134 }
+\DoxyCodeLine{135         \textcolor{keywordflow}{if} (interShift == 0) \{}
+\DoxyCodeLine{136             std::memmove(digits\_ + offset, digits\_, count\_ * \textcolor{keyword}{sizeof}(Type));}
+\DoxyCodeLine{137             count\_ += offset;}
+\DoxyCodeLine{138         \}}
+\DoxyCodeLine{139         \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{140             digits\_[count\_] = 0;}
+\DoxyCodeLine{141             \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = count\_; i > 0; i-\/-\/)}
+\DoxyCodeLine{142                 digits\_[i + offset] = (digits\_[i] << interShift) | (digits\_[i -\/ 1] >> (kTypeBit -\/ interShift));}
+\DoxyCodeLine{143             digits\_[offset] = digits\_[0] << interShift;}
+\DoxyCodeLine{144             count\_ += offset;}
+\DoxyCodeLine{145             \textcolor{keywordflow}{if} (digits\_[count\_])}
+\DoxyCodeLine{146                 count\_++;}
+\DoxyCodeLine{147         \}}
+\DoxyCodeLine{148 }
+\DoxyCodeLine{149         std::memset(digits\_, 0, offset * \textcolor{keyword}{sizeof}(Type));}
+\DoxyCodeLine{150 }
+\DoxyCodeLine{151         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{152     \}}
+\DoxyCodeLine{153 }
+\DoxyCodeLine{154     \textcolor{keywordtype}{bool} operator==(\textcolor{keyword}{const} \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}\& rhs)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{155         \textcolor{keywordflow}{return} count\_ == rhs.count\_ \&\& std::memcmp(digits\_, rhs.digits\_, count\_ * \textcolor{keyword}{sizeof}(Type)) == 0;}
+\DoxyCodeLine{156     \}}
+\DoxyCodeLine{157 }
+\DoxyCodeLine{158     \textcolor{keywordtype}{bool} operator==(\textcolor{keyword}{const} Type rhs)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{159         \textcolor{keywordflow}{return} count\_ == 1 \&\& digits\_[0] == rhs;}
+\DoxyCodeLine{160     \}}
+\DoxyCodeLine{161 }
+\DoxyCodeLine{162     \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}\& MultiplyPow5(\textcolor{keywordtype}{unsigned} exp) \{}
+\DoxyCodeLine{163         \textcolor{keyword}{static} \textcolor{keyword}{const} uint32\_t kPow5[12] = \{}
+\DoxyCodeLine{164             5,}
+\DoxyCodeLine{165             5 * 5,}
+\DoxyCodeLine{166             5 * 5 * 5,}
+\DoxyCodeLine{167             5 * 5 * 5 * 5,}
+\DoxyCodeLine{168             5 * 5 * 5 * 5 * 5,}
+\DoxyCodeLine{169             5 * 5 * 5 * 5 * 5 * 5,}
+\DoxyCodeLine{170             5 * 5 * 5 * 5 * 5 * 5 * 5,}
+\DoxyCodeLine{171             5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,}
+\DoxyCodeLine{172             5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,}
+\DoxyCodeLine{173             5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,}
+\DoxyCodeLine{174             5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5,}
+\DoxyCodeLine{175             5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5 * 5}
+\DoxyCodeLine{176         \};}
+\DoxyCodeLine{177         \textcolor{keywordflow}{if} (exp == 0) \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{178         \textcolor{keywordflow}{for} (; exp >= 27; exp -\/= 27) *\textcolor{keyword}{this} *= \mbox{\hyperlink{rapidjson_8h_aaee1245f375a71be1ac9b8a07ba5fb8f}{RAPIDJSON\_UINT64\_C2}}(0X6765C793, 0XFA10079D); \textcolor{comment}{// 5\string^27}}
+\DoxyCodeLine{179         \textcolor{keywordflow}{for} (; exp >= 13; exp -\/= 13) *\textcolor{keyword}{this} *= \textcolor{keyword}{static\_cast<}uint32\_t\textcolor{keyword}{>}(1220703125u); \textcolor{comment}{// 5\string^13}}
+\DoxyCodeLine{180         \textcolor{keywordflow}{if} (exp > 0)                 *\textcolor{keyword}{this} *= kPow5[exp -\/ 1];}
+\DoxyCodeLine{181         \textcolor{keywordflow}{return} *\textcolor{keyword}{this};}
+\DoxyCodeLine{182     \}}
+\DoxyCodeLine{183 }
+\DoxyCodeLine{184     \textcolor{comment}{// Compute absolute difference of this and rhs.}}
+\DoxyCodeLine{185     \textcolor{comment}{// Assume this != rhs}}
+\DoxyCodeLine{186     \textcolor{keywordtype}{bool} Difference(\textcolor{keyword}{const} \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}\& rhs, \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}* out)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{187         \textcolor{keywordtype}{int} cmp = Compare(rhs);}
+\DoxyCodeLine{188         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(cmp != 0);}
+\DoxyCodeLine{189         \textcolor{keyword}{const} \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}} *a, *b;  \textcolor{comment}{// Makes a > b}}
+\DoxyCodeLine{190         \textcolor{keywordtype}{bool} ret;}
+\DoxyCodeLine{191         \textcolor{keywordflow}{if} (cmp < 0) \{ a = \&rhs; b = \textcolor{keyword}{this}; ret = \textcolor{keyword}{true}; \}}
+\DoxyCodeLine{192         \textcolor{keywordflow}{else}         \{ a = \textcolor{keyword}{this}; b = \&rhs; ret = \textcolor{keyword}{false}; \}}
+\DoxyCodeLine{193 }
+\DoxyCodeLine{194         Type borrow = 0;}
+\DoxyCodeLine{195         \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 0; i < a-\/>count\_; i++) \{}
+\DoxyCodeLine{196             Type d = a-\/>digits\_[i] -\/ borrow;}
+\DoxyCodeLine{197             \textcolor{keywordflow}{if} (i < b-\/>count\_)}
+\DoxyCodeLine{198                 d -\/= b-\/>digits\_[i];}
+\DoxyCodeLine{199             borrow = (d > a-\/>digits\_[i]) ? 1 : 0;}
+\DoxyCodeLine{200             out-\/>digits\_[i] = d;}
+\DoxyCodeLine{201             \textcolor{keywordflow}{if} (d != 0)}
+\DoxyCodeLine{202                 out-\/>count\_ = i + 1;}
+\DoxyCodeLine{203         \}}
+\DoxyCodeLine{204 }
+\DoxyCodeLine{205         \textcolor{keywordflow}{return} ret;}
+\DoxyCodeLine{206     \}}
+\DoxyCodeLine{207 }
+\DoxyCodeLine{208     \textcolor{keywordtype}{int} Compare(\textcolor{keyword}{const} \mbox{\hyperlink{classinternal_1_1BigInteger}{BigInteger}}\& rhs)\textcolor{keyword}{ const }\{}
+\DoxyCodeLine{209         \textcolor{keywordflow}{if} (count\_ != rhs.count\_)}
+\DoxyCodeLine{210             \textcolor{keywordflow}{return} count\_ < rhs.count\_ ? -\/1 : 1;}
+\DoxyCodeLine{211 }
+\DoxyCodeLine{212         \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = count\_; i-\/-\/ > 0;)}
+\DoxyCodeLine{213             \textcolor{keywordflow}{if} (digits\_[i] != rhs.digits\_[i])}
+\DoxyCodeLine{214                 \textcolor{keywordflow}{return} digits\_[i] < rhs.digits\_[i] ? -\/1 : 1;}
+\DoxyCodeLine{215 }
+\DoxyCodeLine{216         \textcolor{keywordflow}{return} 0;}
+\DoxyCodeLine{217     \}}
+\DoxyCodeLine{218 }
+\DoxyCodeLine{219     \textcolor{keywordtype}{size\_t} GetCount()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} count\_; \}}
+\DoxyCodeLine{220     Type GetDigit(\textcolor{keywordtype}{size\_t} index)\textcolor{keyword}{ const }\{ \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(index < count\_); \textcolor{keywordflow}{return} digits\_[index]; \}}
+\DoxyCodeLine{221     \textcolor{keywordtype}{bool} IsZero()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} count\_ == 1 \&\& digits\_[0] == 0; \}}
+\DoxyCodeLine{222 }
+\DoxyCodeLine{223 \textcolor{keyword}{private}:}
+\DoxyCodeLine{224     \textcolor{keywordtype}{void} AppendDecimal64(\textcolor{keyword}{const} \textcolor{keywordtype}{char}* begin, \textcolor{keyword}{const} \textcolor{keywordtype}{char}* end) \{}
+\DoxyCodeLine{225         uint64\_t u = ParseUint64(begin, end);}
+\DoxyCodeLine{226         \textcolor{keywordflow}{if} (IsZero())}
+\DoxyCodeLine{227             *\textcolor{keyword}{this} = u;}
+\DoxyCodeLine{228         \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{229             \textcolor{keywordtype}{unsigned} exp = \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\textcolor{keyword}{>}(end -\/ begin);}
+\DoxyCodeLine{230             (MultiplyPow5(exp) <<= exp) += u;   \textcolor{comment}{// *this = *this * 10\string^exp + u}}
+\DoxyCodeLine{231         \}}
+\DoxyCodeLine{232     \}}
+\DoxyCodeLine{233 }
+\DoxyCodeLine{234     \textcolor{keywordtype}{void} PushBack(Type digit) \{}
+\DoxyCodeLine{235         \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(count\_ < kCapacity);}
+\DoxyCodeLine{236         digits\_[count\_++] = digit;}
+\DoxyCodeLine{237     \}}
+\DoxyCodeLine{238 }
+\DoxyCodeLine{239     \textcolor{keyword}{static} uint64\_t ParseUint64(\textcolor{keyword}{const} \textcolor{keywordtype}{char}* begin, \textcolor{keyword}{const} \textcolor{keywordtype}{char}* end) \{}
+\DoxyCodeLine{240         uint64\_t r = 0;}
+\DoxyCodeLine{241         \textcolor{keywordflow}{for} (\textcolor{keyword}{const} \textcolor{keywordtype}{char}* p = begin; p != end; ++p) \{}
+\DoxyCodeLine{242             \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(*p >= \textcolor{charliteral}{'0'} \&\& *p <= \textcolor{charliteral}{'9'});}
+\DoxyCodeLine{243             r = r * 10u + \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{unsigned}\textcolor{keyword}{>}(*p -\/ \textcolor{charliteral}{'0'});}
+\DoxyCodeLine{244         \}}
+\DoxyCodeLine{245         \textcolor{keywordflow}{return} r;}
+\DoxyCodeLine{246     \}}
+\DoxyCodeLine{247 }
+\DoxyCodeLine{248     \textcolor{comment}{// Assume a * b + k < 2\string^128}}
+\DoxyCodeLine{249     \textcolor{keyword}{static} uint64\_t MulAdd64(uint64\_t a, uint64\_t b, uint64\_t k, uint64\_t* outHigh) \{}
+\DoxyCodeLine{250 \textcolor{preprocessor}{\#if defined(\_MSC\_VER) \&\& defined(\_M\_AMD64)}}
+\DoxyCodeLine{251         uint64\_t low = \_umul128(a, b, outHigh) + k;}
+\DoxyCodeLine{252         \textcolor{keywordflow}{if} (low < k)}
+\DoxyCodeLine{253             (*outHigh)++;}
+\DoxyCodeLine{254         \textcolor{keywordflow}{return} low;}
+\DoxyCodeLine{255 \textcolor{preprocessor}{\#elif (\_\_GNUC\_\_ > 4 || (\_\_GNUC\_\_ == 4 \&\& \_\_GNUC\_MINOR\_\_ >= 6)) \&\& defined(\_\_x86\_64\_\_)}}
+\DoxyCodeLine{256         \_\_extension\_\_ \textcolor{keyword}{typedef} \textcolor{keywordtype}{unsigned} \_\_int128 uint128;}
+\DoxyCodeLine{257         uint128 p = \textcolor{keyword}{static\_cast<}uint128\textcolor{keyword}{>}(a) * \textcolor{keyword}{static\_cast<}uint128\textcolor{keyword}{>}(b);}
+\DoxyCodeLine{258         p += k;}
+\DoxyCodeLine{259         *outHigh = \textcolor{keyword}{static\_cast<}uint64\_t\textcolor{keyword}{>}(p >> 64);}
+\DoxyCodeLine{260         \textcolor{keywordflow}{return} \textcolor{keyword}{static\_cast<}uint64\_t\textcolor{keyword}{>}(p);}
+\DoxyCodeLine{261 \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{262         \textcolor{keyword}{const} uint64\_t a0 = a \& 0xFFFFFFFF, a1 = a >> 32, b0 = b \& 0xFFFFFFFF, b1 = b >> 32;}
+\DoxyCodeLine{263         uint64\_t x0 = a0 * b0, x1 = a0 * b1, x2 = a1 * b0, x3 = a1 * b1;}
+\DoxyCodeLine{264         x1 += (x0 >> 32); \textcolor{comment}{// can't give carry}}
+\DoxyCodeLine{265         x1 += x2;}
+\DoxyCodeLine{266         \textcolor{keywordflow}{if} (x1 < x2)}
+\DoxyCodeLine{267             x3 += (\textcolor{keyword}{static\_cast<}uint64\_t\textcolor{keyword}{>}(1) << 32);}
+\DoxyCodeLine{268         uint64\_t lo = (x1 << 32) + (x0 \& 0xFFFFFFFF);}
+\DoxyCodeLine{269         uint64\_t hi = x3 + (x1 >> 32);}
+\DoxyCodeLine{270 }
+\DoxyCodeLine{271         lo += k;}
+\DoxyCodeLine{272         \textcolor{keywordflow}{if} (lo < k)}
+\DoxyCodeLine{273             hi++;}
+\DoxyCodeLine{274         *outHigh = hi;}
+\DoxyCodeLine{275         \textcolor{keywordflow}{return} lo;}
+\DoxyCodeLine{276 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{277     \}}
+\DoxyCodeLine{278 }
+\DoxyCodeLine{279     \textcolor{keyword}{static} \textcolor{keyword}{const} \textcolor{keywordtype}{size\_t} kBitCount = 3328;  \textcolor{comment}{// 64bit * 54 > 10\string^1000}}
+\DoxyCodeLine{280     \textcolor{keyword}{static} \textcolor{keyword}{const} \textcolor{keywordtype}{size\_t} kCapacity = kBitCount / \textcolor{keyword}{sizeof}(Type);}
+\DoxyCodeLine{281     \textcolor{keyword}{static} \textcolor{keyword}{const} \textcolor{keywordtype}{size\_t} kTypeBit = \textcolor{keyword}{sizeof}(Type) * 8;}
+\DoxyCodeLine{282 }
+\DoxyCodeLine{283     Type digits\_[kCapacity];}
+\DoxyCodeLine{284     \textcolor{keywordtype}{size\_t} count\_;}
+\DoxyCodeLine{285 \};}
+\DoxyCodeLine{286 }
+\DoxyCodeLine{287 \} \textcolor{comment}{// namespace internal}}
+\DoxyCodeLine{288 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gaf18f052a98b9f5df5448d39484b743c1}{RAPIDJSON\_NAMESPACE\_END}}}
+\DoxyCodeLine{289 }
+\DoxyCodeLine{290 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_BIGINTEGER\_H\_}}
+
+\end{DoxyCode}

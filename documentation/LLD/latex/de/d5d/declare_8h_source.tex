@@ -1,0 +1,105 @@
+\hypertarget{declare_8h_source}{}\doxysection{declare.\+h}
+\label{declare_8h_source}\index{declare.h@{declare.h}}
+\mbox{\hyperlink{declare_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{preprocessor}{\#ifndef DECLARE\_H\_}}
+\DoxyCodeLine{2 \textcolor{preprocessor}{\#define DECLARE\_H\_}}
+\DoxyCodeLine{3 }
+\DoxyCodeLine{4 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{global_8h}{global.h}}"{}}}
+\DoxyCodeLine{5 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{Mqttsendrecv_8h}{include/Mqttsendrecv.h}}"{}}}
+\DoxyCodeLine{6 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{EthercatManager_8h}{include/EthercatManager.h}}"{}}}
+\DoxyCodeLine{7 }
+\DoxyCodeLine{8 }
+\DoxyCodeLine{9 }
+\DoxyCodeLine{10 \textcolor{keywordtype}{bool}            \mbox{\hyperlink{declare_8h_a828c15c6ae5774ac1cc3678f0c1b3973}{EXECUTE}}      =   \textcolor{keyword}{true};}
+\DoxyCodeLine{11 \textcolor{keywordtype}{bool}                \mbox{\hyperlink{declare_8h_a7934077baa1f0b2bf1dc8524e8d8c214}{GAIN\_UPDATE}}  =   \textcolor{keyword}{false};}
+\DoxyCodeLine{12 \textcolor{keywordtype}{bool}                \mbox{\hyperlink{declare_8h_a8ce389bcfea0f768978cdd67dc62b0e1}{SHUTDOWN}}    =   \textcolor{keyword}{false};}
+\DoxyCodeLine{13 \textcolor{keywordtype}{int}         \mbox{\hyperlink{declare_8h_a2b1b0bcb3612f366cc005abd24ce81ff}{JOG\_VALUE}}  =   0;}
+\DoxyCodeLine{14 \textcolor{keywordtype}{int}         \mbox{\hyperlink{declare_8h_a30f8fd9b1594242169885b6c7b066e15}{PREV\_JOG\_VALUE}}    =   0;}
+\DoxyCodeLine{15 int64\_t         \mbox{\hyperlink{declare_8h_affe43a998e2bf1b28e76565b7e2c1bfe}{SampleTimeNS}}    =   0;}
+\DoxyCodeLine{16 }
+\DoxyCodeLine{17 }
+\DoxyCodeLine{18 \mbox{\hyperlink{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8}{TIME\_SEQUENCE\_t}}      \mbox{\hyperlink{declare_8h_ac565807c3dc8dbb316ee060fe8502f24}{TIME\_SEQUENCE}}  =   \mbox{\hyperlink{global_8h_a1ea3aa7ddf2cc80eb919ef48c3be02e8ad61e4f2d7e6fa1187d8c2cb2bfa465ab}{TEN\_THOUSAND\_US}};}
+\DoxyCodeLine{19 \mbox{\hyperlink{global_8h_ae642704d073ff5c0ab02748eac31fad8}{RUNNING\_MODE\_t}}        \mbox{\hyperlink{declare_8h_af275101a72b1957fec2c77a7d3a5e3f5}{RUNNING\_MODE}}    =   \mbox{\hyperlink{global_8h_ae642704d073ff5c0ab02748eac31fad8a84b93cfa4b9f52ab6fefe290d2215561}{PLANT\_MODEL}};}
+\DoxyCodeLine{20 \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7}{STATE\_t}}          \mbox{\hyperlink{declare_8h_a461ab64c9baaa06ea17835f2f3eedbfd}{STATE}}      =   \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7a214c9e7fe443ca99f79a7a00b745a734}{INIT\_STATE}};}
+\DoxyCodeLine{21 \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7}{STATE\_t}}          \mbox{\hyperlink{declare_8h_a14b78b0390b197ec7fdd81fc307e6038}{PREV\_STATE}}    =   \mbox{\hyperlink{global_8h_a3e0065a73e029c82cbea66a3785490c7aa809664cc775bc78f3ef60551c458177}{UPS\_STATE}};}
+\DoxyCodeLine{22 }
+\DoxyCodeLine{23 }
+\DoxyCodeLine{24 \mbox{\hyperlink{unionDigi__In__t}{Digi\_In\_t}}      \mbox{\hyperlink{declare_8h_ac5ca670e8887281b6c24177e84fb487b}{Digi\_Input}};}
+\DoxyCodeLine{25 }
+\DoxyCodeLine{26 }
+\DoxyCodeLine{27 \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\_t}}      \mbox{\hyperlink{declare_8h_a58d0ff4b8e78acb4ae02930b1f218810}{Motor}}      =   \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a194d5eac3d1cce31b4d89abdbf29a619}{OFF\_M}};}
+\DoxyCodeLine{28 \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\_t}}      \mbox{\hyperlink{declare_8h_ab6929fbe9a2e7d708ad6740d47301c5a}{Pressure}}    =   \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a194d5eac3d1cce31b4d89abdbf29a619}{OFF\_M}};}
+\DoxyCodeLine{29 \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\_t}}      \mbox{\hyperlink{declare_8h_a2b7b9c140649107710b18fc34009b9ec}{Encoder}}      =   \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a194d5eac3d1cce31b4d89abdbf29a619}{OFF\_M}};}
+\DoxyCodeLine{30 \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\_t}}      \mbox{\hyperlink{declare_8h_a0f3c57edb7fda75f2167cb7be0bef5d3}{LVDT}}        =   \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a194d5eac3d1cce31b4d89abdbf29a619}{OFF\_M}};}
+\DoxyCodeLine{31 \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\_t}}      \mbox{\hyperlink{declare_8h_a1c210c1a9a5a5da4d533e2bf4b43529d}{Load\_Cell}}  =   \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a194d5eac3d1cce31b4d89abdbf29a619}{OFF\_M}};}
+\DoxyCodeLine{32 \mbox{\hyperlink{global_8h_a96b13884aa6c4b49d5e07852f934c27a}{EtherCAT\_t}}        \mbox{\hyperlink{declare_8h_a7dd69decbd99a4bca00c6d36e7d33c38}{Actuator}}    =   \mbox{\hyperlink{global_8h_a96b13884aa6c4b49d5e07852f934c27aa92c566e79ee343a86b039a7a5083015b}{SAFE\_OP}};}
+\DoxyCodeLine{33 \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\_t}}      \mbox{\hyperlink{declare_8h_ad26493c984b35782bfcc1fe3afc5ba36}{Oil\_Filter}}    =   \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a194d5eac3d1cce31b4d89abdbf29a619}{OFF\_M}};}
+\DoxyCodeLine{34 \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\_t}}      \mbox{\hyperlink{declare_8h_a4334868c7e15e1f1bee5d140ea9aa383}{Oil\_Level}}  =   \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a194d5eac3d1cce31b4d89abdbf29a619}{OFF\_M}};}
+\DoxyCodeLine{35 \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\_t}}      \mbox{\hyperlink{declare_8h_a8ae62ac923d797f8ece879bf041ddda9}{Oil\_Temperature}}  =   \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a194d5eac3d1cce31b4d89abdbf29a619}{OFF\_M}};}
+\DoxyCodeLine{36 \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36}{MACHINE\_t}}      \mbox{\hyperlink{declare_8h_a87ff8905dba0867469bee541e3aecf58}{Oil\_Current}}  =   \mbox{\hyperlink{global_8h_af1ff34a81bf4cf059a5ae3055376cd36a194d5eac3d1cce31b4d89abdbf29a619}{OFF\_M}};}
+\DoxyCodeLine{37 }
+\DoxyCodeLine{38 uint8\_t         \mbox{\hyperlink{declare_8h_a3d79f7bd842cd7bb4dcc3ab348eacebe}{SC\_Number}}[2];}
+\DoxyCodeLine{39 uint8\_t         \mbox{\hyperlink{declare_8h_a8cd3b3ba417d914db6faf8fe5cf36c87}{SC\_Repeat}}[2];}
+\DoxyCodeLine{40 uint8\_t         \mbox{\hyperlink{declare_8h_a5ae320015c6a12b21d8f5cbde0868c73}{Pattern\_Number}}    =   0;}
+\DoxyCodeLine{41 uint8\_t         \mbox{\hyperlink{declare_8h_a533b004af825f49096591b1fdf3026de}{Pattern\_Repeat}}    =   0;}
+\DoxyCodeLine{42 }
+\DoxyCodeLine{43 }
+\DoxyCodeLine{44 \textcolor{keywordtype}{float}           \mbox{\hyperlink{declare_8h_a7e0cb79c59ca6e26b9d0623008452b8c}{Encoder\_data}}[2][100];       \textcolor{comment}{//1 data is equal to 1ms this Encoder\_data saves 100ms of data}}
+\DoxyCodeLine{45 \textcolor{keywordtype}{int}         \mbox{\hyperlink{declare_8h_ab013cca3a60f610d515d50b9558aad7c}{Encoder\_dt}}    =   0;}
+\DoxyCodeLine{46 \textcolor{keywordtype}{int}         \mbox{\hyperlink{declare_8h_a6e29f8d8c0afad1c1182e15e201d924b}{prev\_Encoder\_dt}}  =   0;}
+\DoxyCodeLine{47 \textcolor{keywordtype}{bool}            \mbox{\hyperlink{declare_8h_a9bcd6e668cf4a73fbcb6cd2b7c50ff9d}{COUNTER\_START}}  =   \textcolor{keyword}{false};}
+\DoxyCodeLine{48 \textcolor{keywordtype}{bool}            \mbox{\hyperlink{declare_8h_a353a18ef51f875a50fb1aaad09bcb438}{SINGLE\_BUF}}    =   \textcolor{keyword}{false};}
+\DoxyCodeLine{49 }
+\DoxyCodeLine{50 \textcolor{keywordtype}{int}             \mbox{\hyperlink{declare_8h_a38ffe1079cab27390920a09ac93ba128}{RUN\_COUNTER\_DATA}}    =   0;}
+\DoxyCodeLine{51 \textcolor{keywordtype}{int}             \mbox{\hyperlink{declare_8h_afa8b921d1756cece281632b95109a6eb}{LIMT\_COUNTER\_DATA}}  =   0;}
+\DoxyCodeLine{52 \textcolor{keywordtype}{int}             \mbox{\hyperlink{declare_8h_a3403e4e34178f0406d95205fcbea39a7}{FINAL\_COUNT\_DATA}}    =   0;}
+\DoxyCodeLine{53 \textcolor{keywordtype}{int}             \mbox{\hyperlink{declare_8h_ae1c38ca9fb7f18a6e7e9686fa2286ce4}{LIMIT\_COUNT}}      =   0;}
+\DoxyCodeLine{54 }
+\DoxyCodeLine{55 \textcolor{keywordtype}{float}           \mbox{\hyperlink{declare_8h_aefc5495efbf57fe46300a9b526f599aa}{Time}}[2][100];           \textcolor{comment}{//1 data is equal to 1ms this Angle(actuator's angle) saves 100ms of data}}
+\DoxyCodeLine{56 \textcolor{keywordtype}{float}           \mbox{\hyperlink{declare_8h_ad904b166e9d7e0e641b2508c02199c6b}{Angle}}[2][100];         \textcolor{comment}{//1 data is equal to 1ms this Angle(actuator's angle) saves 100ms of data}}
+\DoxyCodeLine{57 \textcolor{keywordtype}{float}           \mbox{\hyperlink{declare_8h_a26a553989af2065e98f3e7f91b88e387}{Displacement}}[2][100];       \textcolor{comment}{//1 data is equal to 1ms this Diaplacement(LVDT's displacement) saves 100ms of data}}
+\DoxyCodeLine{58 \textcolor{keywordtype}{float}           \mbox{\hyperlink{declare_8h_ad1dc35a8cf281fa26b867e980139ef7d}{Force}}[2][100];         \textcolor{comment}{//1 data is equal to 1ms this Force(Load-\/cell) saves 100ms of data}}
+\DoxyCodeLine{59 }
+\DoxyCodeLine{60 \textcolor{comment}{/*Variable for the buffer*/}}
+\DoxyCodeLine{61 }
+\DoxyCodeLine{62 \textcolor{comment}{/*Control Valve Angle*/}}
+\DoxyCodeLine{63 \textcolor{keywordtype}{float}           \mbox{\hyperlink{declare_8h_ab23b154694cc9923bb807a7cdaf3b214}{CV\_Angle}}[2][120000];}
+\DoxyCodeLine{64 \textcolor{keywordtype}{float}           \mbox{\hyperlink{declare_8h_a0eb97cf8a2e6ea916eb2bab6afbca334}{CV\_Time}}[2][120000];}
+\DoxyCodeLine{65 }
+\DoxyCodeLine{66 \textcolor{comment}{/*Flags for smooth intergration of GUI Thread and CS Thread*/}}
+\DoxyCodeLine{67 \textcolor{keywordtype}{bool}    \mbox{\hyperlink{declare_8h_a21401c506146c47bc3237854b218980c}{CycleCompleted}}    =   \textcolor{keyword}{true};}
+\DoxyCodeLine{68 \textcolor{keywordtype}{bool}    \mbox{\hyperlink{declare_8h_a275271f395c28e2494ebfc740d0395ab}{release\_one}}  =   \textcolor{keyword}{true};}
+\DoxyCodeLine{69 \textcolor{keywordtype}{bool}    \mbox{\hyperlink{declare_8h_ac626c9301d00eaa2b93db42f6586e0e2}{release\_two}}  =   \textcolor{keyword}{true};}
+\DoxyCodeLine{70 int8\_t  \mbox{\hyperlink{declare_8h_a30df9c46b681d65f616de3615fd49f9b}{FinalBufIndex}}  =   -\/1;}
+\DoxyCodeLine{71 int8\_t  \mbox{\hyperlink{declare_8h_a8d11e4683735926aeed7cf1f53a40479}{BufferIndex}}  =   -\/1;}
+\DoxyCodeLine{72 std::string \mbox{\hyperlink{declare_8h_a8f5562bbbed142149ff607a823550e9e}{feedback\_file}}= \textcolor{stringliteral}{"{}Angle"{}};}
+\DoxyCodeLine{73 }
+\DoxyCodeLine{74 GUIConnect \mbox{\hyperlink{declare_8h_a485473784a2de9b44adc6bab75d82a97}{GUIConnect\_obj}};}
+\DoxyCodeLine{75 }
+\DoxyCodeLine{76 \mbox{\hyperlink{classMqttsendrecv}{Mqttsendrecv}} \mbox{\hyperlink{declare_8h_a635c55dd6e19f66c80457f5a14c8ce4e}{\_mqtt}}(\textcolor{stringliteral}{"{}tcp://localhost:1883"{}},\textcolor{stringliteral}{"{}example\_client"{}},\textcolor{stringliteral}{"{}status/update"{}});}
+\DoxyCodeLine{77 \mbox{\hyperlink{global_8h_a08fdb870ec40c142abf7297bf421f228}{CONTROL\_feedback\_t}} \mbox{\hyperlink{declare_8h_a8cb03da3ae4a82c7c0b613f6b1295f47}{CONTROL\_feedback}};}
+\DoxyCodeLine{78 }
+\DoxyCodeLine{79 \textcolor{comment}{/*Function to perform State Machines of Steering control */}}
+\DoxyCodeLine{80 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_a3802240252c719929b91bb4b9d7bf61e}{emr\_checker}}();}
+\DoxyCodeLine{81 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_aaeae3b47046b1f9b0a0f7ab1006e8c54}{Plant\_model}}();}
+\DoxyCodeLine{82 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_a9019d175ecf003e09edef257b201e06d}{MAIN\_FAULT\_STATE}}();}
+\DoxyCodeLine{83 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_a2b7b88e75b8e80fe28e7f72b0b021d93}{MAIN\_EMR\_STATE}}();}
+\DoxyCodeLine{84 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_a0f4d6727579788fc0000b419c4cf43a6}{MAIN\_ABN\_STATE}}();}
+\DoxyCodeLine{85 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_a08dff8259417545fedf7063d48d6b675}{MAIN\_BACKUP\_RECOVERY\_STATE}}();}
+\DoxyCodeLine{86 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_a6ca255f294330f3a1f47cad749fd41f4}{MAIN\_BACKUP\_STATE}}();}
+\DoxyCodeLine{87 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_ab52e0fc4a2d9ead16835fcd78053dbec}{MAIN\_RUN\_STATE}}();}
+\DoxyCodeLine{88 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_a7e4cf32b9356295a01cfe48e4e6c3002}{MAIN\_READY\_STATE}}();}
+\DoxyCodeLine{89 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_a0353ec584d64f6ad57ccab17e6e1cd39}{MAIN\_LEARN\_STATE}}();}
+\DoxyCodeLine{90 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_addb28ff5c03fe85ceb8fbc5be0b7d903}{MAIN\_ON\_STATE}}();}
+\DoxyCodeLine{91 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_ac2cf3bde71fc70f8b2077681a8e39da0}{MAIN\_OFF\_STATE}}();}
+\DoxyCodeLine{92 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_a99ce3fae4326ee1073dac13d3b8dfbd0}{MAIN\_INIT\_STATE}}();}
+\DoxyCodeLine{93 std::string \mbox{\hyperlink{declare_8h_a43b669bccb8bce8ea862a58a9dc116bd}{exec}}(\textcolor{keyword}{const} \textcolor{keywordtype}{char} *cmd);}
+\DoxyCodeLine{94 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_a2571a514f252ab0cfd69c2dc6ade989d}{MAIN\_GAIN\_CHECK}}();}
+\DoxyCodeLine{95 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_a340a043a69556bf1612378a0c84ebbf7}{GUI\_RUN\_MAIN}}();}
+\DoxyCodeLine{96 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_afeb4d3f90e38a49e94f6c716a4d343e6}{CS\_RUN\_MAIN}}();}
+\DoxyCodeLine{97 }
+\DoxyCodeLine{98 \textcolor{keywordtype}{void} \mbox{\hyperlink{declare_8h_a2ebe534618253be89653445972dda19c}{STEERING\_STATE\_MACHINE}}();}
+\DoxyCodeLine{99 \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

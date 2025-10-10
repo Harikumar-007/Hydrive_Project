@@ -1,0 +1,169 @@
+\hypertarget{stream_8h_source}{}\doxysection{stream.\+h}
+\label{stream_8h_source}\index{stream.h@{stream.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{1 \textcolor{comment}{// Tencent is pleased to support the open source community by making RapidJSON available.}}
+\DoxyCodeLine{2 \textcolor{comment}{//}}
+\DoxyCodeLine{3 \textcolor{comment}{// Copyright (C) 2015 THL A29 Limited, a Tencent company, and Milo Yip.}}
+\DoxyCodeLine{4 \textcolor{comment}{//}}
+\DoxyCodeLine{5 \textcolor{comment}{// Licensed under the MIT License (the "{}License"{}); you may not use this file except}}
+\DoxyCodeLine{6 \textcolor{comment}{// in compliance with the License. You may obtain a copy of the License at}}
+\DoxyCodeLine{7 \textcolor{comment}{//}}
+\DoxyCodeLine{8 \textcolor{comment}{// http://opensource.org/licenses/MIT}}
+\DoxyCodeLine{9 \textcolor{comment}{//}}
+\DoxyCodeLine{10 \textcolor{comment}{// Unless required by applicable law or agreed to in writing, software distributed}}
+\DoxyCodeLine{11 \textcolor{comment}{// under the License is distributed on an "{}AS IS"{} BASIS, WITHOUT WARRANTIES OR}}
+\DoxyCodeLine{12 \textcolor{comment}{// CONDITIONS OF ANY KIND, either express or implied. See the License for the}}
+\DoxyCodeLine{13 \textcolor{comment}{// specific language governing permissions and limitations under the License.}}
+\DoxyCodeLine{14 }
+\DoxyCodeLine{15 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{rapidjson_8h}{rapidjson.h}}"{}}}
+\DoxyCodeLine{16 }
+\DoxyCodeLine{17 \textcolor{preprocessor}{\#ifndef RAPIDJSON\_STREAM\_H\_}}
+\DoxyCodeLine{18 \textcolor{preprocessor}{\#define RAPIDJSON\_STREAM\_H\_}}
+\DoxyCodeLine{19 }
+\DoxyCodeLine{20 \textcolor{preprocessor}{\#include "{}encodings.h"{}}}
+\DoxyCodeLine{21 }
+\DoxyCodeLine{22 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gad3806c8251fdc7da9618b7e922674ffc}{RAPIDJSON\_NAMESPACE\_BEGIN}}}
+\DoxyCodeLine{23 }
+\DoxyCodeLine{25 \textcolor{comment}{//  Stream}}
+\DoxyCodeLine{26 }
+\DoxyCodeLine{39 }
+\DoxyCodeLine{42 }
+\DoxyCodeLine{46 }
+\DoxyCodeLine{50 }
+\DoxyCodeLine{53 }
+\DoxyCodeLine{56 }
+\DoxyCodeLine{61 }
+\DoxyCodeLine{67 }
+\DoxyCodeLine{72 \textcolor{keyword}{template}<\textcolor{keyword}{typename} Stream>}
+\DoxyCodeLine{73 \textcolor{keyword}{struct }\mbox{\hyperlink{structStreamTraits}{StreamTraits}} \{}
+\DoxyCodeLine{75 }
+\DoxyCodeLine{79     \textcolor{keyword}{enum} \{ copyOptimization = 0 \};}
+\DoxyCodeLine{80 \};}
+\DoxyCodeLine{81 }
+\DoxyCodeLine{83 \textcolor{keyword}{template}<\textcolor{keyword}{typename} Stream>}
+\DoxyCodeLine{84 \textcolor{keyword}{inline} \textcolor{keywordtype}{void} PutReserve(\mbox{\hyperlink{classrapidjson_1_1Stream}{Stream}}\& stream, \textcolor{keywordtype}{size\_t} count) \{}
+\DoxyCodeLine{85     (void)stream;}
+\DoxyCodeLine{86     (void)count;}
+\DoxyCodeLine{87 \}}
+\DoxyCodeLine{88 }
+\DoxyCodeLine{90 \textcolor{keyword}{template}<\textcolor{keyword}{typename} Stream>}
+\DoxyCodeLine{91 \textcolor{keyword}{inline} \textcolor{keywordtype}{void} PutUnsafe(\mbox{\hyperlink{classrapidjson_1_1Stream}{Stream}}\& stream, \textcolor{keyword}{typename} Stream::Ch c) \{}
+\DoxyCodeLine{92     stream.Put(c);}
+\DoxyCodeLine{93 \}}
+\DoxyCodeLine{94 }
+\DoxyCodeLine{96 \textcolor{keyword}{template}<\textcolor{keyword}{typename} Stream, \textcolor{keyword}{typename} Ch>}
+\DoxyCodeLine{97 \textcolor{keyword}{inline} \textcolor{keywordtype}{void} PutN(\mbox{\hyperlink{classrapidjson_1_1Stream}{Stream}}\& stream, Ch c, \textcolor{keywordtype}{size\_t} n) \{}
+\DoxyCodeLine{98     PutReserve(stream, n);}
+\DoxyCodeLine{99     \textcolor{keywordflow}{for} (\textcolor{keywordtype}{size\_t} i = 0; i < n; i++)}
+\DoxyCodeLine{100         PutUnsafe(stream, c);}
+\DoxyCodeLine{101 \}}
+\DoxyCodeLine{102 }
+\DoxyCodeLine{104 \textcolor{comment}{// GenericStreamWrapper}}
+\DoxyCodeLine{105 }
+\DoxyCodeLine{107 }
+\DoxyCodeLine{112 \textcolor{preprocessor}{\#if defined(\_MSC\_VER) \&\& \_MSC\_VER <= 1800}}
+\DoxyCodeLine{113 RAPIDJSON\_DIAG\_PUSH}
+\DoxyCodeLine{114 RAPIDJSON\_DIAG\_OFF(4702)  \textcolor{comment}{// unreachable code}}
+\DoxyCodeLine{115 RAPIDJSON\_DIAG\_OFF(4512)  \textcolor{comment}{// assignment operator could not be generated}}
+\DoxyCodeLine{116 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{117 }
+\DoxyCodeLine{118 \textcolor{keyword}{template} <\textcolor{keyword}{typename} InputStream, \textcolor{keyword}{typename} Encoding = UTF8<> >}
+\DoxyCodeLine{119 \textcolor{keyword}{class }\mbox{\hyperlink{classGenericStreamWrapper}{GenericStreamWrapper}} \{}
+\DoxyCodeLine{120 \textcolor{keyword}{public}:}
+\DoxyCodeLine{121     \textcolor{keyword}{typedef} \textcolor{keyword}{typename} Encoding::Ch Ch;}
+\DoxyCodeLine{122     \mbox{\hyperlink{classGenericStreamWrapper}{GenericStreamWrapper}}(InputStream\& is): is\_(is) \{\}}
+\DoxyCodeLine{123 }
+\DoxyCodeLine{124     Ch Peek()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} is\_.Peek(); \}}
+\DoxyCodeLine{125     Ch Take() \{ \textcolor{keywordflow}{return} is\_.Take(); \}}
+\DoxyCodeLine{126     \textcolor{keywordtype}{size\_t} Tell() \{ \textcolor{keywordflow}{return} is\_.Tell(); \}}
+\DoxyCodeLine{127     Ch* PutBegin() \{ \textcolor{keywordflow}{return} is\_.PutBegin(); \}}
+\DoxyCodeLine{128     \textcolor{keywordtype}{void} Put(Ch ch) \{ is\_.Put(ch); \}}
+\DoxyCodeLine{129     \textcolor{keywordtype}{void} Flush() \{ is\_.Flush(); \}}
+\DoxyCodeLine{130     \textcolor{keywordtype}{size\_t} PutEnd(Ch* ch) \{ \textcolor{keywordflow}{return} is\_.PutEnd(ch); \}}
+\DoxyCodeLine{131 }
+\DoxyCodeLine{132     \textcolor{comment}{// wrapper for MemoryStream}}
+\DoxyCodeLine{133     \textcolor{keyword}{const} Ch* Peek4()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} is\_.Peek4(); \}}
+\DoxyCodeLine{134 }
+\DoxyCodeLine{135     \textcolor{comment}{// wrapper for AutoUTFInputStream}}
+\DoxyCodeLine{136     UTFType GetType()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} is\_.GetType(); \}}
+\DoxyCodeLine{137     \textcolor{keywordtype}{bool} HasBOM()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} is\_.HasBOM(); \}}
+\DoxyCodeLine{138 }
+\DoxyCodeLine{139 \textcolor{keyword}{protected}:}
+\DoxyCodeLine{140     InputStream\& is\_;}
+\DoxyCodeLine{141 \};}
+\DoxyCodeLine{142 }
+\DoxyCodeLine{143 \textcolor{preprocessor}{\#if defined(\_MSC\_VER) \&\& \_MSC\_VER <= 1800}}
+\DoxyCodeLine{144 RAPIDJSON\_DIAG\_POP}
+\DoxyCodeLine{145 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{146 }
+\DoxyCodeLine{148 \textcolor{comment}{// StringStream}}
+\DoxyCodeLine{149 }
+\DoxyCodeLine{151 }
+\DoxyCodeLine{153 \textcolor{keyword}{template} <\textcolor{keyword}{typename} Encoding>}
+\DoxyCodeLine{154 \textcolor{keyword}{struct }\mbox{\hyperlink{structGenericStringStream}{GenericStringStream}} \{}
+\DoxyCodeLine{155     \textcolor{keyword}{typedef} \textcolor{keyword}{typename} Encoding::Ch Ch;}
+\DoxyCodeLine{156 }
+\DoxyCodeLine{157     \mbox{\hyperlink{structGenericStringStream}{GenericStringStream}}(\textcolor{keyword}{const} Ch *src) : \mbox{\hyperlink{structGenericStringStream_aeda813798e3f2d6bfdac86afc11b6b80}{src\_}}(src), \mbox{\hyperlink{structGenericStringStream_a3c86ef1e1f0655028cb8a3afce11ee4f}{head\_}}(src) \{\}}
+\DoxyCodeLine{158 }
+\DoxyCodeLine{159     Ch Peek()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} *\mbox{\hyperlink{structGenericStringStream_aeda813798e3f2d6bfdac86afc11b6b80}{src\_}}; \}}
+\DoxyCodeLine{160     Ch Take() \{ \textcolor{keywordflow}{return} *\mbox{\hyperlink{structGenericStringStream_aeda813798e3f2d6bfdac86afc11b6b80}{src\_}}++; \}}
+\DoxyCodeLine{161     \textcolor{keywordtype}{size\_t} Tell()\textcolor{keyword}{ const }\{ \textcolor{keywordflow}{return} \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(\mbox{\hyperlink{structGenericStringStream_aeda813798e3f2d6bfdac86afc11b6b80}{src\_}} -\/ \mbox{\hyperlink{structGenericStringStream_a3c86ef1e1f0655028cb8a3afce11ee4f}{head\_}}); \}}
+\DoxyCodeLine{162 }
+\DoxyCodeLine{163     Ch* PutBegin() \{ \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(\textcolor{keyword}{false}); \textcolor{keywordflow}{return} 0; \}}
+\DoxyCodeLine{164     \textcolor{keywordtype}{void} Put(Ch) \{ \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(\textcolor{keyword}{false}); \}}
+\DoxyCodeLine{165     \textcolor{keywordtype}{void} Flush() \{ \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(\textcolor{keyword}{false}); \}}
+\DoxyCodeLine{166     \textcolor{keywordtype}{size\_t} PutEnd(Ch*) \{ \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(\textcolor{keyword}{false}); \textcolor{keywordflow}{return} 0; \}}
+\DoxyCodeLine{167 }
+\DoxyCodeLine{168     \textcolor{keyword}{const} Ch* \mbox{\hyperlink{structGenericStringStream_aeda813798e3f2d6bfdac86afc11b6b80}{src\_}};     }
+\DoxyCodeLine{169     \textcolor{keyword}{const} Ch* \mbox{\hyperlink{structGenericStringStream_a3c86ef1e1f0655028cb8a3afce11ee4f}{head\_}};    }
+\DoxyCodeLine{170 \};}
+\DoxyCodeLine{171 }
+\DoxyCodeLine{172 \textcolor{keyword}{template} <\textcolor{keyword}{typename} Encoding>}
+\DoxyCodeLine{173 \textcolor{keyword}{struct }\mbox{\hyperlink{structStreamTraits}{StreamTraits}}<\mbox{\hyperlink{structGenericStringStream}{GenericStringStream}}<\mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}}> > \{}
+\DoxyCodeLine{174     \textcolor{keyword}{enum} \{ copyOptimization = 1 \};}
+\DoxyCodeLine{175 \};}
+\DoxyCodeLine{176 }
+\DoxyCodeLine{178 \textcolor{keyword}{typedef} \mbox{\hyperlink{structGenericStringStream}{GenericStringStream<UTF8<>}} > \mbox{\hyperlink{structGenericStringStream}{StringStream}};}
+\DoxyCodeLine{179 }
+\DoxyCodeLine{181 \textcolor{comment}{// InsituStringStream}}
+\DoxyCodeLine{182 }
+\DoxyCodeLine{184 }
+\DoxyCodeLine{187 \textcolor{keyword}{template} <\textcolor{keyword}{typename} Encoding>}
+\DoxyCodeLine{188 \textcolor{keyword}{struct }\mbox{\hyperlink{structGenericInsituStringStream}{GenericInsituStringStream}} \{}
+\DoxyCodeLine{189     \textcolor{keyword}{typedef} \textcolor{keyword}{typename} Encoding::Ch Ch;}
+\DoxyCodeLine{190 }
+\DoxyCodeLine{191     \mbox{\hyperlink{structGenericInsituStringStream}{GenericInsituStringStream}}(Ch *src) : src\_(src), dst\_(0), head\_(src) \{\}}
+\DoxyCodeLine{192 }
+\DoxyCodeLine{193     \textcolor{comment}{// Read}}
+\DoxyCodeLine{194     Ch Peek() \{ \textcolor{keywordflow}{return} *src\_; \}}
+\DoxyCodeLine{195     Ch Take() \{ \textcolor{keywordflow}{return} *src\_++; \}}
+\DoxyCodeLine{196     \textcolor{keywordtype}{size\_t} Tell() \{ \textcolor{keywordflow}{return} \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(src\_ -\/ head\_); \}}
+\DoxyCodeLine{197 }
+\DoxyCodeLine{198     \textcolor{comment}{// Write}}
+\DoxyCodeLine{199     \textcolor{keywordtype}{void} Put(Ch c) \{ \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gabeba18d612187bad2ac62aed9276d47c}{RAPIDJSON\_ASSERT}}(dst\_ != 0); *dst\_++ = c; \}}
+\DoxyCodeLine{200 }
+\DoxyCodeLine{201     Ch* PutBegin() \{ \textcolor{keywordflow}{return} dst\_ = src\_; \}}
+\DoxyCodeLine{202     \textcolor{keywordtype}{size\_t} PutEnd(Ch* begin) \{ \textcolor{keywordflow}{return} \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(dst\_ -\/ begin); \}}
+\DoxyCodeLine{203     \textcolor{keywordtype}{void} Flush() \{\}}
+\DoxyCodeLine{204 }
+\DoxyCodeLine{205     Ch* Push(\textcolor{keywordtype}{size\_t} count) \{ Ch* begin = dst\_; dst\_ += count; \textcolor{keywordflow}{return} begin; \}}
+\DoxyCodeLine{206     \textcolor{keywordtype}{void} Pop(\textcolor{keywordtype}{size\_t} count) \{ dst\_ -\/= count; \}}
+\DoxyCodeLine{207 }
+\DoxyCodeLine{208     Ch* src\_;}
+\DoxyCodeLine{209     Ch* dst\_;}
+\DoxyCodeLine{210     Ch* head\_;}
+\DoxyCodeLine{211 \};}
+\DoxyCodeLine{212 }
+\DoxyCodeLine{213 \textcolor{keyword}{template} <\textcolor{keyword}{typename} Encoding>}
+\DoxyCodeLine{214 \textcolor{keyword}{struct }\mbox{\hyperlink{structStreamTraits}{StreamTraits}}<\mbox{\hyperlink{structGenericInsituStringStream}{GenericInsituStringStream}}<\mbox{\hyperlink{classrapidjson_1_1Encoding}{Encoding}}> > \{}
+\DoxyCodeLine{215     \textcolor{keyword}{enum} \{ copyOptimization = 1 \};}
+\DoxyCodeLine{216 \};}
+\DoxyCodeLine{217 }
+\DoxyCodeLine{219 \textcolor{keyword}{typedef} \mbox{\hyperlink{structGenericInsituStringStream}{GenericInsituStringStream<UTF8<>}} > \mbox{\hyperlink{structGenericInsituStringStream}{InsituStringStream}};}
+\DoxyCodeLine{220 }
+\DoxyCodeLine{221 \mbox{\hyperlink{group__RAPIDJSON__CONFIG_gaf18f052a98b9f5df5448d39484b743c1}{RAPIDJSON\_NAMESPACE\_END}}}
+\DoxyCodeLine{222 }
+\DoxyCodeLine{223 \textcolor{preprocessor}{\#endif }\textcolor{comment}{// RAPIDJSON\_STREAM\_H\_}}
+
+\end{DoxyCode}

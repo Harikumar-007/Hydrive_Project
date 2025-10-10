@@ -1,0 +1,4 @@
+<map id="MemoryPoolAllocator::Malloc" name="MemoryPoolAllocator::Malloc">
+<area shape="rect" id="node1" title="Allocates a memory block. (concept Allocator)" alt="" coords="216,5,379,47"/>
+<area shape="rect" id="node2" href="$da/d46/classMemoryPoolAllocator.html#a7c273279d361b207ff622d4bdfc63074" title="Resizes a memory block (concept Allocator)" alt="" coords="5,5,168,47"/>
+</map>
