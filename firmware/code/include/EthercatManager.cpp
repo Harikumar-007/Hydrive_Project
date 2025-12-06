@@ -89,7 +89,6 @@ static unsigned int lvdt_set  = 0;
 
 
 static volatile bool run = true;
-
 const static ec_pdo_entry_reg_t domain_regs[] = {
 	{0, 1, VENDOR_ID, 0x05813052, 0x6000, 0x01, &ch1_inp		,0},
 	/*Encode Values*/
@@ -121,9 +120,7 @@ const static ec_pdo_entry_reg_t domain_regs[] = {
 	{}
 };
 
-
-
-
+/********************************** CONFIGURATION END********************************/
 void check_domain1_state(void)
 {
 	ec_domain_state_t ds;
