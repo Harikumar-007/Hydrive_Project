@@ -1,15 +1,23 @@
 #include "../global.h"
 #include "../global_02.h"
 #include "EthercatManager.h"
+#include <queue>
 
 #define TIME 0.001
+#define ERROR_DISTANCE -00.00
+
 
 struct timespec time_cs,tm_m,prev_tm_m,start_tm;
+
 int total_error =0,prev_error=0,diff_error =0;
-float kp =0,ki=0, kd=0,DT=0.001;
+float kp = -0.2,ki=0, kd=0,DT=0.00;
+float kff = 0.05f;
+float ff_gain = 0.0009f;
+
 static bool initialized = false;
 static double current_ema = 0;
 
+int16_t Raw_voltage = 0;
 
 struct timespec threadAddTimespecByNs(struct timespec ts, int64_t ns)
 {
@@ -45,18 +53,206 @@ double CS_Interpolation(double pos,double X1,double X2,double Y1,double Y2)
 
 }
 
+constexpr double kp_table[] = {
+    -0.115,  // 0 mm
+    -0.305,  // 1 mm
+    -0.315,  // 2 mm
+    -0.115,  // 3 mm
+    -0.115,  // 4 mm
+    -0.115,  // 5 mm
+    -0.115,  // 6 mm
+    -0.115,  // 7 mm
+    -0.115,  // 8 mm
+    -0.115,  // 9 mm
+    -0.115   // 10 mm
+
+};
+constexpr int KP_SIZE = sizeof(kp_table) / sizeof(kp_table[0]);
+
+double interpolate_kp(float SV)
+{
+    if (SV <= 0.0f)
+        return kp_table[0];
+
+    int idx = (int)SV;
+    if (idx >= KP_SIZE - 1)
+        return kp_table[KP_SIZE - 1];
+
+    double kp1 = kp_table[idx];
+    double kp2 = kp_table[idx + 1];
+
+    double frac = SV - idx;
+
+    return kp1 + frac * (kp2 - kp1);
+}
+
+
+constexpr double LUT[16][11] = {
+
+  /*mm\hz  0	 1       2       3       4       5       6       7      8     9    10 */
+       {  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN }, // 0
+       {  NAN, -0.08,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN }, // 1
+       {  NAN, -0.115, -0.185, -0.215, -0.255, -0.315, -0.425, -0.575,  NAN,  NAN,  NAN }, // 2
+       {  NAN, -0.155, -0.175, -0.225, -0.255, -0.315, -0.425, -0.565,  NAN,  NAN,  NAN }, // 3
+       {  NAN, -0.134, -0.18,-0.205, -0.248,-0.325, -0.425, -0.565, NAN,  NAN,  NAN }, // 4
+       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, // 5
+       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.415, -0.565,  NAN,  NAN,  NAN }, // 6
+       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.415, -0.565,  NAN,  NAN,  NAN }, // 7
+       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.405, -0.575,  NAN,  NAN,  NAN }, // 8
+       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.405, -0.575,  NAN,  NAN,  NAN }, // 9
+       {  NAN, -0.135, -0.175, -0.205, -0.24, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, // 10
+       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.685, -0.705,  NAN,  NAN,  NAN }, // 11
+       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.745, -0.855,  NAN,  NAN,  NAN }, // 12
+       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }, // 13
+       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }, // 14
+       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }  // 15
+
+};
+
+
+double getValue(int mm, int hz)
+{
+	if (mm < 0 || mm > 15 || hz < 1 || hz > 10)
+		return NAN;
+	std::cout<<"\t"<<"mm = "<<mm <<",Hz = "<<hz<<",Gain = "<<LUT[mm][hz]<<"\n";
+	return LUT[mm][hz];
+}
+
+
+/*
+   int16_t LVDT_PID(float SV)
+   {
+   static float integral  = 0.0f;
+   static float prev_pos  = 0.0f;
+   static float prev_ref  = 0.0f;
+   static float dpos_filt = 0.0f;
+
+   const float dt = 0.001f;
+
+// * ---- sine reference parameters (MUST MATCH GENERATOR) ---- 
+const float A = 5.0f;
+const float f = 2.0f;
+const float ref_vel_max = A * 2.0f * 3.1415926f * f;
+
+float pos   = (float)getLVDTpos();
+float error = SV - pos;
+
+// * ---- integral ---- 
+integral += error * dt;
+if (integral > 20.0f)  integral = 20.0f;
+if (integral < -20.0f) integral = -20.0f;
+
+// ---- derivative on measurement ---- 
+float dpos = (pos - prev_pos) / dt;
+
+// LPF 
+const float alpha = 0.1f;
+dpos_filt = alpha * dpos + (1.0f - alpha) * dpos_filt;
+
+// ---- velocity feed-forward (NORMALIZED) ---- 
+float ref_vel = (SV - prev_ref) / dt;
+//	float ff = kff * (ref_vel / ref_vel_max);
+float ff = kff * (ref_vel / ref_vel_max) * ff_gain;
+
+// ---- control output ---- 
+float out = kp  * error + ki  * integral - kd  * dpos_filt + ff;
+
+if (out > 10.0f)  out = 10.0f;
+if (out < -10.0f) out = -10.0f;
+
+prev_pos = pos;
+prev_ref = SV;
+
+printf("\nExpected=%8.3f Actual=%8.3f Error=%8.3f AO=%f\n", SV,pos,error,out);
+
+return Voltage_to_raw(out);
+}
+*/
+constexpr double LUT_LC[51][11] = {
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 0 N
+    {NAN, -0.4, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 1 N
+    {NAN, -0.3, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 2 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 3 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 4 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 5 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 6 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 7 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 8 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 9 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 10 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 11 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 12 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 13 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 14 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 15 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 16 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 17 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 18 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 19 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 20 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 21 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 22 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 23 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 24 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 25 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 26 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 27 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 28 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 29 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 30 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 31 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 32 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 33 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 34 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 35 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 36 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 37 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 38 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 39 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 40 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 41 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 42 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 43 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 44 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 45 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 46 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 47 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 48 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 49 N
+    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 50 N
+};
+
+double getLCValue(int force, int hz) {
+  if (force < 0 || force > 50 || hz < 0 || hz > 10)
+    return NAN;
+ // std::cout << "\t" << "Force = " << force << "N, Hz = " << hz<< ", Gain = " << LUT_LC[force][hz] << "\n";
+  return LUT_LC[force][hz];
+}
+
+void IDLE_pop_fill()
+{
+	for(int i=0;i< d_dt.size();i++)
+	{
+		d_dt.pop();
+	}
+
+	for(int i=0;i<80;i++)
+	{
+		d_dt.push(ST_);
+	}
+}
 
 // Function to compute the Exponential Moving Average (EMA)
 static double EMAmovingAverage(double value,double alpha) {
-        if (!initialized) {
-            // Initialize with the first value
-            current_ema = value;
-            initialized = true;
-        } else {
-            // Update the EMA
-            current_ema = alpha * value + (1 - alpha) * current_ema;
-        }
-        return current_ema;
+	if (!initialized) {
+		// Initialize with the first value
+		current_ema = value;
+		initialized = true;
+	} else {
+		// Update the EMA
+		current_ema = alpha * value + (1 - alpha) * current_ema;
+	}
+	return current_ema;
 }
 
 
@@ -85,27 +281,197 @@ double _d_interpolation_Kp_func(double X){
 	double return_val = Y1+(((X-X1)*(Y2-Y1))/(X2-X1));
 	return return_val;
 }
+int16_t Voltage_to_raw(double v) {
+	if (v > 10.0) v = 10.0;
+	if (v < -10.0) v = -10.0;
+	Raw_voltage = (int16_t)(v * 3276.7);
+	return Raw_voltage;
+}
 
-float Ceiling_limit(float value)
+static double pos_integral = 0.0;
+
+double Position_PI(double ref)
 {
-	return roundf(value * 100.0f) / 100.0f;
+	static double kp = -0.02;
+	static double prev_err = 0.0;
+	static double integral = 0.0;
+	double act = getLVDTpos();
+	double err = ref - act;
+	integral += err;
+	double deriv = err - prev_err;
+
+	//double out = kp * err + KI * integral + KD * deriv;
+	double out = kp * err;
+
+	if (out > 1.0) out = 1.0;
+	if (out < -1.0) out = -1.0;
+
+	//printf("Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref, act, err);
+
+	printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
+	prev_err = err;
+	return out;
 }
 
 
 int16_t LVDT_PID(float SV)
 {
-	//std::cout<<"SV ::"<<SV;
-	SV = Ceiling_limit((SV/5)*3275);
-	float error = SV - getLVDT();
+	float error = SV - ((float)getLVDTpos());
+	static double integral = 0.0;
+	integral += error;
 	total_error = total_error + error;
 	diff_error = error - prev_error;
 	prev_error = error;
-	//printf("Expected ::%f:: Output::%f\n",SV ,(kp*error + ki*total_error*DT + kd*diff_error/DT));
-	return (0.85*error + 0.01*total_error*DT + 0.05*diff_error/DT);
+/*
+	if (error >= 0.0)	kp = kp;
+    	else	kp = kp * 0.05;
+*/
+	//double out = kp * error + ki * integral + kd * diff_error;
+	double out = kp * error;
+
+	if (out > 10.0) out = 10.0;
+	if (out < -10.0) out = -10.0;
+	int16_t ao = Voltage_to_raw(out);
+
+	printf("LVDT PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", SV,(float)getLVDTpos(),error,ao);
+	return ao;
+
+	//return (Voltage_to_raw(-(kp)*error));
 	//return (kp*error + ki*total_error*DT + kd*diff_error/DT);
 }
 
+int16_t LC_PID(float SV)
+{
+	float act   = getLoad();
+	float error = SV - act; 
+	static double integral = 0.0;
+	integral += error;
+	total_error = total_error + error;
+	diff_error = error - prev_error;
+	prev_error = error;
+	//kp = -0.3;           // -0.2 works close
+/*
+	if (error >= 0.0)	kp = kp;
+    	else	kp = kp * 0.05;
+*/
+	//double out = kp * error + ki * integral + kd * diff_error;
+	double new_kp = getLCValue((int)Total_Amp, (int)Frequency_Hz);
+ 	 if (!isnan(new_kp))
+	 {
+	    kp = new_kp;
+         	} 
+	 else
+	 {
+           kp = -0.4;// Default strict tracking gain
+         }
 
+	double out = kp * error;
+
+	if (out > 10.0) out = 10.0;
+	if (out < -10.0) out = -10.0;
+	int16_t ao = Voltage_to_raw(out);
+	//int16_t ao = Voltage_to_raw(0);
+    	printf("LC_PID: SV=%.3f N | Actual=%.3f N | Err=%.3f N | Out=%.3f V | Ao=%d\n", SV, act, error, out, ao);
+
+	return ao;
+
+}
+
+/*
+int16_t LC_PID(float SV_N)
+{
+    static float integral = 0.0f;
+    static float prev_error = 0.0f;
+
+    float actual = getLoad() * 9.81f;
+
+    float error = SV_N - actual;
+    if (fabs(error) < 0.2f) {
+        error = 0.0f;
+    }
+    float kp_lc = -0.01;
+    float ki_lc = 0.0;
+    float kd_lc = 0.0;
+
+    integral += error * DT;
+    
+    const float I_MAX = 10.0f;
+    if (integral > I_MAX) integral = I_MAX;
+    if (integral < -I_MAX) integral = -I_MAX;
+
+    float derivative = (error - prev_error) / DT;
+    prev_error = error;
+
+    float out_v = kp_lc * error + ki_lc * integral + kd_lc * derivative;
+    std::cout<<"\tout_v"<<out_v<<"\n";
+
+    if (out_v > 10.0f) out_v = 10.0f;
+    if (out_v < -10.0f) out_v = -10.0f;
+
+    //int16_t ao_raw = Voltage_to_raw(out_v);
+    int16_t ao_raw = Voltage_to_raw(0);
+
+    printf("LC_PID: SV=%.1f N | Actual=%.1f N | Err=%.1f N | Out=%.3f V | Raw=%d\n", SV_N, actual, error, out_v, ao_raw);
+    return ao_raw;
+    //return 0;
+}
+*/
+
+/*
+   int16_t LVDT_PID(float SV)
+   {
+   static float integral  = 0.0f;
+   static float prev_pos  = 0.0f;
+   static float prev_ref  = 0.0f;
+   static float dpos_filt = 0.0f;
+
+   const float dt = 0.001f;
+
+// * ---- sine reference parameters (MUST MATCH GENERATOR) ---- 
+const float A = 5.0f;
+const float f = 2.0f;
+const float ref_vel_max = A * 2.0f * 3.1415926f * f;
+
+float pos   = (float)getLVDTpos();
+float error = SV - pos;
+
+// * ---- integral ---- 
+integral += error * dt;
+if (integral > 20.0f)  integral = 20.0f;
+if (integral < -20.0f) integral = -20.0f;
+
+// ---- derivative on measurement ---- 
+float dpos = (pos - prev_pos) / dt;
+
+// LPF 
+const float alpha = 0.1f;
+dpos_filt = alpha * dpos + (1.0f - alpha) * dpos_filt;
+
+// ---- velocity feed-forward (NORMALIZED) ---- 
+float ref_vel = (SV - prev_ref) / dt;
+//	float ff = kff * (ref_vel / ref_vel_max);
+float ff = kff * (ref_vel / ref_vel_max) * ff_gain;
+
+// ---- control output ---- 
+float out = kp  * error + ki  * integral - kd  * dpos_filt + ff;
+
+if (out > 10.0f)  out = 10.0f;
+if (out < -10.0f) out = -10.0f;
+
+prev_pos = pos;
+prev_ref = SV;
+
+printf("\nExpected=%8.3f Actual=%8.3f Error=%8.3f AO=%f\n", SV,pos,error,out);
+
+return Voltage_to_raw(out);
+}
+*/
+float Ceiling_limit(float value)
+{
+	return roundf(value * 100.0f) / 100.0f;
+}
+
+/*
 int16_t LC_PID(float SV)
 {
 	//std::cout<<"SV ::"<<SV;
@@ -116,6 +482,7 @@ int16_t LC_PID(float SV)
 	prev_error =error; 
 	return (kp*error + ki*total_error*DT + kd*diff_error/DT);
 }
+*/
 
 int16_t PID_Controller(float SV)
 {
@@ -128,42 +495,62 @@ int16_t PID_Controller(float SV)
 	}
 }
 
-
 void SMOTH_STOP()
 {
 	for(int temp=1;temp<=100;temp++)
 	{
-		SendPosition(PID_Controller(CS_Interpolation(temp,1,100,CV_Angle[BufferIndex][CycleDuration[BufferIndex]-1],0)*327.6f));
+		std::cout<<"Smooth Stop\n";
+		SendPosition(PID_Controller(0));
 		usleep(1000);
 	}
 }
 
 
+void CS_LOGIC_CONSTANT(int FireCount)
+{
+	recv_domain();
+	float sv = Amp;
+	double v_cmd = Position_PI(sv);
+	SendPosition(Voltage_to_raw(v_cmd));
+	send_domain();
+
+	time_cs = threadAddTimespecByNs(time_cs, 1'000'000);
+	clock_gettime(CLOCK_MONOTONIC, &tm_m);
+
+	if ((tm_m.tv_sec - prev_tm_m.tv_sec) > 0)
+	{
+		clock_gettime(CLOCK_MONOTONIC, &prev_tm_m);
+	}
+
+	clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &time_cs, NULL);
+}
+
 void CS_LOGIC(int FireCount){
+
+	uint64_t start = get_time_ns();
 	recv_domain();
 	SendPosition(PID_Controller(CV_Angle[BufferIndex][FireCount]));
-	SendLoad();
-	SendLVDT();
-	SendPlantLoad();
-	SendPlantLVDT();
-	update_value();
 	send_domain();
+	uint64_t exec = get_time_ns() - start;
+	TASK_TIMING_UPDATE(CS_timing, exec, 1'000'000ULL); // 2 ms
 	time_cs= threadAddTimespecByNs(time_cs, 1'000'000);
 	clock_gettime(CLOCK_MONOTONIC,&tm_m);
 	if((tm_m.tv_sec - prev_tm_m.tv_sec) > 0)
 	{
 		clock_gettime(CLOCK_MONOTONIC,&prev_tm_m);
 	}
-	usleep(1000);
-	//clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &time_cs, NULL);
+	//usleep(1000);
+	clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &time_cs, NULL);
 }
 
 void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 {
 	Time[mqtt_buf][no_count] = ((float)time_cs.tv_sec - (start_tm.tv_sec)) + ((float)time_cs.tv_nsec/(1'000'000'000) - (float)start_tm.tv_nsec/(1'000'000'000));
-	Angle[mqtt_buf][no_count] = ((float)getLVDT()/3275)*5;
-	Displacement[mqtt_buf][no_count] = CV_Angle[BufferIndex][CyFireCount];
-	Force[mqtt_buf][no_count] = EMAmovingAverage(((float)getLoad()/3275)*10,0.01);
+	Angle[mqtt_buf][no_count] = EMAmovingAverage(((float)getLVDTpos()),0.1);
+	d_dt.push(CV_Angle[BufferIndex][CyFireCount]);
+	Displacement[mqtt_buf][no_count] = d_dt.front();d_dt.pop();
+	//Force[mqtt_buf][no_count] = EMAmovingAverage(((float)getLoad()/3275)*10,0.01);
+	Force[mqtt_buf][no_count] = getLoad() ; 
 }
 
 void gain_update(){
@@ -186,110 +573,266 @@ void gain_update(){
 		}
 	}
 	file.close();
-	kp = parameters["Kp"];
+	printf("\t gain update\n");
+	kp = parameters["kp"];
 	ki = parameters["Ki"];
 	kd = parameters["Kd"];
 }
 
-void Limit_Checker(int Curr_pos)
+
+static const int FZ_TABLE[] = {
+	1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15
+};
+
+static const int SIZE_TABLE[] = {
+	80, 85, 90, 95, 84, 73, 72, 71, 70, 69, 68, 68, 68, 68, 68
+};
+
+static constexpr int TABLE_LEN = sizeof(FZ_TABLE) / sizeof(FZ_TABLE[0]);
+
+/* ---------------- Get Queue Size ---------------- */
+
+int getQueueSizeFromFreq(int freq)
 {
-	if(Curr_pos == Pos_UL)
+	for (int i = 0; i < TABLE_LEN; ++i)
 	{
-		if(feedback_file == "Distance")
+		if (freq <= FZ_TABLE[i])
+			return SIZE_TABLE[i];
+	}
+	return SIZE_TABLE[TABLE_LEN - 1]; // fallback
+}
+
+/* ---------------- Resize Queue ---------------- */
+
+void updateQueueSize(std::queue<float>& q, int freq)
+{
+	int newSize = getQueueSizeFromFreq(freq);
+	int oldSize = static_cast<int>(q.size());
+
+	if (newSize > oldSize)
+	{
+		// Increase size → push zeros
+		for (int i = 0; i < (newSize - oldSize); ++i)
 		{
-			if((((float)getLVDT()/3275)*5 > PU_plus) || (((float)getLVDT()/3275)*5 < PL_plus))
-			{
-				LIMT_COUNTER_DATA=LIMT_COUNTER_DATA+1;
-			}
-				
-		}else if(feedback_file == "Force"){
-			if((((float)getLoad()/3275)*10 > PU_plus) || (((float)getLoad()/3275)*10 < PL_plus))
-			{
-				LIMT_COUNTER_DATA=LIMT_COUNTER_DATA+1;
-			}
+			q.push(0.0f);
 		}
 	}
-	if(Curr_pos == Pos_LL)
+	else if (newSize < oldSize)
 	{
-		if(feedback_file == "Distance")
+		// Decrease size → pop oldest values (FIFO)
+		for (int i = 0; i < (oldSize - newSize); ++i)
 		{
-			if((((float)getLVDT()/3275)*5 > PU_minus) || (((float)getLVDT()/3275)*5 < PL_minus))
-			{
-				LIMT_COUNTER_DATA=LIMT_COUNTER_DATA+1;
-			}
-		}else if(feedback_file == "Force"){
-			if((((float)getLoad()/3275)*10 > PU_minus) || (((float)getLoad()/3275)*10 < PL_minus))
-			{
-				LIMT_COUNTER_DATA=LIMT_COUNTER_DATA+1;
-			}
+			q.pop();
 		}
 	}
+}
+
+
+void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
+{
+	//positive upper limit lower limit
+	if (max_mm < PL_plus || max_mm > PU_plus)
+	{
+		LIMT_COUNTER_DATA++;
+	}
+	if (min_mm < PL_minus || min_mm > PU_minus)
+	{
+		LIMT_COUNTER_DATA++;
+	}
+
 	if(LIMIT_COUNT < LIMT_COUNTER_DATA)
 	{
+		LIMT_COUNTER_DATA = 0;
 		std::cout<<"Limit Count::"<<LIMIT_COUNT<<"LIMIT_COUNTER_DATA"<<LIMT_COUNTER_DATA<<"\n";
 		LIMITER_IP = ON_M;
 		std::cout<<" inside EMR_STATE"<<"\n";
-//STATE = EMR_STATE;
+		STATE = EMR_STATE;
 	}
 
 }
 
-void Plant_Mode_Run(){
+void SAFETY_CHECK(float actual_mm)
+{
+	//if((actual_mm < -11.5f) || (actual_mm > 11.5f))
+	if((actual_mm < -7.5f) || (actual_mm > 7.5f))
+	{
+		std::cout<<"\tactual_mm"<<actual_mm<<"/n";
+		STATE = EMR_STATE;
+	}
+}
+
+void REAL_Mode_Run(){
 	//Runs only when the system in Run mode
 	clock_gettime(CLOCK_MONOTONIC,&prev_tm_m);
 	clock_gettime(CLOCK_MONOTONIC,&start_tm);
 	total_error = 0;
 	prev_error = 0;
 	LIMT_COUNTER_DATA = 0;
-	if(STATE == BIAS_STATE){
-		for(int temp=1;temp<=100;temp++)
+	if(STATE == BIAS_STATE)
+	{
+		for(int temp=1;temp<=1000;temp++)
 		{
-			//std::cout<<CS_Interpolation(temp,1,100,0,CV_Angle[BufferIndex][0])*327.6f<<"\n";
-			SendPosition(PID_Controller(CS_Interpolation(temp,1,100,0,CV_Angle[BufferIndex][0])*327.6f));
+			//			std::cout<<CS_Interpolation(temp,1,100,0,CV_Angle[BufferIndex][0])*327.6f<<"\n";
+			SendPosition(PID_Controller(ST_));
 			usleep(1000);
 		}
 		STATE = RUNNING_STATE;
 	}
 
-	if(STATE == RUNNING_STATE){
+	if (STATE == IDLE_STATE){
+		//printf("Expected ::%f|| Output::%f || Actual ::%f \n",SV ,(0.85*error)*3276.7f,(EMAmovingAverage(((float)getLVDTpos()),0.0001) - ERROR_DISTANCE));
+		//printf("LVDT_VALUE ::%f \n",(EMAmovingAverage(((float)getLVDTpos()),0.01) - ERROR_DISTANCE));
+		//kp = -0.25,
+		RUN_COUNTER_DATA = 0;
+		if (Motor == ON_M && Pressure == ON_M && STATE == IDLE_STATE)
+		{
+			recv_domain();
+			//SetIDLEHoming(LVDT_PID(0));
+			double v_cmd = Position_PI(-0.3);
+			SetIDLEHoming(Voltage_to_raw(v_cmd));
+			send_domain();
+		}else{	
+			if(LVDT_ZERO)
+			{
+				printf("LVDT Homing\n");
+				LVDT_Zero_Set();
+				LVDT_ZERO = false;
+			}
+		}
+	}
+
+	if(STATE == RUNNING_STATE)
+	{
 		int mqtt_buf = 0;
 		//std::cout<<"OUT OF FIRING COUNT------------------------------------------------------\n";
 		clock_gettime(CLOCK_MONOTONIC,&time_cs);
+		IDLE_pop_fill();
 		gain_update();
 		while(!CycleCompleted)
 		{
-			sending = true;
+			//sending = true;
 			if(STATE != RUNNING_STATE)	break;
 			int no_count = 0;
 			int CyFireCount = 1;
 			struct timespec start_tm,end_tm;
 			clock_gettime(CLOCK_MONOTONIC,&start_tm);
-			while(CyFireCount < CycleDuration[BufferIndex])
-			{
-				//std::cout<<"BU\n";
-				if(STATE != RUNNING_STATE)	break;
-				CS_LOGIC(CyFireCount);
-				//if(LIMITER_MODE)			Limit_Checker(CyFireCount);
-				if(CV_Angle[BufferIndex][CyFireCount] == 0)
+
+			if(Wave_type != "constant"){
+				kp = getValue(Total_Amp , Frequency_Hz);
+				//std::cout<<"\tkp ="<<kp<<"\n";
+				updateQueueSize(d_dt, Frequency_Hz);
+				float prev_mm = 0.0f;
+				float min_mm  = 0.0f;
+				float max_mm  = 0.0f;
+				bool  first_sample = true;
+
+				while(CyFireCount < CycleDuration[BufferIndex])
 				{
-					//std::cout<<"Data is ::"<<CV_Angle[BufferIndex][CyFireCount]<<"Len is::"<<CyFireCount<<"\n";
+					//kp = (-1)*(Frequency_Hz/10.0f); 
+					//std::cout<<"\t\tkp"<<kp<<"\n";
+					if(STATE != RUNNING_STATE)	break;
+					CS_LOGIC(CyFireCount);
+					float sv = CV_Angle[BufferIndex][CyFireCount];
+					if (feedback_file == "Distance")
+					{
+						float actual_mm = ((float)getLVDT()/3275.0f) * 5.0f;
+						if (fabsf(actual_mm - sv) > 5.0f)
+						{ 
+							//Alarm_code = POS004;
+							ProcessAlarm();
+							//RaiseAlarm("POS004");
+						}
+					}
+					else if (feedback_file == "Force")
+					{
+						//float actual_force = ((float)getLoad()/3275.0f) * 10.0f;
+						float actual_force =((float)getLoad());
+						//printf(" Actual Force is = %f \n",actual_force);
+						if (fabsf(actual_force - sv) > 10.0f)
+						{ 
+							//Alarm_code = POS004;
+							ProcessAlarm();//	 RaiseAlarm("FOR004");
+						}
+					}
+					float actual_mm = (float)getLVDTpos();
+					SAFETY_CHECK(actual_mm);
+					/* ---- First sample initialization ---- */
+					if (first_sample)
+					{
+						min_mm = actual_mm;
+						max_mm = actual_mm;
+						prev_mm = actual_mm;
+						first_sample = false;
+					}
+
+					else
+					{
+						if (actual_mm < prev_mm)
+						{
+							if (actual_mm < min_mm)
+								min_mm = actual_mm;
+						}
+						else if (actual_mm > prev_mm)
+						{
+							if (actual_mm > max_mm)
+								max_mm = actual_mm;
+						}
+
+						prev_mm = actual_mm;
+					}
+
+					if(CV_Angle[BufferIndex][CyFireCount] == 0)
+					{
+						//std::cout<<"Data is ::"<<CV_Angle[BufferIndex][CyFireCount]<<"Len is::"<<CyFireCount<<"\n";
+					}
+					if(CyFireCount%10 == 0 && CyFireCount != 0)
+					{
+						load_data_to_mqtt_buffer(mqtt_buf,no_count,CyFireCount);
+						_mqtt.recv_values( mqtt_buf,10);
+						(mqtt_buf == 0)? mqtt_buf = 1:mqtt_buf = 0;
+						no_count = 0;
+					}
+					else
+					{
+						load_data_to_mqtt_buffer(mqtt_buf,no_count,CyFireCount);
+						no_count++;
+					}
+					CyFireCount++;
 				}
-				if(CyFireCount%10 == 0 && CyFireCount != 0)
-				{
-					load_data_to_mqtt_buffer(mqtt_buf,no_count,CyFireCount);
-					_mqtt.recv_values( mqtt_buf,10);
-					(mqtt_buf == 0)? mqtt_buf = 1:mqtt_buf = 0;
-					no_count = 0;
-				}
-				else
-				{
-					load_data_to_mqtt_buffer(mqtt_buf,no_count,CyFireCount);
-					no_count++;
-				}
-				CyFireCount++;
+				clock_gettime(CLOCK_MONOTONIC,&end_tm);
+				//check_states();
+				if(LIMITER_MODE)	Limit_Checker(CyFireCount,min_mm,max_mm);
 			}
-			clock_gettime(CLOCK_MONOTONIC,&end_tm);
-			check_states();
+
+			else {
+				float sv = Amp;
+				while (CyFireCount < CycleDuration[BufferIndex])
+				{
+					if (STATE != RUNNING_STATE) break;
+
+					CS_LOGIC_CONSTANT(sv);
+
+					float actual_mm = (float)getLVDTpos();
+					SAFETY_CHECK(actual_mm);
+
+					if (CyFireCount % 10 == 0 && CyFireCount != 0)
+					{
+						load_data_to_mqtt_buffer(mqtt_buf, no_count, CyFireCount);
+						_mqtt.recv_values(mqtt_buf, 10);
+						mqtt_buf ^= 1;
+						no_count = 0;
+					}
+					else
+					{
+						load_data_to_mqtt_buffer(mqtt_buf, no_count, CyFireCount);
+						no_count++;
+					}
+
+					CyFireCount++;
+				}
+			}
+
+
 			if(no_count != 0)
 			{
 				_mqtt.recv_values( mqtt_buf,no_count);
@@ -297,15 +840,28 @@ void Plant_Mode_Run(){
 			//LIMT_COUNTER_DATA++;
 			(mqtt_buf == 0)? mqtt_buf = 1:mqtt_buf = 0;
 			//std::cout<<"OUT OF FIRING COUNT------------------------------------------------------\n";
-			if(COUNTER_START)
+			if(COUNTER_START && !COUNTER_RUNNING)
+			{
+				COUNTER_RUNNING   = true;
+				COUNTER_START	  = false;
+				//RUN_COUNTER_DATA  = 0;
+			}
+			if(COUNTER_RUNNING)
 			{
 				RUN_COUNTER_DATA++;
-				printf("RUN COUNT UP\n");
-				if(FINAL_COUNT_DATA == RUN_COUNTER_DATA)
+				//std::cout<<"\tRUN_COUNTER_DATA"<<RUN_COUNTER_DATA<<"/n";
+				if(RUN_COUNTER_DATA == FINAL_COUNT_DATA || STATE == STOP_STATE )
 				{
-					FinalBufIndex = BufferIndex;
-					COUNTER_START=false;
+					//std::cout<<"\tRUN_COUNTER_DATA"<<RUN_COUNTER_DATA<<"/n";
+					COUNTER_RUNNING	= false;
 				}
+			}
+
+			if(UpdatedBuffindex)
+			{
+				printf("updated JSON buffindex\n");
+				(BufferIndex == 0)?BufferIndex = 1:BufferIndex = 0;
+				UpdatedBuffindex = false;
 			}
 			if(BufferIndex == 0)
 			{
@@ -333,68 +889,17 @@ void Plant_Mode_Run(){
 	sending = false;
 }
 
-void LVDT_Mode_Run(){
-	if(STATE == RUNNING_STATE){
-		struct timespec start_tm;
-		clock_gettime(CLOCK_MONOTONIC,&start_tm);
-		int no_count = 0,mqtt_buf=0;
-		printf("Entering LVDT Mode\n");
-		while(!CycleCompleted)
-		{
-			//printf("Inside LVDT Mode\n");
-			if(STATE != RUNNING_STATE)	break;
-			if(LVDT_ZERO)
-			{
-				LVDT_Zero_Set();
-				printf("LVDT Homing\n");
-				LVDT_ZERO = false;
-			}
-			clock_gettime(CLOCK_MONOTONIC,&time_cs);
-			//UpdatePlantLVDT((getLVDTpos()/5)*3275);
-			//if(getLVDTpos() > 55 || getLVDTpos() < -55 ) 	STATE = EMR_STATE;
-			SendLVDT();
-			if(no_count >= 9)
-			{
-				Time[mqtt_buf][no_count] = ((float)time_cs.tv_sec - (start_tm.tv_sec)) + ((float)time_cs.tv_nsec/(1'000'000'000) - (float)start_tm.tv_nsec/(1'000'000'000));
-				Angle[mqtt_buf][no_count] = getLVDTpos();
-				Displacement[mqtt_buf][no_count] = 0;
-				Force[mqtt_buf][no_count] = 0;
-				_mqtt.recv_values( mqtt_buf,10);
-				no_count = 0;
-
-				(mqtt_buf == 0)? mqtt_buf = 1:mqtt_buf = 0;
-			}
-			else
-			{
-				Time[mqtt_buf][no_count] = ((float)time_cs.tv_sec - (start_tm.tv_sec)) + ((float)time_cs.tv_nsec/(1'000'000'000) - (float)start_tm.tv_nsec/(1'000'000'000));
-				Angle[mqtt_buf][no_count] =  getLVDTpos();
-				Displacement[mqtt_buf][no_count] = 0;
-				Force[mqtt_buf][no_count] = 0;
-				no_count++;
-			}
-			usleep(1000);
-		}
-	}
-}
-
-
 //This is a thread
 void CS_RUN_MAIN(){
 	switch(RUNNING_MODE){
 		case PLANT_MODEL:
-			Plant_Mode_Run();
+			REAL_Mode_Run();
 			break;
 		case LVDT_MODE:
-			LVDT_Mode_Run();
+			REAL_Mode_Run();
 			break;
 		default:
 			break;
 	}
 
-	if(LVDT_ZERO)
-	{
-		printf("LVDT Homing\n");
-		LVDT_Zero_Set();
-		LVDT_ZERO = false;
-	}
 }

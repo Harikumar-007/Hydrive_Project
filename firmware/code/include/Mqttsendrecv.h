@@ -15,7 +15,6 @@
 #include "mqtt/connect_options.h"
 #include "../global.h"
 
-
 #define ACTION_CONTROL "Action"
 
 
@@ -50,7 +49,7 @@ class Mqttsendrecv
 		void message_publish(std::string data_recv);
 		void publish(std::string message);
 		void button_feedback();
-		void device_status();
+	//	void device_status();
 		void running_status();
 		timespec start_hb;
 		timespec start_h;
@@ -91,9 +90,11 @@ class Mqttsendrecv
 //		mqtt::async_client _client_;
 		~Mqttsendrecv();
 		bool initialization();
+		void device_status();
 		void firing(bool now);
 		bool send_heartbeat(bool start = true);
 		void recv_values(int _buffer,int _count); //,const std::string val_four
+
 		void pattern_repeat(bool run){
 			pattern_running=run;
 		}

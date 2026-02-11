@@ -188,7 +188,7 @@ int GUIConnect::ParseJsonUpdateBuffer(int bufIndex, uint8_t SubCycleID,std::vect
 { 
 	// Open the file 
 	printf("ParseJsonUpdateBuffer\n");
-	std::string fileName = "/opt/yata_neri/Cycles/"+ feedback_file+".json";
+	std::string fileName = "/home/erl/ERL/Hydrive/Json/Signal_Data/"+ feedback_file+".json";
 	printf("FileName[%s]\n",fileName.c_str());
 	FILE* fp = fopen(fileName.c_str(),"rb");
 	if (!fp) { 
@@ -218,12 +218,21 @@ int GUIConnect::ParseJsonUpdateBuffer(int bufIndex, uint8_t SubCycleID,std::vect
 		CycleDuration[bufIndex] = doc["Duration"].GetInt();
 	} 
 
+	float St=0;
+
 
 	if (doc.HasMember("metadata") && doc["metadata"].IsObject()) {
 		const rapidjson::Value& meta = doc["metadata"];
 
+
+		if (meta.HasMember("wave_type") && meta["wave_type"].IsString()) {
+			Wave_type = meta["wave_type"].GetString();
+			std::cout << "Wave_type: " << Wave_type << std::endl;
+		}
+
 		if (meta.HasMember("frequency_hz") && meta["frequency_hz"].IsNumber()) {
 			float frequency = meta["frequency_hz"].GetFloat();
+			Frequency_Hz	=frequency; 
 			std::cout << "Frequency: " << frequency << std::endl;
 		}
 
@@ -242,6 +251,18 @@ int GUIConnect::ParseJsonUpdateBuffer(int bufIndex, uint8_t SubCycleID,std::vect
 		if (meta.HasMember("amplitude_v") && meta["amplitude_v"].IsNumber()) {
 			float amplitude = meta["amplitude_v"].GetFloat();
 			std::cout << "Amplitude: " << amplitude << std::endl;
+			Amp=amplitude;
+
+		}
+
+		if (meta.HasMember("ST") && meta["ST"].IsNumber()) {
+			float amplitude = meta["ST"].GetFloat();
+			std::cout << "ST: " << amplitude << std::endl;
+			St=amplitude;
+			ST_ = St;
+			if(ST_ != 0){
+				//IDLE_pop_fill();
+			}
 		}
 
 		if (meta.HasMember("samples_per_cycle") && meta["samples_per_cycle"].IsInt()) {
@@ -255,6 +276,8 @@ int GUIConnect::ParseJsonUpdateBuffer(int bufIndex, uint8_t SubCycleID,std::vect
 			std::cout << "Num Samples: " << numSamples << std::endl;
 		}
 	}
+
+	Total_Amp = Amp-St;
 
 
 	if (doc.HasMember("x_data") && doc["x_data"].IsArray()) { 
@@ -318,7 +341,7 @@ int GUIConnect::ReadLimitJSON()
 { 
 	// Open the file 
 	printf("ParseLimiterJSON\n");
-	std::string fileName = "/opt/yata_neri/Cycles/hydrive_data.json";
+	std::string fileName = "/home/erl/Hydrive/Json/hydrive_data.json";
 	printf("FileName[%s]\n",fileName.c_str());
 	FILE* fp = fopen(fileName.c_str(),"rb");
 	if (!fp) { 

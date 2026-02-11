@@ -16,7 +16,7 @@ int16_t gettemperature();
 int16_t getPlantActuator();
 int getPlantLoad();
 int getPlantLVDT();
-int getLoad();
+float getLoad();
 int getLVDT();
 
 
@@ -26,6 +26,8 @@ void recv_domain();
 void send_domain();
 void SendLoad();
 void SendLVDT();
+
+void SetIDLEHoming(int16_t angle);
 
 void SendPlantLoad();
 void SendPlantLVDT();

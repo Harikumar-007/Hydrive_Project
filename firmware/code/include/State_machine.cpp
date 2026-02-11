@@ -19,6 +19,7 @@ void STEERING_STATE_MACHINE(){
 				break;
 			case LEARNING_STATE:
 				std::cout<<"LEARNING_STATE\n";
+				GUI_RUN_MAIN();
 				break;
 			case RUNNING_STATE:
 				std::cout<<"RUNNING_STATE\n";
@@ -28,6 +29,7 @@ void STEERING_STATE_MACHINE(){
 				LIMITER_MODE = false;
 				LIMT_COUNTER_DATA=0;
 				IDLE_Ethercat_Check();
+				IDLE_pop_fill();
 				CycleCompleted = true;
 				break;
 			case STOP_STATE:

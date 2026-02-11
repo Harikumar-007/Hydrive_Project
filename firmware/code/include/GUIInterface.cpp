@@ -61,6 +61,22 @@ void parse_the_cycles(int Signal){
 	}
 }
 
+void JsonUpdateRunTime()
+{
+			std::vector<float> buff_02_cv;
+	if(BufferIndex == 0)
+	{
+		printf("updating bufindex 1\n");
+			GUIConnect_obj.ParseJsonUpdateBuffer(1, 1,&buff_02_cv);
+	}
+	if(BufferIndex == 1)
+	{
+		printf("updating bufindex 0\n");
+			GUIConnect_obj.ParseJsonUpdateBuffer(0, 1,&buff_02_cv);
+	}
+	UpdatedBuffindex = true;
+}
+
 
 void GUI_RUN_MAIN(){
 	if(STATE == LEARNING_STATE )

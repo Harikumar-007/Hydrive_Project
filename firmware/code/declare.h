@@ -4,10 +4,18 @@
 #include "global.h"
 #include "include/Mqttsendrecv.h"
 #include "include/EthercatManager.h"
+#include <queue>
+
+std::string g_last_alarm_code = "";
+
+std::string Wave_type = ""; 
 
 /* For Plant model */
 float LOAD_OUT ;
 float LVDT_OUT ;
+float Total_Amp =0; 
+float ST_=0;
+float Amp = 0;
 
 bool 			BIAS_MODE	=	false;
 bool    		EXECUTE		=	true;
@@ -15,11 +23,16 @@ bool 	         	GAIN_UPDATE	=	false;
 bool 		        SHUTDOWN	=	false;
 bool 		        LIMITER		=	false;
 bool 		        LIMITER_MODE	=	false;
+bool			MOTOR_ON_SIG 	=	false;
+bool			MOTOR_OFF_SIG 	= 	false;
+bool			PRESSURE_ON_SIG =	false;
+bool			PRESSURE_OFF_SIG 	= 	false;
 int 			LIMIT_NUM	=	0;
 int			JOG_VALUE	=	0;
 int			PREV_JOG_VALUE	=	0;
 int64_t 		SampleTimeNS	=	0;
-float			LVDT_RESOLUTION	=	0.000115;
+float			LVDT_RESOLUTION	=	28555;
+
 
 float 			PU_plus,PU_minus,PL_plus,PL_minus;
 int 			Pos_UL,Pos_LL;
@@ -47,6 +60,21 @@ MACHINE_t		Oil_Current	=	OFF_M;
 MACHINE_t		Error_SW	=	OFF_M;
 MACHINE_t		LIMITER_IP	=	OFF_M;
 
+Beckhoff_t 		EK1100_Status	= FAILED;
+Beckhoff_t 		EL1409_Status	= FAILED;
+Beckhoff_t 		EL5101_Status	= FAILED;
+Beckhoff_t 		EL2008_1_Status	= FAILED;
+Beckhoff_t 		EL3008_Status	= FAILED;
+Beckhoff_t 		EL5072_Status	= FAILED;
+Beckhoff_t 		EL3356_Status	= FAILED;
+Beckhoff_t 		EL9512_Status	= FAILED;
+Beckhoff_t              EL4134_Status 	= FAILED;
+Beckhoff_t              EL6001_Status 	= FAILED;
+Beckhoff_t              EL2008_2_Status = FAILED;
+
+Alarm_t			Alarm_code	= NONE;
+
+
 uint8_t 		SC_Number[2];
 uint8_t			SC_Repeat[2];
 uint8_t			Pattern_Number	=	0;
@@ -57,6 +85,7 @@ float			Encoder_data[2][100];		//1 data is equal to 1ms this Encoder_data saves 
 int			Encoder_dt	=	0;
 int			prev_Encoder_dt	=	0;
 bool 			COUNTER_START	=	false;
+bool 			COUNTER_RUNNING = 	false;
 bool 			SINGLE_BUF	= 	false;
 bool 			PRESSURE	=	false;
 bool 			LVDT_ZERO	=	false;
@@ -71,27 +100,34 @@ float			Time[2][100];			//1 data is equal to 1ms this Angle(actuator's angle) sa
 float			Angle[2][100];			//1 data is equal to 1ms this Angle(actuator's angle) saves 100ms of data
 float			Displacement[2][100];		//1 data is equal to 1ms this Diaplacement(LVDT's displacement) saves 100ms of data
 float			Force[2][100];			//1 data is equal to 1ms this Force(Load-cell) saves 100ms of data
+float			Frequency_Hz	=0;
+
+std::queue<float> d_dt;
+
 
 /*Variable for the buffer*/
 
 /*Control Valve Angle*/
 float			CV_Angle[2][120000];
 float			CV_Time[2][120000];
+bool JSON_UPDATED = false;
+
 
 /*Flags for smooth intergration of GUI Thread and CS Thread*/
 bool	CycleCompleted	=	true;
 bool 	release_one 	=	true;
 bool 	release_two 	=	true;
+bool 	UpdatedBuffindex= 	false;
 int8_t 	FinalBufIndex	=	-1;
 int8_t 	BufferIndex	=	-1;
 std::string feedback_file=	"Angle";
 
 GUIConnect GUIConnect_obj;
-
 Mqttsendrecv _mqtt("tcp://localhost:1883","example_client","status/update");
 CONTROL_feedback_t CONTROL_feedback;
 
 /*Function to perform State Machines of Steering control */
+void JsonUpdateRunTime();
 void emr_checker();
 void Plant_model();
 void MAIN_FAULT_STATE();
@@ -110,5 +146,6 @@ void MAIN_GAIN_CHECK();
 void GUI_RUN_MAIN();
 void CS_RUN_MAIN();
 
+void IDLE_pop_fill();
 void STEERING_STATE_MACHINE();
 #endif

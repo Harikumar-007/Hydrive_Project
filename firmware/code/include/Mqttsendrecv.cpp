@@ -1,4 +1,6 @@
 #include "Mqttsendrecv.h"
+#include "global.h"
+#include "global_02.h"
 
 
 const std::string client_id2 = "mqtt_cpp2";
@@ -11,7 +13,7 @@ int prev_RUN_COUNTER_DATA	=0;
 int prev_LIMT_COUNTER_DATA	=0;
 int prev_FINAL_COUNT_DATA	=0;
 int prev_LIMIT_COUNT		=0;
-
+static Alarm_t prev_alarm_code = NONE;
 
 #if 0
 static std::map<std::string, std::string> convertJsonToKeyValue(const std::string& jsonString) {
@@ -44,7 +46,6 @@ static std::map<std::string, std::string> convertJsonToKeyValue(const std::strin
 	return keyValuePairs;
 }
 #endif
-
 static std::map<std::string, std::string> convertJsonToKeyValue(const std::string& jsonString) {
 	std::map<std::string, std::string> keyValuePairs;
 	size_t pos = 0;
@@ -187,7 +188,7 @@ std::string SIM_MODE_DECIDER()
 {
 	if(RUNNING_MODE == PLANT_MODEL)
 	{
-		return "ON";
+		return "OFF";
 	}
 	else
 	{
@@ -203,7 +204,7 @@ std::string REAL_MODE_DECIDER()
 	}
 	else
 	{
-		return "OFF";
+		return "ON";
 	}
 }
 
@@ -216,24 +217,105 @@ std::string Limiter_ck()
 	}
 }
 
-void Mqttsendrecv::device_status(){
-	std::string devicestatus ="{\"Motor\":\""+machine_to_str(Motor)+
-		"\",\"Pressure\":\""+machine_to_str(Pressure)+
-		"\",\"LVDT\":\""+SIM_MODE_DECIDER()+
-		"\",\"Encoder\":\""+machine_to_str(Encoder)+
-		"\",\"Load-Cell\":\""+machine_to_str(Load_Cell)+
-		"\",\"Actuator\":\""+machine_to_str(Actuator)+
-		"\",\"Oil-Filter\":\""+machine_to_str(Oil_Filter)+
-		"\",\"Oil-Level\":\""+machine_to_str(Oil_Level)+
-		"\",\"Oil-Temperature\":\""+machine_to_str(Oil_Temperature)+
-		"\",\"Oil-Current\":\""+machine_to_str(Oil_Current)+
-		"\",\"Alarm\":\""+emr_updater()+"\",\"EMR\":\""+ emr_updater()
-		+"\",\"Reset\":\""+reset_updater()+
-		"\",\"Error-Input\":\""+machine_to_str(Error_SW)+
-		"\",\"Power-Input\":\"ON\",\"Limiter-Input\":\""+Limiter_ck()+
-		"\",\"Over-Current\":\""+machine_to_str(Oil_Current)+"\","+
-		"\"LVDT-REAL\":\"" + REAL_MODE_DECIDER() + "\"}";
-	// Publish the device status to MQTT
+static std::string beckhoff_to_str(Beckhoff_t status)
+{
+	return (status == OK) ? "OK" : "FAILED";
+}
+
+static std::string alarm_to_str(Alarm_t alarm_code)
+{
+	switch(alarm_code)
+	{
+		// Alarm for general
+		case NONE:
+			return "NONE";
+		case AL001:
+			return "AL001";
+		case AL002:
+			return "AL002";
+		case AL003:
+			return "AL003";
+		case AL004:
+			return "AL004";
+		case AL005:
+			return "AL005";
+
+			// Alarm for Ethercat
+		case EC001:
+			return "EC001";
+		case EC002:
+			return "EC002";
+		case EC003:
+			return "EC003";
+
+			// Alarm for LVDT 
+		case POS001:
+			return "POS001";
+		case POS002:
+			return "POS002";
+		case POS003:
+			return "POS003";
+		case POS004:
+			return "POS004";
+
+			// Alarm for LOADCELL 
+		case FOR001:
+			return "FOR001";
+		case FOR002:
+			return "FOR002";
+		case FOR003:
+			return "FOR003";
+		case FOR004:
+			return "FOR004";
+	}
+	return "";
+}
+
+
+void Mqttsendrecv::device_status()
+{
+
+	if (Alarm_code != prev_alarm_code)
+	{
+		std::string alarm_json = "{\"ALARM_CODE\":\"" + alarm_to_str(Alarm_code) + "\"}";
+		client_.publish("sensors/alarm", alarm_json);
+		prev_alarm_code = Alarm_code;
+	}
+	std::string devicestatus =
+		"{"
+		"\"Motor\":\""        + machine_to_str(Motor) +
+		"\",\"Pressure\":\""   + machine_to_str(Pressure) +
+		"\",\"LVDT\":\""       + SIM_MODE_DECIDER() +
+		"\",\"Encoder\":\""    + machine_to_str(Encoder) +
+		"\",\"Load-Cell\":\""  + machine_to_str(Load_Cell) +
+		"\",\"Actuator\":\""   + machine_to_str(Actuator) +
+		"\",\"Oil-Filter\":\""+ machine_to_str(Oil_Filter) +
+		"\",\"Oil-Level\":\""+ machine_to_str(Oil_Level) +
+		"\",\"Oil-Temperature\":\""+ machine_to_str(Oil_Temperature) +
+		"\",\"Oil-Current\":\""+ machine_to_str(Oil_Current) +
+		"\",\"Alarm\":\""+ emr_updater() +
+		"\",\"EMR\":\""+ emr_updater() +
+		"\",\"Reset\":\""+ reset_updater() +
+		"\",\"Error-Input\":\""+ machine_to_str(Error_SW) +
+		"\",\"Power-Input\":\"ON" +
+		"\",\"Limiter-Input\":\""+ Limiter_ck() +
+		"\",\"Over-Current\":\""+ machine_to_str(Oil_Current) +
+		"\",\"LVDT-REAL\":\""+ REAL_MODE_DECIDER() +
+		"\",\"ALARM_CODE\":\""+ alarm_to_str(Alarm_code) +
+		"\",\"EK1100\":\""+ beckhoff_to_str(EK1100_Status) +
+		"\",\"EL1409\":\""+ beckhoff_to_str(EL1409_Status) +
+		"\",\"EL5101\":\""+ beckhoff_to_str(EL5101_Status) +
+		"\",\"EL4134\":\""+ beckhoff_to_str(EL4134_Status) +
+		"\",\"EL3008\":\""+ beckhoff_to_str(EL3008_Status) +
+		"\",\"EL2008_1\":\""+ beckhoff_to_str(EL2008_1_Status) +
+		"\",\"EL5072\":\""+ beckhoff_to_str(EL5072_Status) +
+		"\",\"EL6001\":\""+ beckhoff_to_str(EL6001_Status) +
+		"\",\"EL2008_2\":\""+ beckhoff_to_str(EL2008_2_Status) +
+		"\",\"EL9512\":\""+ beckhoff_to_str(EL9512_Status) +
+		"\",\"EL3356\":\""+ beckhoff_to_str(EL3356_Status) +
+
+		"\"}";
+
 	client_.publish("sensors/status", devicestatus);
 }
 
@@ -281,17 +363,15 @@ void Mqttsendrecv::running_status() {
 		prev_LIMT_COUNTER_DATA = LIMT_COUNTER_DATA; 
 		prev_RUN_COUNTER_DATA = RUN_COUNTER_DATA;
 
-		data="{\"Running\":\""+running_state()+"\",\"Count_Start\":\"" + CountStart(COUNTER_START)+"\",\"Limit_Count\":\""+ std::to_string(LIMT_COUNTER_DATA)+"\",\"PV_Count\":\"" +std::to_string(RUN_COUNTER_DATA)+"\"}";
+		data="{\"Running\":\""+running_state()+"\",\"Count_Start\":\"" + CountStart(COUNTER_START)+"\",\"Limit_Count\":\""+ std::to_string(LIMT_COUNTER_DATA)+"\",\"PV_Count\":\"" +std::to_string(RUN_COUNTER_DATA)+"\",\"LC_Value\":\"" +std::to_string(getLoad()) + "\"}";
 		if(data != prev_data)
 		{
-			std::cout<<"=====================================\n\n\n";
-		std::cout<<"Running Status" << data<<std::endl;
-		client_.publish("Running-status", data);
-		prev_data = data;
+			client_.publish("Running-status", data);
+			std::cout<<"RUN_COUNTER:: " << std::to_string(RUN_COUNTER_DATA)<<std::endl;
+			prev_data = data;
 		}
 	}
 }
-
 
 
 //{"test_status": "stop", "feedback": "Distance"}
@@ -375,10 +455,36 @@ void MyCallback::action_parser(std::string json_val){
 				prev_FINAL_COUNT_DATA = std::stoi(pair.second);
 			}
 		}
+
+		if((pair.first == "Updated"||pair.first == "update" )&& STATE == RUNNING_STATE)
+		{
+			if(pair.second == "Distance" || pair.second == "Force")
+			{
+				std::cout<<"updating JSON\n";
+				JSON_UPDATED = true;
+			}
+		}
+		if(pair.first == "counter_status")
+		{
+			if(pair.second == "True")
+			{
+				COUNTER_START = true;
+				RUN_COUNTER_DATA = 0;
+			}
+			if(pair.second == "False")
+			{
+				std::cout<<"Counter False\n";
+				COUNTER_START = false;
+				COUNTER_RUNNING = false;
+				RUN_COUNTER_DATA = 0;
+			}
+		}
 	}
-	if(json_val == "counter" || json_val == "\"counter\"")
+
+	if(json_val == "counter_status" || json_val == "\"counter_status\"")
 	{
-		COUNTER_START = true;
+		std::cout<<"Counter Start\n\n\n";
+		//COUNTER_START = true;
 	}
 	if(json_val == "start" || json_val == "\"start\"")
 	{
@@ -387,52 +493,15 @@ void MyCallback::action_parser(std::string json_val){
 	if(json_val == "stop"|| json_val == "\"stop\"")
 	{
 		STATE = STOP_STATE;
-	}
-	/*
-	   std::map<std::string, std::string> keyValuePairs = convertJsonToKeyValue(json_val);
-	   for (const auto& pair : keyValuePairs) {
-	   std::cout << "Key: " << pair.first << ", Value: " << pair.second << std::endl;
-	   }
-	   for (const auto& pair : keyValuePairs) {
-	   std::cout << "Key: " << pair.first << ", Value: " << pair.second << std::endl;
-	   std::string Value = pair.second;
-	   if(pair.first == ACTION_CONTROL)
-	   {
-	   std::cout<<"The recived Action control value is ::"<<pair.second<<"\n";
-	   if (Value == "Start") {
-	   STATE = LEARNING_STATE;
-	   std::cout<<"Learning State Strting \n";
-	// Handle Start
-	} else if (Value == "Stop") {
-	STATE = STOP_STATE;
-	// Handle Stop
-	} else if (Value == "Emr_Stop") {
-	STATE = EMR_STATE;
-	// Handle Emr_Stop
-	} else if (Value == "Pause") {
-	STATE = PAUSE_STATE;
-	// Handle Pause
-	} else if (Value == "Reset") {
-	STATE = IDLE_STATE;
-	// Handle Reset
-	} else if (Value == "JOG") {
-	STATE = JOG_STATE;
-	// Handle JOG
-	}else{
-	std::cout<<"No Answer\n";
-	}
-
-	}
-	if(pair.first == "TABLE")
-	{
-	if (Value == "Start") {
-	// Handle TABLE Start
-	} else if (Value == "Stop") {
-	// Handle TABLE Stop
-	}
-	}
-	}
-	*/
+	}/*
+	    if(json_val == "Distance" || json_val == "\"Distance\"")
+	    { 
+	    STATE = RUNNING_STATE;
+	    }
+	    if(json_val == "Force" || json_val == "\"Force\"")
+	    {
+	    STATE = RUNNING_STATE;
+	    }*/
 }
 
 
@@ -502,14 +571,14 @@ void Mqttsendrecv::running_mode_data_parse(){
 	std::string SV = sv.str();
 	std::string Torque = torque.str();
 	std::string str_pub = "{\"time\":[" + string_time + "]"+
-		",\"wave_1\":[" + SV  		+"]"+
-		",\"wave_2\":[" + Torque	+"]"+
-		",\"wave_3\":[" + ANGLE 	+"]}";
+		",\"wave_1\":[" + SV  		+"]"+                     // Set value
+		",\"wave_2\":[" + Torque	+"]"+		          // Force 
+		",\"wave_3\":[" + ANGLE 	+"]}";		  	  // Distance
 	//std::cout << str_pub<<"\n";
 	mqtt::message_ptr pubmsg = mqtt::make_message( "wave/data", str_pub);
 	client_.publish(pubmsg)->wait();
-}
 
+}
 
 void Mqttsendrecv::HeartBeatSender(){
 	try
@@ -539,19 +608,16 @@ void Mqttsendrecv::HeartBeatSender(){
 		}
 		running_status();
 		button_feedback();
-		if(STATE == IDLE_STATE)
+		if(PREV_JOG_VALUE != JOG_VALUE && ((JOG_VALUE - PREV_JOG_VALUE)) > -65500 && ((JOG_VALUE - PREV_JOG_VALUE)) < 65500 )
 		{
-			if(PREV_JOG_VALUE != JOG_VALUE && ((JOG_VALUE - PREV_JOG_VALUE)) > -65500 && ((JOG_VALUE - PREV_JOG_VALUE)) < 65500 )
-			{
-				Encoder		=	ON_M;
-				const std::string message_to_publish = "{\"knob_pu+\":\""+ std::to_string((float)(JOG_VALUE - PREV_JOG_VALUE)/100)+ "\"}";
-				//std::cout<<message_to_publish<<"\n";
-				mqtt::message_ptr pubmsg = mqtt::make_message( "encoder_data", message_to_publish);
-				client_.publish(pubmsg)->wait();
-				PREV_JOG_VALUE = JOG_VALUE;
-			}
-			else if(PREV_JOG_VALUE != JOG_VALUE)	PREV_JOG_VALUE = JOG_VALUE;
-		}
+			Encoder		=	ON_M;
+			const std::string message_to_publish = "{\"knob_pu+\":\""+ std::to_string((float)(JOG_VALUE - PREV_JOG_VALUE)/100)+ "\"}";
+			//std::cout<<message_to_publish<<"\n";
+			mqtt::message_ptr pubmsg = mqtt::make_message( "encoder_data", message_to_publish);
+			client_.publish(pubmsg)->wait();
+			//	printf("\t ENC_ VALUE = %d\t JOG_VALUE = %d\t PREV_JOG_VALUE = %d\t \n",JOG_VALUE-PREV_JOG_VALUE, JOG_VALUE, PREV_JOG_VALUE);
+			PREV_JOG_VALUE = JOG_VALUE;
+		}else if(PREV_JOG_VALUE != JOG_VALUE){	PREV_JOG_VALUE = JOG_VALUE;}
 
 		if(concat_data)
 		{
@@ -587,5 +653,27 @@ void Mqttsendrecv::recv_values(int _buffer,int _count){
 	concat_data = true;
 	count = _count;
 	buffer = _buffer;
+}
+void ProcessAlarm()
+{
+	if (Alarm_code == NONE)
+		return;
+
+	STATE = EMR_STATE; // enters the system to emr when alarm code !=none
+	SET_EMR = true;
+	Motor        = OFF_M;
+	Pressure     = OFF_M;
+	Encoder      = OFF_M;
+	LVDT         = OFF_M;
+	Load_Cell    = OFF_M;
+	Actuator     = OFF_M;
+	Oil_Filter   = OFF_M;
+	Oil_Level    = OFF_M;
+	Oil_Temperature = OFF_M;
+	Oil_Current  = OFF_M;
+	digi_out |= 4;   // EMR LED
+	digi_out |= 8;   // RESET LED
+
+	printf("[ALARM TRIGGERED] → %s → System entered EMR_STATE\n",alarm_to_str(Alarm_code).c_str());
 }
 

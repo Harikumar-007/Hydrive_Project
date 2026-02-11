@@ -4,8 +4,25 @@
 #define RESOLUTION	3250
 #include <fstream>
 
+//#define LVDT_RAW_TO_MM_GAIN    (-9.664e-7f)
+//#define LVDT_RAW_TO_MM_OFFSET  (-13.408f)
 
+//#define LVDT_RAW_TO_MM_GAIN    (-9.664e-7)
+//#define LVDT_RAW_TO_MM_OFFSET  (0.05152)
+
+//#define RAW_TO_MM_GAIN  (-9.9964063580e-07)
+//#define RAW_ZERO_COUNT  250951.91
+
+#define RAW_TO_MM_GAIN   -4.9966817455e-06  // mm per count
+#define RAW_ZERO_COUNT   262403.16 
+#define RAW_TO_MM_OFFSET (1.3109)
+
+#define LOAD_CELL_ZERO_OFFSET 100
+#define LOAD_CELL_N_PER_COUNT 0.008844996659f
 /****************************************************************************/
+double FREQUENCY_HZ = 1;
+double AMPLITUDE_V  = 5.0;
+
 int16_t A0_Temp = 0;
 int16_t A1_Temp = 0;
 int16_t A2_Temp = 0;
@@ -16,7 +33,11 @@ int16_t a2_Temp = 0;
 int16_t a3_Temp = 0;
 int16_t a4_Temp = 0;
 static int LVDT_VAL;
+
+static int16_t HomingAO = 0;
+
 byte_to_bit_t byte_to_bit,byte_to_bit_op;
+
 // EtherCAT
 static ec_master_t *master = NULL;
 static ec_master_state_t master_state = {};
@@ -24,107 +45,236 @@ static ec_master_state_t master_state = {};
 static ec_domain_t *domain1 = NULL;
 static ec_domain_state_t domain1_state = {};
 
+bool ethercat_running = false;                                                                           
+bool ethercat_need_restart = false;                                                                      
+
+
+uint16_t digi_out = 0;   // EL2008 (pos 5) - panel/Motor/Pressure outputs
+uint16_t di_out  = 0;    // EL2008 (pos 8) - servo driver outputs (SON, EM1, RES, ST1, LSP/LSN)
 
 static ec_slave_config_t *sc = NULL;
 static ec_slave_config_state_t sc_ana_in_state = {};
 
 /****************************************************************************/
 
-int LVDT_HOMING_POS=0;
+int LVDT_HOMING_POS = -476689;
 
 // process data
 static uint8_t *domain1_pd = NULL;
-
 
 #define VENDOR_ID       	0x00000002  // Beckhoff
 #define PRODUCT_CODE_01    	0x03ec3052  //EL1004 
 #define PRODUCT_CODE_02    	0x07d43052  //EL2004
 
+#define SCALE_N_PER_COUNT  (9.80665f / 1100.0f)
+
 std::string filename = "/opt/yata_neri/Cycles/lvdt_zero.txt";
 
-static unsigned int ch1_inp = 0;
-static unsigned int ch5_out = 0;
+static uint8_t last_button_state = 0;
+static uint8_t led_state = 0; // Motor ON/OFF toggle
 
-/*Analog input*/
-static unsigned int an_in_ch1_out = 0;
-static unsigned int an_in_ch2_out = 0;
-static unsigned int an_in_ch3_out = 0;
-static unsigned int an_in_ch4_out = 0;
-static unsigned int an_in_ch5_out = 0;
-static unsigned int an_in_ch6_out = 0;
-static unsigned int an_in_ch7_out = 0;
-static unsigned int an_in_ch8_out = 0;
-static unsigned int lvdt_pos	  = 0;	
-/*Analog input*/
-
-
-static unsigned int ecat_01_1 = 0;
-static unsigned int ecat_01_2 = 0;
-static unsigned int ecat_02_1 = 0;
-static unsigned int ecat_02_2 = 0;
-static unsigned int ecat_03_1 = 0;
-static unsigned int ecat_03_2 = 0;
-static unsigned int ecat_04_1 = 0;
-static unsigned int ecat_04_2 = 0;
-static unsigned int ecat_05_1 = 0;
-static unsigned int ecat_05_2 = 0;
-static unsigned int ecat_06_1 = 0;
-static unsigned int ecat_06_2 = 0;
-static unsigned int ecat_07_1 = 0;
-static unsigned int ecat_07_2 = 0;
-static unsigned int ecat_08_1 = 0;
-static unsigned int ecat_08_2 = 0;
-
-static unsigned int encoder_status = 0;
-static unsigned int encoder_values = 0;
-static unsigned int encoder_latch  = 0;
-
-static unsigned int encoder_ctrl   = 0;
-static unsigned int encoder_value  = 0;
-static unsigned int set_position_done  = 0;
-static unsigned int lvdt_send  = 0;
-static unsigned int lvdt_set  = 0;
-
-
+static uint8_t Last_P_SW_state = 0;
+static uint8_t P_SW_state = 0; //  Pressure Up toggle
 
 
 static volatile bool run = true;
-const static ec_pdo_entry_reg_t domain_regs[] = {
-	{0, 1, VENDOR_ID, 0x05813052, 0x6000, 0x01, &ch1_inp		,0},
-	/*Encode Values*/
-	{0, 2, VENDOR_ID, 0x13ed3052, 0x7000, 0x01, &encoder_ctrl 	,0},
-	{0, 2, VENDOR_ID, 0x13ed3052, 0x7000, 0x02, &encoder_value	,0},
-	{0, 2, VENDOR_ID, 0x13ed3052, 0x6000, 0x01, &encoder_status	,0},
-	{0, 2, VENDOR_ID, 0x13ed3052, 0x6000, 0x02, &encoder_values	,0},
-	{0, 2, VENDOR_ID, 0x13ed3052, 0x6000, 0x03, &encoder_latch	,0},
-	/*Encode Values*/
-	{0, 3, VENDOR_ID, 0x07d83052, 0x7000, 0x01, &ch5_out		,0},
-	/*Analog EL3008 in Input*/
-	{0, 4, VENDOR_ID, 0x0bc03052, 0x6000, 0x11, &an_in_ch1_out	,0},
-	{0, 4, VENDOR_ID, 0x0bc03052, 0x6010, 0x11, &an_in_ch2_out	,0},
-	{0, 4, VENDOR_ID, 0x0bc03052, 0x6020, 0x11, &an_in_ch3_out	,0},
-	{0, 4, VENDOR_ID, 0x0bc03052, 0x6030, 0x11, &an_in_ch4_out	,0},
-	{0, 4, VENDOR_ID, 0x0bc03052, 0x6040, 0x11, &an_in_ch5_out	,0},
-	{0, 4, VENDOR_ID, 0x0bc03052, 0x6050, 0x11, &an_in_ch6_out	,0},
-	{0, 4, VENDOR_ID, 0x0bc03052, 0x6060, 0x11, &an_in_ch7_out	,0},
-	{0, 4, VENDOR_ID, 0x0bc03052, 0x6070, 0x11, &an_in_ch8_out	,0},
-	/*Analog EL3008 in Input*/ 
-	/*lvdt out*/
-	{0, 5, VENDOR_ID, 0x13d03052, 0x6001, 0x01, &lvdt_pos		,0},
-	{0, 5, VENDOR_ID, 0x13d03052, 0x6000, 0x01, &set_position_done	,0},
-	{0, 5, VENDOR_ID, 0x13d03052, 0x7000, 0x01, &lvdt_send		,0},
-	{0, 5, VENDOR_ID, 0x13d03052, 0x7000, 0x11, &lvdt_set		,0},
-	/*Load_Cell*/
-	//{0, 6, VENDOR_ID, 0x13d03052, 0x7000, 0x11, &lvdt_set		,0},
-	/*Displacement*/
+
+/****************************************************************************/
+static unsigned int ch1_inp          = 0;  // EL1409 Digital Input
+static unsigned int encoder_ctrl     = 0;
+static unsigned int encoder_value    = 0;
+static unsigned int encoder_status   = 0;
+static unsigned int encoder_values   = 0;
+static unsigned int encoder_latch    = 0;
+
+static unsigned int a_out_ch1        = 0;  // EL4134 Analog Output Ch1
+/*
+   static unsigned int an_in_ch1_out    = 0;  // EL3008 Analog Inputs
+   static unsigned int an_in_ch2_out    = 0;
+   static unsigned int an_in_ch3_out    = 0;
+   static unsigned int an_in_ch4_out    = 0;
+   static unsigned int an_in_ch5_out    = 0;
+   static unsigned int an_in_ch6_out    = 0;
+   static unsigned int an_in_ch7_out    = 0;
+   static unsigned int an_in_ch8_out    = 0;
+   */
+static unsigned int ch5_out          = 0;  // EL2008 Digital Output (pos 5)
+static unsigned int Servo_pin        = 0;   // PDO offset for EL2008 (2nd module)
+
+static unsigned int lvdt_pos         = 0;  // EL5072 LVDT Channel 1
+static unsigned int lvdt_pos_ch2     = 0;  // EL5072 LVDT Channel 2
+static unsigned int lvdt_send        = 0;
+static unsigned int lvdt_set         = 0;
+
+static unsigned int load_cell_val    = 0;  // EL3356 Load Cell Value
+static unsigned int load_cell_status = 0;
+static int32_t 	    LC_Raw           = 0;
+static uint16_t     LC_Status        = 0;
+
+static unsigned int ecat_02_1        = 0;
+static unsigned int ecat_02_2        = 0;
+static unsigned int ecat_03_1        = 0;
+static unsigned int ecat_03_2        = 0;
+static unsigned int ecat_04_1        = 0;
+static unsigned int ecat_04_2        = 0;
+static unsigned int ecat_05_1        = 0;
+static unsigned int ecat_05_2        = 0;
+
+static unsigned int ao1 = 0,ao2 = 0,ao3 = 0,ao4 = 0;//EL4134
+static unsigned int ai1 = 0,ai2 = 0,ai3 = 0,ai4 = 0;//EL3008
+static float last_lvdt_val = 0.0f; // for the Alarm code send to the gui
+static int   last_load_raw = 0;
+/*************** EL3356 PDO CONFIG ****************/
+
+static ec_pdo_entry_info_t el3356_pdo_entries[] = {
+    {0x6000, 0x01, 16},   // Status word
+    {0x6000, 0x11, 32},   // Measured value (signed)
+};
+
+static ec_pdo_info_t el3356_pdos[] = {
+    {0x1a00, 1, &el3356_pdo_entries[0]}, // Status PDO
+    {0x1a01, 1, &el3356_pdo_entries[1]}, // Value PDO
+};
+
+static ec_sync_info_t el3356_syncs[] = {
+    {0, EC_DIR_OUTPUT, 0, NULL, EC_WD_DISABLE}, // SM0 Mailbox OUT
+    {1, EC_DIR_INPUT,  0, NULL, EC_WD_DISABLE}, // SM1 Mailbox IN
+    {2, EC_DIR_OUTPUT, 0, NULL, EC_WD_DISABLE}, // SM2 RxPDO (unused)
+    {3, EC_DIR_INPUT,  2, el3356_pdos, EC_WD_DISABLE}, // SM3 TxPDO
+    {0xff}
+};  // EL3356 Sync manager
+
+/********************************** PDO CONFIG *****************************************/
+
+const ec_pdo_entry_reg_t domain_regs[] = {
+
+	/*************** SLAVE 1 — EL1409 — Digital Inputs ***************/
+	{0, 1, 0x00000002, 0x05813052, 0x6000, 0x01, &ch1_inp, 0},
+
+	/*************** SLAVE 2 — EL5101 — Incremental Encoder ***************/
+	{0, 2, 0x00000002, 0x13ed3052, 0x6000, 0x01, &encoder_status, 0},
+	{0, 2, 0x00000002, 0x13ed3052, 0x6000, 0x02, &encoder_values, 0},
+	{0, 2, 0x00000002, 0x13ed3052, 0x6000, 0x03, &encoder_latch, 0},
+
+	{0, 2, 0x00000002, 0x13ed3052, 0x7000, 0x01, &encoder_ctrl, 0},
+	{0, 2, 0x00000002, 0x13ed3052, 0x7000, 0x02, &encoder_value, 0},
+
+	/*************** SLAVE 3 — EL4134 — Analog Output (4-CH) ***************/
+	/*{0, 3, 0x00000002, 0x10263052, 0x7000, 0x01, &a_out_ch1, 0},
+	  {0, 3, 0x00000002, 0x10263052, 0x7010, 0x01, &ecat_02_1, 0},
+	  {0, 3, 0x00000002, 0x10263052, 0x7020, 0x01, &ecat_02_2, 0},
+	  {0, 3, 0x00000002, 0x10263052, 0x7030, 0x01, &ecat_03_1, 0},*/
+
+	{0, 3, 0x00000002, 0x10263052, 0x7000, 0x01, &ao1, 0},  // Ch1
+	{0, 3, 0x00000002, 0x10263052, 0x7010, 0x01, &ao2, 0},  // Ch2
+	{0, 3, 0x00000002, 0x10263052, 0x7020, 0x01, &ao3, 0},  // Ch3
+	{0, 3, 0x00000002, 0x10263052, 0x7030, 0x01, &ao4, 0},  // Ch4
+
+	/*************** SLAVE 4 — EL3008 — Analog Inputs (8-CH) ***************/
+	/* {0, 4, 0x00000002, 0x0bc03052, 0x6000, 0x11, &an_in_ch1_out, 0},
+	   {0, 4, 0x00000002, 0x0bc03052, 0x6010, 0x11, &an_in_ch2_out, 0},
+	   {0, 4, 0x00000002, 0x0bc03052, 0x6020, 0x11, &an_in_ch3_out, 0},
+	   {0, 4, 0x00000002, 0x0bc03052, 0x6030, 0x11, &an_in_ch4_out, 0},
+	   {0, 4, 0x00000002, 0x0bc03052, 0x6040, 0x11, &an_in_ch5_out, 0},
+	   {0, 4, 0x00000002, 0x0bc03052, 0x6050, 0x11, &an_in_ch6_out, 0},
+	   {0, 4, 0x00000002, 0x0bc03052, 0x6060, 0x11, &an_in_ch7_out, 0},
+	   {0, 4, 0x00000002, 0x0bc03052, 0x6070, 0x11, &an_in_ch8_out, 0},*/
+
+	{0, 4, 0x00000002, 0x0bc03052, 0x6000, 0x11, &ai1, 0},
+	{0, 4, 0x00000002, 0x0bc03052, 0x6010, 0x11, &ai2, 0},
+	{0, 4, 0x00000002, 0x0bc03052, 0x6020, 0x11, &ai3, 0},
+	{0, 4, 0x00000002, 0x0bc03052, 0x6030, 0x11, &ai4, 0},
+
+	/*************** SLAVE 5 — EL2008 — Digital Output ***************/
+	{0, 5, 0x00000002, 0x07d83052, 0x7000, 0x01, &ch5_out, 0},
+
+	/*************** SLAVE 6 — EL5072 — LVDT / Inductive Sensor ***************/
+	/* TxPDO (Position + Status) */
+	{0, 6, 0x00000002, 0x13d03052, 0x6001, 0x01, &lvdt_pos, 0},
+	{0, 6, 0x00000002, 0x13d03052, 0x6011, 0x01, &lvdt_pos_ch2, 0},
+
+	/* RxPDO (Set Position) */
+	{0, 6, 0x00000002, 0x13d03052, 0x7000, 0x01, &lvdt_send, 0},
+	{0, 6, 0x00000002, 0x13d03052, 0x7000, 0x11, &lvdt_set, 0},
+
+	/******************* SLAVE 7 EL6001 *******************/
+	/*
+	   {0, 7, 0x00000002, 0x17713052, 0x1600, 0x01, &rs422_rx_request, 0},  // Receive request flag
+	   {0, 7, 0x00000002, 0x17713052, 0x1600, 0x02, &rs422_rx_length,  0},  // Received length
+	   {0, 7, 0x00000002, 0x17713052, 0x1600, 0x03, &rs422_rx_byte0,   0},  // First received byte
+	   {0, 7, 0x00000002, 0x17713052, 0x1600, 0x04, &rs422_rx_byte1,   0},  // Second
+	   {0, 7, 0x00000002, 0x17713052, 0x1600, 0x05, &rs422_rx_byte2,   0},  // Third
+	   */
+	/*************** SLAVE 8 — EL2008 — Digital Output #2 ***************/
+	{0, 8, 0x00000002, 0x07d83052, 0x7000, 0x01, &Servo_pin, 0},
+	/*************** SLAVE 10 — EL3356 — Load Cell ***************/
+	{0, 10, 0x00000002, 0x0d1c3052, 0x6000, 0x11, &load_cell_val, 0},
+	{0, 10, 0x00000002, 0x0d1c3052, 0x6000, 0x01, &load_cell_status, 0},
 	{}
 };
 
-/********************************** CONFIGURATION END********************************/
+/*************************** The END **************************************/
+bool ethercat_slaves_check()
+{
+	ec_master_state_t ms{};
+	ecrt_master_state(master, &ms);
+
+	printf("Detected %d EtherCAT slaves\n", ms.slaves_responding);
+
+	if (ms.slaves_responding != 11) {
+		printf("EC002 → Slave count mismatch! (expected 11)\n");
+		Alarm_code = EC002;
+		ProcessAlarm();
+	}
+
+	auto check = [&](int pos, uint32_t prod, Beckhoff_t& status, const char* name)
+	{
+		ec_slave_config_t* sc_local =
+			ecrt_master_slave_config(master, 0, pos, 0x00000002, prod);
+
+		if (!sc_local) {
+			printf("Slave %d (%s) CONFIG FAILED\n", pos, name);
+			status = FAILED;
+		}
+		ec_slave_config_state_t st{};
+		ecrt_slave_config_state(sc_local, &st);
+
+		if (!st.online) {
+			printf("Slave %d (%s) OFFLINE\n", pos, name);
+			status = FAILED;
+		}
+		printf("Slave %d (%s) OK\n", pos, name);
+		status = OK;
+		return true;
+	};
+
+	bool ok = true;
+
+	ok &= check(0, 0x044c2c52, EK1100_Status,  "EK1100");
+	ok &= check(1, 0x05813052, EL1409_Status,  "EL1409");
+	ok &= check(2, 0x13ed3052, EL5101_Status,  "EL5101");
+	ok &= check(3, 0x10263052, EL4134_Status,  "EL4134");
+	ok &= check(4, 0x0bc03052, EL3008_Status,  "EL3008");
+	ok &= check(5, 0x07d83052, EL2008_1_Status, "EL2008 (1)");
+	ok &= check(6, 0x13d03052, EL5072_Status,  "EL5072");
+	ok &= check(7, 0x17713052, EL6001_Status,  "EL6001");
+	ok &= check(8, 0x07d83052, EL2008_2_Status, "EL2008 (2)");
+	ok &= check(9, 0x25283052, EL9512_Status,  "EL9512");
+	ok &= check(10, 0x0d1c3052, EL3356_Status, "EL3356");
+
+	if (!ok) {
+		printf("EC002: Topology check FAILED\n");
+		Alarm_code = EC002;
+		ProcessAlarm();
+	}
+
+	printf("EtherCAT topology OK\n");
+	return true;
+}
+/*******************************************************************************/
 void check_domain1_state(void)
 {
 	ec_domain_state_t ds;
-
 	ecrt_domain_state(domain1, &ds);
 
 	if (ds.working_counter != domain1_state.working_counter) {
@@ -133,9 +283,25 @@ void check_domain1_state(void)
 	if (ds.wc_state != domain1_state.wc_state) {
 		printf("Domain1: State %u.\n", ds.wc_state);
 	}
+	// ===== PDO TIMEOUT → EC003 =====
+	static uint32_t last_wc = 0;
+	static int same_wc_count = 0;
+
+	if (ds.working_counter == last_wc) {
+		same_wc_count++;
+	} else {
+		same_wc_count = 0;
+	}
+
+	if (same_wc_count > 10 && Alarm_code != EC003) {
+		printf("EC003: PDO working counter not changing (Timeout)\n");
+		Alarm_code = EC003;
+		ProcessAlarm();
+	}
+
+	last_wc = ds.working_counter;
 	domain1_state = ds;
 }
-
 /*****************************************************************************/
 
 void check_master_state(void)
@@ -154,9 +320,15 @@ void check_master_state(void)
 		printf("Link is %s.\n", ms.link_up ? "up" : "down");
 	}
 
+
+	// ETHERCAT FAULT → EC001
+	if (!ms.link_up && Alarm_code != EC001) {
+		Alarm_code = EC001;
+		ProcessAlarm();
+	}
+
 	master_state = ms;
 }
-
 /*****************************************************************************/
 
 void check_slave_config_states(void)
@@ -178,6 +350,20 @@ void check_slave_config_states(void)
 	sc_ana_in_state = s;
 }
 
+/************/
+// Fo Analog_OUTPUT :
+int16_t V_to_raw(double v) {
+	if (v > 10.0) v = 10.0;
+	if (v < -10.0) v = -10.0;
+	return (int16_t)(v * 3276.7);
+}
+
+double raw_to_V(int16_t r) {
+	return r / 3276.7;
+}
+
+/************/
+
 
 static bool initialized = false;
 static double current_ema = 0;
@@ -187,6 +373,7 @@ static double Dist_EMAmovingAverage(double value,double alpha) {
 	if (!initialized) {
 		// Initialize with the first value
 		current_ema = value;
+
 		initialized = true;
 	} else {
 		// Update the EMA
@@ -197,10 +384,20 @@ static double Dist_EMAmovingAverage(double value,double alpha) {
 
 
 float getLVDTpos(){
-	LVDT_VAL = ((EC_READ_S32(domain1_pd + lvdt_pos)) - LVDT_HOMING_POS);
-	return Dist_EMAmovingAverage(LVDT_VAL*LVDT_RESOLUTION,0.005);
-}
+	int32_t raw = EC_READ_S32(domain1_pd + lvdt_pos);
+	//return Dist_EMAmovingAverage(LVDT_VAL*LVDT_RESOLUTION,0.005);
+	//float raw_mm = LVDT_VAL / LVDT_RESOLUTION;
+	
+	//float pos_raw = (LVDT_RAW_TO_MM_GAIN * raw) + LVDT_RAW_TO_MM_OFFSET;
+	
+	double pos_raw = RAW_TO_MM_GAIN * (raw - RAW_ZERO_COUNT);
 
+	//printf("\tpos_raw value is  = %d \n", pos_raw);
+	//float filtered = Dist_EMAmovingAverage(raw_mm, 0.0001f);
+	//std::cout << LVDT_VAL<<"||"<<raw_mm<<"||"<<filtered<<"\n";
+	// SENSOR_INVALID → AL001
+	return pos_raw;
+}
 
 void LVDT_Zero_Set()
 {
@@ -214,8 +411,6 @@ void LVDT_Zero_Set()
 		std::cerr << "Error: Cannot open file for writing.\n";
 	}
 }
-
-
 
 int init_ethercat()
 {
@@ -231,6 +426,7 @@ int init_ethercat()
 	Oil_Current	=	OFF_M;
 	Error_SW	=	OFF_M;
 	LIMITER_IP	=	OFF_M;
+
 	std::ifstream infile(filename);
 	if (infile.is_open()) {
 		infile >> LVDT_HOMING_POS;
@@ -240,236 +436,473 @@ int init_ethercat()
 		std::cerr << "Error: Cannot open file for reading.\n";
 	}
 
+	// Request master
 	master = ecrt_request_master(0);
 	if (!master) {
 		fprintf(stderr, "Failed to request master!\n");
+		Alarm_code = EC001;
+		ProcessAlarm();
 		return -1;
+	}else{
+		printf("Master done\n");
 	}
 
+	// domain creation
 	domain1 = ecrt_master_create_domain(master);
 	if (!domain1) {
 		fprintf(stderr, "Failed to create domain!\n");
+		Alarm_code = EC001;
+		ProcessAlarm();
 		return -1;
+	}else{
+		printf("Domain done\n");
 	}
 
-	sc = ecrt_master_slave_config(master, 0, 0, VENDOR_ID, 0x044c2c52);
-	if (!sc) {
-		fprintf(stderr, "Failed to get slave config for Ek1100!\n");
+	if (ethercat_slaves_check() <= 0) {
+		printf("Slave order mismatch or slave missing!\n");
+		Alarm_code = EC002;
+		ProcessAlarm();
 		return -1;
 	}
-	sc = ecrt_master_slave_config(master, 0, 1, VENDOR_ID, 0x05813052);
-	if (!sc) {
-		fprintf(stderr, "Failed to get slave config for EL1409!\n");
-		return -1;
-	}
-	sc = ecrt_master_slave_config(master, 0, 2, VENDOR_ID, 0x13ed3052);
-	if (!sc) {
-		fprintf(stderr, "Failed to get slave config for EL5101!\n");
-		return -1;
-	}
-	sc = ecrt_master_slave_config(master, 0, 3, VENDOR_ID, 0x07d83052);
-	if (!sc) {
-		fprintf(stderr, "Failed to get slave config for EL2008!\n");
-		return -1;
-	}
-	sc = ecrt_master_slave_config(master, 0, 4, VENDOR_ID, 0x0bc03052);
-	if (!sc) {
-		fprintf(stderr, "Failed to get slave config for EL3008!\n");
-		return -1;
-	}
-	sc = ecrt_master_slave_config(master, 0, 5, VENDOR_ID, 0x13d03052);
-	if (!sc) {
-		fprintf(stderr, "Failed to get slave config for EL5072!\n");
-		return -1;
-	}
+	/******************EL3356 SDO Configs**************/
+	 ec_slave_config_t *sc_lc;
 
+  	 sc_lc = ecrt_master_slave_config( master,0,10, 0x00000002, 0x0d1c3052); 
 
-	// Register PDO entries to domain
+         if (!sc_lc) {
+        	printf("EL3356 slave config failed\n");
+        	return -1;
+   	 }
+
+    	if (ecrt_slave_config_pdos(sc_lc, EC_END, el3356_syncs)) {
+       		 printf("EL3356 PDO config failed\n");
+        	return -1;
+    	}
+
+    		printf("EL3356 PDO configured\n");
+
+	// Register PDO
 	if (ecrt_domain_reg_pdo_entry_list(domain1, domain_regs)) {
+		printf("Domain Failed\n");
 		fprintf(stderr, "Domain PDO entry registration failed!\n");
 		return -1;
+	}else{
+		printf("Domain done\n");
 	}
 
+	// Activate master
 	if (ecrt_master_activate(master)) {
+		printf("Master Activate Failed\n");
 		fprintf(stderr, "Failed to activate master!\n");
+		Alarm_code = EC001;
+		ProcessAlarm();
 		return -1;
+	}else{
+		printf("master Activate done\n");
 	}
 
+	//process data pointer
 	domain1_pd = ecrt_domain_data(domain1);
 	if (!domain1_pd) {
+		printf("Failed to get domain data pointer!\n");
 		fprintf(stderr, "Failed to get domain data pointer!\n");
 		return -1;
+	}else{
+		printf("Domain Data done\n");
 	}
-
 	printf("Starting EtherCAT communication...\n");
+	ethercat_running = true;
+	di_out = 0;
 	return 1;
 }
 
-int16_t digi_out = 0;
-
 void IDLE_Ethercat_Check()
 {
+	EC_WRITE_S16(domain1_pd + ao1, V_to_raw(0));
 	Digi_Input.dgi = EC_READ_U16(domain1_pd + ch1_inp);
-	JOG_VALUE = EC_READ_U32(domain1_pd + encoder_values);
-	if(Digi_Input.dg.MOTOR_ON_SW && STATE == IDLE_STATE)
-	{
+	uint8_t current_button_state          = Digi_Input.dg.MOTOR_ON_SW;
+	uint8_t current_pressure_button_state = Digi_Input.dg.Pressure_up_SW;
+	bool fault_emr =  Digi_Input.dg.Emr_SW || Digi_Input.dg.Filter_SW || Digi_Input.dg.Oil_Level_SW  || Digi_Input.dg.Error_In_SW || Digi_Input.dg.Over_Current_SW;
 
-		Motor		=	ON_M;
-		digi_out = digi_out|1;
-
+	/************** EMR / FAULT HANDLING **************/
+	if (STATE == EMR_STATE){
+		Motor        = OFF_M;
+		Pressure     = OFF_M;
+		Encoder      = OFF_M;
+		LVDT         = OFF_M;
+		Load_Cell    = OFF_M;
+		Actuator     = OFF_M;
+		digi_out = 0;
+		digi_out |= 4;   // EMR indicator
+		digi_out |= 8;   // RESET indicator
+		di_out = 4;
+		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+		//printf("STATE = EMR_STATE\n");
 	}
-	if(Digi_Input.dg.Pressure_up_SW && Motor == ON_M && STATE == IDLE_STATE)
-	{
-		Pressure	=	ON_M;
-		digi_out = digi_out|2;
-		Encoder		=	ON_M;
-		LVDT		=	ON_M;
-		Load_Cell	=	ON_M;
-		Actuator	=	ON_M;
-		Oil_Filter	=	OFF_M;
-		Oil_Level	=	OFF_M;
-		Oil_Temperature	=	OFF_M;
-		Oil_Current	=	OFF_M;
-	}
-	if(Digi_Input.dg.RESET_SW && STATE == EMR_STATE)
-	{
-		STATE = IDLE_STATE;
-		digi_out = (digi_out&(~252));
-		LIMITER_IP	=	OFF_M;
-		Oil_Filter	=	OFF_M;
-		Oil_Level	=	OFF_M;
-		Oil_Temperature	=	OFF_M;
-		Oil_Current	=	OFF_M;
-		Error_SW	=	OFF_M;
-	}
-	if(Digi_Input.dg.Emr_SW)
-	{
-		Motor		=	OFF_M;
-		Pressure	=	OFF_M;
+	if (fault_emr) {
+		printf("FAULT EMR\n");
 		STATE = EMR_STATE;
-		digi_out = (digi_out&(~3));
-		digi_out = digi_out|4;
-		digi_out = digi_out|8;
-	}
-	if(Digi_Input.dg.Plant_SW)
-	{
-	//	RUNNING_MODE=LVDT_MODE;
-	}else{
-	//	RUNNING_MODE=PLANT_MODEL;
-	}
-	EC_WRITE_U8(domain1_pd + ch5_out,digi_out);
+		// STOP EVERYTHING
+		Motor        = OFF_M;
+		Pressure     = OFF_M;
+		Encoder      = OFF_M;
+		LVDT         = OFF_M;
+		Load_Cell    = OFF_M;
+		Actuator     = OFF_M;
 
+		digi_out = 0;
+		digi_out |= 4;   // EMR indicator
+		digi_out |= 8;   // RESET indicator
+
+		if (Digi_Input.dg.Filter_SW){       
+			Oil_Filter  =  ON_M;
+			digi_out |= 16;   // bit 4
+		}
+		if (Digi_Input.dg.Oil_Level_SW){   
+			Oil_Level  =  ON_M;
+			digi_out |= 32;  // bit 5
+		}
+		if (Digi_Input.dg.Error_In_SW) {
+			Error_SW    = ON_M; 
+			digi_out |= 64;   // bit 6
+		}
+		if (Digi_Input.dg.Over_Current_SW){
+			Oil_Current  = ON_M;
+			digi_out |= 128;  // bit 7
+		}
+
+		led_state         = 0;
+		last_button_state = 0;
+		P_SW_state        = 0;
+		Last_P_SW_state   = 0;
+
+		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+		di_out = 4;
+		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+		//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
+		return;
+	}
+
+	/************** RESET FROM EMR **************/
+	if (Digi_Input.dg.RESET_SW && STATE == EMR_STATE) {
+
+		printf("RST EMR\n");
+		STATE = IDLE_STATE;
+
+		digi_out &= ~252;  
+		digi_out &= ~3;   
+
+		Motor    = OFF_M;
+		Pressure = OFF_M;
+
+		Oil_Filter      = OFF_M;
+		Oil_Level       = OFF_M;
+		Oil_Temperature = OFF_M;
+		Oil_Current     = OFF_M;
+		Error_SW        = OFF_M;
+
+		led_state         = 0;
+		last_button_state = 0;
+		P_SW_state        = 0;
+		Last_P_SW_state   = 0;
+
+		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+		di_out = 0;
+		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+		//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
+		return;
+	}
+
+	/************** MOTOR ON / OFF TOGGLE **************/
+	if ((STATE != EMR_STATE) && current_button_state && !last_button_state) {
+		led_state = !led_state;
+		if (led_state) {
+			// Motor ON
+			digi_out |= 1;        
+			Motor = ON_M;
+			printf("........Motor_ON_Switch_ON_State............\n");
+		} else {
+			// Motor OFF
+			digi_out &= ~1;       
+			Motor = OFF_M;
+			printf("........Motor_ON_Switch_OFF_State...........\n");
+			Pressure = OFF_M;
+			P_SW_state = 0;
+			digi_out &= ~2;         // clear Pressure bit
+			Encoder = OFF_M;
+			LVDT = OFF_M;
+			Load_Cell = OFF_M;
+			Actuator = OFF_M;
+			Oil_Filter = OFF_M;
+			Oil_Level = OFF_M;
+			Oil_Temperature = OFF_M;
+			Oil_Current = OFF_M;
+			di_out = 4;
+			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+		}
+		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+	}
+	if(MOTOR_ON_SIG && STATE == IDLE_STATE)
+	{
+		MOTOR_ON_SIG = false;
+		//PRESSURE_ON_SIG = false;
+		//MOTOR_OFF_SIG = false;
+
+		digi_out |= 1;        
+		Motor = ON_M;
+		printf("........Motor_ON_Switch_ON_State............\n");
+		Pressure = ON_M;
+		digi_out |= 2;     // bit1 = 1
+		printf("\n........Pressure_UP_Switch__ON_Mode............\n");
+
+		EC_WRITE_S16(domain1_pd + ao3, V_to_raw(10.0));
+		Encoder = ON_M;
+		LVDT = ON_M;
+		Load_Cell = ON_M;
+		Actuator = ON_M;
+
+		Oil_Filter = OFF_M;
+		Oil_Level = OFF_M;
+		Oil_Temperature = OFF_M;
+		Oil_Current = OFF_M;
+		di_out = 0;
+		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+	}
+	if(MOTOR_OFF_SIG && STATE == EMR_STATE){
+
+		MOTOR_OFF_SIG = false;
+		STATE = IDLE_STATE;
+		digi_out = (digi_out & (~252));  // clear bits 2..7
+
+		printf("RST EMR\n");
+		Oil_Filter     = OFF_M;
+		Oil_Level      = OFF_M;
+		Oil_Temperature= OFF_M;
+		Oil_Current    = OFF_M;
+		Error_SW       = OFF_M;
+
+		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+		di_out = 4;
+		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+
+	}
+
+	last_button_state = current_button_state;
+
+	/************** PRESSURE UP TOGGLE **************/
+	if (current_pressure_button_state && !Last_P_SW_state && Motor == ON_M && STATE == IDLE_STATE)
+	{
+		P_SW_state = !P_SW_state;
+		if (P_SW_state) {
+			Pressure = ON_M;
+			digi_out |= 2;     // bit1 = 1
+
+			printf("\n........Pressure_UP_Switch__ON_Mode............\n");
+
+			Encoder = ON_M;
+			LVDT = ON_M;
+			Load_Cell = ON_M;
+			Actuator = ON_M;
+
+			EC_WRITE_S16(domain1_pd + ao3, V_to_raw(10.0));
+			Oil_Filter = OFF_M;
+			Oil_Level = OFF_M;
+			Oil_Temperature = OFF_M;
+			Oil_Current = OFF_M;
+			di_out = 0;
+			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+
+		} else {
+			Pressure = OFF_M;
+			digi_out &= ~2;   // clear bit1
+
+			printf("\n........Pressure_UP_Switch_OFF_Mode............\n");
+
+			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
+			Encoder = OFF_M;
+			LVDT = OFF_M;
+			Load_Cell = OFF_M;
+			Actuator = OFF_M;
+			Oil_Filter = OFF_M;
+			Oil_Level = OFF_M;
+			Oil_Temperature = OFF_M;
+			Oil_Current = OFF_M;
+			di_out = 4;
+			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+		}
+		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+	}
+
+	Last_P_SW_state = current_pressure_button_state;
+
+	if (STATE == STOP_STATE) {
+
+		if (!PRESSURE) {
+			Digi_Input.dgi = EC_READ_U16(domain1_pd + ch1_inp);
+			JOG_VALUE = EC_READ_U32(domain1_pd + encoder_values);
+			digi_out = digi_out & (253);  // clear bit1 (Pressure)
+			EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+			Pressure = OFF_M;
+			di_out = 4;
+			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+		}
+	}
+
+	EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+	if (Motor == ON_M && Pressure == ON_M && (STATE == IDLE_STATE || STATE == LEARNING_STATE || STATE == RUNNING_STATE))
+	{
+		di_out = 0;
+		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+	}
+	else {
+		di_out = 4;
+		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+	}
 }
+
+
 bool sending = false;
 
 void emr_checking_ethercat()
 {
-	Digi_Input.dgi = EC_READ_U16(domain1_pd + ch1_inp);
-//	std::cout<<"Filter_SW"<<Digi_Input.dgi<<"\n";
-//	std::cout<<"Digi Input state "<<Digi_Input.dgi<<"\n";
-	printf("MOTOR_ON_SW=%u, Pressure_up_SW=%u, RESET_SW=%u, Emr_SW=%u, "
-       "Filter_SW=%u, Oil_Level_SW=%u, Error_In_SW=%u, Over_Current_SW=%u, Plant_SW=%u\n",
-       Digi_Input.dg.MOTOR_ON_SW,
-       Digi_Input.dg.Pressure_up_SW,
-       Digi_Input.dg.RESET_SW,
-       Digi_Input.dg.Emr_SW,
-       Digi_Input.dg.Filter_SW,
-       Digi_Input.dg.Oil_Level_SW,
-       Digi_Input.dg.Error_In_SW,
-       Digi_Input.dg.Over_Current_SW,
-       Digi_Input.dg.Plant_SW);
-	printf("hex Value	: 0x%04X\n", Digi_Input.dgi);
-	printf("digial Value 	::%d\n",EC_READ_U16(domain1_pd + ch1_inp));
-
-
-	if(Digi_Input.dg.Emr_SW )
+	if (ethercat_running)
 	{
+		Digi_Input.dgi = EC_READ_U16(domain1_pd + ch1_inp);
+		if (Digi_Input.dg.Emr_SW)
+		{
+			std::cout << "EMR SET\n";
+			std::cout << "Bool is ::" << SET_EMR << "\n";
+			SET_EMR = false;
+			Motor   = OFF_M;
+			Pressure= OFF_M;
+			STATE   = EMR_STATE;
 
-		std::cout<<"EMR SET\n";
-		std::cout<<"Bool is ::"<<SET_EMR<<"\n";
-		SET_EMR = false;
-		Motor		=	OFF_M;
-		Pressure	=	OFF_M;
-		STATE = EMR_STATE;
-		digi_out = (digi_out&(~3));
-		digi_out = digi_out|4;
-		digi_out = digi_out|8;
+			digi_out = (digi_out & (~3));  // clear Motor & Pressure
+			digi_out = digi_out | 4;       // EMR LED
+			digi_out = digi_out | 8;       // RESET LED
 
-	}
+			EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+			di_out = 4;
+			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
+		}
 
-	if(Digi_Input.dg.RESET_SW && STATE == EMR_STATE)
-	{
-		STATE = IDLE_STATE;
-		digi_out = (digi_out&(~252));
+		if (Digi_Input.dg.RESET_SW && STATE == EMR_STATE)
+		{
+			STATE = IDLE_STATE;
+			digi_out = (digi_out & (~252));  // clear bits 2..7
 
-		Oil_Filter	=	OFF_M;
-		Oil_Level	=	OFF_M;
-		Oil_Temperature	=	OFF_M;
-		Oil_Current	=	OFF_M;
-		Error_SW	=	OFF_M;
-	}
-	if(Digi_Input.dg.Filter_SW)
-	{
+			printf("RST EMR\n");
+			Oil_Filter     = OFF_M;
+			Oil_Level      = OFF_M;
+			Oil_Temperature= OFF_M;
+			Oil_Current    = OFF_M;
+			Error_SW       = OFF_M;
+
+			EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+			di_out = 0;
+			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
+		}
+
+		if (Digi_Input.dg.Filter_SW)
+		{
+			std::cout << "Filter_SW " << (int)Digi_Input.dg.Filter_SW << "\n";
+			std::cout << "LEVEL SET\n";
+			Motor     	= OFF_M;
+			Pressure  	= OFF_M;
+			Oil_Filter	= ON_M;
+			STATE  = EMR_STATE;
+			std::cout << "EMR ::" << STATE << "\n";
+			digi_out = (digi_out & (~3));
+			digi_out = digi_out | 16;
+			digi_out = digi_out | 4;
+			digi_out = digi_out | 8;
+			EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+			di_out = 4;
+			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
+		}
+
+		if (Digi_Input.dg.Oil_Level_SW)
+		{
+			std::cout << "CURRENT SET\n";
+			Motor   = OFF_M;
+			Pressure= OFF_M;
+			Oil_Level  =  ON_M;
+			STATE   = EMR_STATE;
+			digi_out = (digi_out & (~3));
+			digi_out = digi_out | 32;
+			digi_out = digi_out | 4;
+			digi_out = digi_out | 8;
+			EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+			di_out = 4;
+			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
+		}
+
+		if (Digi_Input.dg.Error_In_SW)
+		{
+			std::cout << "ERROR SET\n";
+			Motor   = OFF_M;
+			Pressure= OFF_M;
+			Error_SW= ON_M;
+			STATE   = EMR_STATE;
+			digi_out = (digi_out & (~3));
+			digi_out = digi_out | 64;
+			digi_out = digi_out | 4;
+			digi_out = digi_out | 8;
+			EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+			di_out = 4;
+			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
+		}
+
+		if (Digi_Input.dg.Over_Current_SW)
+		{
+			std::cout << "FILTER SET\n";
+			Motor   = OFF_M;
+			Pressure= OFF_M;
+			Oil_Current = ON_M;
+			STATE   = EMR_STATE;
+			digi_out = (digi_out & (~3));
+			digi_out = digi_out | 128;
+			digi_out = digi_out | 4;
+			digi_out = digi_out | 8;
+			EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+			di_out = 4;
+			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
+		}
+
 #if 0
-		std::cout<<"Filter_SW"<<Digi_Input.dg.Filter_SW<<"\n";
-		std::cout<<"LEVEL SET\n";
-		Motor		=	OFF_M;
-		Pressure	=	OFF_M;
-		Oil_Level 	=	ON_M;
-		STATE = EMR_STATE;
-		std::cout<<"EMR ::"<<STATE<<"\n";
-		digi_out = (digi_out&(~3));
-		digi_out = digi_out|16;
-		digi_out = digi_out|4;
-		digi_out = digi_out|8;
+		if (Digi_Input.dg.ALM)
+		{	
+			STATE   = EMR_STATE;
+			printf("ALR EMR\n");
+			Motor        = OFF_M;
+			Pressure     = OFF_M;
+			Encoder      = OFF_M;
+			LVDT         = OFF_M;
+			Load_Cell    = OFF_M;
+			Actuator     = OFF_M;
+			Oil_Filter   = OFF_M;
+			Oil_Level    = OFF_M;
+			Oil_Temperature = OFF_M;
+			Oil_Current  = OFF_M;
+			digi_out     = 0;    // Clearing the Digital output of the First EL2008
+			digi_out    |= 4;   // EMR indicator
+			digi_out    |= 8;   // RESET indicator
+			di_out = 4;
+			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
+		}
 #endif
+
 	}
-	if(Digi_Input.dg.Oil_Level_SW)
-	{
-#if 0
-		std::cout<<"CURRENT SET\n";
-		Oil_Current	=	ON_M;
-		Motor		=	OFF_M;
-		Pressure	=	OFF_M;
-		STATE = EMR_STATE;
-		digi_out = (digi_out&(~3));
-		digi_out = digi_out|32;
-		digi_out = digi_out|4;
-		digi_out = digi_out|8;
-#endif
-	}
-	if(Digi_Input.dg.Error_In_SW)
-	{
-#if 0
-		std::cout<<"ERROR SET\n";
-		Motor		=	OFF_M;
-		Pressure	=	OFF_M;
-		Error_SW	=	ON_M;
-		STATE = EMR_STATE;
-		digi_out = (digi_out&(~3));
-		digi_out = digi_out|64;
-		digi_out = digi_out|4;
-		digi_out = digi_out|8;
-#endif
-	}
-	if(Digi_Input.dg.Over_Current_SW)
-	{
-#if 0
-		std::cout<<"FILTER SET\n";
-		Oil_Filter	=	ON_M;
-		Motor		=	OFF_M;
-		Pressure	=	OFF_M;
-		STATE = EMR_STATE;
-		digi_out = (digi_out&(~3));
-		digi_out = digi_out|128;
-		digi_out = digi_out|4;
-		digi_out = digi_out|8;
-#endif
-	}
-	EC_WRITE_U8(domain1_pd + ch5_out,digi_out);
 }
-
-
 void StopMach()
 {
 	recv_domain();
@@ -481,24 +914,55 @@ void recv_domain()
 	ecrt_master_receive(master);
 	ecrt_domain_process(domain1);
 }
-
+/*
+   void send_domain()
+   {
+//ecrt_domain_queue(domain1);
+//ecrt_master_send(master);
+}*/
 void send_domain()
 {
-	ecrt_domain_queue(domain1);
-	ecrt_master_send(master);
+	uint64_t start = get_time_ns();
+	ecrt_domain_process(domain1);
+	uint64_t end = get_time_ns();
+
+	uint64_t elapsed_ns = end - start;
+	/*
+	// This printf statement is correct
+	printf("=== ecrt_domain_process time: %" PRIu64 " ns (%.6f ms) ===\n",
+	elapsed_ns,
+	(double)elapsed_ns / 1000000.0);
+	*/
 }
+
 
 /*Send the Actuator position data*/
 void SendPosition(int16_t angle)
 {
-	A1_Temp = angle;
+	if(angle > 26209 )
+	{
+		HomingAO = 26209;
+		//EC_WRITE_S16(domain1_pd + ao1, 26209);
+	}else if(angle < -26209){
+
+		HomingAO = -26209;
+		//EC_WRITE_S16(domain1_pd + ao1, -26209);
+	}else{
+		HomingAO = angle;
+		//EC_WRITE_S16(domain1_pd + ao1, angle);
+	}
 	//std::cout<<"Recived Angle is ::"<<angle<<"Converted voltage is ::"<<volt<<"\n";
+	//std::cout<< EC_READ_S16(domain1_pd + ao1)<<"\n";
 }
 
+void SetIDLEHoming(int16_t angle)
+{
+	HomingAO = angle;
+}
 
 void update_value()
 {
-	A0_Temp = EC_READ_S16(domain1_pd + an_in_ch1_out);
+	A0_Temp = EC_READ_S16(domain1_pd + ai1);
 	//A1_Temp = EC_READ_S16(domain1_pd + an_in_ch2_out);
 	//A2_Temp = EC_READ_S16(domain1_pd + an_in_ch3_out);
 	//A3_Temp = EC_READ_S16(domain1_pd + an_in_ch4_out);
@@ -513,15 +977,17 @@ void update_value()
 /*Sends the Plant Load Cell Value via the BNC terminal*/
 void SendLoad()
 {
-	EC_WRITE_S16(domain1_pd + ecat_02_1,a3_Temp);
-	EC_WRITE_S16(domain1_pd + ecat_02_2,a3_Temp);
+	//EC_WRITE_S16(domain1_pd + ecat_02_1,a3_Temp);
+	//EC_WRITE_S16(domain1_pd + ao2,a3_Temp);
+	//EC_WRITE_S16(domain1_pd + ecat_02_2,a3_Temp);
+	//EC_WRITE_S16(domain1_pd + ao3,a3_Temp);
 }
 
 /*Sends the Plant LVDT Value via the BNC terminal*/
 void SendLVDT()
 {
-	EC_WRITE_S16(domain1_pd + ecat_03_1,a4_Temp);
-	EC_WRITE_S16(domain1_pd + ecat_03_2,a4_Temp);
+	EC_WRITE_S16(domain1_pd + ao4,a4_Temp);
+	//EC_WRITE_S16(domain1_pd + ecat_03_2,a4_Temp);
 }
 
 /*Sends the Plant Load Cell Value via the BNC terminal*/
@@ -541,7 +1007,6 @@ void UpdatePlantLoad(float load_val)
 /*Sends the Plant LVDT Value via the BNC terminal*/
 void SendPlantLVDT()
 {
-	//std::cout<<"Send lvdt Value of ::"<<a4_Temp<<"\n";
 	EC_WRITE_S16(domain1_pd + ecat_05_1,a4_Temp);
 	EC_WRITE_S16(domain1_pd + ecat_05_2,a4_Temp);
 }
@@ -567,53 +1032,112 @@ int16_t gettemperature()
 
 int16_t getPlantActuator()
 {
-	return A1_Temp;
+       return A1_Temp;
 }
 
 /*get the Plant Load Cell Value*/
 int getPlantLoad()
 {
-	return A2_Temp;
+       return A2_Temp;
 }
 
 /*get the Plant LVDT Value*/
 int getPlantLVDT()
 {
-	return A3_Temp;
-}
-
-int getLoad()
-{
-	return getPlantLoad();
+       return A3_Temp;
 }
 
 /*get the Plant LVDT Value*/
 int getLVDT()
 {
-	return getPlantLVDT();
+       return getPlantLVDT();
 }
+
+float getLoad()
+{
+	LC_Raw    = EC_READ_S32(domain1_pd + load_cell_val);
+
+	//return LC_Raw * SCALE_N_PER_COUNT;
+        //return ((float)(LC_Raw - 165) ) * 0.00884499f;
+
+	//printf(" The LC_RAW:: %d converted newton is = %f\n",(LC_Raw - LOAD_CELL_ZERO_OFFSET), ((float)(LC_Raw - LOAD_CELL_ZERO_OFFSET)) * LOAD_CELL_N_PER_COUNT);	
+	return ((float)(LC_Raw - LOAD_CELL_ZERO_OFFSET)) * LOAD_CELL_N_PER_COUNT;
+
+}
+
+/*float getLoad_N()
+{
+	int32_t raw = getLoad();
+	constexpr float N_PER_COUNT = 9.80665f / 1100.0f;
+	return raw * N_PER_COUNT;
+}*/
 
 void Ethercat_Run()
 {
-	if(!sending)
+	if (!sending && ethercat_running)
 	{
 		ecrt_master_receive(master);
 		ecrt_domain_process(domain1);
-		if(STATE == IDLE_STATE || STATE == LOCK_STATE || STATE == EMR_STATE)
+		int32_t load_raw = EC_READ_S32(domain1_pd + load_cell_val);
+		//printf("Load Cell RAW = %d\n", load_raw);
+		Encoder   = ON_M;
+		JOG_VALUE = EC_READ_S32(domain1_pd + encoder_values);
+		//std::cout<<"\tdi_out"<<di_out<<"\n";
+		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+		EC_WRITE_S16(domain1_pd + ao3, V_to_raw(+10.0));
+		EC_WRITE_S16(domain1_pd + ao2,((float)(LVDT_VAL / LVDT_RESOLUTION)*3282));
+		//EC_WRITE_S16(domain1_pd + ao2,((float)(LVDT_VAL / LVDT_RESOLUTION)*3282));
+
+#if 0
+		/******************** ANALOG I/O MONITORING ********************/
+		EC_WRITE_S16(domain1_pd + ao1, V_to_raw(+8.0));
+
+		// Read EL3008 Analog Inputs
+		double AI1 = raw_to_V(EC_READ_S16(domain1_pd + ai1));
+		double AI2 = raw_to_V(EC_READ_S16(domain1_pd + ai2));
+		double AI3 = raw_to_V(EC_READ_S16(domain1_pd + ai3));
+		double AI4 = raw_to_V(EC_READ_S16(domain1_pd + ai4));
+
+		printf("=========== ANALOG I/O MONITOR ===========\n\n");
+		printf("EL4134 AO1 Output : +5.000 V\n");
+		printf("EL3008 Analog Inputs:\n");
+		printf("ai1:%d  ai2:%d  ai3:%d  ai4:%d\n",ai1, ai2, ai3, ai4);
+		printf("\n");
+
+		/**************** END ANALOG I/O ****************/
+#endif
+		if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE || STATE == EMR_STATE)
 		{
 			IDLE_Ethercat_Check();
 		}
-		if(STATE == STOP_STATE)
+
+
+		if (STATE == STOP_STATE)
 		{
-			if(!PRESSURE)
+			if (!PRESSURE)
 			{
 				Digi_Input.dgi = EC_READ_U16(domain1_pd + ch1_inp);
 				JOG_VALUE = EC_READ_U32(domain1_pd + encoder_values);
-				digi_out = digi_out&(253);
-				EC_WRITE_U8(domain1_pd + ch5_out,digi_out);
+				digi_out = digi_out & (253);
+				EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
 				Pressure = OFF_M;
+				di_out = 0;
+				EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 			}
 		}
+		if(STATE == IDLE_STATE)
+		{
+			EC_WRITE_S16(domain1_pd + ao1, HomingAO);
+		}
+		EC_WRITE_S16(domain1_pd + ao1, HomingAO);
+#if 0
+		if (STATE == RUNNING_STATE)
+		{
+			EC_WRITE_S16(domain1_pd + ao3, V_to_raw(10.0));
+		}else{
+			EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
+		}
+#endif
 		ecrt_domain_queue(domain1);
 		ecrt_master_send(master);
 	}

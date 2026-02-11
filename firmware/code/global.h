@@ -4,11 +4,13 @@
 #include <iostream>
 #include <unistd.h>
 #include <fstream>
+#include <inttypes.h>
 #include <signal.h>
 #include <errno.h>
 #include <signal.h>
 #include <stdio.h>
 #include <string.h>
+#include <string>
 #include <sys/resource.h>
 #include <sys/time.h>
 #include <sys/types.h>
@@ -18,11 +20,15 @@
 #include <sched.h> /* sched_setscheduler() */
 #include "../include/GUIConnect/RapidJsonParser.h"
 #include "../include/ecrt.h"
+#include "include/EthercatManager.h"
 #include <boost/math/interpolators/cardinal_cubic_b_spline.hpp>
+#include <queue>
 #pragma once
 
 void LockMemory();   // declare function here
 
+void IDLE_pop_fill();
+void GUI_RUN_MAIN();
 
 typedef enum{
 	INIT_STATE,
@@ -51,6 +57,33 @@ typedef enum{
 	ON_M,
 	OFF_M
 }MACHINE_t;
+
+typedef enum{
+	OK,
+	FAILED		// Check I/O Module & it's Order
+}Beckhoff_t;
+
+
+typedef enum{
+
+	NONE,		// NO_ALARM
+	AL001,		// SENSOR_INVALID
+	AL002,		// UPS_POWER_LOSS
+	AL003,		// CONTROL_LOOP_TIMING_FAULT
+	AL004,		// FORCE_OUT_OF_RANGE
+	AL005,		// POSITION_FEEDBACK_INVALID
+	EC001,		// ETHERCAT_FAULT
+	EC002,		// ECAT_TOPOLOGY_ERROR
+	EC003,		// ECAT_TIMEOUT
+	POS001,		// POSITION_WARNING
+	POS002,		// POSITION_OUT_OF_RANGE
+	POS003,		// POSITION_TIMEOUT
+	POS004,		// POSITION_ACCURACY_FAULT
+	FOR001,		// FORCE_WARNING
+	FOR002,		// FORCE_OUT_OF_RANGE
+	FOR003,		// FORCE_TIMEOUT
+	FOR004		// FORCE_ACCURACY_FAULT
+}Alarm_t;
 
 typedef enum{
 	SAFE_OP,
@@ -82,6 +115,10 @@ typedef struct{
 	uint8_t Error_In_SW:1;
 	uint8_t Over_Current_SW:1;
 	uint8_t Plant_SW:1;
+	uint8_t RDY:1;
+	uint8_t ALM:1;
+	uint8_t SA:1;
+	uint8_t ZSP:1;
 }Digi_Input_t;
 
 
@@ -91,6 +128,28 @@ typedef union{
 }Digi_In_t;
 #pragma pack(0)
 
+typedef struct {
+	    uint64_t last_ns;
+	    uint64_t max_ns;
+	    uint32_t deadline_miss;
+} task_timing_t;
+
+#define TASK_TIMING_UPDATE(timing, exec_ns, deadline_ns) \
+	    do { \
+		            (timing).last_ns = (exec_ns); \
+		            if ((exec_ns) > (timing).max_ns) \
+		                (timing).max_ns = (exec_ns); \
+		            if ((exec_ns) > (deadline_ns)) \
+		                (timing).deadline_miss++; \
+		        } while (0)
+
+
+/* Task timing monitors */
+extern task_timing_t GUI_timing;
+extern task_timing_t CS_timing;
+extern task_timing_t ECAT_timing;
+extern task_timing_t MQTT_timing;
+extern task_timing_t PLANT_timing;
 
 
 void emr_checker();
@@ -108,6 +167,17 @@ void MAIN_INIT_STATE();
 std::string exec(const char *cmd);
 void MAIN_GAIN_CHECK();
 
+extern	bool			ethercat_need_restart;
+extern	bool			ethercat_running;
+extern  float 			Total_Amp; 
+extern	float			Amp;
+
+extern  bool			MOTOR_ON_SIG;
+extern	bool			MOTOR_OFF_SIG;
+extern  bool			PRESSURE_ON_SIG;
+extern	bool			PRESSURE_OFF_SIG;
+
+extern std::queue<float> d_dt;
 extern  bool    		EXECUTE;	
 extern  bool 	         	GAIN_UPDATE;
 extern  bool 		        SHUTDOWN;	
@@ -124,13 +194,18 @@ extern int			JOG_VALUE;
 extern int			Encoder_dt	;
 extern int			prev_Encoder_dt	;
 extern bool 			COUNTER_START	;
+extern bool 			COUNTER_RUNNING	;
 extern bool 			SINGLE_BUF	;
+extern float 			ST_;
 
 extern bool 			LVDT_ZERO;
 extern float			LVDT_RESOLUTION;
 extern bool 		        LIMITER;
 extern bool 		        LIMITER_MODE;
 
+extern std::string 		Wave_type;
+
+extern float			Frequency_Hz;
 extern float 			PU_plus,PU_minus,PL_plus,PL_minus;
 extern int 			Pos_UL,Pos_LL;
 extern int 			LIMIT_COUNT;
@@ -171,6 +246,7 @@ void STEERING_STATE_MACHINE(STATE_t state);
 extern bool	CycleCompleted	;
 extern bool 	release_one 	;
 extern bool 	release_two 	;
+extern bool 	UpdatedBuffindex;
 extern int8_t 	FinalBufIndex	;
 extern int8_t 	BufferIndex	;
 
@@ -186,14 +262,39 @@ extern MACHINE_t		Oil_Level	;
 extern MACHINE_t		Oil_Temperature	;
 extern MACHINE_t		Oil_Current	;
 extern MACHINE_t		LIMITER_IP	;
-extern bool 			SET_EMR;
+extern bool 			SET_EMR         ;
 //extern Digi_Input_t		Digi_Input	;
-extern Digi_In_t		Digi_Input;
+extern Digi_In_t		Digi_Input      ;
+
+
+extern bool JSON_UPDATED;
+
+void ProcessAlarm();    //Alarm Function
+
+extern Beckhoff_t		EK1100_Status;
+extern Beckhoff_t		EL1409_Status;
+extern Beckhoff_t		EL5101_Status;
+extern Beckhoff_t		EL2008_1_Status;
+extern Beckhoff_t		EL3008_Status;
+extern Beckhoff_t		EL5072_Status;
+extern Beckhoff_t		EL3356_Status;
+extern Beckhoff_t		EL9512_Status;
+extern Beckhoff_t               EL6001_Status;
+extern Beckhoff_t               EL2008_2_Status;
+extern Beckhoff_t               EL4134_Status;
+extern Alarm_t			Alarm_code;
 
 /*For Plant model*/
 extern float LOAD_OUT ;
 extern float LVDT_OUT ;
+extern uint16_t digi_out;
 
+static inline uint64_t get_time_ns()
+	{
+	   struct timespec ts;
+	   clock_gettime(CLOCK_MONOTONIC, &ts);
+           return ((uint64_t)ts.tv_sec * 1000000000ULL) + ts.tv_nsec;
+}
 
 #endif
 
