@@ -313,10 +313,10 @@ void Mqttsendrecv::device_status()
 		"\",\"EL2008_2\":\""+ beckhoff_to_str(EL2008_2_Status) +
 		"\",\"EL9512\":\""+ beckhoff_to_str(EL9512_Status) +
 		"\",\"EL3356\":\""+ beckhoff_to_str(EL3356_Status) +
-
+                "\",\"LC_Value\":\"" + std::to_string(getLoad()) +
 		"\"}";
 
-	client_.publish("sensors/status", devicestatus);
+		client_.publish("sensors/status", devicestatus);
 }
 
 std::string Mqttsendrecv::Pattern_Repeat_Status(){

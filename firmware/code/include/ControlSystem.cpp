@@ -5,6 +5,8 @@
 
 #define TIME 0.001
 #define ERROR_DISTANCE -00.00
+#define kv -0.005
+
 
 
 struct timespec time_cs,tm_m,prev_tm_m,start_tm;
@@ -170,12 +172,12 @@ return Voltage_to_raw(out);
 */
 constexpr double LUT_LC[51][11] = {
     {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 0 N
-    {NAN, -0.4, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 1 N
-    {NAN, -0.3, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 2 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 3 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 4 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 5 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 6 N
+    {NAN, -0.4, -0.6, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 1 N
+    {NAN, -0.294, -0.699, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 2 N
+    {NAN, -0.559, -0.78, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 3 N
+    {NAN, -0.669, -0.776, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 4 N
+    {NAN, -0.69, -0.83, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 5 N
+    {NAN, -0.76, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 6 N
     {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 7 N
     {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 8 N
     {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 9 N
@@ -250,6 +252,7 @@ static double EMAmovingAverage(double value,double alpha) {
 		initialized = true;
 	} else {
 		// Update the EMA
+		alpha = 0.1;
 		current_ema = alpha * value + (1 - alpha) * current_ema;
 	}
 	return current_ema;
@@ -308,24 +311,66 @@ double Position_PI(double ref)
 
 	//printf("Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref, act, err);
 
-	printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
+	//printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
 	prev_err = err;
 	return out;
 }
 
+double estimate_velocity(double pos, double dt)
+{
+    static double prev_pos = 0;
+    static double vel = 0;
 
+    double raw_v = (pos - prev_pos) / dt;
+
+    const double alpha = 0.01;
+    vel = alpha * raw_v + (1.0 - alpha) * vel;
+
+    prev_pos = pos;
+    return vel;
+}
+
+/*
 int16_t LVDT_PID(float SV)
 {
-	float error = SV - ((float)getLVDTpos());
+    float pos = (float)getLVDTpos();
+    float dt = 0.001f;
+    static float prev_pos = 0;
+
+    // Velocity estimation
+    //float vel = (pos - prev_pos) / dt;
+    float vel = estimate_velocity(pos, dt);;
+    prev_pos = pos;
+
+    float error_pos = SV - pos;
+    float error_vel = -vel;  // target velocity = 0 for hold
+
+    double out = kp * error_pos + kv * error_vel;
+
+    if (out > 10.0) out = 10.0;
+    if (out < -10.0) out = -10.0;
+
+    int16_t ao = Voltage_to_raw(out);
+
+    //printf("SV=%8.3f POS=%8.3f E=%8.3f AO=%d\n", SV, pos, error_pos, ao);
+
+    printf("LVDT PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", SV, pos, error_pos, ao);
+    return ao;
+}
+*/
+
+/* Working PID */
+int16_t LVDT_PID(float SV)
+{
+	float Act = ((float)getLVDTpos());
+	float error = SV - Act;
 	static double integral = 0.0;
+    	float dt = 0.001f;
 	integral += error;
 	total_error = total_error + error;
 	diff_error = error - prev_error;
 	prev_error = error;
-/*
-	if (error >= 0.0)	kp = kp;
-    	else	kp = kp * 0.05;
-*/
+
 	//double out = kp * error + ki * integral + kd * diff_error;
 	double out = kp * error;
 
@@ -333,7 +378,8 @@ int16_t LVDT_PID(float SV)
 	if (out < -10.0) out = -10.0;
 	int16_t ao = Voltage_to_raw(out);
 
-	printf("LVDT PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", SV,(float)getLVDTpos(),error,ao);
+	float lc   = getLoad();
+	printf("LVDT PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d LC=%.3f\n", SV,Act,error,ao,lc);
 	return ao;
 
 	//return (Voltage_to_raw(-(kp)*error));
@@ -349,11 +395,6 @@ int16_t LC_PID(float SV)
 	total_error = total_error + error;
 	diff_error = error - prev_error;
 	prev_error = error;
-	//kp = -0.3;           // -0.2 works close
-/*
-	if (error >= 0.0)	kp = kp;
-    	else	kp = kp * 0.05;
-*/
 	//double out = kp * error + ki * integral + kd * diff_error;
 	double new_kp = getLCValue((int)Total_Amp, (int)Frequency_Hz);
  	 if (!isnan(new_kp))
@@ -362,21 +403,29 @@ int16_t LC_PID(float SV)
          	} 
 	 else
 	 {
-           kp = -0.4;// Default strict tracking gain
+           kp = -0.261;
          }
 
 	double out = kp * error;
+	if (feedback_file == "Force")
+   	 {
+        float pos = getLVDTpos();
 
+        // Do not allow actuator to move below 0 mm
+        if (pos <= 0.0f)
+        {
+            // If positive voltage causes negative motion,
+            // block that direction
+            if (out > 0.0f)
+                out = 0.0f;
+        }
+    }
 	if (out > 10.0) out = 10.0;
 	if (out < -10.0) out = -10.0;
 	int16_t ao = Voltage_to_raw(out);
-	//int16_t ao = Voltage_to_raw(0);
-    	printf("LC_PID: SV=%.3f N | Actual=%.3f N | Err=%.3f N | Out=%.3f V | Ao=%d\n", SV, act, error, out, ao);
-
 	return ao;
 
 }
-
 /*
 int16_t LC_PID(float SV_N)
 {
@@ -547,6 +596,7 @@ void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 {
 	Time[mqtt_buf][no_count] = ((float)time_cs.tv_sec - (start_tm.tv_sec)) + ((float)time_cs.tv_nsec/(1'000'000'000) - (float)start_tm.tv_nsec/(1'000'000'000));
 	Angle[mqtt_buf][no_count] = EMAmovingAverage(((float)getLVDTpos()),0.1);
+	//Angle[mqtt_buf][no_count] = ((float)getLVDTpos()),0.1;
 	d_dt.push(CV_Angle[BufferIndex][CyFireCount]);
 	Displacement[mqtt_buf][no_count] = d_dt.front();d_dt.pop();
 	//Force[mqtt_buf][no_count] = EMAmovingAverage(((float)getLoad()/3275)*10,0.01);
@@ -654,7 +704,7 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 void SAFETY_CHECK(float actual_mm)
 {
 	//if((actual_mm < -11.5f) || (actual_mm > 11.5f))
-	if((actual_mm < -7.5f) || (actual_mm > 7.5f))
+	if((actual_mm < -9.5f) || (actual_mm > 9.5f))
 	{
 		std::cout<<"\tactual_mm"<<actual_mm<<"/n";
 		STATE = EMR_STATE;
@@ -688,7 +738,7 @@ void REAL_Mode_Run(){
 		{
 			recv_domain();
 			//SetIDLEHoming(LVDT_PID(0));
-			double v_cmd = Position_PI(-0.3);
+			double v_cmd = Position_PI(0);
 			SetIDLEHoming(Voltage_to_raw(v_cmd));
 			send_domain();
 		}else{	

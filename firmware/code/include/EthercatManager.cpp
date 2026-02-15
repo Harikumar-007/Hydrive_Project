@@ -16,8 +16,10 @@
 #define RAW_TO_MM_GAIN   -4.9966817455e-06  // mm per count
 #define RAW_ZERO_COUNT   262403.16 
 #define RAW_TO_MM_OFFSET (1.3109)
+//#define LOAD_CELL_ZERO_OFFSET 165
+//#define LOAD_CELL_N_PER_COUNT 0.00909f
 
-#define LOAD_CELL_ZERO_OFFSET 100
+#define LOAD_CELL_ZERO_OFFSET 118
 #define LOAD_CELL_N_PER_COUNT 0.008844996659f
 /****************************************************************************/
 double FREQUENCY_HZ = 1;
@@ -368,6 +370,7 @@ double raw_to_V(int16_t r) {
 static bool initialized = false;
 static double current_ema = 0;
 
+/*
 // Function to compute the Exponential Moving Average (EMA)
 static double Dist_EMAmovingAverage(double value,double alpha) {
 	if (!initialized) {
@@ -377,11 +380,12 @@ static double Dist_EMAmovingAverage(double value,double alpha) {
 		initialized = true;
 	} else {
 		// Update the EMA
+		alpha = 0.1;
 		current_ema = alpha * value + (1 - alpha) * current_ema;
 	}
 	return current_ema;
 }
-
+*/
 
 float getLVDTpos(){
 	int32_t raw = EC_READ_S32(domain1_pd + lvdt_pos);
