@@ -172,12 +172,12 @@ return Voltage_to_raw(out);
 */
 constexpr double LUT_LC[51][11] = {
     {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 0 N
-    {NAN, -0.4, -0.6, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 1 N
-    {NAN, -0.294, -0.699, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 2 N
-    {NAN, -0.559, -0.78, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 3 N
-    {NAN, -0.669, -0.776, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 4 N
-    {NAN, -0.69, -0.83, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 5 N
-    {NAN, -0.76, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 6 N
+    {NAN, -0.4, -0.6, -0.821, -1.1, -0.789, NAN, NAN, NAN, NAN, NAN}, // 1 N
+    {NAN, -0.514, -0.699, -0.891, -1.1, NAN, NAN, NAN, NAN, NAN, NAN}, // 2 N
+    {NAN, -0.559, -0.78, -0.938, -1.2, NAN, NAN, NAN, NAN, NAN}, // 3 N
+    {NAN, -0.669, -0.776, -0.953, -1.1, NAN, NAN, NAN, NAN, NAN, NAN}, // 4 N
+    {NAN, -0.69, -0.83, -0.999, -1.141, NAN, NAN, NAN, NAN, NAN, NAN}, // 5 N
+    {NAN, -0.76, -0.64, -0.569, -0.5, NAN, NAN, NAN, NAN, NAN, NAN}, // 6 N
     {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 7 N
     {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 8 N
     {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 9 N
@@ -403,7 +403,7 @@ int16_t LC_PID(float SV)
          	} 
 	 else
 	 {
-           kp = -0.261;
+           kp = -0.761;
          }
 
 	double out = kp * error;
@@ -704,7 +704,7 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 void SAFETY_CHECK(float actual_mm)
 {
 	//if((actual_mm < -11.5f) || (actual_mm > 11.5f))
-	if((actual_mm < -9.5f) || (actual_mm > 9.5f))
+	if((actual_mm < -9.5f) || (actual_mm > 10.5f))
 	{
 		std::cout<<"\tactual_mm"<<actual_mm<<"/n";
 		STATE = EMR_STATE;
