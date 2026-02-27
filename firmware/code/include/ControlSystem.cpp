@@ -56,58 +56,58 @@ double CS_Interpolation(double pos,double X1,double X2,double Y1,double Y2)
 }
 
 constexpr double kp_table[] = {
-    -0.115,  // 0 mm
-    -0.305,  // 1 mm
-    -0.315,  // 2 mm
-    -0.115,  // 3 mm
-    -0.115,  // 4 mm
-    -0.115,  // 5 mm
-    -0.115,  // 6 mm
-    -0.115,  // 7 mm
-    -0.115,  // 8 mm
-    -0.115,  // 9 mm
-    -0.115   // 10 mm
+	-0.115,  // 0 mm
+	-0.305,  // 1 mm
+	-0.315,  // 2 mm
+	-0.115,  // 3 mm
+	-0.115,  // 4 mm
+	-0.115,  // 5 mm
+	-0.115,  // 6 mm
+	-0.115,  // 7 mm
+	-0.115,  // 8 mm
+	-0.115,  // 9 mm
+	-0.115   // 10 mm
 
 };
 constexpr int KP_SIZE = sizeof(kp_table) / sizeof(kp_table[0]);
 
 double interpolate_kp(float SV)
 {
-    if (SV <= 0.0f)
-        return kp_table[0];
+	if (SV <= 0.0f)
+		return kp_table[0];
 
-    int idx = (int)SV;
-    if (idx >= KP_SIZE - 1)
-        return kp_table[KP_SIZE - 1];
+	int idx = (int)SV;
+	if (idx >= KP_SIZE - 1)
+		return kp_table[KP_SIZE - 1];
 
-    double kp1 = kp_table[idx];
-    double kp2 = kp_table[idx + 1];
+	double kp1 = kp_table[idx];
+	double kp2 = kp_table[idx + 1];
 
-    double frac = SV - idx;
+	double frac = SV - idx;
 
-    return kp1 + frac * (kp2 - kp1);
+	return kp1 + frac * (kp2 - kp1);
 }
 
 
 constexpr double LUT[16][11] = {
 
-  /*mm\hz  0	 1       2       3       4       5       6       7      8     9    10 */
-       {  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN }, // 0
-       {  NAN, -0.08,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN }, // 1
-       {  NAN, -0.115, -0.185, -0.215, -0.255, -0.315, -0.425, -0.575,  NAN,  NAN,  NAN }, // 2
-       {  NAN, -0.155, -0.175, -0.225, -0.255, -0.315, -0.425, -0.565,  NAN,  NAN,  NAN }, // 3
-       {  NAN, -0.134, -0.18,-0.205, -0.248,-0.325, -0.425, -0.565, NAN,  NAN,  NAN }, // 4
-       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, // 5
-       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.415, -0.565,  NAN,  NAN,  NAN }, // 6
-       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.415, -0.565,  NAN,  NAN,  NAN }, // 7
-       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.405, -0.575,  NAN,  NAN,  NAN }, // 8
-       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.405, -0.575,  NAN,  NAN,  NAN }, // 9
-       {  NAN, -0.135, -0.175, -0.205, -0.24, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, // 10
-       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.685, -0.705,  NAN,  NAN,  NAN }, // 11
-       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.745, -0.855,  NAN,  NAN,  NAN }, // 12
-       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }, // 13
-       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }, // 14
-       {  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }  // 15
+	/*mm\hz  0	 1       2       3       4       5       6       7      8     9    10 */
+	{  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN }, // 0
+	{  NAN, -0.08,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN }, // 1
+	{  NAN, -0.115, -0.185, -0.215, -0.255, -0.315, -0.425, -0.575,  NAN,  NAN,  NAN }, // 2
+	{  NAN, -0.250, -0.175, -0.225, -0.255, -0.315, -0.425, -0.565,  NAN,  NAN,  NAN }, // 3
+	{  NAN, -0.134, -0.18,-0.205, -0.248,-0.325, -0.425, -0.565, NAN,  NAN,  NAN }, // 4
+	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, // 5
+	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.415, -0.565,  NAN,  NAN,  NAN }, // 6
+	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.415, -0.565,  NAN,  NAN,  NAN }, // 7
+	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.405, -0.575,  NAN,  NAN,  NAN }, // 8
+	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.405, -0.575,  NAN,  NAN,  NAN }, // 9
+	{  NAN, -0.135, -0.175, -0.205, -0.24, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, // 10
+	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.685, -0.705,  NAN,  NAN,  NAN }, // 11
+	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.745, -0.855,  NAN,  NAN,  NAN }, // 12
+	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }, // 13
+	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }, // 14
+	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }  // 15
 
 };
 
@@ -171,64 +171,64 @@ return Voltage_to_raw(out);
 }
 */
 constexpr double LUT_LC[51][11] = {
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 0 N
-    {NAN, -0.4, -0.6, -0.821, -1.1, -0.789, NAN, NAN, NAN, NAN, NAN}, // 1 N
-    {NAN, -0.514, -0.699, -0.891, -1.1, NAN, NAN, NAN, NAN, NAN, NAN}, // 2 N
-    {NAN, -0.559, -0.78, -0.938, -1.2, NAN, NAN, NAN, NAN, NAN}, // 3 N
-    {NAN, -0.669, -0.776, -0.953, -1.1, NAN, NAN, NAN, NAN, NAN, NAN}, // 4 N
-    {NAN, -0.69, -0.83, -0.999, -1.141, NAN, NAN, NAN, NAN, NAN, NAN}, // 5 N
-    {NAN, -0.76, -0.64, -0.569, -0.5, NAN, NAN, NAN, NAN, NAN, NAN}, // 6 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 7 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 8 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 9 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 10 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 11 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 12 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 13 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 14 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 15 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 16 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 17 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 18 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 19 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 20 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 21 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 22 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 23 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 24 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 25 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 26 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 27 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 28 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 29 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 30 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 31 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 32 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 33 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 34 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 35 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 36 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 37 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 38 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 39 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 40 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 41 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 42 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 43 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 44 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 45 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 46 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 47 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 48 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 49 N
-    {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 50 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 0 N
+	{NAN, -0.4, -0.6, -0.821, -1.1, -0.789, NAN, NAN, NAN, NAN, NAN}, // 1 N
+	{NAN, -0.514, -0.699, -0.891, -1.1, NAN, NAN, NAN, NAN, NAN, NAN}, // 2 N
+	{NAN, -0.559, -0.78, -0.938, -1.2, NAN, NAN, NAN, NAN, NAN}, // 3 N
+	{NAN, -0.669, -0.776, -0.953, -1.1, NAN, NAN, NAN, NAN, NAN, NAN}, // 4 N
+	{NAN, -0.69, -0.83, -0.999, -1.141, NAN, NAN, NAN, NAN, NAN, NAN}, // 5 N
+	{NAN, -0.76, -0.64, -0.569, -0.5, NAN, NAN, NAN, NAN, NAN, NAN}, // 6 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 7 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 8 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 9 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 10 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 11 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 12 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 13 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 14 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 15 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 16 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 17 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 18 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 19 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 20 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 21 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 22 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 23 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 24 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 25 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 26 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 27 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 28 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 29 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 30 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 31 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 32 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 33 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 34 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 35 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 36 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 37 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 38 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 39 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 40 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 41 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 42 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 43 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 44 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 45 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 46 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 47 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 48 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 49 N
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN} // 50 N
 };
 
 double getLCValue(int force, int hz) {
-  if (force < 0 || force > 50 || hz < 0 || hz > 10)
-    return NAN;
- // std::cout << "\t" << "Force = " << force << "N, Hz = " << hz<< ", Gain = " << LUT_LC[force][hz] << "\n";
-  return LUT_LC[force][hz];
+	if (force < 0 || force > 50 || hz < 0 || hz > 10)
+		return NAN;
+	// std::cout << "\t" << "Force = " << force << "N, Hz = " << hz<< ", Gain = " << LUT_LC[force][hz] << "\n";
+	return LUT_LC[force][hz];
 }
 
 void IDLE_pop_fill()
@@ -295,7 +295,7 @@ static double pos_integral = 0.0;
 
 double Position_PI(double ref)
 {
-	static double kp = -0.02;
+	static double kp = 0.35;
 	static double prev_err = 0.0;
 	static double integral = 0.0;
 	double act = getLVDTpos();
@@ -309,7 +309,7 @@ double Position_PI(double ref)
 	if (out > 1.0) out = 1.0;
 	if (out < -1.0) out = -1.0;
 
-	//printf("Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref, act, err);
+	printf("Expected=%2.3f Actual=%2.3f Error=%2.3f AO=%d\n", ref, act, err);
 
 	//printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
 	prev_err = err;
@@ -318,54 +318,96 @@ double Position_PI(double ref)
 
 double estimate_velocity(double pos, double dt)
 {
-    static double prev_pos = 0;
-    static double vel = 0;
+	static double prev_pos = 0;
+	static double vel = 0;
 
-    double raw_v = (pos - prev_pos) / dt;
+	double raw_v = (pos - prev_pos) / dt;
 
-    const double alpha = 0.01;
-    vel = alpha * raw_v + (1.0 - alpha) * vel;
+	const double alpha = 0.01;
+	vel = alpha * raw_v + (1.0 - alpha) * vel;
 
-    prev_pos = pos;
-    return vel;
+	prev_pos = pos;
+	return vel;
 }
 
 /*
-int16_t LVDT_PID(float SV)
-{
-    float pos = (float)getLVDTpos();
-    float dt = 0.001f;
-    static float prev_pos = 0;
+   int16_t LVDT_PID(float SV)
+   {
+   float pos = (float)getLVDTpos();
+   float dt = 0.001f;
+   static float prev_pos = 0;
 
-    // Velocity estimation
-    //float vel = (pos - prev_pos) / dt;
-    float vel = estimate_velocity(pos, dt);;
-    prev_pos = pos;
+// Velocity estimation
+//float vel = (pos - prev_pos) / dt;
+float vel = estimate_velocity(pos, dt);;
+prev_pos = pos;
 
-    float error_pos = SV - pos;
-    float error_vel = -vel;  // target velocity = 0 for hold
+float error_pos = SV - pos;
+float error_vel = -vel;  // target velocity = 0 for hold
 
-    double out = kp * error_pos + kv * error_vel;
+double out = kp * error_pos + kv * error_vel;
 
-    if (out > 10.0) out = 10.0;
-    if (out < -10.0) out = -10.0;
+if (out > 10.0) out = 10.0;
+if (out < -10.0) out = -10.0;
 
-    int16_t ao = Voltage_to_raw(out);
+int16_t ao = Voltage_to_raw(out);
 
-    //printf("SV=%8.3f POS=%8.3f E=%8.3f AO=%d\n", SV, pos, error_pos, ao);
+//printf("SV=%8.3f POS=%8.3f E=%8.3f AO=%d\n", SV, pos, error_pos, ao);
 
-    printf("LVDT PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", SV, pos, error_pos, ao);
-    return ao;
+printf("LVDT PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", SV, pos, error_pos, ao);
+return ao;
 }
 */
+
+
+double interpolation_func(double X)
+{
+	double X1;double X2;double Y1;double Y2;
+	double INPUT_TABLE[8] = {0,0.02,0.05,0.08,0.10,0.15,0.20,0.25};
+	double OUTPUT_TABLE[8] = {-0.1,-0.20,-0.35,-0.47,-0.52,-0.60,-0.7,-0.8};
+	if(X <= INPUT_TABLE[0])
+	{
+		return OUTPUT_TABLE[0];
+	}
+	else if(X >= INPUT_TABLE[7])
+	{
+		return OUTPUT_TABLE[7];
+	}
+	for(int i =1;i<7;i++)
+	{
+		if((X > INPUT_TABLE[i]) && (X <= INPUT_TABLE[i + 1]))
+		{
+			X1 = INPUT_TABLE[i];
+			X2 = INPUT_TABLE[i+1];
+			Y1 = OUTPUT_TABLE[i];
+			Y2 = OUTPUT_TABLE[i+1];
+		}
+	}
+	double return_val = Y1+(((X-X1)*(Y2-Y1))/(X2-X1));
+	return return_val;
+}
+
+
 
 /* Working PID */
 int16_t LVDT_PID(float SV)
 {
+	static int first_call = 1;
+	static struct timespec start_ts;
+	struct timespec now_ts;
+
+	if (first_call)
+	{
+		clock_gettime(CLOCK_MONOTONIC, &start_ts);
+		first_call = 0;
+	}
+	clock_gettime(CLOCK_MONOTONIC, &now_ts);
+	double elapsed = (now_ts.tv_sec - start_ts.tv_sec) + (now_ts.tv_nsec - start_ts.tv_nsec) / 1e9;
+
 	float Act = ((float)getLVDTpos());
 	float error = SV - Act;
 	static double integral = 0.0;
-    	float dt = 0.001f;
+	float dt = 0.001f;
 	integral += error;
 	total_error = total_error + error;
 	diff_error = error - prev_error;
@@ -378,12 +420,8 @@ int16_t LVDT_PID(float SV)
 	if (out < -10.0) out = -10.0;
 	int16_t ao = Voltage_to_raw(out);
 
-	float lc   = getLoad();
-	printf("LVDT PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d LC=%.3f\n", SV,Act,error,ao,lc);
+	printf("time=%.6f LVDT PID::Expected=%8.3f Actual=%8.3f Actual_EMA=%8.3f  Error=%8.3f AO=%d Kp_gain=%.3f\n",elapsed,SV,Act,EMAmovingAverage(Act,0.1),error,ao,kp);
 	return ao;
-
-	//return (Voltage_to_raw(-(kp)*error));
-	//return (kp*error + ki*total_error*DT + kd*diff_error/DT);
 }
 
 int16_t LC_PID(float SV)
@@ -397,29 +435,29 @@ int16_t LC_PID(float SV)
 	prev_error = error;
 	//double out = kp * error + ki * integral + kd * diff_error;
 	double new_kp = getLCValue((int)Total_Amp, (int)Frequency_Hz);
- 	 if (!isnan(new_kp))
-	 {
-	    kp = new_kp;
-         	} 
-	 else
-	 {
-           kp = -0.761;
-         }
+	if (!isnan(new_kp))
+	{
+		kp = new_kp;
+	} 
+	else
+	{
+		kp = -0.761;
+	}
 
 	double out = kp * error;
 	if (feedback_file == "Force")
-   	 {
-        float pos = getLVDTpos();
+	{
+		float pos = getLVDTpos();
 
-        // Do not allow actuator to move below 0 mm
-        if (pos <= 0.0f)
-        {
-            // If positive voltage causes negative motion,
-            // block that direction
-            if (out > 0.0f)
-                out = 0.0f;
-        }
-    }
+		// Do not allow actuator to move below 0 mm
+		if (pos <= 0.0f)
+		{
+			// If positive voltage causes negative motion,
+			// block that direction
+			if (out > 0.0f)
+				out = 0.0f;
+		}
+	}
 	if (out > 10.0) out = 10.0;
 	if (out < -10.0) out = -10.0;
 	int16_t ao = Voltage_to_raw(out);
@@ -427,42 +465,42 @@ int16_t LC_PID(float SV)
 
 }
 /*
-int16_t LC_PID(float SV_N)
-{
-    static float integral = 0.0f;
-    static float prev_error = 0.0f;
+   int16_t LC_PID(float SV_N)
+   {
+   static float integral = 0.0f;
+   static float prev_error = 0.0f;
 
-    float actual = getLoad() * 9.81f;
+   float actual = getLoad() * 9.81f;
 
-    float error = SV_N - actual;
-    if (fabs(error) < 0.2f) {
-        error = 0.0f;
-    }
-    float kp_lc = -0.01;
-    float ki_lc = 0.0;
-    float kd_lc = 0.0;
+   float error = SV_N - actual;
+   if (fabs(error) < 0.2f) {
+   error = 0.0f;
+   }
+   float kp_lc = -0.01;
+   float ki_lc = 0.0;
+   float kd_lc = 0.0;
 
-    integral += error * DT;
-    
-    const float I_MAX = 10.0f;
-    if (integral > I_MAX) integral = I_MAX;
-    if (integral < -I_MAX) integral = -I_MAX;
+   integral += error * DT;
 
-    float derivative = (error - prev_error) / DT;
-    prev_error = error;
+   const float I_MAX = 10.0f;
+   if (integral > I_MAX) integral = I_MAX;
+   if (integral < -I_MAX) integral = -I_MAX;
 
-    float out_v = kp_lc * error + ki_lc * integral + kd_lc * derivative;
-    std::cout<<"\tout_v"<<out_v<<"\n";
+   float derivative = (error - prev_error) / DT;
+   prev_error = error;
 
-    if (out_v > 10.0f) out_v = 10.0f;
-    if (out_v < -10.0f) out_v = -10.0f;
+   float out_v = kp_lc * error + ki_lc * integral + kd_lc * derivative;
+   std::cout<<"\tout_v"<<out_v<<"\n";
 
-    //int16_t ao_raw = Voltage_to_raw(out_v);
-    int16_t ao_raw = Voltage_to_raw(0);
+   if (out_v > 10.0f) out_v = 10.0f;
+   if (out_v < -10.0f) out_v = -10.0f;
 
-    printf("LC_PID: SV=%.1f N | Actual=%.1f N | Err=%.1f N | Out=%.3f V | Raw=%d\n", SV_N, actual, error, out_v, ao_raw);
-    return ao_raw;
-    //return 0;
+//int16_t ao_raw = Voltage_to_raw(out_v);
+int16_t ao_raw = Voltage_to_raw(0);
+
+printf("LC_PID: SV=%.1f N | Actual=%.1f N | Err=%.1f N | Out=%.3f V | Raw=%d\n", SV_N, actual, error, out_v, ao_raw);
+return ao_raw;
+//return 0;
 }
 */
 
@@ -521,15 +559,15 @@ float Ceiling_limit(float value)
 }
 
 /*
-int16_t LC_PID(float SV)
-{
-	//std::cout<<"SV ::"<<SV;
-	SV = Ceiling_limit((SV/10)*3275);
-	float error = SV - getLoad();
-	total_error =total_error + error;
-	diff_error = error - prev_error;
-	prev_error =error; 
-	return (kp*error + ki*total_error*DT + kd*diff_error/DT);
+   int16_t LC_PID(float SV)
+   {
+//std::cout<<"SV ::"<<SV;
+SV = Ceiling_limit((SV/10)*3275);
+float error = SV - getLoad();
+total_error =total_error + error;
+diff_error = error - prev_error;
+prev_error =error; 
+return (kp*error + ki*total_error*DT + kd*diff_error/DT);
 }
 */
 
@@ -595,12 +633,13 @@ void CS_LOGIC(int FireCount){
 void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 {
 	Time[mqtt_buf][no_count] = ((float)time_cs.tv_sec - (start_tm.tv_sec)) + ((float)time_cs.tv_nsec/(1'000'000'000) - (float)start_tm.tv_nsec/(1'000'000'000));
-	Angle[mqtt_buf][no_count] = EMAmovingAverage(((float)getLVDTpos()),0.1);
+	Angle[mqtt_buf][no_count] = EMAmovingAverage(((float)getLVDTpos()),0.01);
 	//Angle[mqtt_buf][no_count] = ((float)getLVDTpos()),0.1;
 	d_dt.push(CV_Angle[BufferIndex][CyFireCount]);
 	Displacement[mqtt_buf][no_count] = d_dt.front();d_dt.pop();
 	//Force[mqtt_buf][no_count] = EMAmovingAverage(((float)getLoad()/3275)*10,0.01);
-	Force[mqtt_buf][no_count] = getLoad() ; 
+	float currentVal = getLoad();
+	Force[mqtt_buf][no_count] = (currentVal > 0) ? currentVal : 0;
 }
 
 void gain_update(){
@@ -704,8 +743,10 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 void SAFETY_CHECK(float actual_mm)
 {
 	//if((actual_mm < -11.5f) || (actual_mm > 11.5f))
-	if((actual_mm < -9.5f) || (actual_mm > 10.5f))
+	if((actual_mm < -50.5f) || (actual_mm > 4.5f))
 	{
+		//ENTER_EMR();
+		Position_PI(0);
 		std::cout<<"\tactual_mm"<<actual_mm<<"/n";
 		STATE = EMR_STATE;
 	}
@@ -718,6 +759,7 @@ void REAL_Mode_Run(){
 	total_error = 0;
 	prev_error = 0;
 	LIMT_COUNTER_DATA = 0;
+
 	if(STATE == BIAS_STATE)
 	{
 		for(int temp=1;temp<=1000;temp++)

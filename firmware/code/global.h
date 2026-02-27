@@ -199,6 +199,7 @@ extern bool 			SINGLE_BUF	;
 extern float 			ST_;
 
 extern bool 			LVDT_ZERO;
+extern bool			LC_ZERO;
 extern float			LVDT_RESOLUTION;
 extern bool 		        LIMITER;
 extern bool 		        LIMITER_MODE;

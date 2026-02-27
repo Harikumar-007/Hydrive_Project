@@ -89,6 +89,7 @@ bool 			COUNTER_RUNNING = 	false;
 bool 			SINGLE_BUF	= 	false;
 bool 			PRESSURE	=	false;
 bool 			LVDT_ZERO	=	false;
+bool			LC_ZERO		=	false;
 bool 			SET_EMR		=	false;
 
 int 			RUN_COUNTER_DATA	=	0;

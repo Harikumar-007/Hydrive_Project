@@ -21,6 +21,7 @@ int getLVDT();
 
 
 void LVDT_Zero_Set();
+void LOADCELL_Zero_set();
 float getLVDTpos();
 void recv_domain();
 void send_domain();

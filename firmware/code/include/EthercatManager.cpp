@@ -13,13 +13,23 @@
 //#define RAW_TO_MM_GAIN  (-9.9964063580e-07)
 //#define RAW_ZERO_COUNT  250951.91
 
+/*
+// Prev working gains
 #define RAW_TO_MM_GAIN   -4.9966817455e-06  // mm per count
 #define RAW_ZERO_COUNT   262403.16 
 #define RAW_TO_MM_OFFSET (1.3109)
+*/
+
+// Gain which currently worked on Hyd. sys
+#define RAW_ZERO_COUNT   (-320810.5)
+#define RAW_TO_MM_GAIN   (4.680e-6)
+#define RAW_TO_MM_OFFSET (0.0)
+
+
 //#define LOAD_CELL_ZERO_OFFSET 165
 //#define LOAD_CELL_N_PER_COUNT 0.00909f
 
-#define LOAD_CELL_ZERO_OFFSET 118
+//#define LOAD_CELL_ZERO_OFFSET 118
 #define LOAD_CELL_N_PER_COUNT 0.008844996659f
 /****************************************************************************/
 double FREQUENCY_HZ = 1;
@@ -37,6 +47,7 @@ int16_t a4_Temp = 0;
 static int LVDT_VAL;
 
 static int16_t HomingAO = 0;
+int     LOAD_CELL_ZERO_OFFSET = 118;
 
 byte_to_bit_t byte_to_bit,byte_to_bit_op;
 
@@ -129,21 +140,21 @@ static int   last_load_raw = 0;
 /*************** EL3356 PDO CONFIG ****************/
 
 static ec_pdo_entry_info_t el3356_pdo_entries[] = {
-    {0x6000, 0x01, 16},   // Status word
-    {0x6000, 0x11, 32},   // Measured value (signed)
+	{0x6000, 0x01, 16},   // Status word
+	{0x6000, 0x11, 32},   // Measured value (signed)
 };
 
 static ec_pdo_info_t el3356_pdos[] = {
-    {0x1a00, 1, &el3356_pdo_entries[0]}, // Status PDO
-    {0x1a01, 1, &el3356_pdo_entries[1]}, // Value PDO
+	{0x1a00, 1, &el3356_pdo_entries[0]}, // Status PDO
+	{0x1a01, 1, &el3356_pdo_entries[1]}, // Value PDO
 };
 
 static ec_sync_info_t el3356_syncs[] = {
-    {0, EC_DIR_OUTPUT, 0, NULL, EC_WD_DISABLE}, // SM0 Mailbox OUT
-    {1, EC_DIR_INPUT,  0, NULL, EC_WD_DISABLE}, // SM1 Mailbox IN
-    {2, EC_DIR_OUTPUT, 0, NULL, EC_WD_DISABLE}, // SM2 RxPDO (unused)
-    {3, EC_DIR_INPUT,  2, el3356_pdos, EC_WD_DISABLE}, // SM3 TxPDO
-    {0xff}
+	{0, EC_DIR_OUTPUT, 0, NULL, EC_WD_DISABLE}, // SM0 Mailbox OUT
+	{1, EC_DIR_INPUT,  0, NULL, EC_WD_DISABLE}, // SM1 Mailbox IN
+	{2, EC_DIR_OUTPUT, 0, NULL, EC_WD_DISABLE}, // SM2 RxPDO (unused)
+	{3, EC_DIR_INPUT,  2, el3356_pdos, EC_WD_DISABLE}, // SM3 TxPDO
+	{0xff}
 };  // EL3356 Sync manager
 
 /********************************** PDO CONFIG *****************************************/
@@ -370,7 +381,7 @@ double raw_to_V(int16_t r) {
 static bool initialized = false;
 static double current_ema = 0;
 
-/*
+
 // Function to compute the Exponential Moving Average (EMA)
 static double Dist_EMAmovingAverage(double value,double alpha) {
 	if (!initialized) {
@@ -380,24 +391,23 @@ static double Dist_EMAmovingAverage(double value,double alpha) {
 		initialized = true;
 	} else {
 		// Update the EMA
-		alpha = 0.1;
 		current_ema = alpha * value + (1 - alpha) * current_ema;
 	}
 	return current_ema;
 }
-*/
+
 
 float getLVDTpos(){
 	int32_t raw = EC_READ_S32(domain1_pd + lvdt_pos);
 	//return Dist_EMAmovingAverage(LVDT_VAL*LVDT_RESOLUTION,0.005);
 	//float raw_mm = LVDT_VAL / LVDT_RESOLUTION;
-	
+
 	//float pos_raw = (LVDT_RAW_TO_MM_GAIN * raw) + LVDT_RAW_TO_MM_OFFSET;
-	
+
 	double pos_raw = RAW_TO_MM_GAIN * (raw - RAW_ZERO_COUNT);
 
 	//printf("\tpos_raw value is  = %d \n", pos_raw);
-	//float filtered = Dist_EMAmovingAverage(raw_mm, 0.0001f);
+	float filtered = Dist_EMAmovingAverage(pos_raw, 0.5f);
 	//std::cout << LVDT_VAL<<"||"<<raw_mm<<"||"<<filtered<<"\n";
 	// SENSOR_INVALID → AL001
 	return pos_raw;
@@ -414,6 +424,15 @@ void LVDT_Zero_Set()
 	} else {
 		std::cerr << "Error: Cannot open file for writing.\n";
 	}
+}
+
+void LOADCELL_Zero_set(){
+	if (LC_ZERO){
+		std::cout<<"\tLC_Zero_set\n";
+		LOAD_CELL_ZERO_OFFSET = EC_READ_S32(domain1_pd + load_cell_val);
+		LC_ZERO = false;
+	}
+
 }
 
 int init_ethercat()
@@ -469,21 +488,21 @@ int init_ethercat()
 		return -1;
 	}
 	/******************EL3356 SDO Configs**************/
-	 ec_slave_config_t *sc_lc;
+	ec_slave_config_t *sc_lc;
 
-  	 sc_lc = ecrt_master_slave_config( master,0,10, 0x00000002, 0x0d1c3052); 
+	sc_lc = ecrt_master_slave_config( master,0,10, 0x00000002, 0x0d1c3052); 
 
-         if (!sc_lc) {
-        	printf("EL3356 slave config failed\n");
-        	return -1;
-   	 }
+	if (!sc_lc) {
+		printf("EL3356 slave config failed\n");
+		return -1;
+	}
 
-    	if (ecrt_slave_config_pdos(sc_lc, EC_END, el3356_syncs)) {
-       		 printf("EL3356 PDO config failed\n");
-        	return -1;
-    	}
+	if (ecrt_slave_config_pdos(sc_lc, EC_END, el3356_syncs)) {
+		printf("EL3356 PDO config failed\n");
+		return -1;
+	}
 
-    		printf("EL3356 PDO configured\n");
+	printf("EL3356 PDO configured\n");
 
 	// Register PDO
 	if (ecrt_domain_reg_pdo_entry_list(domain1, domain_regs)) {
@@ -1036,45 +1055,40 @@ int16_t gettemperature()
 
 int16_t getPlantActuator()
 {
-       return A1_Temp;
+	return A1_Temp;
 }
 
 /*get the Plant Load Cell Value*/
 int getPlantLoad()
 {
-       return A2_Temp;
+	return A2_Temp;
 }
 
 /*get the Plant LVDT Value*/
 int getPlantLVDT()
 {
-       return A3_Temp;
+	return A3_Temp;
 }
 
 /*get the Plant LVDT Value*/
 int getLVDT()
 {
-       return getPlantLVDT();
+	return getPlantLVDT();
 }
 
 float getLoad()
 {
 	LC_Raw    = EC_READ_S32(domain1_pd + load_cell_val);
-
-	//return LC_Raw * SCALE_N_PER_COUNT;
-        //return ((float)(LC_Raw - 165) ) * 0.00884499f;
-
-	//printf(" The LC_RAW:: %d converted newton is = %f\n",(LC_Raw - LOAD_CELL_ZERO_OFFSET), ((float)(LC_Raw - LOAD_CELL_ZERO_OFFSET)) * LOAD_CELL_N_PER_COUNT);	
 	return ((float)(LC_Raw - LOAD_CELL_ZERO_OFFSET)) * LOAD_CELL_N_PER_COUNT;
 
 }
 
 /*float getLoad_N()
-{
-	int32_t raw = getLoad();
-	constexpr float N_PER_COUNT = 9.80665f / 1100.0f;
-	return raw * N_PER_COUNT;
-}*/
+  {
+  int32_t raw = getLoad();
+  constexpr float N_PER_COUNT = 9.80665f / 1100.0f;
+  return raw * N_PER_COUNT;
+  }*/
 
 void Ethercat_Run()
 {
@@ -1085,6 +1099,7 @@ void Ethercat_Run()
 		int32_t load_raw = EC_READ_S32(domain1_pd + load_cell_val);
 		//printf("Load Cell RAW = %d\n", load_raw);
 		Encoder   = ON_M;
+
 		JOG_VALUE = EC_READ_S32(domain1_pd + encoder_values);
 		//std::cout<<"\tdi_out"<<di_out<<"\n";
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
@@ -1131,8 +1146,11 @@ void Ethercat_Run()
 		}
 		if(STATE == IDLE_STATE)
 		{
+			LOADCELL_Zero_set();
 			EC_WRITE_S16(domain1_pd + ao1, HomingAO);
+
 		}
+
 		EC_WRITE_S16(domain1_pd + ao1, HomingAO);
 #if 0
 		if (STATE == RUNNING_STATE)
