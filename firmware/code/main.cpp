@@ -6,7 +6,18 @@
 #include <stdexcept>
 #include <sys/mman.h>
 #include <cerrno>
-
+#include <queue>
+#include <mutex>
+#include <fstream>
+std::queue<std::string> log_queue;
+std::mutex log_mutex;
+extern std::string getCurrentDateTimeWithNanoseconds();
+void push_log(const std::string& msg)
+	{
+	std::string timestamp = getCurrentDateTimeWithNanoseconds();
+	std::lock_guard<std::mutex> lock(log_mutex);
+	log_queue.push("[" + timestamp + "] " + msg + "\n");
+	}
 std::thread GUI_task;	//GUI To get JSON Data
 std::thread CS_task;	//Control System Thread for Motors
 std::thread MQTT_task;	//Mqtt send and recv using TCP

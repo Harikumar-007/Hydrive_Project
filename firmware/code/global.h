@@ -23,6 +23,7 @@
 #include "include/EthercatManager.h"
 #include <boost/math/interpolators/cardinal_cubic_b_spline.hpp>
 #include <queue>
+#include <mutex>
 #pragma once
 
 void LockMemory();   // declare function here
@@ -289,6 +290,9 @@ extern Alarm_t			Alarm_code;
 extern float LOAD_OUT ;
 extern float LVDT_OUT ;
 extern uint16_t digi_out;
+extern std::queue<std::string> log_queue; // For log the events
+extern std::mutex log_mutex; // mutex class
+void push_log(const std::string& msg);
 
 static inline uint64_t get_time_ns()
 	{

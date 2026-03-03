@@ -736,6 +736,8 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 		LIMITER_IP = ON_M;
 		std::cout<<" inside EMR_STATE"<<"\n";
 		STATE = EMR_STATE;
+		push_log("[LIMIT_EXCEEDED] The internal Limiter Counter exceeded the threshold of " + std::to_string(LIMIT_COUNT) + " cycles.");
+
 	}
 
 }

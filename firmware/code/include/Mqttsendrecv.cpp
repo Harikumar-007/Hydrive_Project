@@ -416,6 +416,7 @@ void MyCallback::action_parser(std::string json_val){
 				{
 					std::cout<<"Limiter true\n";
 					LIMITER = true;
+					push_log("[LIMITER] Limiter Exit Triggered - Test Stopped. Alarm and Reset indicators active. [Progress: " + std::to_string(RUN_COUNTER_DATA) + " / " + std::to_string(LIMT_COUNTER_DATA) + "]");
 				}
 				if(pair.second == "False")
 				{
@@ -589,6 +590,8 @@ void Mqttsendrecv::running_mode_data_parse(){
 	//std::cout << str_pub<<"\n";
 	mqtt::message_ptr pubmsg = mqtt::make_message( "wave/data", str_pub);
 	client_.publish(pubmsg)->wait();
+        push_log("[WAVE_DATA] Feedback Source: " + feedback_file + " | Progress: [" + std::to_string(RUN_COUNTER_DATA) + "/" + std::to_string(LIMT_COUNTER_DATA) + "] | Data: " + str_pub);
+ //}
 
 }
 
@@ -687,5 +690,6 @@ void ProcessAlarm()
 	digi_out |= 8;   // RESET LED
 
 	printf("[ALARM TRIGGERED] → %s → System entered EMR_STATE\n",alarm_to_str(Alarm_code).c_str());
+	push_log("[ALARM TRIGGERED] -> " + alarm_to_str(Alarm_code) + " -> System entered EMR_STATE (EMR Pressed)");
 }
 
