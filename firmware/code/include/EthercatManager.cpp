@@ -25,6 +25,10 @@
 #define RAW_TO_MM_GAIN   (4.680e-6)
 #define RAW_TO_MM_OFFSET (0.0)
 
+//Gain cal from Hydraulic system:
+#define RAW_ZERO_COUNT   (-1489580.0)
+#define RAW_TO_MM_GAIN   (4.80e-6)
+
 
 //#define LOAD_CELL_ZERO_OFFSET 165
 //#define LOAD_CELL_N_PER_COUNT 0.00909f
@@ -410,6 +414,8 @@ float getLVDTpos(){
 	float filtered = Dist_EMAmovingAverage(pos_raw, 0.5f);
 	//std::cout << LVDT_VAL<<"||"<<raw_mm<<"||"<<filtered<<"\n";
 	// SENSOR_INVALID → AL001
+	if(pos_raw > 0) pos_raw += 2.5;
+	else pos_raw -= 2.5;
 	return pos_raw;
 }
 
@@ -543,9 +549,16 @@ void IDLE_Ethercat_Check()
 {
 	EC_WRITE_S16(domain1_pd + ao1, V_to_raw(0));
 	Digi_Input.dgi = EC_READ_U16(domain1_pd + ch1_inp);
+
+	if (STATE == LEARNING_STATE){
+		std::cout<<"\tSTATE == LEARNING_STATE\n";
+		Position_PI(0);
+	}
+
 	uint8_t current_button_state          = Digi_Input.dg.MOTOR_ON_SW;
 	uint8_t current_pressure_button_state = Digi_Input.dg.Pressure_up_SW;
 	bool fault_emr =  Digi_Input.dg.Emr_SW || Digi_Input.dg.Filter_SW || Digi_Input.dg.Oil_Level_SW  || Digi_Input.dg.Error_In_SW || Digi_Input.dg.Over_Current_SW;
+
 
 	/************** EMR / FAULT HANDLING **************/
 	if (STATE == EMR_STATE){
@@ -1092,39 +1105,22 @@ float getLoad()
 
 void Ethercat_Run()
 {
+
+	if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE || STATE == EMR_STATE)
+	{
+		IDLE_Ethercat_Check();
+	}
 	if (!sending && ethercat_running)
 	{
 		ecrt_master_receive(master);
 		ecrt_domain_process(domain1);
 		int32_t load_raw = EC_READ_S32(domain1_pd + load_cell_val);
-		//printf("Load Cell RAW = %d\n", load_raw);
 		Encoder   = ON_M;
 
 		JOG_VALUE = EC_READ_S32(domain1_pd + encoder_values);
-		//std::cout<<"\tdi_out"<<di_out<<"\n";
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 		EC_WRITE_S16(domain1_pd + ao3, V_to_raw(+10.0));
 		EC_WRITE_S16(domain1_pd + ao2,((float)(LVDT_VAL / LVDT_RESOLUTION)*3282));
-		//EC_WRITE_S16(domain1_pd + ao2,((float)(LVDT_VAL / LVDT_RESOLUTION)*3282));
-
-#if 0
-		/******************** ANALOG I/O MONITORING ********************/
-		EC_WRITE_S16(domain1_pd + ao1, V_to_raw(+8.0));
-
-		// Read EL3008 Analog Inputs
-		double AI1 = raw_to_V(EC_READ_S16(domain1_pd + ai1));
-		double AI2 = raw_to_V(EC_READ_S16(domain1_pd + ai2));
-		double AI3 = raw_to_V(EC_READ_S16(domain1_pd + ai3));
-		double AI4 = raw_to_V(EC_READ_S16(domain1_pd + ai4));
-
-		printf("=========== ANALOG I/O MONITOR ===========\n\n");
-		printf("EL4134 AO1 Output : +5.000 V\n");
-		printf("EL3008 Analog Inputs:\n");
-		printf("ai1:%d  ai2:%d  ai3:%d  ai4:%d\n",ai1, ai2, ai3, ai4);
-		printf("\n");
-
-		/**************** END ANALOG I/O ****************/
-#endif
 		if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE || STATE == EMR_STATE)
 		{
 			IDLE_Ethercat_Check();
@@ -1152,14 +1148,7 @@ void Ethercat_Run()
 		}
 
 		EC_WRITE_S16(domain1_pd + ao1, HomingAO);
-#if 0
-		if (STATE == RUNNING_STATE)
-		{
-			EC_WRITE_S16(domain1_pd + ao3, V_to_raw(10.0));
-		}else{
-			EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
-		}
-#endif
+			/*Add the PID Code here*/
 		ecrt_domain_queue(domain1);
 		ecrt_master_send(master);
 	}

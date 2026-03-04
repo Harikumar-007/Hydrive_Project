@@ -88,10 +88,11 @@ double interpolate_kp(float SV)
 	return kp1 + frac * (kp2 - kp1);
 }
 
-
+/*
+ * Servo_motor gain values:
 constexpr double LUT[16][11] = {
 
-	/*mm\hz  0	 1       2       3       4       5       6       7      8     9    10 */
+	//mm\hz  0	 1       2       3       4       5       6       7      8     9    10 
 	{  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN }, // 0
 	{  NAN, -0.08,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN }, // 1
 	{  NAN, -0.115, -0.185, -0.215, -0.255, -0.315, -0.425, -0.575,  NAN,  NAN,  NAN }, // 2
@@ -110,11 +111,49 @@ constexpr double LUT[16][11] = {
 	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }  // 15
 
 };
+*/
 
+/* Servo_motor gain values: */
+constexpr double LUT[31][11] = {
+
+//mm\hz	    0	  1     2	  3       4       5      6       7       8     9    10 
+	{  NAN,  NAN,   NAN,     NAN,    NAN,    NAN,   NAN,    NAN,    NAN,  NAN,  NAN },			// 0
+	{  NAN, -0.1,  	NAN,     NAN,    NAN,    NAN,   NAN,    NAN,    NAN,  NAN,  NAN }, 			// 1
+	{  NAN, -0.1, -0.1, -0.1, -0.255, -0.315, -0.425, -0.575, NAN,  NAN,  NAN }, 	// 2
+	{  NAN, -0.1, -0.1, -0.1, -0.255, -0.315, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 3
+	{  NAN, -0.1, -0.1, -0.1, -0.248,-0.325, -0.425, -0.565,  NAN,  NAN,  NAN }, 	// 4
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, 	// 5
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 6
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 7
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 8
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 9
+	{  NAN, -0.1, -0.1, -0.1, -0.24, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, 	// 10
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.685, -0.705, NAN,  NAN,  NAN },	// 11
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.745, -0.855, NAN,  NAN,  NAN }, 	// 12
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN }, 	// 13
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN }, 	// 14
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN },  	// 15
+	{  NAN, -0.1, -0.1, -0.1, -0.255, -0.315, -0.425, -0.575, NAN,  NAN,  NAN }, 	// 16
+	{  NAN, -0.1, -0.1, -0.1, -0.255, -0.315, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 17
+	{  NAN, -0.1, -0.1, -0.1, -0.248, -0.325, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 18
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, 	// 19
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 20
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 21
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 22
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 23
+	{  NAN, -0.1, -0.1, -0.1, -0.24, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, 	// 24
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.685, -0.705, NAN,  NAN,  NAN },	// 25
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.745, -0.855, NAN,  NAN,  NAN }, 	// 26
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }, 	// 27
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }, 	// 28
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN },  	// 29
+	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }  	// 30
+
+};
 
 double getValue(int mm, int hz)
 {
-	if (mm < 0 || mm > 15 || hz < 1 || hz > 10)
+	if (mm < 0 || mm > 30 || hz < 1 || hz > 10)
 		return NAN;
 	std::cout<<"\t"<<"mm = "<<mm <<",Hz = "<<hz<<",Gain = "<<LUT[mm][hz]<<"\n";
 	return LUT[mm][hz];
@@ -295,10 +334,14 @@ static double pos_integral = 0.0;
 
 double Position_PI(double ref)
 {
-	static double kp = 0.35;
+	static double kp = -0.1;
 	static double prev_err = 0.0;
 	static double integral = 0.0;
 	double act = getLVDTpos();
+
+	if(act > 0) act -= 2.5;
+	else act += 2.5;
+
 	double err = ref - act;
 	integral += err;
 	double deriv = err - prev_err;
@@ -745,7 +788,7 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 void SAFETY_CHECK(float actual_mm)
 {
 	//if((actual_mm < -11.5f) || (actual_mm > 11.5f))
-	if((actual_mm < -50.5f) || (actual_mm > 4.5f))
+	if((actual_mm < -55.0f) || (actual_mm > 50.f))
 	{
 		//ENTER_EMR();
 		Position_PI(0);

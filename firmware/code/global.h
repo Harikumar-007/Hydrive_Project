@@ -167,6 +167,8 @@ void MAIN_OFF_STATE();
 void MAIN_INIT_STATE();
 std::string exec(const char *cmd);
 void MAIN_GAIN_CHECK();
+double Position_PI(double ref);
+
 
 extern	bool			ethercat_need_restart;
 extern	bool			ethercat_running;
