@@ -1,12 +1,15 @@
 #include "../global.h"
 #include "../global_02.h"
 #include "EthercatManager.h"
+#include "GainCsv.h"
 #include <queue>
 
 #define TIME 0.001
 #define ERROR_DISTANCE -00.00
 #define kv -0.005
 
+
+LUTReader lut;
 
 
 struct timespec time_cs,tm_m,prev_tm_m,start_tm;
@@ -865,6 +868,16 @@ void REAL_Mode_Run(){
 				{
 					//kp = (-1)*(Frequency_Hz/10.0f); 
 					//std::cout<<"\t\tkp"<<kp<<"\n";
+					if(GAIN_UPDATE)	
+					{
+						printf("Gain Update\n");
+						if (!lut.loadCSV("LU_TABLE.csv"))
+						{
+							return -1;
+						}
+						printf("Updated Gain Value :: %f\n",lut.getInterpolatedValue(Total_Amp, Frequency_Hz));
+						GAIN_UPDATE = false;
+					}
 					if(STATE != RUNNING_STATE)	break;
 					CS_LOGIC(CyFireCount);
 					float sv = CV_Angle[BufferIndex][CyFireCount];

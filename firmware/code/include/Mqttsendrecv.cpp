@@ -494,6 +494,12 @@ void MyCallback::action_parser(std::string json_val){
 		}
 	}
 
+	if(json_val == "gain_updated" || json_val == "\"gain_updated\"")
+	{
+		std::cout<<"Update the gain\n\n\n";
+		GAIN_UPDATE = true;
+	}
+
 	if(json_val == "counter_status" || json_val == "\"counter_status\"")
 	{
 		std::cout<<"Counter Start\n\n\n";
