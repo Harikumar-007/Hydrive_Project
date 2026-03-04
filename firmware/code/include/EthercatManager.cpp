@@ -402,21 +402,7 @@ static double Dist_EMAmovingAverage(double value,double alpha) {
 
 
 float getLVDTpos(){
-	int32_t raw = EC_READ_S32(domain1_pd + lvdt_pos);
-	//return Dist_EMAmovingAverage(LVDT_VAL*LVDT_RESOLUTION,0.005);
-	//float raw_mm = LVDT_VAL / LVDT_RESOLUTION;
-
-	//float pos_raw = (LVDT_RAW_TO_MM_GAIN * raw) + LVDT_RAW_TO_MM_OFFSET;
-
-	double pos_raw = RAW_TO_MM_GAIN * (raw - RAW_ZERO_COUNT);
-
-	//printf("\tpos_raw value is  = %d \n", pos_raw);
-	float filtered = Dist_EMAmovingAverage(pos_raw, 0.5f);
-	//std::cout << LVDT_VAL<<"||"<<raw_mm<<"||"<<filtered<<"\n";
-	// SENSOR_INVALID → AL001
-	if(pos_raw > 0) pos_raw += 2.5;
-	else pos_raw -= 2.5;
-	return pos_raw;
+	return (RAW_TO_MM_GAIN * (EC_READ_S32(domain1_pd + lvdt_pos)- RAW_ZERO_COUNT));
 }
 
 void LVDT_Zero_Set()
@@ -666,7 +652,7 @@ void IDLE_Ethercat_Check()
 			Pressure = OFF_M;
 			P_SW_state = 0;
 			digi_out &= ~2;         // clear Pressure bit
-			Encoder = OFF_M;
+			//Encoder = OFF_M;
 			LVDT = OFF_M;
 			Load_Cell = OFF_M;
 			Actuator = OFF_M;
@@ -757,7 +743,7 @@ void IDLE_Ethercat_Check()
 			printf("\n........Pressure_UP_Switch_OFF_Mode............\n");
 
 			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
-			Encoder = OFF_M;
+			//Encoder = OFF_M;
 			LVDT = OFF_M;
 			Load_Cell = OFF_M;
 			Actuator = OFF_M;
@@ -1115,9 +1101,12 @@ void Ethercat_Run()
 		ecrt_master_receive(master);
 		ecrt_domain_process(domain1);
 		int32_t load_raw = EC_READ_S32(domain1_pd + load_cell_val);
-		Encoder   = ON_M;
-
-		JOG_VALUE = EC_READ_S32(domain1_pd + encoder_values);
+		if(STATE != EMR_STATE)
+		{
+		   Encoder   = ON_M;
+          	   JOG_VALUE = EC_READ_S32(domain1_pd + encoder_values);
+		   //printf("the encoder value is %d \n",JOG_VALUE);
+		}
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 		EC_WRITE_S16(domain1_pd + ao3, V_to_raw(+10.0));
 		EC_WRITE_S16(domain1_pd + ao2,((float)(LVDT_VAL / LVDT_RESOLUTION)*3282));

@@ -113,41 +113,41 @@ constexpr double LUT[16][11] = {
 };
 */
 
-/* Servo_motor gain values: */
+/* Hydraulic system gain values: */
 constexpr double LUT[31][11] = {
 
 //mm\hz	    0	  1     2	  3       4       5      6       7       8     9    10 
 	{  NAN,  NAN,   NAN,     NAN,    NAN,    NAN,   NAN,    NAN,    NAN,  NAN,  NAN },			// 0
-	{  NAN, -0.1,  	NAN,     NAN,    NAN,    NAN,   NAN,    NAN,    NAN,  NAN,  NAN }, 			// 1
-	{  NAN, -0.1, -0.1, -0.1, -0.255, -0.315, -0.425, -0.575, NAN,  NAN,  NAN }, 	// 2
-	{  NAN, -0.1, -0.1, -0.1, -0.255, -0.315, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 3
-	{  NAN, -0.1, -0.1, -0.1, -0.248,-0.325, -0.425, -0.565,  NAN,  NAN,  NAN }, 	// 4
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, 	// 5
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 6
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 7
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 8
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 9
-	{  NAN, -0.1, -0.1, -0.1, -0.24, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, 	// 10
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.685, -0.705, NAN,  NAN,  NAN },	// 11
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.745, -0.855, NAN,  NAN,  NAN }, 	// 12
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN }, 	// 13
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN }, 	// 14
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN },  	// 15
-	{  NAN, -0.1, -0.1, -0.1, -0.255, -0.315, -0.425, -0.575, NAN,  NAN,  NAN }, 	// 16
-	{  NAN, -0.1, -0.1, -0.1, -0.255, -0.315, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 17
-	{  NAN, -0.1, -0.1, -0.1, -0.248, -0.325, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 18
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, 	// 19
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 20
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 21
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 22
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 23
-	{  NAN, -0.1, -0.1, -0.1, -0.24, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, 	// 24
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.685, -0.705, NAN,  NAN,  NAN },	// 25
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305, -0.745, -0.855, NAN,  NAN,  NAN }, 	// 26
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }, 	// 27
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }, 	// 28
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN },  	// 29
-	{  NAN, -0.1, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }  	// 30
+	{  NAN, -0.2,  	NAN,     NAN,    NAN,    NAN,   NAN,    NAN,    NAN,  NAN,  NAN }, 			// 1
+	{  NAN, -0.2, -0.1, -0.1, -0.255, -0.315, -0.425, -0.575, NAN,  NAN,  NAN }, 	// 2
+	{  NAN, -0.2, -0.1, -0.1, -0.255, -0.315, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 3
+	{  NAN, -0.2, -0.1, -0.1, -0.248,-0.325, -0.425, -0.565,  NAN,  NAN,  NAN }, 	// 4
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, 	// 5
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 6
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 7
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 8
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 9
+	{  NAN, -0.20, -0.1, -0.1, -0.24, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, 	// 10
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.685, -0.705, NAN,  NAN,  NAN },	// 11
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.745, -0.855, NAN,  NAN,  NAN }, 	// 12
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN }, 	// 13
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN }, 	// 14
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN },  	// 15
+	{  NAN, -0.2, -0.1, -0.1, -0.255, -0.315, -0.425, -0.575, NAN,  NAN,  NAN }, 	// 16
+	{  NAN, -0.2, -0.1, -0.1, -0.255, -0.315, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 17
+	{  NAN, -0.2, -0.1, -0.1, -0.248, -0.325, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 18
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, 	// 19
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 20
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 21
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 22
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 23
+	{  NAN, -0.2, -0.1, -0.1, -0.24, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, 	// 24
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.685, -0.705, NAN,  NAN,  NAN },	// 25
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.745, -0.855, NAN,  NAN,  NAN }, 	// 26
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }, 	// 27
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }, 	// 28
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN },  	// 29
+	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }  	// 30
 
 };
 
@@ -338,10 +338,10 @@ double Position_PI(double ref)
 	static double prev_err = 0.0;
 	static double integral = 0.0;
 	double act = getLVDTpos();
-
+/*
 	if(act > 0) act -= 2.5;
 	else act += 2.5;
-
+*/
 	double err = ref - act;
 	integral += err;
 	double deriv = err - prev_err;
@@ -352,7 +352,7 @@ double Position_PI(double ref)
 	if (out > 1.0) out = 1.0;
 	if (out < -1.0) out = -1.0;
 
-	printf("Expected=%2.3f Actual=%2.3f Error=%2.3f AO=%d\n", ref, act, err);
+	//printf("Expected=%2.1f Actual=%2.1f Error=%2.1f AO=%d\n", ref, act, err);
 
 	//printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
 	prev_err = err;
@@ -463,7 +463,7 @@ int16_t LVDT_PID(float SV)
 	if (out < -10.0) out = -10.0;
 	int16_t ao = Voltage_to_raw(out);
 
-	printf("time=%.6f LVDT PID::Expected=%8.3f Actual=%8.3f Actual_EMA=%8.3f  Error=%8.3f AO=%d Kp_gain=%.3f\n",elapsed,SV,Act,EMAmovingAverage(Act,0.1),error,ao,kp);
+	//printf("time=%.6f LVDT PID::Expected=%8.3f Actual=%8.3f Actual_EMA=%8.3f  Error=%8.3f AO=%d Kp_gain=%.3f\n",elapsed,SV,Act,EMAmovingAverage(Act,0.1),error,ao,kp);
 	return ao;
 }
 
@@ -676,11 +676,9 @@ void CS_LOGIC(int FireCount){
 void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 {
 	Time[mqtt_buf][no_count] = ((float)time_cs.tv_sec - (start_tm.tv_sec)) + ((float)time_cs.tv_nsec/(1'000'000'000) - (float)start_tm.tv_nsec/(1'000'000'000));
-	Angle[mqtt_buf][no_count] = EMAmovingAverage(((float)getLVDTpos()),0.01);
-	//Angle[mqtt_buf][no_count] = ((float)getLVDTpos()),0.1;
+	Angle[mqtt_buf][no_count] = (float)getLVDTpos();
 	d_dt.push(CV_Angle[BufferIndex][CyFireCount]);
 	Displacement[mqtt_buf][no_count] = d_dt.front();d_dt.pop();
-	//Force[mqtt_buf][no_count] = EMAmovingAverage(((float)getLoad()/3275)*10,0.01);
 	float currentVal = getLoad();
 	Force[mqtt_buf][no_count] = (currentVal > 0) ? currentVal : 0;
 }
