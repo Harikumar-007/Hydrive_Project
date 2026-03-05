@@ -355,7 +355,7 @@ double Position_PI(double ref)
 	if (out > 1.0) out = 1.0;
 	if (out < -1.0) out = -1.0;
 
-	//printf("Expected=%2.1f Actual=%2.1f Error=%2.1f AO=%d\n", ref, act, err);
+	printf("Expected=%2.1f Actual=%2.1f Error=%2.1f Gain=%.2f\n", ref, act, err ,kp);
 
 	//printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
 	prev_err = err;
@@ -466,7 +466,7 @@ int16_t LVDT_PID(float SV)
 	if (out < -10.0) out = -10.0;
 	int16_t ao = Voltage_to_raw(out);
 
-	//printf("time=%.6f LVDT PID::Expected=%8.3f Actual=%8.3f Actual_EMA=%8.3f  Error=%8.3f AO=%d Kp_gain=%.3f\n",elapsed,SV,Act,EMAmovingAverage(Act,0.1),error,ao,kp);
+	printf("time=%.6f LVDT PID::Expected=%8.3f Actual=%8.3f  Error=%8.3f AO=%d Kp_gain=%.3f\n",elapsed,SV,Act,error,ao,kp);
 	return ao;
 }
 
@@ -845,7 +845,7 @@ void REAL_Mode_Run(){
 		//std::cout<<"OUT OF FIRING COUNT------------------------------------------------------\n";
 		clock_gettime(CLOCK_MONOTONIC,&time_cs);
 		IDLE_pop_fill();
-		gain_update();
+		//gain_update();
 		while(!CycleCompleted)
 		{
 			//sending = true;
@@ -856,7 +856,7 @@ void REAL_Mode_Run(){
 			clock_gettime(CLOCK_MONOTONIC,&start_tm);
 
 			if(Wave_type != "constant"){
-				kp = getValue(Total_Amp , Frequency_Hz);
+				//kp = getValue(Total_Amp , Frequency_Hz);
 				//std::cout<<"\tkp ="<<kp<<"\n";
 				updateQueueSize(d_dt, Frequency_Hz);
 				float prev_mm = 0.0f;
@@ -871,10 +871,11 @@ void REAL_Mode_Run(){
 					if(GAIN_UPDATE)	
 					{
 						printf("Gain Update\n");
-						if (!lut.loadCSV("LU_TABLE.csv"))
+						if (!lut.loadCSV("/home/erl/Documents/CSV_GAIN_test/LU_TABLE.csv"))
 						{
-							return -1;
+							return;
 						}
+						kp = lut.getInterpolatedValue(Total_Amp, Frequency_Hz);
 						printf("Updated Gain Value :: %f\n",lut.getInterpolatedValue(Total_Amp, Frequency_Hz));
 						GAIN_UPDATE = false;
 					}

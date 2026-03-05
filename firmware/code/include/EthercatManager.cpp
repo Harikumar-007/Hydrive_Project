@@ -643,15 +643,18 @@ void IDLE_Ethercat_Check()
 			// Motor ON
 			digi_out |= 1;        
 			Motor = ON_M;
+			//di_out |= 64;
 			printf("........Motor_ON_Switch_ON_State............\n");
 		} else {
 			// Motor OFF
-			digi_out &= ~1;       
+			digi_out &= ~1;
+		        //di_out   &= ~64;	
 			Motor = OFF_M;
 			printf("........Motor_ON_Switch_OFF_State...........\n");
 			Pressure = OFF_M;
 			P_SW_state = 0;
 			digi_out &= ~2;         // clear Pressure bit
+			//di_out   &= ~128;
 			//Encoder = OFF_M;
 			LVDT = OFF_M;
 			Load_Cell = OFF_M;
@@ -660,8 +663,8 @@ void IDLE_Ethercat_Check()
 			Oil_Level = OFF_M;
 			Oil_Temperature = OFF_M;
 			Oil_Current = OFF_M;
-			di_out = 4;
-			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+			//di_out = 4;
+			//EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 		}
 		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
 	}
@@ -688,7 +691,7 @@ void IDLE_Ethercat_Check()
 		Oil_Level = OFF_M;
 		Oil_Temperature = OFF_M;
 		Oil_Current = OFF_M;
-		di_out = 0;
+		di_out = 192;
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
 	}
@@ -720,7 +723,7 @@ void IDLE_Ethercat_Check()
 		if (P_SW_state) {
 			Pressure = ON_M;
 			digi_out |= 2;     // bit1 = 1
-
+   			//di_out |= 128;
 			printf("\n........Pressure_UP_Switch__ON_Mode............\n");
 
 			Encoder = ON_M;
@@ -733,13 +736,13 @@ void IDLE_Ethercat_Check()
 			Oil_Level = OFF_M;
 			Oil_Temperature = OFF_M;
 			Oil_Current = OFF_M;
-			di_out = 0;
-			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+			//di_out = 0;
+			//EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 
 		} else {
 			Pressure = OFF_M;
 			digi_out &= ~2;   // clear bit1
-
+  			//di_out &= ~128;
 			printf("\n........Pressure_UP_Switch_OFF_Mode............\n");
 
 			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
@@ -751,8 +754,8 @@ void IDLE_Ethercat_Check()
 			Oil_Level = OFF_M;
 			Oil_Temperature = OFF_M;
 			Oil_Current = OFF_M;
-			di_out = 4;
-			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+			//di_out = 4;
+			//EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 		}
 		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
 	}
@@ -771,17 +774,34 @@ void IDLE_Ethercat_Check()
 			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 		}
 	}
-
 	EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
-	if (Motor == ON_M && Pressure == ON_M && (STATE == IDLE_STATE || STATE == LEARNING_STATE || STATE == RUNNING_STATE))
+	di_out = 0;
+	if (Motor == ON_M)
+		{
+   		 di_out |= 64;   // Pin7 HIGH
+		}
+	if (Pressure == ON_M)
+		{
+    		di_out |= 128;  // Pin8 HIGH
+		}
+	if (Motor == ON_M && Pressure == ON_M)
+		{
+    		di_out &= ~4;   // sink active
+		}
+	else
 	{
-		di_out = 0;
+   		 di_out |= 4;    // servo OFF
+	}
+	EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+	/*if (Motor == ON_M && Pressure == ON_M && (STATE == IDLE_STATE || STATE == LEARNING_STATE || STATE == RUNNING_STATE))
+	{
+		di_out = 0 + 192;
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 	}
 	else {
-		di_out = 4;
+		di_out = 4 + 0;
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
-	}
+	}*/
 }
 
 

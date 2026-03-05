@@ -31,6 +31,7 @@ class LUTReader
 
                         std::string line;
                         bool header=true;
+			table.clear();
 
                         while(std::getline(file,line))
                         {
