@@ -9,7 +9,8 @@
 #define kv -0.005
 #define valve_bias -0.00
 
-LUTReader lut;
+// LUTReader lut;
+LUTReader lut_kp_pos, lut_ki_pos, lut_kp_neg, lut_ki_neg;
 
 struct timespec time_cs,tm_m,prev_tm_m,start_tm;
 
@@ -22,6 +23,11 @@ static bool initialized = false;
 static double current_ema = 0;
 
 int16_t Raw_voltage = 0;
+
+double kp_pos;
+double ki_pos;
+double kp_neg;
+double ki_neg;
 
 struct timespec threadAddTimespecByNs(struct timespec ts, int64_t ns)
 {
@@ -92,25 +98,25 @@ double interpolate_kp(float SV)
 
 /*
  * Servo_motor gain values:
-constexpr double LUT[16][11] = {
+ constexpr double LUT[16][11] = {
 
-	//mm\hz  0	 1       2       3       4       5       6       7      8     9    10 
-	{  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN }, // 0
-	{  NAN, -0.08,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN }, // 1
-	{  NAN, -0.115, -0.185, -0.215, -0.255, -0.315, -0.425, -0.575,  NAN,  NAN,  NAN }, // 2
-	{  NAN, -0.250, -0.175, -0.225, -0.255, -0.315, -0.425, -0.565,  NAN,  NAN,  NAN }, // 3
-	{  NAN, -0.134, -0.18,-0.205, -0.248,-0.325, -0.425, -0.565, NAN,  NAN,  NAN }, // 4
-	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, // 5
-	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.415, -0.565,  NAN,  NAN,  NAN }, // 6
-	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.415, -0.565,  NAN,  NAN,  NAN }, // 7
-	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.405, -0.575,  NAN,  NAN,  NAN }, // 8
-	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.405, -0.575,  NAN,  NAN,  NAN }, // 9
-	{  NAN, -0.135, -0.175, -0.205, -0.24, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, // 10
-	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.685, -0.705,  NAN,  NAN,  NAN }, // 11
-	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.745, -0.855,  NAN,  NAN,  NAN }, // 12
-	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }, // 13
-	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }, // 14
-	{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }  // 15
+//mm\hz  0	 1       2       3       4       5       6       7      8     9    10 
+{  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN }, // 0
+{  NAN, -0.08,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN,  NAN }, // 1
+{  NAN, -0.115, -0.185, -0.215, -0.255, -0.315, -0.425, -0.575,  NAN,  NAN,  NAN }, // 2
+{  NAN, -0.250, -0.175, -0.225, -0.255, -0.315, -0.425, -0.565,  NAN,  NAN,  NAN }, // 3
+{  NAN, -0.134, -0.18,-0.205, -0.248,-0.325, -0.425, -0.565, NAN,  NAN,  NAN }, // 4
+{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, // 5
+{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.415, -0.565,  NAN,  NAN,  NAN }, // 6
+{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.415, -0.565,  NAN,  NAN,  NAN }, // 7
+{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.405, -0.575,  NAN,  NAN,  NAN }, // 8
+{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.405, -0.575,  NAN,  NAN,  NAN }, // 9
+{  NAN, -0.135, -0.175, -0.205, -0.24, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, // 10
+{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.685, -0.705,  NAN,  NAN,  NAN }, // 11
+{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305, -0.745, -0.855,  NAN,  NAN,  NAN }, // 12
+{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }, // 13
+{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }, // 14
+{  NAN, -0.135, -0.175, -0.205, -0.245, -0.305,  NAN,   NAN,   NAN,  NAN,  NAN }  // 15
 
 };
 */
@@ -118,7 +124,7 @@ constexpr double LUT[16][11] = {
 /* Hydraulic system gain values: */
 constexpr double LUT[31][11] = {
 
-//mm\hz	    0	  1     2	  3       4       5      6       7       8     9    10 
+	//mm\hz	    0	  1     2	  3       4       5      6       7       8     9    10 
 	{  NAN,  NAN,   NAN,     NAN,    NAN,    NAN,   NAN,    NAN,    NAN,  NAN,  NAN },			// 0
 	{  NAN, -0.2,  	NAN,     NAN,    NAN,    NAN,   NAN,    NAN,    NAN,  NAN,  NAN }, 			// 1
 	{  NAN, -0.2, -0.1, -0.1, -0.255, -0.315, -0.425, -0.575, NAN,  NAN,  NAN }, 	// 2
@@ -342,9 +348,9 @@ double Position_PI(double ref)
 	static double integral = 0.0;
 	double act = getLVDTpos();
 	//ref += 4.3;
-	
+
 	double err = ref - act;
-	integral += err*0.001;
+	integral += err * 0.001;
 	double deriv = err - prev_err;
 
 	//double out = kp * err + KI * integral + KD * deriv;
@@ -353,7 +359,7 @@ double Position_PI(double ref)
 	if (out > 1.0) 	out = 1.0;
 	if (out < -1.0) out = -1.0;
 
-	printf("Expected=%2.1f Actual=%2.1f Error=%2.1f Gain=%.2f\n", ref, act, err ,kp);
+	//printf("Expected=%2.1f Actual=%2.1f Error=%2.1f Gain=%.2f\n", ref, act, err ,kp);
 
 	//printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
 	prev_err = err;
@@ -373,36 +379,6 @@ double estimate_velocity(double pos, double dt)
 	prev_pos = pos;
 	return vel;
 }
-
-/*
-   int16_t LVDT_PID(float SV)
-   {
-   float pos = (float)getLVDTpos();
-   float dt = 0.001f;
-   static float prev_pos = 0;
-
-// Velocity estimation
-//float vel = (pos - prev_pos) / dt;
-float vel = estimate_velocity(pos, dt);;
-prev_pos = pos;
-
-float error_pos = SV - pos;
-float error_vel = -vel;  // target velocity = 0 for hold
-
-double out = kp * error_pos + kv * error_vel;
-
-if (out > 10.0) out = 10.0;
-if (out < -10.0) out = -10.0;
-
-int16_t ao = Voltage_to_raw(out);
-
-//printf("SV=%8.3f POS=%8.3f E=%8.3f AO=%d\n", SV, pos, error_pos, ao);
-
-printf("LVDT PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", SV, pos, error_pos, ao);
-return ao;
-}
-*/
-
 
 double interpolation_func(double X)
 {
@@ -448,7 +424,7 @@ int16_t LVDT_PID(float SV)
 	clock_gettime(CLOCK_MONOTONIC, &now_ts);
 	double elapsed = (now_ts.tv_sec - start_ts.tv_sec) + (now_ts.tv_nsec - start_ts.tv_nsec) / 1e9;
 
-	float Act = (-1* ((float)getLVDTpos()));
+	float Act = (float)getLVDTpos();
 	float error = SV - Act;
 	static double integral = 0.0;
 	float dt = 0.001f;
@@ -464,7 +440,7 @@ int16_t LVDT_PID(float SV)
 	if (out < -10.0) out = -10.0;
 	int16_t ao = Voltage_to_raw(out);
 
-	printf("time=%.6f LVDT PID::Expected=%8.3f Actual=%8.3f  Error=%8.3f AO=%d Kp_gain=%.3f\n",elapsed,SV,Act,error,ao,kp);
+	//printf("time=%.6f LVDT PID::Expected=%8.3f Actual=%8.3f  Error=%8.3f AO=%d Kp_gain=%.3f\n",elapsed,SV,Act,error,ao,kp);
 	return ao;
 }
 
@@ -866,17 +842,47 @@ void REAL_Mode_Run(){
 				{
 					//kp = (-1)*(Frequency_Hz/10.0f); 
 					//std::cout<<"\t\tkp"<<kp<<"\n";
-					if(GAIN_UPDATE)	
+
+
+					/*
+					   if(GAIN_UPDATE)	
+					   {
+					   printf("Gain Update\n");
+					   if (!lut.loadCSV("/home/erl/Documents/CSV_GAIN_test/LU_TABLE.csv"))
+					   {
+					   return;
+					   }
+					   kp = lut.getInterpolatedValue(Total_Amp, Frequency_Hz);
+					   printf("Updated Gain Value :: %f\n",lut.getInterpolatedValue(Total_Amp, Frequency_Hz));
+					   GAIN_UPDATE = false;
+					   }
+					   */
+
+					if (GAIN_UPDATE)
 					{
 						printf("Gain Update\n");
-						if (!lut.loadCSV("/home/erl/Documents/CSV_GAIN_test/LU_TABLE.csv"))
+
+						if (!lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
+								!lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos") ||
+								!lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg") ||
+								!lut_ki_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "ki_neg"))
 						{
 							return;
 						}
-						kp = lut.getInterpolatedValue(Total_Amp, Frequency_Hz);
-						printf("Updated Gain Value :: %f\n",lut.getInterpolatedValue(Total_Amp, Frequency_Hz));
+
+						kp_pos = lut_kp_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
+						ki_pos = lut_ki_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
+						kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
+						ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
+
+						printf("\tkp_pos = %f\n", kp_pos);
+						printf("\tki_pos = %f\n", ki_pos);
+						printf("\tkp_neg = %f\n", kp_neg);
+						printf("\tki_neg = %f\n", ki_neg);
+
 						GAIN_UPDATE = false;
 					}
+
 					if(STATE != RUNNING_STATE)	break;
 					CS_LOGIC(CyFireCount);
 					float sv = CV_Angle[BufferIndex][CyFireCount];
