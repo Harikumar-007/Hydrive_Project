@@ -790,7 +790,17 @@ void IDLE_Ethercat_Check()
            }
 	 EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
      }
-  Last_Sol_Press_state = current_sol_press_state;
+     Last_Sol_Press_state = current_sol_press_state;
+     if (STATE == EMR_STATE || Motor == OFF_M || Pressure == OFF_M)
+ 	    {
+     	      if (Sol_Motor_state || Sol_Press_state || (di_out & 16) || (di_out & 32)) {// Check for safety registor 
+              di_out &= ~16; // pin 4
+	      di_out &= ~32; //pin 5
+              Sol_Motor_state = 0; // /pin 13 1409 reset to 0 state 
+              Sol_Press_state = 0; // pin 14 1409 reset to 0 state 
+              EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+            }
+        }
 	if (STATE == STOP_STATE) {
 		if (!PRESSURE) {
 			Digi_Input.dgi = EC_READ_U16(domain1_pd + ch1_inp);
