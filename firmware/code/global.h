@@ -107,19 +107,21 @@ typedef enum{
 
 #pragma pack(1)
 typedef struct{
-	uint8_t MOTOR_ON_SW:1;
-	uint8_t Pressure_up_SW:1;
-	uint8_t RESET_SW:1;
-	uint8_t Emr_SW:1;
-	uint8_t Filter_SW:1;
-	uint8_t Oil_Level_SW:1;
-	uint8_t Error_In_SW:1;
-	uint8_t Over_Current_SW:1;
-	uint8_t Plant_SW:1;
-	uint8_t RDY:1;
-	uint8_t ALM:1;
-	uint8_t SA:1;
-	uint8_t ZSP:1;
+	uint8_t MOTOR_ON_SW:1;//1
+	uint8_t Pressure_up_SW:1;//2
+	uint8_t RESET_SW:1;//3
+	uint8_t Emr_SW:1;//4
+	uint8_t Filter_SW:1;//5
+	uint8_t Oil_Level_SW:1;//6
+	uint8_t Error_In_SW:1;//7
+	uint8_t Over_Current_SW:1;//8
+	uint8_t Plant_SW:1;//9
+	uint8_t RDY:1;//10
+	uint8_t ALM:1;//11
+	uint8_t SA:1;//12
+        uint8_t Sol_Motor:1;  // for pin 13 input as motor on for solinoid valve
+	uint8_t Sol_Pressure:1; // For pin 14 iput as pressure for solinoid valve
+	uint8_t ZSP:1;//15
 }Digi_Input_t;
 
 

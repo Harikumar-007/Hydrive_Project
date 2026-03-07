@@ -427,7 +427,7 @@ void MyCallback::action_parser(std::string json_val){
 		}
 		if(pair.first == "lvdt_data")
 		{
-			if(pair.second == "True")
+			if(pair.second == "0")
 			{
 				printf("Print 0 set \n");
 				LVDT_ZERO	=	true;

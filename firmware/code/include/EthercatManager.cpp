@@ -1,23 +1,17 @@
 #include "../global.h"
 #include "EthercatManager.h"
-/****************************************************************************/
-#define RESOLUTION	3250
 #include <fstream>
-
-//#define LVDT_RAW_TO_MM_GAIN    (-9.664e-7f)
-//#define LVDT_RAW_TO_MM_OFFSET  (-13.408f)
-
-//#define LVDT_RAW_TO_MM_GAIN    (-9.664e-7)
-//#define LVDT_RAW_TO_MM_OFFSET  (0.05152)
-
-//#define RAW_TO_MM_GAIN  (-9.9964063580e-07)
-//#define RAW_ZERO_COUNT  250951.91
+/****************************************************************************/
 
 /*
-// Prev working gains
-#define RAW_TO_MM_GAIN   -4.9966817455e-06  // mm per count
-#define RAW_ZERO_COUNT   262403.16 
-#define RAW_TO_MM_OFFSET (1.3109)
+//Gain cal from Hydraulic system:
+#define RAW_ZERO_COUNT   (-1489580.0)
+#define RAW_TO_MM_GAIN   (4.80e-6)
+*/
+
+/*
+#define RAW_ZERO_COUNT   (-1487903.53)
+#define RAW_TO_MM_GAIN   (-5.0799e-6)
 */
 
 // Gain which currently worked on Hyd. sys
@@ -25,17 +19,19 @@
 #define RAW_TO_MM_GAIN   (4.680e-6)
 #define RAW_TO_MM_OFFSET (0.0)
 
-//Gain cal from Hydraulic system:
-#define RAW_ZERO_COUNT   (-1489580.0)
-#define RAW_TO_MM_GAIN   (4.80e-6)
-
-
+#define MM_RAW_RESOLUTION 201184.84914399
+//Raw=-1,14,71,160
+//-251617
+/**************************** LOADCELL *************************************/
 //#define LOAD_CELL_ZERO_OFFSET 165
 //#define LOAD_CELL_N_PER_COUNT 0.00909f
 
 //#define LOAD_CELL_ZERO_OFFSET 118
 #define LOAD_CELL_N_PER_COUNT 0.008844996659f
-/****************************************************************************/
+/***************************************************************************/
+
+#define RESOLUTION	3250
+
 double FREQUENCY_HZ = 1;
 double AMPLITUDE_V  = 5.0;
 
@@ -74,7 +70,7 @@ static ec_slave_config_state_t sc_ana_in_state = {};
 
 /****************************************************************************/
 
-int LVDT_HOMING_POS = -476689;
+int LVDT_HOMING_POS = -320810.5;
 
 // process data
 static uint8_t *domain1_pd = NULL;
@@ -92,7 +88,10 @@ static uint8_t led_state = 0; // Motor ON/OFF toggle
 
 static uint8_t Last_P_SW_state = 0;
 static uint8_t P_SW_state = 0; //  Pressure Up toggle
-
+static uint8_t Last_Sol_Motor_state = 0;  //  toggle change variable for pin 13 sol motor
+static uint8_t Sol_Motor_state = 0;
+static uint8_t Last_Sol_Press_state = 0;  // toggle change variable for pin 14 sol pressure 
+static uint8_t Sol_Press_state = 0;
 
 static volatile bool run = true;
 
@@ -402,7 +401,9 @@ static double Dist_EMAmovingAverage(double value,double alpha) {
 
 
 float getLVDTpos(){
+	printf("Raw=%d \n",(EC_READ_S32(domain1_pd + lvdt_pos)));
 	return (RAW_TO_MM_GAIN * (EC_READ_S32(domain1_pd + lvdt_pos)- RAW_ZERO_COUNT));
+	//return ((LVDT_HOMING_POS + EC_READ_S32(domain1_pd + lvdt_pos))/ MM_RAW_RESOLUTION);
 }
 
 void LVDT_Zero_Set()
@@ -536,13 +537,10 @@ void IDLE_Ethercat_Check()
 	EC_WRITE_S16(domain1_pd + ao1, V_to_raw(0));
 	Digi_Input.dgi = EC_READ_U16(domain1_pd + ch1_inp);
 
-	if (STATE == LEARNING_STATE){
-		std::cout<<"\tSTATE == LEARNING_STATE\n";
-		Position_PI(0);
-	}
-
 	uint8_t current_button_state          = Digi_Input.dg.MOTOR_ON_SW;
 	uint8_t current_pressure_button_state = Digi_Input.dg.Pressure_up_SW;
+	uint8_t current_sol_motor_state       = Digi_Input.dg.Sol_Motor; // Sol valve motor on 13th pin 
+	uint8_t current_sol_press_state       = Digi_Input.dg.Sol_Pressure; //sol valve motor on 14th pin 
 	bool fault_emr =  Digi_Input.dg.Emr_SW || Digi_Input.dg.Filter_SW || Digi_Input.dg.Oil_Level_SW  || Digi_Input.dg.Error_In_SW || Digi_Input.dg.Over_Current_SW;
 
 
@@ -643,18 +641,18 @@ void IDLE_Ethercat_Check()
 			// Motor ON
 			digi_out |= 1;        
 			Motor = ON_M;
-			//di_out |= 64;
+			di_out |= 64;
 			printf("........Motor_ON_Switch_ON_State............\n");
 		} else {
 			// Motor OFF
 			digi_out &= ~1;
-		        //di_out   &= ~64;	
+		        di_out   &= ~64;	
 			Motor = OFF_M;
 			printf("........Motor_ON_Switch_OFF_State...........\n");
 			Pressure = OFF_M;
 			P_SW_state = 0;
 			digi_out &= ~2;         // clear Pressure bit
-			//di_out   &= ~128;
+			di_out   &= ~128;
 			//Encoder = OFF_M;
 			LVDT = OFF_M;
 			Load_Cell = OFF_M;
@@ -667,6 +665,7 @@ void IDLE_Ethercat_Check()
 			//EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 		}
 		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 	}
 	if(MOTOR_ON_SIG && STATE == IDLE_STATE)
 	{
@@ -676,9 +675,11 @@ void IDLE_Ethercat_Check()
 
 		digi_out |= 1;        
 		Motor = ON_M;
+		di_out |= 64; 
 		printf("........Motor_ON_Switch_ON_State............\n");
 		Pressure = ON_M;
 		digi_out |= 2;     // bit1 = 1
+		di_out |= 128; 
 		printf("\n........Pressure_UP_Switch__ON_Mode............\n");
 
 		EC_WRITE_S16(domain1_pd + ao3, V_to_raw(10.0));
@@ -700,7 +701,8 @@ void IDLE_Ethercat_Check()
 		MOTOR_OFF_SIG = false;
 		STATE = IDLE_STATE;
 		digi_out = (digi_out & (~252));  // clear bits 2..7
-
+		di_out &= ~64;
+		di_out &= ~128;
 		printf("RST EMR\n");
 		Oil_Filter     = OFF_M;
 		Oil_Level      = OFF_M;
@@ -723,7 +725,7 @@ void IDLE_Ethercat_Check()
 		if (P_SW_state) {
 			Pressure = ON_M;
 			digi_out |= 2;     // bit1 = 1
-   			//di_out |= 128;
+   			di_out |= 128;
 			printf("\n........Pressure_UP_Switch__ON_Mode............\n");
 
 			Encoder = ON_M;
@@ -742,7 +744,7 @@ void IDLE_Ethercat_Check()
 		} else {
 			Pressure = OFF_M;
 			digi_out &= ~2;   // clear bit1
-  			//di_out &= ~128;
+  			di_out &= ~128;
 			printf("\n........Pressure_UP_Switch_OFF_Mode............\n");
 
 			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
@@ -754,13 +756,45 @@ void IDLE_Ethercat_Check()
 			Oil_Level = OFF_M;
 			Oil_Temperature = OFF_M;
 			Oil_Current = OFF_M;
-			//di_out = 4;
-			//EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+			di_out = 4;
 		}
 		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 	}
-
 	Last_P_SW_state = current_pressure_button_state;
+
+       if (current_sol_motor_state && !Last_Sol_Motor_state)
+		{
+   		 Sol_Motor_state = !Sol_Motor_state;  // Vsalve motor camprision
+		    if (Sol_Motor_state)
+  			  {
+   			     di_out |= 16;     // EL2008 pin5 HIGH
+       			     printf("********** change 32 Solenoid valve Motor ON********\n");
+   			 }
+   	 else
+            {
+        	di_out &= ~16;    // EL2008 pin5 LOW
+                printf("********change 32 Solenoid valve  Motor OFF**************\n");
+  	    }
+	EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+    }
+	Last_Sol_Motor_state = current_sol_motor_state;  // Edge dtetct of the Pin 14 
+	if (current_sol_press_state && !Last_Sol_Press_state)
+		{
+    			Sol_Press_state = !Sol_Press_state;
+		      	if (Sol_Press_state)
+   			  {
+   			    di_out |= 32;     // EL2008 pin6 HIGH
+    		            printf("******  Solenoid valve  Pressure ON******\n");
+  			   }
+   	 else
+ 	   {
+       	       di_out &= ~32;    // EL2008 pin6 LOW
+               printf("****** Solenoid valve Pressure OFF*******\n");
+           }
+	 EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+     }
+  Last_Sol_Press_state = current_sol_press_state;
 
 	if (STATE == STOP_STATE) {
 
@@ -775,7 +809,7 @@ void IDLE_Ethercat_Check()
 		}
 	}
 	EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
-	di_out = 0;
+/*	di_out = 0;
 	if (Motor == ON_M)
 		{
    		 di_out |= 64;   // Pin7 HIGH
@@ -792,7 +826,7 @@ void IDLE_Ethercat_Check()
 	{
    		 di_out |= 4;    // servo OFF
 	}
-	EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+	EC_WRITE_U8(domain1_pd + Servo_pin, di_out);*/
 	/*if (Motor == ON_M && Pressure == ON_M && (STATE == IDLE_STATE || STATE == LEARNING_STATE || STATE == RUNNING_STATE))
 	{
 		di_out = 0 + 192;
@@ -1133,6 +1167,11 @@ void Ethercat_Run()
 		if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE || STATE == EMR_STATE)
 		{
 			IDLE_Ethercat_Check();
+		}
+
+		if (STATE == LEARNING_STATE){
+			std::cout<<"\tSTATE == LEARNING_STATE\n";
+			Position_PI(0);
 		}
 
 

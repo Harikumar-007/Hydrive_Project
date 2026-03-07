@@ -277,7 +277,7 @@ int GUIConnect::ParseJsonUpdateBuffer(int bufIndex, uint8_t SubCycleID,std::vect
 		}
 	}
 
-	Total_Amp = Amp-St;
+	Total_Amp = Amp - St ;
 
 
 	if (doc.HasMember("x_data") && doc["x_data"].IsArray()) { 

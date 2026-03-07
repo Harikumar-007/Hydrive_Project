@@ -7,10 +7,9 @@
 #define TIME 0.001
 #define ERROR_DISTANCE -00.00
 #define kv -0.005
-
+#define valve_bias -0.00
 
 LUTReader lut;
-
 
 struct timespec time_cs,tm_m,prev_tm_m,start_tm;
 
@@ -338,21 +337,20 @@ static double pos_integral = 0.0;
 double Position_PI(double ref)
 {
 	static double kp = -0.1;
+	static double KI = -0.1;
 	static double prev_err = 0.0;
 	static double integral = 0.0;
 	double act = getLVDTpos();
-/*
-	if(act > 0) act -= 2.5;
-	else act += 2.5;
-*/
+	//ref += 4.3;
+	
 	double err = ref - act;
-	integral += err;
+	integral += err*0.001;
 	double deriv = err - prev_err;
 
 	//double out = kp * err + KI * integral + KD * deriv;
-	double out = kp * err;
+	double out = valve_bias + (kp * err);
 
-	if (out > 1.0) out = 1.0;
+	if (out > 1.0) 	out = 1.0;
 	if (out < -1.0) out = -1.0;
 
 	printf("Expected=%2.1f Actual=%2.1f Error=%2.1f Gain=%.2f\n", ref, act, err ,kp);
@@ -450,7 +448,7 @@ int16_t LVDT_PID(float SV)
 	clock_gettime(CLOCK_MONOTONIC, &now_ts);
 	double elapsed = (now_ts.tv_sec - start_ts.tv_sec) + (now_ts.tv_nsec - start_ts.tv_nsec) / 1e9;
 
-	float Act = ((float)getLVDTpos());
+	float Act = (-1* ((float)getLVDTpos()));
 	float error = SV - Act;
 	static double integral = 0.0;
 	float dt = 0.001f;
@@ -960,6 +958,12 @@ void REAL_Mode_Run(){
 					if (STATE != RUNNING_STATE) break;
 
 					CS_LOGIC_CONSTANT(sv);
+					if(LVDT_ZERO)
+					{
+						printf("LVDT Homing\n");
+						LVDT_Zero_Set();
+						LVDT_ZERO = false;
+					}
 
 					float actual_mm = (float)getLVDTpos();
 					SAFETY_CHECK(actual_mm);
