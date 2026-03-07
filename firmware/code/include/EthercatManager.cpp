@@ -727,12 +727,10 @@ void IDLE_Ethercat_Check()
 			digi_out |= 2;     // bit1 = 1
    			di_out |= 128;
 			printf("\n........Pressure_UP_Switch__ON_Mode............\n");
-
 			Encoder = ON_M;
 			LVDT = ON_M;
 			Load_Cell = ON_M;
 			Actuator = ON_M;
-
 			EC_WRITE_S16(domain1_pd + ao3, V_to_raw(10.0));
 			Oil_Filter = OFF_M;
 			Oil_Level = OFF_M;
@@ -746,7 +744,6 @@ void IDLE_Ethercat_Check()
 			digi_out &= ~2;   // clear bit1
   			di_out &= ~128;
 			printf("\n........Pressure_UP_Switch_OFF_Mode............\n");
-
 			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
 			//Encoder = OFF_M;
 			LVDT = OFF_M;
@@ -762,24 +759,23 @@ void IDLE_Ethercat_Check()
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 	}
 	Last_P_SW_state = current_pressure_button_state;
-
-       if (current_sol_motor_state && !Last_Sol_Motor_state)
+       if (current_sol_motor_state && !Last_Sol_Motor_state && STATE != EMR_STATE && Motor == ON_M && Pressure == ON_M)
 		{
    		 Sol_Motor_state = !Sol_Motor_state;  // Vsalve motor camprision
 		    if (Sol_Motor_state)
   			  {
    			     di_out |= 16;     // EL2008 pin5 HIGH
-       			     printf("********** change 32 Solenoid valve Motor ON********\n");
+       			     printf("**********  Solenoid valve Motor ON  ********\n");
    			 }
    	 else
             {
         	di_out &= ~16;    // EL2008 pin5 LOW
-                printf("********change 32 Solenoid valve  Motor OFF**************\n");
+                printf("******** Solenoid valve  Motor OFF **************\n");
   	    }
 	EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
     }
 	Last_Sol_Motor_state = current_sol_motor_state;  // Edge dtetct of the Pin 14 
-	if (current_sol_press_state && !Last_Sol_Press_state)
+	if (current_sol_press_state && !Last_Sol_Press_state && STATE != EMR_STATE && Motor == ON_M && Pressure == ON_M) 
 		{
     			Sol_Press_state = !Sol_Press_state;
 		      	if (Sol_Press_state)
@@ -795,9 +791,7 @@ void IDLE_Ethercat_Check()
 	 EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
      }
   Last_Sol_Press_state = current_sol_press_state;
-
 	if (STATE == STOP_STATE) {
-
 		if (!PRESSURE) {
 			Digi_Input.dgi = EC_READ_U16(domain1_pd + ch1_inp);
 			JOG_VALUE = EC_READ_U32(domain1_pd + encoder_values);
@@ -837,10 +831,7 @@ void IDLE_Ethercat_Check()
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 	}*/
 }
-
-
 bool sending = false;
-
 void emr_checking_ethercat()
 {
 	if (ethercat_running)
@@ -854,17 +845,14 @@ void emr_checking_ethercat()
 			Motor   = OFF_M;
 			Pressure= OFF_M;
 			STATE   = EMR_STATE;
-
 			digi_out = (digi_out & (~3));  // clear Motor & Pressure
 			digi_out = digi_out | 4;       // EMR LED
 			digi_out = digi_out | 8;       // RESET LED
-
 			EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
 			di_out = 4;
 			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
 		}
-
 		if (Digi_Input.dg.RESET_SW && STATE == EMR_STATE)
 		{
 			STATE = IDLE_STATE;
