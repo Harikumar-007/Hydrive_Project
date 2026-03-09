@@ -24,10 +24,10 @@ static double current_ema = 0;
 
 int16_t Raw_voltage = 0;
 
-double kp_pos;
-double ki_pos;
-double kp_neg;
-double ki_neg;
+float kp_pos;
+float ki_pos;
+float kp_neg;
+float ki_neg;
 
 struct timespec threadAddTimespecByNs(struct timespec ts, int64_t ns)
 {
@@ -359,11 +359,12 @@ double Position_PI(double ref)
 	if (out > 1.0) 	out = 1.0;
 	if (out < -1.0) out = -1.0;
 
-	//printf("Expected=%2.1f Actual=%2.1f Error=%2.1f Gain=%.2f\n", ref, act, err ,kp);
+	printf("Expected=%2.1f Actual=%2.1f Error=%2.1f Gain=%.2f\n", ref, act, err ,kp);
 
 	//printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
 	prev_err = err;
-	return out;
+	//return out;
+	return ref;
 }
 
 double estimate_velocity(double pos, double dt)
@@ -434,13 +435,14 @@ int16_t LVDT_PID(float SV)
 	prev_error = error;
 
 	//double out = kp * error + ki * integral + kd * diff_error;
+
 	double out = kp * error;
 
 	if (out > 10.0) out = 10.0;
 	if (out < -10.0) out = -10.0;
 	int16_t ao = Voltage_to_raw(out);
 
-	//printf("time=%.6f LVDT PID::Expected=%8.3f Actual=%8.3f  Error=%8.3f AO=%d Kp_gain=%.3f\n",elapsed,SV,Act,error,ao,kp);
+	printf("time=%.6f LVDT PID::Expected=%8.3f Actual=%8.3f  Error=%8.3f AO=%d Kp_gain=%.3f\n",elapsed,SV,Act,error,ao,kp_pos);
 	return ao;
 }
 
@@ -680,10 +682,12 @@ void gain_update(){
 		}
 	}
 	file.close();
-	printf("\t gain update\n");
-	kp = parameters["kp"];
-	ki = parameters["Ki"];
-	kd = parameters["Kd"];
+	/*
+	   printf("\t gain update\n");
+	   kp = parameters["kp"];
+	   ki = parameters["Ki"];
+	   kd = parameters["Kd"];
+	   */
 }
 
 
@@ -813,13 +817,34 @@ void REAL_Mode_Run(){
 		}
 	}
 
-	if(STATE == RUNNING_STATE)
+	if(STATE == RUNNING_STATE )
 	{
 		int mqtt_buf = 0;
 		//std::cout<<"OUT OF FIRING COUNT------------------------------------------------------\n";
 		clock_gettime(CLOCK_MONOTONIC,&time_cs);
 		IDLE_pop_fill();
 		//gain_update();
+		/*
+		printf("Gain Update\n");
+
+		if (!lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
+				!lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos") ||
+				!lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg") ||
+				!lut_ki_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "ki_neg"))
+		{
+			return;
+		}
+
+		kp_pos = lut_kp_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
+		ki_pos = lut_ki_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
+		kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
+		ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
+
+		printf("\tkp_pos = %f\n", kp_pos);
+		printf("\tki_pos = %f\n", ki_pos);
+		printf("\tkp_neg = %f\n", kp_neg);
+		printf("\tki_neg = %f\n", ki_neg);
+		*/
 		while(!CycleCompleted)
 		{
 			//sending = true;
@@ -830,8 +855,8 @@ void REAL_Mode_Run(){
 			clock_gettime(CLOCK_MONOTONIC,&start_tm);
 
 			if(Wave_type != "constant"){
-				//kp = getValue(Total_Amp , Frequency_Hz);
-				//std::cout<<"\tkp ="<<kp<<"\n";
+				kp = getValue(Total_Amp , Frequency_Hz);
+				std::cout<<"\tkp ="<<kp<<"\n";
 				updateQueueSize(d_dt, Frequency_Hz);
 				float prev_mm = 0.0f;
 				float min_mm  = 0.0f;
@@ -858,6 +883,7 @@ void REAL_Mode_Run(){
 					   }
 					   */
 
+					/*
 					if (GAIN_UPDATE)
 					{
 						printf("Gain Update\n");
@@ -882,6 +908,7 @@ void REAL_Mode_Run(){
 
 						GAIN_UPDATE = false;
 					}
+					*/
 
 					if(STATE != RUNNING_STATE)	break;
 					CS_LOGIC(CyFireCount);

@@ -401,7 +401,7 @@ static double Dist_EMAmovingAverage(double value,double alpha) {
 
 
 float getLVDTpos(){
-	//printf("Raw=%d \n",(EC_READ_S32(domain1_pd + lvdt_pos)));
+	printf("Raw=%d \n",(EC_READ_S32(domain1_pd + lvdt_pos)));
 	return (RAW_TO_MM_GAIN * (EC_READ_S32(domain1_pd + lvdt_pos)- RAW_ZERO_COUNT));
 	//return ((LVDT_HOMING_POS + EC_READ_S32(domain1_pd + lvdt_pos))/ MM_RAW_RESOLUTION);
 }
