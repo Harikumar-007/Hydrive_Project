@@ -122,46 +122,64 @@ double interpolate_kp(float SV)
 */
 
 /* Hydraulic system gain values: */
-constexpr double LUT[31][11] = {
+constexpr double LUT[49][11] = {
 
-	//mm\hz	    0	  1     2	  3       4       5      6       7       8     9    10 
-	{  NAN,  NAN,   NAN,     NAN,    NAN,    NAN,   NAN,    NAN,    NAN,  NAN,  NAN },			// 0
-	{  NAN, -0.2,  	NAN,     NAN,    NAN,    NAN,   NAN,    NAN,    NAN,  NAN,  NAN }, 			// 1
-	{  NAN, -0.2, -0.1, -0.1, -0.255, -0.315, -0.425, -0.575, NAN,  NAN,  NAN }, 	// 2
-	{  NAN, -0.2, -0.1, -0.1, -0.255, -0.315, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 3
-	{  NAN, -0.2, -0.1, -0.1, -0.248,-0.325, -0.425, -0.565,  NAN,  NAN,  NAN }, 	// 4
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, 	// 5
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 6
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 7
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 8
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 9
-	{  NAN, -0.20, -0.1, -0.1, -0.24, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, 	// 10
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.685, -0.705, NAN,  NAN,  NAN },	// 11
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.745, -0.855, NAN,  NAN,  NAN }, 	// 12
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN }, 	// 13
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN }, 	// 14
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN },  	// 15
-	{  NAN, -0.2, -0.1, -0.1, -0.255, -0.315, -0.425, -0.575, NAN,  NAN,  NAN }, 	// 16
-	{  NAN, -0.2, -0.1, -0.1, -0.255, -0.315, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 17
-	{  NAN, -0.2, -0.1, -0.1, -0.248, -0.325, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 18
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, 	// 19
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 20
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 21
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 22
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 23
-	{  NAN, -0.2, -0.1, -0.1, -0.24, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, 	// 24
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.685, -0.705, NAN,  NAN,  NAN },	// 25
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305, -0.745, -0.855, NAN,  NAN,  NAN }, 	// 26
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }, 	// 27
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }, 	// 28
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN },  	// 29
-	{  NAN, -0.2, -0.1, -0.1, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }  	// 30
+	//mm\hz	    0	  1     2      3       4       5      6       7       8     9    10 
+	{  NAN,  NAN,  NAN,   NAN,    NAN,    NAN,   NAN,    NAN,    NAN,  NAN,  NAN },	// 0
+	{  NAN,  NAN,  NAN,   NAN,    NAN,    NAN,   NAN,    NAN,    NAN,  NAN,  NAN }, // 1
+	{  NAN, -0.2, -0.20, -0.22, -0.255, -0.315, -0.425, -0.575, NAN,  NAN,  NAN }, 	// 2
+	{  NAN, -0.2, -0.20, -0.22, -0.255, -0.315, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 3
+	{  NAN, -0.2, -0.20, -0.22, -0.248, -0.325, -0.425, -0.565,  NAN,  NAN,  NAN }, // 4
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, 	// 5
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 6
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 7
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 8
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 9
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, // 10
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.685, -0.705, NAN,  NAN,  NAN },	// 11
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.745, -0.855, NAN,  NAN,  NAN }, 	// 12
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN }, 	// 13
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN }, 	// 14
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN },  // 15
+	{  NAN, -0.2, -0.20, -0.22, -0.255, -0.315, -0.425, -0.575, NAN,  NAN,  NAN }, 	// 16
+	{  NAN, -0.2, -0.20, -0.22, -0.255, -0.315, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 17
+	{  NAN, -0.2, -0.20, -0.22, -0.248, -0.325, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 18
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, 	// 19
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 20
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 21
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 22
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 23
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, // 24
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.685, -0.705, NAN,  NAN,  NAN },	// 25
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.745, -0.855, NAN,  NAN,  NAN }, 	// 26
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }, 	// 27
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }, 	// 28
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN },  // 29
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN },  // 30
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.685, -0.705, NAN,  NAN,  NAN },	// 31
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.745, -0.855, NAN,  NAN,  NAN }, 	// 32
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN }, 	// 33
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN }, 	// 34
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305,  NAN,    NAN,   NAN,  NAN,  NAN },  // 35
+	{  NAN, -0.2, -0.20, -0.22, -0.255, -0.315, -0.425, -0.575, NAN,  NAN,  NAN }, 	// 36
+	{  NAN, -0.2, -0.20, -0.22, -0.255, -0.315, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 37
+	{  NAN, -0.2, -0.20, -0.22, -0.248, -0.325, -0.425, -0.565, NAN,  NAN,  NAN }, 	// 38
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.425, -0.56,  NAN,  NAN,  NAN }, 	// 39
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 40
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.415, -0.565, NAN,  NAN,  NAN }, 	// 41
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 42
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.405, -0.575, NAN,  NAN,  NAN }, 	// 43
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.605, -0.625,  NAN,  NAN,  NAN }, // 44
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.685, -0.705, NAN,  NAN,  NAN },	// 45
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305, -0.745, -0.855, NAN,  NAN,  NAN }, 	// 46
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN }, 	// 47
+	{  NAN, -0.2, -0.20, -0.22, -0.245, -0.305,  NAN,   NAN,    NAN,  NAN,  NAN } 	// 48	
 
 };
 
 double getValue(int mm, int hz)
 {
-	if (mm < 0 || mm > 30 || hz < 1 || hz > 10)
+	if (mm < 0 || mm > 48 || hz < 1 || hz > 10)
 		return NAN;
 	std::cout<<"\t"<<"mm = "<<mm <<",Hz = "<<hz<<",Gain = "<<LUT[mm][hz]<<"\n";
 	return LUT[mm][hz];
@@ -285,7 +303,7 @@ void IDLE_pop_fill()
 		d_dt.pop();
 	}
 
-	for(int i=0;i<80;i++)
+	for(int i=0;i<20;i++)
 	{
 		d_dt.push(ST_);
 	}
@@ -359,12 +377,11 @@ double Position_PI(double ref)
 	if (out > 1.0) 	out = 1.0;
 	if (out < -1.0) out = -1.0;
 
-	printf("Expected=%2.1f Actual=%2.1f Error=%2.1f Gain=%.2f\n", ref, act, err ,kp);
+	//printf("Expected=%2.1f Actual=%2.1f Error=%2.1f Gain=%.2f\n", ref, act, err ,kp);
 
 	//printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
 	prev_err = err;
-	//return out;
-	return ref;
+	return out;
 }
 
 double estimate_velocity(double pos, double dt)
@@ -436,7 +453,7 @@ int16_t LVDT_PID(float SV)
 
 	//double out = kp * error + ki * integral + kd * diff_error;
 
-	double out = kp * error;
+	double out = kp_pos * error;
 
 	if (out > 10.0) out = 10.0;
 	if (out < -10.0) out = -10.0;
@@ -614,6 +631,31 @@ void SMOTH_STOP()
 	}
 }
 
+void gain_update_val()
+{
+
+	if (		!lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
+			!lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos") ||
+			!lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg") ||
+			!lut_ki_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "ki_neg"))
+	{
+		return;
+	}
+	printf("\tGain update from csv\n");
+	std::cout<<"amp: "<<Total_Amp<<"freq : "<<Frequency_Hz<<"\n";
+
+	kp_pos = lut_kp_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
+	ki_pos = lut_ki_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
+	kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
+	ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
+
+	printf("\tkp_pos = %f\n", kp_pos);
+	printf("\tki_pos = %f\n", ki_pos);
+	printf("\tkp_neg = %f\n", kp_neg);
+	printf("\tki_neg = %f\n", ki_neg);
+}
+
+
 
 void CS_LOGIC_CONSTANT(int FireCount)
 {
@@ -656,10 +698,14 @@ void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 {
 	Time[mqtt_buf][no_count] = ((float)time_cs.tv_sec - (start_tm.tv_sec)) + ((float)time_cs.tv_nsec/(1'000'000'000) - (float)start_tm.tv_nsec/(1'000'000'000));
 	Angle[mqtt_buf][no_count] = (float)getLVDTpos();
+	//Displacement[mqtt_buf][no_count] = CV_Angle[BufferIndex][CyFireCount];
+
 	d_dt.push(CV_Angle[BufferIndex][CyFireCount]);
 	Displacement[mqtt_buf][no_count] = d_dt.front();d_dt.pop();
+
 	float currentVal = getLoad();
 	Force[mqtt_buf][no_count] = (currentVal > 0) ? currentVal : 0;
+
 }
 
 void gain_update(){
@@ -696,7 +742,7 @@ static const int FZ_TABLE[] = {
 };
 
 static const int SIZE_TABLE[] = {
-	80, 85, 90, 95, 84, 73, 72, 71, 70, 69, 68, 68, 68, 68, 68
+	60, 65, 60, 65, 64, 53, 52, 51, 50, 49, 48, 48, 48, 48, 48
 };
 
 static constexpr int TABLE_LEN = sizeof(FZ_TABLE) / sizeof(FZ_TABLE[0]);
@@ -824,27 +870,26 @@ void REAL_Mode_Run(){
 		clock_gettime(CLOCK_MONOTONIC,&time_cs);
 		IDLE_pop_fill();
 		//gain_update();
-		/*
-		printf("Gain Update\n");
+		   printf("Gain Update\n");
 
-		if (!lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
-				!lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos") ||
-				!lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg") ||
-				!lut_ki_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "ki_neg"))
-		{
-			return;
-		}
+		   if (!lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
+		   !lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos") ||
+		   !lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg") ||
+		   !lut_ki_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "ki_neg"))
+		   {
+		   return;
+		   }
 
-		kp_pos = lut_kp_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
-		ki_pos = lut_ki_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
-		kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
-		ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
+		   kp_pos = lut_kp_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
+		   ki_pos = lut_ki_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
+		   kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
+		   ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
 
-		printf("\tkp_pos = %f\n", kp_pos);
-		printf("\tki_pos = %f\n", ki_pos);
-		printf("\tkp_neg = %f\n", kp_neg);
-		printf("\tki_neg = %f\n", ki_neg);
-		*/
+		   printf("\tkp_pos = %f\n", kp_pos);
+		   printf("\tki_pos = %f\n", ki_pos);
+		   printf("\tkp_neg = %f\n", kp_neg);
+		   printf("\tki_neg = %f\n", ki_neg);
+
 		while(!CycleCompleted)
 		{
 			//sending = true;
@@ -855,8 +900,8 @@ void REAL_Mode_Run(){
 			clock_gettime(CLOCK_MONOTONIC,&start_tm);
 
 			if(Wave_type != "constant"){
-				kp = getValue(Total_Amp , Frequency_Hz);
-				std::cout<<"\tkp ="<<kp<<"\n";
+				//kp = getValue(Total_Amp , Frequency_Hz);
+				//std::cout<<"\tkp ="<<kp<<"\n";
 				updateQueueSize(d_dt, Frequency_Hz);
 				float prev_mm = 0.0f;
 				float min_mm  = 0.0f;
@@ -883,15 +928,15 @@ void REAL_Mode_Run(){
 					   }
 					   */
 
-					/*
+
 					if (GAIN_UPDATE)
 					{
 						printf("Gain Update\n");
 
-						if (!lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
-								!lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos") ||
-								!lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg") ||
-								!lut_ki_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "ki_neg"))
+						if (       !lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos")
+							|| !lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos")
+							|| !lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg")
+							|| !lut_ki_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "ki_neg"))
 						{
 							return;
 						}
@@ -908,7 +953,7 @@ void REAL_Mode_Run(){
 
 						GAIN_UPDATE = false;
 					}
-					*/
+
 
 					if(STATE != RUNNING_STATE)	break;
 					CS_LOGIC(CyFireCount);

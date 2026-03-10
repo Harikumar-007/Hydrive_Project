@@ -155,6 +155,7 @@ extern task_timing_t MQTT_timing;
 extern task_timing_t PLANT_timing;
 
 
+void gain_update_val();
 void emr_checker();
 void MAIN_FAULT_STATE();
 void MAIN_EMR_STATE();
