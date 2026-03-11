@@ -377,7 +377,7 @@ double Position_PI(double ref)
 	if (out > 1.0) 	out = 1.0;
 	if (out < -1.0) out = -1.0;
 
-	//printf("Expected=%2.1f Actual=%2.1f Error=%2.1f Gain=%.2f\n", ref, act, err ,kp);
+	printf("Expected=%2.1f Actual=%2.1f Error=%2.1f Gain=%.2f\n", ref, act, err ,kp);
 
 	//printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
 	prev_err = err;
@@ -634,6 +634,7 @@ void SMOTH_STOP()
 void gain_update_val()
 {
 
+	
 	if (		!lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
 			!lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos") ||
 			!lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg") ||
@@ -872,6 +873,7 @@ void REAL_Mode_Run(){
 		//gain_update();
 		   printf("Gain Update\n");
 
+		   
 		   if (!lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
 		   !lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos") ||
 		   !lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg") ||
@@ -933,6 +935,7 @@ void REAL_Mode_Run(){
 					{
 						printf("Gain Update\n");
 
+						
 						if (       !lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos")
 							|| !lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos")
 							|| !lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg")

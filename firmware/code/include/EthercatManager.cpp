@@ -406,7 +406,7 @@ static double Dist_EMAmovingAverage(double value,double alpha) {
 
 
 float getLVDTpos(){
-	//printf(" Raw=%d ",(EC_READ_S32(domain1_pd + lvdt_pos)));
+	printf(" Raw=%d ",(EC_READ_S32(domain1_pd + lvdt_pos)));
     	return (EC_READ_S32(domain1_pd + lvdt_pos) * LVDT_SCALE) + LVDT_OFFSET;
 
 	//return (RAW_TO_MM_GAIN * (EC_READ_S32(domain1_pd + lvdt_pos)- RAW_ZERO_COUNT));
@@ -558,29 +558,34 @@ void Seq_off()
     switch(step)
     {
         case 0:
-            di_out &= ~2;
+            di_out &= ~32;
             EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+	    printf("  pin 14 \n");
             step++;
             break;
         case 1:
-            di_out &= ~1;
+            di_out &= ~16;
             EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+	    printf(" pin 13 \n");
             step++;
             break;
         case 2:
-            digi_out &= ~32;
+            digi_out &= ~2;
             EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+	    printf( "Pin 2\n");
             step++;
             break;
         case 3:
-            digi_out &= ~16;
+            digi_out &= ~1;
             EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+	    printf("Pin 1 \n");
             step = 4;
             break;
         default:
             break;
     }
 }
+
 void IDLE_Ethercat_Check()
 {
 	EC_WRITE_S16(domain1_pd + ao1, V_to_raw(0));
@@ -1183,7 +1188,7 @@ float getLoad()
 void Ethercat_Run()
 {
 	Seq_off();
-	if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE) //|| STATE == EMR_STATE)
+	if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE)// || STATE == EMR_STATE)
 	{
 		IDLE_Ethercat_Check();
 	}
