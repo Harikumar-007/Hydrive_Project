@@ -145,7 +145,7 @@ int main(){
 	signal(SIGUSR1, signal_hand);
 	signal(SIGUSR2, signal_hand_off);
 	
-	//gain_update_val();
+	gain_update_val();
 	if(init_ethercat() != 1)
 	{
 		ethercat_running	= false;

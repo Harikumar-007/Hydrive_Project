@@ -404,13 +404,109 @@ static double Dist_EMAmovingAverage(double value,double alpha) {
 	return current_ema;
 }
 
+/*
+// Raw filter:
+float getLVDTpos() {
+	static float filtered_raw = 0.0f;
+	static bool init = false;
+	static float prev = 0;
+
+	int32_t raw = EC_READ_S32(domain1_pd + lvdt_pos);
+	printf("\nRaw =%d",raw);
+
+	const float alpha = 0.01f;
+
+	if (!init){
+		filtered_raw = raw;
+		init = true;
+	}
+	else{
+		filtered_raw = alpha * raw + (1.0f - alpha) * filtered_raw;
+	}
+
+	float pos = filtered_raw * LVDT_SCALE + LVDT_OFFSET;
+
+	// limit resolution to 0.1 mm 
+	pos = roundf(pos * 10.0f) / 10.0f;
+
+	if (fabs(pos - prev) < 0.1f)
+	pos = prev;
+	prev = pos;
+
+	return pos;
+
+}
+*/
+
+/*
+ // alpha -  beta filter:
+   float getLVDTpos()
+   {
+   static float pos_est = 0;
+   static float vel_est = 0;
+   static bool init = false;
+
+   const float dt = 0.001f;
+   const float alpha = 0.85f;
+   const float beta  = 0.005f;
+
+   int32_t raw = EC_READ_S32(domain1_pd + lvdt_pos);
+   float measurement = raw * LVDT_SCALE + LVDT_OFFSET;
+
+   if (!init)
+   {
+   pos_est = measurement;
+   init = true;
+   }
+
+// prediction 
+pos_est += vel_est * dt;
+
+// residual 
+float r = measurement - pos_est;
+
+// correction 
+pos_est += alpha * r;
+vel_est += (beta / dt) * r;
+
+return pos_est;
+}
+*/
+
+/* 
+//mm filter
+
+float getLVDTpos()
+{
+static float filtered = 0.0f;
+static bool init = false;
+
+int32_t raw = EC_READ_S32(domain1_pd + lvdt_pos);
+
+float pos = raw * LVDT_SCALE + LVDT_OFFSET;
+
+const float alpha = 0.15f;
+
+if (!init)
+{
+filtered = pos;
+init = true;
+}
+else
+{
+filtered = alpha * pos + (1.0f - alpha) * filtered;
+}
+
+// limit resolution to 0.1 mm 
+filtered = roundf(filtered * 10.0f) / 10.0f;
+
+return filtered;
+}
+*/
 
 float getLVDTpos(){
-	printf(" Raw=%d ",(EC_READ_S32(domain1_pd + lvdt_pos)));
-    	return (EC_READ_S32(domain1_pd + lvdt_pos) * LVDT_SCALE) + LVDT_OFFSET;
-
-	//return (RAW_TO_MM_GAIN * (EC_READ_S32(domain1_pd + lvdt_pos)- RAW_ZERO_COUNT));
-	//return ((LVDT_HOMING_POS + EC_READ_S32(domain1_pd + lvdt_pos))/ MM_RAW_RESOLUTION);
+	//printf(" Raw=%d ",(EC_READ_S32(domain1_pd + lvdt_pos)));
+	return (EC_READ_S32(domain1_pd + lvdt_pos) * LVDT_SCALE) + LVDT_OFFSET;
 }
 
 void LVDT_Zero_Set()
@@ -538,53 +634,53 @@ int init_ethercat()
 	di_out = 0;
 	return 1;
 }
-void Seq_off()
-{
-    static int step = 0;
-    static uint64_t last_time = 0;
-    static int prev_state = -1;
-    uint64_t now = get_time_ns();
-    if ((STATE == EMR_STATE || STATE == STOP_STATE) && prev_state != STATE)
-    {
-        step = 0;
-        last_time = now;
-    }
-    prev_state = STATE;
-    if (!(STATE == EMR_STATE || STATE == STOP_STATE))
-        return;
-    if ((now - last_time) < 100000000)
-        return;
-    last_time = now;
-    switch(step)
-    {
-        case 0:
-            di_out &= ~32;
-            EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
-	    printf("  pin 14 \n");
-            step++;
-            break;
-        case 1:
-            di_out &= ~16;
-            EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
-	    printf(" pin 13 \n");
-            step++;
-            break;
-        case 2:
-            digi_out &= ~2;
-            EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
-	    printf( "Pin 2\n");
-            step++;
-            break;
-        case 3:
-            digi_out &= ~1;
-            EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
-	    printf("Pin 1 \n");
-            step = 4;
-            break;
-        default:
-            break;
-    }
-}
+/*void Seq_off()
+  {
+  static int step = 0;
+  static uint64_t last_time = 0;
+  static int prev_state = -1;
+  uint64_t now = get_time_ns();
+  if ((STATE == EMR_STATE || STATE == STOP_STATE) && prev_state != STATE)
+  {
+  step = 0;
+  last_time = now;
+  }
+  prev_state = STATE;
+  if (!(STATE == EMR_STATE || STATE == STOP_STATE))
+  return;
+  if ((now - last_time) < 100000000)
+  return;
+  last_time = now;
+  switch(step)
+  {
+  case 0:
+  di_out &= ~32;
+  EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+  printf("  pin 14 \n");
+  step++;
+  break;
+  case 1:
+  di_out &= ~16;
+  EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+  printf(" pin 13 \n");
+  step++;
+  break;
+  case 2:
+  digi_out &= ~2;
+  EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+  printf( "Pin 2\n");
+  step++;
+  break;
+  case 3:
+  digi_out &= ~1;
+  EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+  printf("Pin 1 \n");
+  step = 4;
+  break;
+  default:
+  break;
+  }
+  }*/
 
 void IDLE_Ethercat_Check()
 {
@@ -700,7 +796,7 @@ void IDLE_Ethercat_Check()
 		} else {
 			// Motor OFF
 			digi_out &= ~1;
-		        di_out   &= ~64;	
+			di_out   &= ~64;	
 			Motor = OFF_M;
 			printf("........Motor_ON_Switch_OFF_State...........\n");
 			Pressure = OFF_M;
@@ -779,7 +875,7 @@ void IDLE_Ethercat_Check()
 		if (P_SW_state) {
 			Pressure = ON_M;
 			digi_out |= 2;     // bit1 = 1
-   			di_out |= 128;
+			di_out |= 128;
 			printf("\n........Pressure_UP_Switch__ON_Mode............\n");
 			Encoder = ON_M;
 			LVDT = ON_M;
@@ -796,7 +892,7 @@ void IDLE_Ethercat_Check()
 		} else {
 			Pressure = OFF_M;
 			digi_out &= ~2;   // clear bit1
-  			di_out &= ~128;
+			di_out &= ~128;
 			printf("\n........Pressure_UP_Switch_OFF_Mode............\n");
 			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
 			//Encoder = OFF_M;
@@ -813,38 +909,38 @@ void IDLE_Ethercat_Check()
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 	}
 	Last_P_SW_state = current_pressure_button_state;
-       if (current_sol_motor_state && !Last_Sol_Motor_state && STATE != EMR_STATE && Motor == ON_M && Pressure == ON_M)
+	if (current_sol_motor_state && !Last_Sol_Motor_state && STATE != EMR_STATE && Motor == ON_M && Pressure == ON_M)
+	{
+		Sol_Motor_state = !Sol_Motor_state;  // Vsalve motor camprision
+		if (Sol_Motor_state)
 		{
-   		 Sol_Motor_state = !Sol_Motor_state;  // Vsalve motor camprision
-		    if (Sol_Motor_state)
-  			  {
-   			     di_out |= 16;     // EL2008 pin5 HIGH
-       			     printf("**********  Solenoid valve Motor ON  ********\n");
-   			 }
-   	 else
-            {
-        	di_out &= ~16;    // EL2008 pin5 LOW
-                printf("******** Solenoid valve  Motor OFF **************\n");
-  	    }
-	EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
-    }
+			di_out |= 16;     // EL2008 pin5 HIGH
+			printf("**********  Solenoid valve Motor ON  ********\n");
+		}
+		else
+		{
+			di_out &= ~16;    // EL2008 pin5 LOW
+			printf("******** Solenoid valve  Motor OFF **************\n");
+		}
+		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+	}
 	Last_Sol_Motor_state = current_sol_motor_state;  // Edge dtetct of the Pin 14 
 	if (current_sol_press_state && !Last_Sol_Press_state && STATE != EMR_STATE && Motor == ON_M && Pressure == ON_M) 
+	{
+		Sol_Press_state = !Sol_Press_state;
+		if (Sol_Press_state)
 		{
-    			Sol_Press_state = !Sol_Press_state;
-		      	if (Sol_Press_state)
-   			  {
-   			    di_out |= 32;     // EL2008 pin6 HIGH
-    		            printf("******  Solenoid valve  Pressure ON******\n");
-  			   }
-   	 else
- 	   {
-       	       di_out &= ~32;    // EL2008 pin6 LOW
-               printf("****** Solenoid valve Pressure OFF*******\n");
-           }
-	 EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
-     }
-     Last_Sol_Press_state = current_sol_press_state;
+			di_out |= 32;     // EL2008 pin6 HIGH
+			printf("******  Solenoid valve  Pressure ON******\n");
+		}
+		else
+		{
+			di_out &= ~32;    // EL2008 pin6 LOW
+			printf("****** Solenoid valve Pressure OFF*******\n");
+		}
+		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+	}
+	Last_Sol_Press_state = current_sol_press_state;
 	if (STATE == STOP_STATE) {
 		if (!PRESSURE) {
 			Digi_Input.dgi = EC_READ_U16(domain1_pd + ch1_inp);
@@ -857,33 +953,33 @@ void IDLE_Ethercat_Check()
 		}
 	}
 	EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
-/*	di_out = 0;
-	if (Motor == ON_M)
+	/*	di_out = 0;
+		if (Motor == ON_M)
 		{
-   		 di_out |= 64;   // Pin7 HIGH
+		di_out |= 64;   // Pin7 HIGH
 		}
-	if (Pressure == ON_M)
+		if (Pressure == ON_M)
 		{
-    		di_out |= 128;  // Pin8 HIGH
+		di_out |= 128;  // Pin8 HIGH
 		}
-	if (Motor == ON_M && Pressure == ON_M)
+		if (Motor == ON_M && Pressure == ON_M)
 		{
-    		di_out &= ~4;   // sink active
+		di_out &= ~4;   // sink active
 		}
-	else
-	{
-   		 di_out |= 4;    // servo OFF
-	}
-	EC_WRITE_U8(domain1_pd + Servo_pin, di_out);*/
+		else
+		{
+		di_out |= 4;    // servo OFF
+		}
+		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);*/
 	/*if (Motor == ON_M && Pressure == ON_M && (STATE == IDLE_STATE || STATE == LEARNING_STATE || STATE == RUNNING_STATE))
-	{
-		di_out = 0 + 192;
-		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
-	}
-	else {
-		di_out = 4 + 0;
-		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
-	}*/
+	  {
+	  di_out = 0 + 192;
+	  EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+	  }
+	  else {
+	  di_out = 4 + 0;
+	  EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+	  }*/
 }
 bool sending = false;
 void emr_checking_ethercat()
@@ -1187,8 +1283,8 @@ float getLoad()
 
 void Ethercat_Run()
 {
-	Seq_off();
-	if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE)// || STATE == EMR_STATE)
+	//Seq_off();
+	if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE || STATE == EMR_STATE)
 	{
 		IDLE_Ethercat_Check();
 	}
@@ -1197,17 +1293,17 @@ void Ethercat_Run()
 		ecrt_master_receive(master);
 		ecrt_domain_process(domain1);
 		int32_t load_raw = EC_READ_S32(domain1_pd + load_cell_val);
-		Seq_off();
+		//Seq_off();
 		if(STATE != EMR_STATE)
 		{
-		   Encoder   = ON_M;
-          	   JOG_VALUE = EC_READ_S32(domain1_pd + encoder_values);
-		   //printf("the encoder value is %d \n",JOG_VALUE);
+			Encoder   = ON_M;
+			JOG_VALUE = EC_READ_S32(domain1_pd + encoder_values);
+			//printf("the encoder value is %d \n",JOG_VALUE);
 		}
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 		EC_WRITE_S16(domain1_pd + ao3, V_to_raw(+10.0));
 		EC_WRITE_S16(domain1_pd + ao2,((float)(LVDT_VAL / LVDT_RESOLUTION)*3282));
-		if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE) //|| STATE == EMR_STATE)
+		if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE || STATE == EMR_STATE)
 		{
 			IDLE_Ethercat_Check();
 		}
@@ -1237,7 +1333,7 @@ void Ethercat_Run()
 		}
 
 		EC_WRITE_S16(domain1_pd + ao1, HomingAO);
-			/*Add the PID Code here*/
+		/*Add the PID Code here*/
 		ecrt_domain_queue(domain1);
 		ecrt_master_send(master);
 	}

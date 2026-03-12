@@ -377,7 +377,7 @@ double Position_PI(double ref)
 	if (out > 1.0) 	out = 1.0;
 	if (out < -1.0) out = -1.0;
 
-	printf("Expected=%2.1f Actual=%2.1f Error=%2.1f Gain=%.2f\n", ref, act, err ,kp);
+	printf("Expected=%2.1f Actual=%2.1f Error=%2.1f Gain=%.2f\n", ref, act, err, kp);
 
 	//printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
 	prev_err = err;
@@ -814,7 +814,7 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 void SAFETY_CHECK(float actual_mm)
 {
 	//if((actual_mm < -11.5f) || (actual_mm > 11.5f))
-	if((actual_mm < -55.0f) || (actual_mm > 50.f))
+	if((actual_mm < -65.0f) || (actual_mm > 65.f))
 	{
 		//ENTER_EMR();
 		Position_PI(0);
@@ -915,27 +915,10 @@ void REAL_Mode_Run(){
 					//kp = (-1)*(Frequency_Hz/10.0f); 
 					//std::cout<<"\t\tkp"<<kp<<"\n";
 
+					//if (GAIN_UPDATE)
+					//{
+						printf("\t\tGain Update\n");
 
-					/*
-					   if(GAIN_UPDATE)	
-					   {
-					   printf("Gain Update\n");
-					   if (!lut.loadCSV("/home/erl/Documents/CSV_GAIN_test/LU_TABLE.csv"))
-					   {
-					   return;
-					   }
-					   kp = lut.getInterpolatedValue(Total_Amp, Frequency_Hz);
-					   printf("Updated Gain Value :: %f\n",lut.getInterpolatedValue(Total_Amp, Frequency_Hz));
-					   GAIN_UPDATE = false;
-					   }
-					   */
-
-
-					if (GAIN_UPDATE)
-					{
-						printf("Gain Update\n");
-
-						
 						if (       !lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos")
 							|| !lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos")
 							|| !lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg")
@@ -954,8 +937,8 @@ void REAL_Mode_Run(){
 						printf("\tkp_neg = %f\n", kp_neg);
 						printf("\tki_neg = %f\n", ki_neg);
 
-						GAIN_UPDATE = false;
-					}
+					//	GAIN_UPDATE = false;
+					///}
 
 
 					if(STATE != RUNNING_STATE)	break;
