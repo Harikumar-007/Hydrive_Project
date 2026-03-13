@@ -505,7 +505,7 @@ return filtered;
 */
 
 float getLVDTpos(){
-	//printf(" Raw=%d ",(EC_READ_S32(domain1_pd + lvdt_pos)));
+	printf(" Raw=%d ",(EC_READ_S32(domain1_pd + lvdt_pos)));
 	return (EC_READ_S32(domain1_pd + lvdt_pos) * LVDT_SCALE) + LVDT_OFFSET;
 }
 
@@ -876,22 +876,25 @@ void IDLE_Ethercat_Check()
                printf("SEQUENCE OFF SIGNAL RECEIVED\n");
 
     /* Solenoid Pressure OFF */
-    di_out &= ~32;
-
+   		 di_out &= ~32;
+                  printf("\n Solenoid 2 is off \n");
     /* Solenoid Motor OFF */
-    di_out &= ~16;
+   		 di_out &= ~16;
+		printf("\n Solenoid 2 is off \n");
 
     /* Pressure OFF */
-    digi_out &= ~2;
-    Pressure = OFF_M;
+    		digi_out &= ~2;
+   	         Pressure = OFF_M;
+		printf("\n Solenoid 2 is off \n");
 
     /* Motor OFF */
-    digi_out &= ~1;
-    Motor = OFF_M;
+   		 digi_out &= ~1;
+   		 Motor = OFF_M;
+		printf("\n Solenoid 2 is off \n");
 
     /* Servo OFF */
-    di_out &= ~64;
-    di_out &= ~128;
+    		di_out &= ~64;
+   		 di_out &= ~128;
 
     EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
     EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
