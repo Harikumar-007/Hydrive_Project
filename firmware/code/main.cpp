@@ -122,7 +122,10 @@ void signal_hand_off(int sig)
 	MOTOR_OFF_SIG	= true;
 	//PRESSURE_OFF_SIG	= true;
 }
-
+void signal_solenoid_off(int sig)
+{
+    SOLENOID_OFF_SIG = true;
+}
 void LockMemory() {
 	int ret = mlockall(MCL_CURRENT | MCL_FUTURE);
 	if (ret) {
@@ -144,6 +147,7 @@ int main(){
 	signal(SIGINT, signal_handler);
 	signal(SIGUSR1, signal_hand);
 	signal(SIGUSR2, signal_hand_off);
+	signal(SIGRTMIN, signal_solenoid_off);
 	
 	gain_update_val();
 	if(init_ethercat() != 1)

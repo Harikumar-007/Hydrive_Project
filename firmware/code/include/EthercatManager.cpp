@@ -66,7 +66,7 @@ static ec_domain_state_t domain1_state = {};
 bool ethercat_running = false;                                                                           
 bool ethercat_need_restart = false;                                                                      
 
-
+bool SOLENOID_OFF_SIG = false;
 uint16_t digi_out = 0;   // EL2008 (pos 5) - panel/Motor/Pressure outputs
 uint16_t di_out  = 0;    // EL2008 (pos 8) - servo driver outputs (SON, EM1, RES, ST1, LSP/LSN)
 
@@ -825,12 +825,14 @@ void IDLE_Ethercat_Check()
 
 		digi_out |= 1;        
 		Motor = ON_M;
-		di_out |= 64; 
-		printf("........Motor_ON_Switch_ON_State............\n");
+		di_out |= 64;
+	        di_out |= 16;	
+		printf("........Motor_ON_Switch_ON_State  & Solenoid motor pin ON ............\n");
 		Pressure = ON_M;
 		digi_out |= 2;     // bit1 = 1
-		di_out |= 128; 
-		printf("\n........Pressure_UP_Switch__ON_Mode............\n");
+		di_out |= 128;
+		di_out |= 32;
+		printf("\n........Pressure_UP_Switch__ON_Mode  &  Solenoid Presure pin ON............\n");
 
 		EC_WRITE_S16(domain1_pd + ao3, V_to_raw(10.0));
 		Encoder = ON_M;
@@ -851,8 +853,11 @@ void IDLE_Ethercat_Check()
 		MOTOR_OFF_SIG = false;
 		STATE = IDLE_STATE;
 		digi_out = (digi_out & (~252));  // clear bits 2..7
+		di_out &= ~32;
+		di_out &= ~16;
 		di_out &= ~64;
 		di_out &= ~128;
+		printf("\n ....................splenoid 2 & 1 after pressure up and Motor off state..............\n");
 		printf("RST EMR\n");
 		Oil_Filter     = OFF_M;
 		Oil_Level      = OFF_M;
@@ -865,6 +870,32 @@ void IDLE_Ethercat_Check()
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 
 	}
+	  if(SOLENOID_OFF_SIG)
+		{
+                 SOLENOID_OFF_SIG = false;
+               printf("SEQUENCE OFF SIGNAL RECEIVED\n");
+
+    /* Solenoid Pressure OFF */
+    di_out &= ~32;
+
+    /* Solenoid Motor OFF */
+    di_out &= ~16;
+
+    /* Pressure OFF */
+    digi_out &= ~2;
+    Pressure = OFF_M;
+
+    /* Motor OFF */
+    digi_out &= ~1;
+    Motor = OFF_M;
+
+    /* Servo OFF */
+    di_out &= ~64;
+    di_out &= ~128;
+
+    EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+    EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
+}
 
 	last_button_state = current_button_state;
 

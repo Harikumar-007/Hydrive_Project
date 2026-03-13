@@ -642,7 +642,7 @@ void gain_update_val()
 	{
 		return;
 	}
-	printf("\tGain update from csv\n");
+	//printf("\tGain update from csv\n");
 	std::cout<<"amp: "<<Total_Amp<<"freq : "<<Frequency_Hz<<"\n";
 
 	kp_pos = lut_kp_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
@@ -650,10 +650,10 @@ void gain_update_val()
 	kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
 	ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
 
-	printf("\tkp_pos = %f\n", kp_pos);
-	printf("\tki_pos = %f\n", ki_pos);
-	printf("\tkp_neg = %f\n", kp_neg);
-	printf("\tki_neg = %f\n", ki_neg);
+	//printf("\tkp_pos = %f\n", kp_pos);
+	//printf("\tki_pos = %f\n", ki_pos);
+	//printf("\tkp_neg = %f\n", kp_neg);
+	//printf("\tki_neg = %f\n", ki_neg);
 }
 
 
@@ -871,7 +871,7 @@ void REAL_Mode_Run(){
 		clock_gettime(CLOCK_MONOTONIC,&time_cs);
 		IDLE_pop_fill();
 		//gain_update();
-		   printf("Gain Update\n");
+		   //printf("Gain Update\n");
 
 		   
 		   if (!lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
@@ -887,10 +887,10 @@ void REAL_Mode_Run(){
 		   kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
 		   ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
 
-		   printf("\tkp_pos = %f\n", kp_pos);
-		   printf("\tki_pos = %f\n", ki_pos);
-		   printf("\tkp_neg = %f\n", kp_neg);
-		   printf("\tki_neg = %f\n", ki_neg);
+		   //printf("\tkp_pos = %f\n", kp_pos);
+		   //printf("\tki_pos = %f\n", ki_pos);
+		   //printf("\tkp_neg = %f\n", kp_neg);
+		   //printf("\tki_neg = %f\n", ki_neg);
 
 		while(!CycleCompleted)
 		{
@@ -917,7 +917,6 @@ void REAL_Mode_Run(){
 
 					//if (GAIN_UPDATE)
 					//{
-						printf("\t\tGain Update\n");
 
 						if (       !lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos")
 							|| !lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos")
@@ -931,11 +930,12 @@ void REAL_Mode_Run(){
 						ki_pos = lut_ki_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
 						kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
 						ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
-
+/*
 						printf("\tkp_pos = %f\n", kp_pos);
 						printf("\tki_pos = %f\n", ki_pos);
 						printf("\tkp_neg = %f\n", kp_neg);
 						printf("\tki_neg = %f\n", ki_neg);
+*/
 
 					//	GAIN_UPDATE = false;
 					///}

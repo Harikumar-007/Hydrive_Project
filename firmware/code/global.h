@@ -182,7 +182,7 @@ extern  bool			MOTOR_ON_SIG;
 extern	bool			MOTOR_OFF_SIG;
 extern  bool			PRESSURE_ON_SIG;
 extern	bool			PRESSURE_OFF_SIG;
-
+extern  bool                    SOLENOID_OFF_SIG;
 extern std::queue<float> d_dt;
 extern  bool    		EXECUTE;	
 extern  bool 	         	GAIN_UPDATE;
