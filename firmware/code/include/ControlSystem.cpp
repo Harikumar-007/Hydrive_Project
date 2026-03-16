@@ -6,7 +6,6 @@
 
 #define TIME 0.001
 #define ERROR_DISTANCE -00.00
-#define kv -0.005
 #define valve_bias -0.00
 
 // LUTReader lut;
@@ -15,7 +14,7 @@ LUTReader lut_kp_pos, lut_ki_pos, lut_kp_neg, lut_ki_neg;
 struct timespec time_cs,tm_m,prev_tm_m,start_tm;
 
 int total_error =0,prev_error=0,diff_error =0;
-float kp = -0.2,ki=0, kd=0,DT=0.00;
+float kp = 0.04,ki=0.001, kd=0.00,DT=0.00;
 float kff = 0.05f;
 float ff_gain = 0.0009f;
 
@@ -358,29 +357,69 @@ int16_t Voltage_to_raw(double v) {
 
 static double pos_integral = 0.0;
 
+/*
 double Position_PI(double ref)
 {
-	static double kp = -0.1;
-	static double KI = -0.1;
+	static double kp = -0.18;
+	static double KI = -0.003;
 	static double prev_err = 0.0;
 	static double integral = 0.0;
+
 	double act = getLVDTpos();
-	//ref += 4.3;
 
 	double err = ref - act;
 	integral += err * 0.001;
 	double deriv = err - prev_err;
 
-	//double out = kp * err + KI * integral + KD * deriv;
-	double out = valve_bias + (kp * err);
+	double out = kp * err + KI * integral;
+	//double out = valve_bias + (kp * err);
+
+	// Anti-windup 
+	if(out < 1.0 && out > -1.0)
+	{
+		integral += err * 0.001;
+	}
 
 	if (out > 1.0) 	out = 1.0;
 	if (out < -1.0) out = -1.0;
 
-	printf("Expected=%2.1f Actual=%2.1f Error=%2.1f Gain=%.2f\n", ref, act, err, kp);
+	printf("Expected=%2.1f Actual=%2.1f Error=%2.1f KP=%.3f KI=%.3f \n", ref, act, err, kp ,KI);
 
 	//printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
 	prev_err = err;
+	return out;
+}
+*/
+
+double Position_PI(double ref)
+{
+	//static double kp = 0.04;
+	//static double ki = 0.001;
+	static double kv = 0.0;
+
+	static double integral = 0.0;
+	static double prev_pos = 0.0;
+
+	double pos = getLVDTpos();
+	double err = ref - pos;
+
+	/* velocity estimation */
+	double vel = (pos - prev_pos) / 0.001;
+
+	/* integral */
+	integral += err * 0.001;
+
+	/* control system */
+	double out = kp * err + ki * integral - kv * vel;
+
+	/* saturation */
+	if(out > 1.0)  out = 1.0;
+	if(out < -1.0) out = -1.0;
+
+	prev_pos = pos;
+
+	//printf("Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp, ki);
+
 	return out;
 }
 
@@ -634,7 +673,7 @@ void SMOTH_STOP()
 void gain_update_val()
 {
 
-	
+
 	if (		!lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
 			!lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos") ||
 			!lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg") ||
@@ -729,12 +768,11 @@ void gain_update(){
 		}
 	}
 	file.close();
-	/*
-	   printf("\t gain update\n");
+	   //printf("\t gain update\n");
 	   kp = parameters["kp"];
-	   ki = parameters["Ki"];
-	   kd = parameters["Kd"];
-	   */
+	   ki = parameters["ki"];
+	   kd = parameters["kd"];
+	   //printf("kp=%.3f ki=%.3f kd=%.3f\n", kp, ki, kd);
 }
 
 
@@ -814,7 +852,7 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 void SAFETY_CHECK(float actual_mm)
 {
 	//if((actual_mm < -11.5f) || (actual_mm > 11.5f))
-	if((actual_mm < -65.0f) || (actual_mm > 65.f))
+	if((actual_mm < -60.0f) || (actual_mm > 60.f))
 	{
 		//ENTER_EMR();
 		Position_PI(0);
@@ -836,8 +874,8 @@ void REAL_Mode_Run(){
 		for(int temp=1;temp<=1000;temp++)
 		{
 			//			std::cout<<CS_Interpolation(temp,1,100,0,CV_Angle[BufferIndex][0])*327.6f<<"\n";
-			SendPosition(PID_Controller(ST_));
-			usleep(1000);
+			//SendPosition(PID_Controller(ST_));
+			//usleep(1000);
 		}
 		STATE = RUNNING_STATE;
 	}
@@ -850,6 +888,7 @@ void REAL_Mode_Run(){
 		if (Motor == ON_M && Pressure == ON_M && STATE == IDLE_STATE)
 		{
 			recv_domain();
+			gain_update();
 			//SetIDLEHoming(LVDT_PID(0));
 			double v_cmd = Position_PI(0);
 			SetIDLEHoming(Voltage_to_raw(v_cmd));
@@ -870,27 +909,27 @@ void REAL_Mode_Run(){
 		//std::cout<<"OUT OF FIRING COUNT------------------------------------------------------\n";
 		clock_gettime(CLOCK_MONOTONIC,&time_cs);
 		IDLE_pop_fill();
-		//gain_update();
-		   //printf("Gain Update\n");
+		gain_update();
+		//printf("Gain Update\n");
 
-		   
-		   if (!lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
-		   !lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos") ||
-		   !lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg") ||
-		   !lut_ki_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "ki_neg"))
-		   {
-		   return;
-		   }
 
-		   kp_pos = lut_kp_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
-		   ki_pos = lut_ki_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
-		   kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
-		   ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
+		if (!lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
+				!lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos") ||
+				!lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg") ||
+				!lut_ki_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "ki_neg"))
+		{
+			return;
+		}
 
-		   //printf("\tkp_pos = %f\n", kp_pos);
-		   //printf("\tki_pos = %f\n", ki_pos);
-		   //printf("\tkp_neg = %f\n", kp_neg);
-		   //printf("\tki_neg = %f\n", ki_neg);
+		kp_pos = lut_kp_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
+		ki_pos = lut_ki_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
+		kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
+		ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
+
+		//printf("\tkp_pos = %f\n", kp_pos);
+		//printf("\tki_pos = %f\n", ki_pos);
+		//printf("\tkp_neg = %f\n", kp_neg);
+		//printf("\tki_neg = %f\n", ki_neg);
 
 		while(!CycleCompleted)
 		{
@@ -918,24 +957,24 @@ void REAL_Mode_Run(){
 					//if (GAIN_UPDATE)
 					//{
 
-						if (       !lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos")
+					if (       !lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos")
 							|| !lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos")
 							|| !lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg")
 							|| !lut_ki_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "ki_neg"))
-						{
-							return;
-						}
+					{
+						return;
+					}
 
-						kp_pos = lut_kp_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
-						ki_pos = lut_ki_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
-						kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
-						ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
-/*
-						printf("\tkp_pos = %f\n", kp_pos);
-						printf("\tki_pos = %f\n", ki_pos);
-						printf("\tkp_neg = %f\n", kp_neg);
-						printf("\tki_neg = %f\n", ki_neg);
-*/
+					kp_pos = lut_kp_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
+					ki_pos = lut_ki_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
+					kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
+					ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
+					/*
+					   printf("\tkp_pos = %f\n", kp_pos);
+					   printf("\tki_pos = %f\n", ki_pos);
+					   printf("\tkp_neg = %f\n", kp_neg);
+					   printf("\tki_neg = %f\n", ki_neg);
+					   */
 
 					//	GAIN_UPDATE = false;
 					///}

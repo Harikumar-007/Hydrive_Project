@@ -23,6 +23,7 @@
 
 #define LVDT_SCALE   0.0000051285
 #define LVDT_OFFSET  6.181779
+#define LVDT_OFFSET  0
 
 #define MM_RAW_RESOLUTION 201184.84914399
 //Raw=-1,14,71,160
@@ -75,7 +76,7 @@ static ec_slave_config_state_t sc_ana_in_state = {};
 
 /****************************************************************************/
 
-int LVDT_HOMING_POS = -320810.5;
+int LVDT_HOMING_POS = -163975;
 
 // process data
 static uint8_t *domain1_pd = NULL;
@@ -404,109 +405,15 @@ static double Dist_EMAmovingAverage(double value,double alpha) {
 	return current_ema;
 }
 
-/*
-// Raw filter:
-float getLVDTpos() {
-	static float filtered_raw = 0.0f;
-	static bool init = false;
-	static float prev = 0;
-
-	int32_t raw = EC_READ_S32(domain1_pd + lvdt_pos);
-	printf("\nRaw =%d",raw);
-
-	const float alpha = 0.01f;
-
-	if (!init){
-		filtered_raw = raw;
-		init = true;
-	}
-	else{
-		filtered_raw = alpha * raw + (1.0f - alpha) * filtered_raw;
-	}
-
-	float pos = filtered_raw * LVDT_SCALE + LVDT_OFFSET;
-
-	// limit resolution to 0.1 mm 
-	pos = roundf(pos * 10.0f) / 10.0f;
-
-	if (fabs(pos - prev) < 0.1f)
-	pos = prev;
-	prev = pos;
-
-	return pos;
-
-}
-*/
-
-/*
- // alpha -  beta filter:
-   float getLVDTpos()
-   {
-   static float pos_est = 0;
-   static float vel_est = 0;
-   static bool init = false;
-
-   const float dt = 0.001f;
-   const float alpha = 0.85f;
-   const float beta  = 0.005f;
-
-   int32_t raw = EC_READ_S32(domain1_pd + lvdt_pos);
-   float measurement = raw * LVDT_SCALE + LVDT_OFFSET;
-
-   if (!init)
-   {
-   pos_est = measurement;
-   init = true;
-   }
-
-// prediction 
-pos_est += vel_est * dt;
-
-// residual 
-float r = measurement - pos_est;
-
-// correction 
-pos_est += alpha * r;
-vel_est += (beta / dt) * r;
-
-return pos_est;
-}
-*/
-
-/* 
-//mm filter
-
-float getLVDTpos()
-{
-static float filtered = 0.0f;
-static bool init = false;
-
-int32_t raw = EC_READ_S32(domain1_pd + lvdt_pos);
-
-float pos = raw * LVDT_SCALE + LVDT_OFFSET;
-
-const float alpha = 0.15f;
-
-if (!init)
-{
-filtered = pos;
-init = true;
-}
-else
-{
-filtered = alpha * pos + (1.0f - alpha) * filtered;
-}
-
-// limit resolution to 0.1 mm 
-filtered = roundf(filtered * 10.0f) / 10.0f;
-
-return filtered;
-}
-*/
 
 float getLVDTpos(){
-	printf(" Raw=%d ",(EC_READ_S32(domain1_pd + lvdt_pos)));
-	return (EC_READ_S32(domain1_pd + lvdt_pos) * LVDT_SCALE) + LVDT_OFFSET;
+
+	//printf(" Raw=%d ",(EC_READ_S32(domain1_pd + lvdt_pos)));
+
+	LVDT_VAL = ((EC_READ_S32(domain1_pd + lvdt_pos)) - LVDT_HOMING_POS);
+	return (LVDT_VAL*LVDT_SCALE) * (-1) ;
+
+	//return (EC_READ_S32(domain1_pd + lvdt_pos) * LVDT_SCALE) + LVDT_OFFSET;
 }
 
 void LVDT_Zero_Set()
@@ -1341,8 +1248,9 @@ void Ethercat_Run()
 		{
 			IDLE_Ethercat_Check();
 		}
-		if (STATE == LEARNING_STATE){
-			std::cout<<"\tSTATE == LEARNING_STATE\n";
+		if (STATE != RUNNING_STATE){
+			//std::cout<<"\tSTATE == LEARNING_STATE\n";
+			gain_update();
 			Position_PI(0);
 		}
 
