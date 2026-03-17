@@ -285,7 +285,7 @@ void Mqttsendrecv::device_status()
 		"{"
 		"\"Motor\":\""        + machine_to_str(Motor) +
 		"\",\"Pressure\":\""   + machine_to_str(Pressure) +
-		"\",\"LVDT\":\""       + SIM_MODE_DECIDER() +
+		"\",\"LVDT\":\""       + machine_to_str(LVDT) +
 		"\",\"Encoder\":\""    + machine_to_str(Encoder) +
 		"\",\"Load-Cell\":\""  + machine_to_str(Load_Cell) +
 		"\",\"Actuator\":\""   + machine_to_str(Actuator) +
@@ -300,7 +300,7 @@ void Mqttsendrecv::device_status()
 		"\",\"Power-Input\":\"ON" +
 		"\",\"Limiter-Input\":\""+ Limiter_ck() +
 		"\",\"Over-Current\":\""+ machine_to_str(Oil_Current) +
-		"\",\"LVDT-REAL\":\""+ REAL_MODE_DECIDER() +
+		"\",\"LVDT-REAL\":\""+ machine_to_str(LVDT) +
 		"\",\"ALARM_CODE\":\""+ alarm_to_str(Alarm_code) +
 		"\",\"EK1100\":\""+ beckhoff_to_str(EK1100_Status) +
 		"\",\"EL1409\":\""+ beckhoff_to_str(EL1409_Status) +

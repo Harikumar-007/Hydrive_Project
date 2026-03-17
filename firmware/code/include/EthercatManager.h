@@ -27,7 +27,8 @@ void recv_domain();
 void send_domain();
 void SendLoad();
 void SendLVDT();
-
+bool Lvdt_Check(); // For LVDt Connection check
+bool Lc_Check(); // For Load cell conection check
 void SetIDLEHoming(int16_t angle);
 
 void SendPlantLoad();

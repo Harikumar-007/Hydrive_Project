@@ -18,9 +18,6 @@
 #define RAW_ZERO_COUNT   (-320810.5)
 #define RAW_TO_MM_GAIN   (4.680e-6)
 #define RAW_TO_MM_OFFSET (0.0)
-
-
-
 #define LVDT_SCALE   0.0000051285
 #define LVDT_OFFSET  6.181779
 #define LVDT_OFFSET  0
@@ -146,6 +143,15 @@ static unsigned int ao1 = 0,ao2 = 0,ao3 = 0,ao4 = 0;//EL4134
 static unsigned int ai1 = 0,ai2 = 0,ai3 = 0,ai4 = 0;//EL3008
 static float last_lvdt_val = 0.0f; // for the Alarm code send to the gui
 static int   last_load_raw = 0;
+/************** LVDT Connection check *************/
+/******** LVDT SDO MONITOR ********/
+static ec_sdo_request_t *lvdt_current_req = NULL;
+static float lvdt_current_mA = 0.0f;
+static uint32_t lvdt_cycle_counter = 0;
+/* Print state tracking */
+static bool last_lvdt_state = false;
+#define LVDT_SDO_CHECK_INTERVAL 200   // 200 ms (loop = 1 ms)
+#define LC_SDO_CHECK_INTERVAL 200
 /*************** EL3356 PDO CONFIG ****************/
 
 static ec_pdo_entry_info_t el3356_pdo_entries[] = {
@@ -157,7 +163,14 @@ static ec_pdo_info_t el3356_pdos[] = {
 	{0x1a00, 1, &el3356_pdo_entries[0]}, // Status PDO
 	{0x1a01, 1, &el3356_pdo_entries[1]}, // Value PDO
 };
+/* -------- Load Cell Monitoring -------- */
 
+static ec_sdo_request_t *lc_ext_ref_req = NULL;
+
+static bool loadcell_ext_ref_fault = false;
+static uint32_t lc_cycle_counter = 0;
+#define LC_SDO_CHECK_INTERVAL 500   // 500 ms (thread = 1 ms)
+static bool last_lc_state = false;
 static ec_sync_info_t el3356_syncs[] = {
 	{0, EC_DIR_OUTPUT, 0, NULL, EC_WD_DISABLE}, // SM0 Mailbox OUT
 	{1, EC_DIR_INPUT,  0, NULL, EC_WD_DISABLE}, // SM1 Mailbox IN
@@ -404,7 +417,24 @@ static double Dist_EMAmovingAverage(double value,double alpha) {
 	}
 	return current_ema;
 }
-
+bool Lvdt_Check()
+{
+    ec_request_state_t state = ecrt_sdo_request_state(lvdt_current_req);
+    /* Read completed SDO */
+    if (state == EC_REQUEST_SUCCESS)
+    {
+        lvdt_current_mA = *((float*) ecrt_sdo_request_data(lvdt_current_req));
+    }
+    // Request new SDO read every 200ms 
+    if ((lvdt_cycle_counter % LVDT_SDO_CHECK_INTERVAL == 0) &&
+        (state != EC_REQUEST_BUSY))
+    {
+        ecrt_sdo_request_read(lvdt_current_req);
+    }
+    lvdt_cycle_counter++;
+   // Connection logic 
+    return (lvdt_current_mA > 1.0f);
+}
 
 float getLVDTpos(){
 
@@ -443,8 +473,8 @@ int init_ethercat()
 	Motor		=	OFF_M;
 	Pressure	=	OFF_M;
 	Encoder		=	OFF_M;
-	LVDT		=	OFF_M;
-	Load_Cell	=	OFF_M;
+	//LVDT		=	OFF_M;
+	//Load_Cell	=	OFF_M;
 	Actuator	=	OFF_M;
 	Oil_Filter	=	OFF_M;
 	Oil_Level	=	OFF_M;
@@ -492,21 +522,42 @@ int init_ethercat()
 	}
 	/******************EL3356 SDO Configs**************/
 	ec_slave_config_t *sc_lc;
-
 	sc_lc = ecrt_master_slave_config( master,0,10, 0x00000002, 0x0d1c3052); 
-
 	if (!sc_lc) {
 		printf("EL3356 slave config failed\n");
 		return -1;
 	}
-
 	if (ecrt_slave_config_pdos(sc_lc, EC_END, el3356_syncs)) {
 		printf("EL3356 PDO config failed\n");
 		return -1;
 	}
-
 	printf("EL3356 PDO configured\n");
-
+	 /******** LOAD CELL SDO CHECK ********/
+	lc_ext_ref_req = ecrt_slave_config_create_sdo_request(sc_lc, 0xA000, 0x13, 1);
+	if (!lc_ext_ref_req) {
+    		printf("Failed to create LoadCell SDO request\n");
+    		return -1;
+		}
+	ecrt_sdo_request_timeout(lc_ext_ref_req, 500);
+	printf("EL3356 EXT_REF monitoring enabled\n");
+		/******** LVDT SDO MONITORING ********/
+	ec_slave_config_t *sc_lvdt;
+	sc_lvdt = ecrt_master_slave_config(master, 0, 6, 0x00000002, 0x13d03052);
+	if (!sc_lvdt)
+		{
+    			printf("EL5072 slave config failed\n");
+    			return -1;
+		}
+	lvdt_current_req = ecrt_slave_config_create_sdo_request(sc_lvdt, 0x9000, 0x19, 4);
+	if (!lvdt_current_req)
+		{
+   			 printf("Failed to create LVDT current SDO request\n");
+    			 return -1;
+		}
+	ecrt_sdo_request_timeout(lvdt_current_req, 500);
+		/* First read request */
+	ecrt_sdo_request_read(lvdt_current_req);
+	printf("EL5072 excitation current monitoring enabled\n");
 	// Register PDO
 	if (ecrt_domain_reg_pdo_entry_list(domain1, domain_regs)) {
 		printf("Domain Failed\n");
@@ -606,8 +657,8 @@ void IDLE_Ethercat_Check()
 		Motor        = OFF_M;
 		Pressure     = OFF_M;
 		Encoder      = OFF_M;
-		LVDT         = OFF_M;
-		Load_Cell    = OFF_M;
+		//LVDT         = OFF_M;
+		//Load_Cell    = OFF_M;
 		Actuator     = OFF_M;
 		digi_out = 0;
 		digi_out |= 4;   // EMR indicator
@@ -624,8 +675,8 @@ void IDLE_Ethercat_Check()
 		Motor        = OFF_M;
 		Pressure     = OFF_M;
 		Encoder      = OFF_M;
-		LVDT         = OFF_M;
-		Load_Cell    = OFF_M;
+		//LVDT         = OFF_M;
+		//Load_Cell    = OFF_M;
 		Actuator     = OFF_M;
 
 		digi_out = 0;
@@ -711,8 +762,8 @@ void IDLE_Ethercat_Check()
 			digi_out &= ~2;         // clear Pressure bit
 			di_out   &= ~128;
 			//Encoder = OFF_M;
-			LVDT = OFF_M;
-			Load_Cell = OFF_M;
+			//LVDT = OFF_M;
+			//Load_Cell = OFF_M;
 			Actuator = OFF_M;
 			Oil_Filter = OFF_M;
 			Oil_Level = OFF_M;
@@ -743,8 +794,8 @@ void IDLE_Ethercat_Check()
 
 		EC_WRITE_S16(domain1_pd + ao3, V_to_raw(10.0));
 		Encoder = ON_M;
-		LVDT = ON_M;
-		Load_Cell = ON_M;
+		//LVDT = ON_M;
+		//Load_Cell = ON_M;
 		Actuator = ON_M;
 
 		Oil_Filter = OFF_M;
@@ -819,8 +870,8 @@ void IDLE_Ethercat_Check()
 			di_out |= 128;
 			printf("\n........Pressure_UP_Switch__ON_Mode............\n");
 			Encoder = ON_M;
-			LVDT = ON_M;
-			Load_Cell = ON_M;
+			//LVDT = ON_M;
+			//Load_Cell = ON_M;
 			Actuator = ON_M;
 			EC_WRITE_S16(domain1_pd + ao3, V_to_raw(10.0));
 			Oil_Filter = OFF_M;
@@ -837,8 +888,8 @@ void IDLE_Ethercat_Check()
 			printf("\n........Pressure_UP_Switch_OFF_Mode............\n");
 			//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
 			//Encoder = OFF_M;
-			LVDT = OFF_M;
-			Load_Cell = OFF_M;
+			//LVDT = OFF_M;
+			//Load_Cell = OFF_M;
 			Actuator = OFF_M;
 			Oil_Filter = OFF_M;
 			Oil_Level = OFF_M;
@@ -1207,7 +1258,33 @@ int getLVDT()
 {
 	return getPlantLVDT();
 }
-
+bool Lc_Check()
+{
+    /* ---------- PDO READ ---------- */
+    int32_t value = EC_READ_S32(domain1_pd + load_cell_val);
+    uint16_t status = EC_READ_U16(domain1_pd + load_cell_status);
+    bool is_error     = (status & 0x0040);
+    bool data_invalid = (status & 0x0008);
+    /* ---------- SDO READ ---------- */
+    ec_request_state_t sdo_state = ecrt_sdo_request_state(lc_ext_ref_req);
+    if (sdo_state == EC_REQUEST_SUCCESS)
+    {
+        uint8_t sdo_data = EC_READ_U8(ecrt_sdo_request_data(lc_ext_ref_req));
+        loadcell_ext_ref_fault = (sdo_data > 0);
+    }
+    if ((lc_cycle_counter % LC_SDO_CHECK_INTERVAL == 0) &&
+        (sdo_state != EC_REQUEST_BUSY))
+    {
+        ecrt_sdo_request_read(lc_ext_ref_req);
+    }
+    lc_cycle_counter++;
+    /* ---------- FINAL FAULT CHECK ---------- */
+    if (is_error || data_invalid || loadcell_ext_ref_fault)
+    {
+        return false;
+    }
+    return true;
+}
 float getLoad()
 {
 	LC_Raw    = EC_READ_S32(domain1_pd + load_cell_val);
@@ -1224,7 +1301,6 @@ float getLoad()
 
 void Ethercat_Run()
 {
-	//Seq_off();
 	if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE || STATE == EMR_STATE)
 	{
 		IDLE_Ethercat_Check();
@@ -1234,7 +1310,28 @@ void Ethercat_Run()
 		ecrt_master_receive(master);
 		ecrt_domain_process(domain1);
 		int32_t load_raw = EC_READ_S32(domain1_pd + load_cell_val);
-		//Seq_off();
+		bool lvdt_ok = Lvdt_Check();
+		if(!lvdt_ok)
+			{
+			    LVDT = ON_M;
+			    //printf("\n LVDT = %s Sensor is Not CONNECTED And Exitation current is = %0.3f mA\n",LVDT,lvdt_current_mA);
+			}
+		else		
+			{
+    			       LVDT = OFF_M;
+			      // printf("\n LVDT = %s LVDT Sensor is CONNECTED And Exitation current is = %0.3f mA\n",LVDT, lvdt_current_mA);
+			}
+		 bool lc_ok = Lc_Check();
+		 if (!lc_ok)
+			{
+    			     Load_Cell = OFF_M;
+    			     //printf("Load Cell = %s Physical Connection Lost!\n,",Load_Cell);
+			}
+	         else
+			{
+    			     Load_Cell = ON_M;
+		            // printf("\n Load cell = %s Is Connected\n",Load_Cell);
+			}
 		if(STATE != EMR_STATE)
 		{
 			Encoder   = ON_M;
@@ -1253,7 +1350,6 @@ void Ethercat_Run()
 			gain_update();
 			Position_PI(0);
 		}
-
 		if (STATE == STOP_STATE)
 		{
 			if (!PRESSURE)
@@ -1273,7 +1369,6 @@ void Ethercat_Run()
 			EC_WRITE_S16(domain1_pd + ao1, HomingAO);
 
 		}
-
 		EC_WRITE_S16(domain1_pd + ao1, HomingAO);
 		/*Add the PID Code here*/
 		ecrt_domain_queue(domain1);

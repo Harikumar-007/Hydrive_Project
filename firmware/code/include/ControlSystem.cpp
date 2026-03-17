@@ -403,6 +403,17 @@ double Position_PI(double ref)
 	double pos = getLVDTpos();
 	double err = ref - pos;
 
+	/*
+	if(fabs(err) < 0.05)
+	{
+		err = 0.0;
+	}
+	else
+	{
+		err = err - 0.05 * (err > 0 ? 1 : -1);
+	}
+	*/
+
 	/* velocity estimation */
 	double vel = (pos - prev_pos) / 0.001;
 
@@ -418,7 +429,7 @@ double Position_PI(double ref)
 
 	prev_pos = pos;
 
-	//printf("Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp, ki);
+	printf("Constant :: Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp, ki);
 
 	return out;
 }
@@ -498,7 +509,7 @@ int16_t LVDT_PID(float SV)
 	if (out < -10.0) out = -10.0;
 	int16_t ao = Voltage_to_raw(out);
 
-	printf("time=%.6f LVDT PID::Expected=%8.3f Actual=%8.3f  Error=%8.3f AO=%d Kp_gain=%.3f\n",elapsed,SV,Act,error,ao,kp_pos);
+	//printf("time=%.6f waveform ::Expected=%8.3f Actual=%8.3f  Error=%8.3f AO=%d Kp_gain=%.3f\n",elapsed,SV,Act,error,ao,kp_pos);
 	return ao;
 }
 
@@ -871,12 +882,16 @@ void REAL_Mode_Run(){
 
 	if(STATE == BIAS_STATE)
 	{
+		Position_PI(0);
+		printf("BIAS STATE\n");
+		/*
 		for(int temp=1;temp<=1000;temp++)
 		{
 			//			std::cout<<CS_Interpolation(temp,1,100,0,CV_Angle[BufferIndex][0])*327.6f<<"\n";
 			//SendPosition(PID_Controller(ST_));
 			//usleep(1000);
 		}
+		*/
 		STATE = RUNNING_STATE;
 	}
 
