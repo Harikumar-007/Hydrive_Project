@@ -28,6 +28,22 @@ float ki_pos;
 float kp_neg;
 float ki_neg;
 
+// Set_point varying variables 
+
+// ===== Auto Gain =====
+int nModificatorIndex_Pos = 0;
+
+// ===== Peak Detection =====
+float peak_max = -1e9;
+float peak_min =  1e9;
+
+// ===== Timing =====
+int sample_count = 0;
+int samples_per_cycle = 1000;
+
+
+
+
 struct timespec threadAddTimespecByNs(struct timespec ts, int64_t ns)
 {
 	ts.tv_nsec += ns;
@@ -185,55 +201,7 @@ double getValue(int mm, int hz)
 }
 
 
-/*
-   int16_t LVDT_PID(float SV)
-   {
-   static float integral  = 0.0f;
-   static float prev_pos  = 0.0f;
-   static float prev_ref  = 0.0f;
-   static float dpos_filt = 0.0f;
 
-   const float dt = 0.001f;
-
-// * ---- sine reference parameters (MUST MATCH GENERATOR) ---- 
-const float A = 5.0f;
-const float f = 2.0f;
-const float ref_vel_max = A * 2.0f * 3.1415926f * f;
-
-float pos   = (float)getLVDTpos();
-float error = SV - pos;
-
-// * ---- integral ---- 
-integral += error * dt;
-if (integral > 20.0f)  integral = 20.0f;
-if (integral < -20.0f) integral = -20.0f;
-
-// ---- derivative on measurement ---- 
-float dpos = (pos - prev_pos) / dt;
-
-// LPF 
-const float alpha = 0.1f;
-dpos_filt = alpha * dpos + (1.0f - alpha) * dpos_filt;
-
-// ---- velocity feed-forward (NORMALIZED) ---- 
-float ref_vel = (SV - prev_ref) / dt;
-//	float ff = kff * (ref_vel / ref_vel_max);
-float ff = kff * (ref_vel / ref_vel_max) * ff_gain;
-
-// ---- control output ---- 
-float out = kp  * error + ki  * integral - kd  * dpos_filt + ff;
-
-if (out > 10.0f)  out = 10.0f;
-if (out < -10.0f) out = -10.0f;
-
-prev_pos = pos;
-prev_ref = SV;
-
-printf("\nExpected=%8.3f Actual=%8.3f Error=%8.3f AO=%f\n", SV,pos,error,out);
-
-return Voltage_to_raw(out);
-}
-*/
 constexpr double LUT_LC[51][11] = {
 	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 0 N
 	{NAN, -0.4, -0.6, -0.821, -1.1, -0.789, NAN, NAN, NAN, NAN, NAN}, // 1 N
@@ -350,13 +318,13 @@ double _d_interpolation_Kp_func(double X){
 }
 
 /*
-int16_t Voltage_to_raw(double v) {
-	if (v > 10.0) v = 10.0;
-	if (v < -10.0) v = -10.0;
-	Raw_voltage = (int16_t)(v * 3276.7);
-	return Raw_voltage;
-}
-*/
+   int16_t Voltage_to_raw(double v) {
+   if (v > 10.0) v = 10.0;
+   if (v < -10.0) v = -10.0;
+   Raw_voltage = (int16_t)(v * 3276.7);
+   return Raw_voltage;
+   }
+   */
 
 int16_t Voltage_to_raw(double v)
 {
@@ -417,14 +385,14 @@ double Position_PI(double ref)
 	double pos = getLVDTpos();
 	double err = ref - pos;
 
-	   if(fabs(err) < 0.05)
-	   {
-	   	err = 0.0;
-	   }
-	   else
-	   {
-	   	err = err - 0.05 * (err > 0 ? 1 : -1);
-	   }
+	if(fabs(err) < 0.05)
+	{
+		err = 0.0;
+	}
+	else
+	{
+		err = err - 0.05 * (err > 0 ? 1 : -1);
+	}
 
 	/* velocity estimation */
 	double vel = (pos - prev_pos) / 0.001;
@@ -489,42 +457,210 @@ double interpolation_func(double X)
 
 
 /* Working PID */
+/*
+   int16_t LVDT_PID(float SV)
+   {
+   static int first_call = 1;
+   static struct timespec start_ts;
+   struct timespec now_ts;
+
+   if (first_call)
+   {
+   clock_gettime(CLOCK_MONOTONIC, &start_ts);
+   first_call = 0;
+   }
+   clock_gettime(CLOCK_MONOTONIC, &now_ts);
+   double elapsed = (now_ts.tv_sec - start_ts.tv_sec) + (now_ts.tv_nsec - start_ts.tv_nsec) / 1e9;
+
+   float Act = (float)getLVDTpos();
+   float error = SV - Act;
+   static double integral = 0.0;
+   float dt = 0.001f;
+//integral += error;
+integral += error * 0.001;
+total_error = total_error + error;
+diff_error = error - prev_error;
+prev_error = error;
+
+//double out = kp * error + ki * integral + kd * diff_error;
+
+//double out = kp_pos * error;
+double out = kp_pos * error + ki_pos * integral;
+
+if (out > 10.0) out = 10.0;
+if (out < -10.0) out = -10.0;
+int16_t ao = Voltage_to_raw(out);
+
+//printf("time=%.6f waveform ::Expected=%8.3f Actual=%8.3f  Error=%8.3f AO=%d Kp_gain=%.3f\n",elapsed,SV,Act,error,ao,kp_pos);
+return ao;
+}
+*/
+
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+/* Set_point varying method control system  */
+
+// KSP_Function
+
+float get_Ksp_Pos_Active() {
+	float x = nModificatorIndex_Pos / 100.0f;
+	float Ksp = 1.0f + 0.5f * x * fabs(x); 
+	if (Ksp < 0.5f) Ksp = 0.5f;
+	if (Ksp > 1.5f) Ksp = 1.5f;
+	return Ksp;
+}
+
+/*
+float get_Ksp_Pos_Active()
+{
+	float x = nModificatorIndex_Pos / 100.0f;
+
+	float Ksp = 1.0f + 0.5f * x * (1 + fabs(x));
+
+	if (Ksp < 0.5f) Ksp = 0.5f;
+	if (Ksp > 1.5f) Ksp = 1.5f;
+
+	return Ksp;
+}
+*/
+
+//DELTA FUNCTION
+float calculate_delta(float amplitude)
+{
+	float d = 0.05f * amplitude;
+
+	if (d < 0.05f)
+		return 0.05f;
+	else if (d < 0.2f)
+		return 0.2f;
+	else
+		return d;
+}
+
+int get_step(float error_mag)
+{
+	if (error_mag > 2.0f) return 5;
+	if (error_mag > 1.0f) return 3;
+	if (error_mag > 0.2f) return 1;
+	if (error_mag > 0.05f) return 1;
+	return 0;
+}
+
+//Auto_gain_update
+void auto_gain_update_dual(float peak_max, float peak_min)
+{
+	float sp = Total_Amp;
+	float delta = calculate_delta(sp);
+
+	float pos_peak = peak_max;
+	float neg_peak = fabs(peak_min);
+
+	if (pos_peak < (sp - delta))
+	{
+		nModificatorIndex_Pos += 2;
+	}
+	else if (pos_peak > (sp + delta))
+	{
+		nModificatorIndex_Pos -= 2;
+	}
+
+	if (neg_peak < (sp - delta))
+	{
+		nModificatorIndex_Pos += 2;
+	}
+	else if (neg_peak > (sp + delta))
+	{
+		nModificatorIndex_Pos -= 2;
+	}
+
+	// Clamp
+	if (nModificatorIndex_Pos > 100) nModificatorIndex_Pos = 100;
+	if (nModificatorIndex_Pos < -100) nModificatorIndex_Pos = -100;
+}
+
+//Peak detection
+void update_peak(float value)
+{
+	if (value > peak_max) peak_max = value;
+	if (value < peak_min) peak_min = value;
+}
+
+void reset_peak()
+{
+	peak_max = -1e9;
+	peak_min =  1e9;
+}
+
 int16_t LVDT_PID(float SV)
 {
 	static int first_call = 1;
-	static struct timespec start_ts;
+	static struct timespec prev_ts;
 	struct timespec now_ts;
 
 	if (first_call)
 	{
-		clock_gettime(CLOCK_MONOTONIC, &start_ts);
+		clock_gettime(CLOCK_MONOTONIC, &prev_ts);
 		first_call = 0;
 	}
+
 	clock_gettime(CLOCK_MONOTONIC, &now_ts);
-	double elapsed = (now_ts.tv_sec - start_ts.tv_sec) + (now_ts.tv_nsec - start_ts.tv_nsec) / 1e9;
+
+	double dt = (now_ts.tv_sec - prev_ts.tv_sec) + (now_ts.tv_nsec - prev_ts.tv_nsec) / 1e9;
+
+	prev_ts = now_ts;
 
 	float Act = (float)getLVDTpos();
-	float error = SV - Act;
-	static double integral = 0.0;
-	float dt = 0.001f;
-	//integral += error;
-	integral += error * 0.001;
-	total_error = total_error + error;
-	diff_error = error - prev_error;
-	prev_error = error;
 
-	//double out = kp * error + ki * integral + kd * diff_error;
+	// Peak tracking
+	update_peak(Act);
 
-	//double out = kp_pos * error;
+	// Setpoint scaling
+	float Ksp = get_Ksp_Pos_Active();
+	std::cout<<"Ksp = "<<Ksp<<"\n";
+	float adjusted_SV = SV * Ksp;
+	float error = adjusted_SV - Act;
+	std::cout<<"SV ="<<SV<<" adjusted_SV = "<<adjusted_SV<<"error ="<<error<<"\n";
+
+	static float integral = 0.0;
+	integral += error * dt;
+
+	kp_pos = 0.055;
+	ki_pos = 0.00;
 	double out = kp_pos * error + ki_pos * integral;
 
-	if (out > 10.0) out = 10.0;
-	if (out < -10.0) out = -10.0;
-	int16_t ao = Voltage_to_raw(out);
+	// Anti-windup
+	if (out > 10.0)
+	{
+		out = 10.0;
+		integral -= error * dt;
+	}
+	if (out < -10.0)
+	{
+		out = -10.0;
+		integral -= error * dt;
+	}
 
-	//printf("time=%.6f waveform ::Expected=%8.3f Actual=%8.3f  Error=%8.3f AO=%d Kp_gain=%.3f\n",elapsed,SV,Act,error,ao,kp_pos);
-	return ao;
+	// ===== Cycle detection with zero crossing =====
+	static float prev_sv = 0.0f;
+	int zero_cross = 0;
+
+	if (prev_sv < 0.1f && SV >= 0.1f)
+	{
+		zero_cross = 1;
+	}
+
+	prev_sv = SV;
+
+	if (zero_cross)
+	{
+		auto_gain_update_dual(peak_max, peak_min);
+		reset_peak();
+	}
+
+	return Voltage_to_raw(out);
 }
+
+/* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
+
 
 int16_t LC_PID(float SV)
 {
@@ -876,7 +1012,7 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 void SAFETY_CHECK(float actual_mm)
 {
 	//if((actual_mm < -11.5f) || (actual_mm > 11.5f))
-	if((actual_mm < -60.0f) || (actual_mm > 60.f))
+	if((actual_mm < -52.0f) || (actual_mm > 52.f))
 	{
 		//ENTER_EMR();
 		//Position_PI(0);
@@ -886,88 +1022,88 @@ void SAFETY_CHECK(float actual_mm)
 }
 /*************** Sensors and output validation ****************/
 /*bool Sensor_trigger(float SV)
+  {
+  static float prev_lvdt = 0.0f;
+  static float prev_load = 0.0f;
+  static float prev_ref  = 0.0f;
+  static int stuck_counter = 0;
+  static bool first_run_check = true;
+  float lvdt = getLVDTpos();
+  float load = getLoad();
+  float ref  = SV;
+
+// ---------- 1. sensor validity ---------- 
+if (!std::isfinite(lvdt) || !std::isfinite(load))
 {
-    static float prev_lvdt = 0.0f;
-    static float prev_load = 0.0f;
-    static float prev_ref  = 0.0f;
-    static int stuck_counter = 0;
-    static bool first_run_check = true;
-    float lvdt = getLVDTpos();
-    float load = getLoad();
-    float ref  = SV;
+printf("Sensor invalid value\n");
+return false;
+}
+---------- 2. range check ---------- 
+if (lvdt < -55.0f || lvdt > 55.0f)
+{
+ProcessAlarm();
+printf("LVDT out of range: %f\n", lvdt);
+return false;
+}
+if (load < -20.0f || load > 20.0f)
+{
+ProcessAlarm();
+printf("Loadcell out of range: %f\n", load);
+return false;
+}
+//---------- 3. sudden jump detection ---------- 
+float lvdt_jump = std::fabs(lvdt - prev_lvdt);
+float load_jump = std::fabs(load - prev_load);
+if (first_run_check) {
+first_run_check = false;
+} else {
+if (lvdt_jump > 3.0f)
+{
+ProcessAlarm();
+printf("LVDT spike detected: %f\n", lvdt_jump);
+return false;
+}
+if (load_jump > 3.0f)
+{
+ProcessAlarm();
+printf("Loadcell spike detected: %f\n", load_jump);
+return false;
+}
+}
+---------- 4. tracking sanity ---------- 
+float tracking_error = std::fabs(ref - lvdt);
+if (tracking_error > 3.0f)
+{
+ProcessAlarm();
+printf("Tracking error too large: %f\n", tracking_error);
+return false;
+}
+//  ---------- 5. stuck sensor detection ---------- 
+if(Wave_type != "constant"){
+if (std::fabs(ref - prev_ref) > 0.5f)   // reference moved
+{
+if (std::fabs(lvdt - prev_lvdt) < 0.01f)
+{
+stuck_counter++;
 
-   // ---------- 1. sensor validity ---------- 
-    if (!std::isfinite(lvdt) || !std::isfinite(load))
-    {
-        printf("Sensor invalid value\n");
-        return false;
-    }
-     ---------- 2. range check ---------- 
-    if (lvdt < -55.0f || lvdt > 55.0f)
-    {
-        ProcessAlarm();
-        printf("LVDT out of range: %f\n", lvdt);
-        return false;
-    }
-    if (load < -20.0f || load > 20.0f)
-    {
-    	ProcessAlarm();
-        printf("Loadcell out of range: %f\n", load);
-        return false;
-    }
-     //---------- 3. sudden jump detection ---------- 
-    float lvdt_jump = std::fabs(lvdt - prev_lvdt);
-    float load_jump = std::fabs(load - prev_load);
-    if (first_run_check) {
-        first_run_check = false;
-    } else {
-        if (lvdt_jump > 3.0f)
-        {
-	    ProcessAlarm();
-            printf("LVDT spike detected: %f\n", lvdt_jump);
-            return false;
-        }
-        if (load_jump > 3.0f)
-        {
-	    ProcessAlarm();
-            printf("Loadcell spike detected: %f\n", load_jump);
-            return false;
-        }
-    }
-     ---------- 4. tracking sanity ---------- 
-    float tracking_error = std::fabs(ref - lvdt);
-    if (tracking_error > 3.0f)
-    {
-        ProcessAlarm();
-        printf("Tracking error too large: %f\n", tracking_error);
-        return false;
-    }
-   //  ---------- 5. stuck sensor detection ---------- 
-    if(Wave_type != "constant"){
-        if (std::fabs(ref - prev_ref) > 0.5f)   // reference moved
-        {
-            if (std::fabs(lvdt - prev_lvdt) < 0.01f)
-            {
-                stuck_counter++;
+if (stuck_counter > 3000) // 3 seconds
+{
+STATE = EMR_STATE;
+printf("LVDT sensor stuck\n");
+return false;
+}
+}
+else{
+	stuck_counter = 0;
+}
+}
+}
+// ---------- update previous values ---------- 
+prev_lvdt = lvdt;
+prev_load = load;
+prev_ref  = ref;
 
-                if (stuck_counter > 3000) // 3 seconds
-                {
-		    STATE = EMR_STATE;
-                    printf("LVDT sensor stuck\n");
-                    return false;
-                }
-            }
-            else{
-                stuck_counter = 0;
-            }
-        }
-    }
-    // ---------- update previous values ---------- 
-    prev_lvdt = lvdt;
-    prev_load = load;
-    prev_ref  = ref;
-
-    return true;
+return true;
 }*/
 void REAL_Mode_Run(){
 	//Runs only when the system in Run mode
@@ -1119,9 +1255,9 @@ void REAL_Mode_Run(){
 					float actual_mm = (float)getLVDTpos();
 					SAFETY_CHECK(actual_mm);
 					/*if (!Sensor_trigger(sv))
-					{
-						//Position_PI(0);
-						ProcessAlarm();
+					  {
+					//Position_PI(0);
+					ProcessAlarm();
 					}*/
 					/* ---- First sample initialization ---- */
 					if (first_sample)
@@ -1187,11 +1323,11 @@ void REAL_Mode_Run(){
 
 					float actual_mm = (float)getLVDTpos();
 					SAFETY_CHECK(actual_mm);
-				        /*if (!Sensor_trigger(sv))
-					{
-						//Position_PI(0);
-						ProcessAlarm();
-						//STATE = EMR_STATE;
+					/*if (!Sensor_trigger(sv))
+					  {
+					//Position_PI(0);
+					ProcessAlarm();
+					//STATE = EMR_STATE;
 
 					}*/
 					if (CyFireCount % 10 == 0 && CyFireCount != 0)

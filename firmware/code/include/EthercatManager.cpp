@@ -445,7 +445,16 @@ float getLVDTpos(){
 
 	//return (EC_READ_S32(domain1_pd + lvdt_pos) * LVDT_SCALE) + LVDT_OFFSET;
 }
-
+void Lvdt_to_Bnc()
+{
+    float lvdt_mm = getLVDTpos();   // Read LVDT in mm
+    float voltage = lvdt_mm * 0.2f; // scale plus or minus 50mm converts to plus/minus 10V ( 1mm = 0.2V)
+    if (voltage > 10.0f)  voltage = 10.0f;
+    if (voltage < -10.0f) voltage = -10.0f;
+    int16_t raw = V_to_raw(voltage);// Convert voltage → raw DAC value
+    EC_WRITE_S16(domain1_pd + ao2, raw);// Send to EL4134 Channel 2
+    // printf("LVDT=%.2f mm | V=%.2f V | RAW=%d\n", lvdt_mm, voltage, raw);
+}
 void LVDT_Zero_Set()
 {
 	LVDT_HOMING_POS = EC_READ_S32(domain1_pd + lvdt_pos);
@@ -1264,7 +1273,8 @@ void Ethercat_Run()
 		}
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 		EC_WRITE_S16(domain1_pd + ao3, V_to_raw(+10.0));
-		EC_WRITE_S16(domain1_pd + ao2, (float)(getLVDTpos() * 3282.0f));
+		Lvdt_to_Bnc();
+		//EC_WRITE_S16(domain1_pd + ao2, (float)(getLVDTpos() * 3282.0f));
 		//EC_WRITE_S16(domain1_pd + ao2,((float)(LVDT_VAL / LVDT_RESOLUTION)*3282));
 		if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE || STATE == EMR_STATE)
 		{
