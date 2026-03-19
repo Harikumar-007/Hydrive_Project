@@ -251,7 +251,7 @@ int GUIConnect::ParseJsonUpdateBuffer(int bufIndex, uint8_t SubCycleID,std::vect
 		if (meta.HasMember("amplitude_v") && meta["amplitude_v"].IsNumber()) {
 			float amplitude = meta["amplitude_v"].GetFloat();
 			std::cout << "Amplitude: " << amplitude << std::endl;
-			Amp=amplitude;
+			Amp = amplitude;
 
 		}
 

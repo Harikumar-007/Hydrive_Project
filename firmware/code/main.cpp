@@ -59,6 +59,7 @@ void* CSThread(void*)
 		usleep(1000);
 	}
 	pthread_exit(NULL);
+	gain_update_val();
 	return NULL;
 }
 

@@ -24,6 +24,7 @@
 #include <boost/math/interpolators/cardinal_cubic_b_spline.hpp>
 #include <queue>
 #include <mutex>
+#include <cmath>
 #pragma once
 
 void LockMemory();   // declare function here
@@ -71,7 +72,7 @@ typedef enum{
 	AL001,		// SENSOR_INVALID
 	AL002,		// UPS_POWER_LOSS
 	AL003,		// CONTROL_LOOP_TIMING_FAULT
-	AL004,		// FORCE_OUT_OF_RANGE
+	AL004,		
 	AL005,		// POSITION_FEEDBACK_INVALID
 	EC001,		// ETHERCAT_FAULT
 	EC002,		// ECAT_TOPOLOGY_ERROR

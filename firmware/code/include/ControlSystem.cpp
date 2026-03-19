@@ -348,46 +348,60 @@ double _d_interpolation_Kp_func(double X){
 	double return_val = Y1+(((X-X1)*(Y2-Y1))/(X2-X1));
 	return return_val;
 }
+
+/*
 int16_t Voltage_to_raw(double v) {
 	if (v > 10.0) v = 10.0;
 	if (v < -10.0) v = -10.0;
 	Raw_voltage = (int16_t)(v * 3276.7);
 	return Raw_voltage;
 }
+*/
+
+int16_t Voltage_to_raw(double v)
+{
+	if (v > 10.0) v = 10.0;
+	if (v < -10.0) v = -10.0;
+
+	double scale = 32767.0 / 10.0;
+
+	Raw_voltage = (int16_t)(v * scale + (v >= 0 ? 0.5 : -0.5));
+	return Raw_voltage;
+}
 
 static double pos_integral = 0.0;
 
 /*
-double Position_PI(double ref)
+   double Position_PI(double ref)
+   {
+   static double kp = -0.18;
+   static double KI = -0.003;
+   static double prev_err = 0.0;
+   static double integral = 0.0;
+
+   double act = getLVDTpos();
+
+   double err = ref - act;
+   integral += err * 0.001;
+   double deriv = err - prev_err;
+
+   double out = kp * err + KI * integral;
+//double out = valve_bias + (kp * err);
+
+// Anti-windup 
+if(out < 1.0 && out > -1.0)
 {
-	static double kp = -0.18;
-	static double KI = -0.003;
-	static double prev_err = 0.0;
-	static double integral = 0.0;
+integral += err * 0.001;
+}
 
-	double act = getLVDTpos();
+if (out > 1.0) 	out = 1.0;
+if (out < -1.0) out = -1.0;
 
-	double err = ref - act;
-	integral += err * 0.001;
-	double deriv = err - prev_err;
+printf("Expected=%2.1f Actual=%2.1f Error=%2.1f KP=%.3f KI=%.3f \n", ref, act, err, kp ,KI);
 
-	double out = kp * err + KI * integral;
-	//double out = valve_bias + (kp * err);
-
-	// Anti-windup 
-	if(out < 1.0 && out > -1.0)
-	{
-		integral += err * 0.001;
-	}
-
-	if (out > 1.0) 	out = 1.0;
-	if (out < -1.0) out = -1.0;
-
-	printf("Expected=%2.1f Actual=%2.1f Error=%2.1f KP=%.3f KI=%.3f \n", ref, act, err, kp ,KI);
-
-	//printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
-	prev_err = err;
-	return out;
+//printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
+prev_err = err;
+return out;
 }
 */
 
@@ -403,16 +417,14 @@ double Position_PI(double ref)
 	double pos = getLVDTpos();
 	double err = ref - pos;
 
-	/*
-	if(fabs(err) < 0.05)
-	{
-		err = 0.0;
-	}
-	else
-	{
-		err = err - 0.05 * (err > 0 ? 1 : -1);
-	}
-	*/
+	   if(fabs(err) < 0.05)
+	   {
+	   	err = 0.0;
+	   }
+	   else
+	   {
+	   	err = err - 0.05 * (err > 0 ? 1 : -1);
+	   }
 
 	/* velocity estimation */
 	double vel = (pos - prev_pos) / 0.001;
@@ -429,8 +441,7 @@ double Position_PI(double ref)
 
 	prev_pos = pos;
 
-	printf("Constant :: Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp, ki);
-
+	//printf("Constant :: Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp, ki);
 	return out;
 }
 
@@ -496,14 +507,16 @@ int16_t LVDT_PID(float SV)
 	float error = SV - Act;
 	static double integral = 0.0;
 	float dt = 0.001f;
-	integral += error;
+	//integral += error;
+	integral += error * 0.001;
 	total_error = total_error + error;
 	diff_error = error - prev_error;
 	prev_error = error;
 
 	//double out = kp * error + ki * integral + kd * diff_error;
 
-	double out = kp_pos * error;
+	//double out = kp_pos * error;
+	double out = kp_pos * error + ki_pos * integral;
 
 	if (out > 10.0) out = 10.0;
 	if (out < -10.0) out = -10.0;
@@ -692,7 +705,7 @@ void gain_update_val()
 	{
 		return;
 	}
-	//printf("\tGain update from csv\n");
+	printf("\tGain update from csv\n");
 	std::cout<<"amp: "<<Total_Amp<<"freq : "<<Frequency_Hz<<"\n";
 
 	kp_pos = lut_kp_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
@@ -700,10 +713,10 @@ void gain_update_val()
 	kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
 	ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
 
-	//printf("\tkp_pos = %f\n", kp_pos);
-	//printf("\tki_pos = %f\n", ki_pos);
-	//printf("\tkp_neg = %f\n", kp_neg);
-	//printf("\tki_neg = %f\n", ki_neg);
+	printf("\tkp_pos = %f\n", kp_pos);
+	printf("\tki_pos = %f\n", ki_pos);
+	printf("\tkp_neg = %f\n", kp_neg);
+	printf("\tki_neg = %f\n", ki_neg);
 }
 
 
@@ -779,11 +792,11 @@ void gain_update(){
 		}
 	}
 	file.close();
-	   //printf("\t gain update\n");
-	   kp = parameters["kp"];
-	   ki = parameters["ki"];
-	   kd = parameters["kd"];
-	   //printf("kp=%.3f ki=%.3f kd=%.3f\n", kp, ki, kd);
+	//printf("\t gain update\n");
+	kp = parameters["kp"];
+	ki = parameters["ki"];
+	kd = parameters["kd"];
+	//printf("kp=%.3f ki=%.3f kd=%.3f\n", kp, ki, kd);
 }
 
 
@@ -866,12 +879,96 @@ void SAFETY_CHECK(float actual_mm)
 	if((actual_mm < -60.0f) || (actual_mm > 60.f))
 	{
 		//ENTER_EMR();
-		Position_PI(0);
+		//Position_PI(0);
 		std::cout<<"\tactual_mm"<<actual_mm<<"/n";
 		STATE = EMR_STATE;
 	}
 }
+/*************** Sensors and output validation ****************/
+/*bool Sensor_trigger(float SV)
+{
+    static float prev_lvdt = 0.0f;
+    static float prev_load = 0.0f;
+    static float prev_ref  = 0.0f;
+    static int stuck_counter = 0;
+    static bool first_run_check = true;
+    float lvdt = getLVDTpos();
+    float load = getLoad();
+    float ref  = SV;
 
+   // ---------- 1. sensor validity ---------- 
+    if (!std::isfinite(lvdt) || !std::isfinite(load))
+    {
+        printf("Sensor invalid value\n");
+        return false;
+    }
+     ---------- 2. range check ---------- 
+    if (lvdt < -55.0f || lvdt > 55.0f)
+    {
+        ProcessAlarm();
+        printf("LVDT out of range: %f\n", lvdt);
+        return false;
+    }
+    if (load < -20.0f || load > 20.0f)
+    {
+    	ProcessAlarm();
+        printf("Loadcell out of range: %f\n", load);
+        return false;
+    }
+     //---------- 3. sudden jump detection ---------- 
+    float lvdt_jump = std::fabs(lvdt - prev_lvdt);
+    float load_jump = std::fabs(load - prev_load);
+    if (first_run_check) {
+        first_run_check = false;
+    } else {
+        if (lvdt_jump > 3.0f)
+        {
+	    ProcessAlarm();
+            printf("LVDT spike detected: %f\n", lvdt_jump);
+            return false;
+        }
+        if (load_jump > 3.0f)
+        {
+	    ProcessAlarm();
+            printf("Loadcell spike detected: %f\n", load_jump);
+            return false;
+        }
+    }
+     ---------- 4. tracking sanity ---------- 
+    float tracking_error = std::fabs(ref - lvdt);
+    if (tracking_error > 3.0f)
+    {
+        ProcessAlarm();
+        printf("Tracking error too large: %f\n", tracking_error);
+        return false;
+    }
+   //  ---------- 5. stuck sensor detection ---------- 
+    if(Wave_type != "constant"){
+        if (std::fabs(ref - prev_ref) > 0.5f)   // reference moved
+        {
+            if (std::fabs(lvdt - prev_lvdt) < 0.01f)
+            {
+                stuck_counter++;
+
+                if (stuck_counter > 3000) // 3 seconds
+                {
+		    STATE = EMR_STATE;
+                    printf("LVDT sensor stuck\n");
+                    return false;
+                }
+            }
+            else{
+                stuck_counter = 0;
+            }
+        }
+    }
+    // ---------- update previous values ---------- 
+    prev_lvdt = lvdt;
+    prev_load = load;
+    prev_ref  = ref;
+
+    return true;
+}*/
 void REAL_Mode_Run(){
 	//Runs only when the system in Run mode
 	clock_gettime(CLOCK_MONOTONIC,&prev_tm_m);
@@ -885,11 +982,11 @@ void REAL_Mode_Run(){
 		Position_PI(0);
 		printf("BIAS STATE\n");
 		/*
-		for(int temp=1;temp<=1000;temp++)
-		{
-			//			std::cout<<CS_Interpolation(temp,1,100,0,CV_Angle[BufferIndex][0])*327.6f<<"\n";
-			//SendPosition(PID_Controller(ST_));
-			//usleep(1000);
+		   for(int temp=1;temp<=1000;temp++)
+		   {
+		//			std::cout<<CS_Interpolation(temp,1,100,0,CV_Angle[BufferIndex][0])*327.6f<<"\n";
+		//SendPosition(PID_Controller(ST_));
+		//usleep(1000);
 		}
 		*/
 		STATE = RUNNING_STATE;
@@ -1021,6 +1118,11 @@ void REAL_Mode_Run(){
 					}
 					float actual_mm = (float)getLVDTpos();
 					SAFETY_CHECK(actual_mm);
+					/*if (!Sensor_trigger(sv))
+					{
+						//Position_PI(0);
+						ProcessAlarm();
+					}*/
 					/* ---- First sample initialization ---- */
 					if (first_sample)
 					{
@@ -1085,7 +1187,13 @@ void REAL_Mode_Run(){
 
 					float actual_mm = (float)getLVDTpos();
 					SAFETY_CHECK(actual_mm);
+				        /*if (!Sensor_trigger(sv))
+					{
+						//Position_PI(0);
+						ProcessAlarm();
+						//STATE = EMR_STATE;
 
+					}*/
 					if (CyFireCount % 10 == 0 && CyFireCount != 0)
 					{
 						load_data_to_mqtt_buffer(mqtt_buf, no_count, CyFireCount);

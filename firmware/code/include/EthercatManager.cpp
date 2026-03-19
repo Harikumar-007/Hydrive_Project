@@ -592,54 +592,6 @@ int init_ethercat()
 	di_out = 0;
 	return 1;
 }
-/*void Seq_off()
-  {
-  static int step = 0;
-  static uint64_t last_time = 0;
-  static int prev_state = -1;
-  uint64_t now = get_time_ns();
-  if ((STATE == EMR_STATE || STATE == STOP_STATE) && prev_state != STATE)
-  {
-  step = 0;
-  last_time = now;
-  }
-  prev_state = STATE;
-  if (!(STATE == EMR_STATE || STATE == STOP_STATE))
-  return;
-  if ((now - last_time) < 100000000)
-  return;
-  last_time = now;
-  switch(step)
-  {
-  case 0:
-  di_out &= ~32;
-  EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
-  printf("  pin 14 \n");
-  step++;
-  break;
-  case 1:
-  di_out &= ~16;
-  EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
-  printf(" pin 13 \n");
-  step++;
-  break;
-  case 2:
-  digi_out &= ~2;
-  EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
-  printf( "Pin 2\n");
-  step++;
-  break;
-  case 3:
-  digi_out &= ~1;
-  EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
-  printf("Pin 1 \n");
-  step = 4;
-  break;
-  default:
-  break;
-  }
-  }*/
-
 void IDLE_Ethercat_Check()
 {
 	EC_WRITE_S16(domain1_pd + ao1, V_to_raw(0));
@@ -669,7 +621,7 @@ void IDLE_Ethercat_Check()
 		//printf("STATE = EMR_STATE\n");
 	}
 	if (fault_emr) {
-		printf("FAULT EMR\n");
+		printf("FAULT EMR is Pressed or Other EMR state\n");
 		STATE = EMR_STATE;
 		// STOP EVERYTHING
 		Motor        = OFF_M;
@@ -945,24 +897,6 @@ void IDLE_Ethercat_Check()
 		}
 	}
 	EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
-	/*	di_out = 0;
-		if (Motor == ON_M)
-		{
-		di_out |= 64;   // Pin7 HIGH
-		}
-		if (Pressure == ON_M)
-		{
-		di_out |= 128;  // Pin8 HIGH
-		}
-		if (Motor == ON_M && Pressure == ON_M)
-		{
-		di_out &= ~4;   // sink active
-		}
-		else
-		{
-		di_out |= 4;    // servo OFF
-		}
-		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);*/
 	/*if (Motor == ON_M && Pressure == ON_M && (STATE == IDLE_STATE || STATE == LEARNING_STATE || STATE == RUNNING_STATE))
 	  {
 	  di_out = 0 + 192;
@@ -1134,7 +1068,6 @@ void send_domain()
 
 	uint64_t elapsed_ns = end - start;
 	/*
-	// This printf statement is correct
 	printf("=== ecrt_domain_process time: %" PRIu64 " ns (%.6f ms) ===\n",
 	elapsed_ns,
 	(double)elapsed_ns / 1000000.0);
@@ -1178,8 +1111,6 @@ void update_value()
 	//std::cout<<A2_Temp<<"\n";
 	//std::cout<<A3_Temp<<"\n";
 }
-
-
 /*Sends the Plant Load Cell Value via the BNC terminal*/
 void SendLoad()
 {
@@ -1188,14 +1119,12 @@ void SendLoad()
 	//EC_WRITE_S16(domain1_pd + ecat_02_2,a3_Temp);
 	//EC_WRITE_S16(domain1_pd + ao3,a3_Temp);
 }
-
 /*Sends the Plant LVDT Value via the BNC terminal*/
 void SendLVDT()
 {
 	EC_WRITE_S16(domain1_pd + ao4,a4_Temp);
 	//EC_WRITE_S16(domain1_pd + ecat_03_2,a4_Temp);
 }
-
 /*Sends the Plant Load Cell Value via the BNC terminal*/
 void SendPlantLoad()
 {
@@ -1209,38 +1138,31 @@ void UpdatePlantLoad(float load_val)
 	A2_Temp = load_val;
 	a3_Temp = load_val;
 }
-
 /*Sends the Plant LVDT Value via the BNC terminal*/
 void SendPlantLVDT()
 {
 	EC_WRITE_S16(domain1_pd + ecat_05_1,a4_Temp);
 	EC_WRITE_S16(domain1_pd + ecat_05_2,a4_Temp);
 }
-
 void UpdatePlantLVDT(float displacement_val)
 {
 	A3_Temp =  displacement_val;
 	a4_Temp = displacement_val;
 }
-
 void check_states()
 {
 	check_domain1_state();
 	check_master_state();
 	check_slave_config_states();
 }
-
-
 int16_t gettemperature()
 {
 	return A0_Temp;
 }
-
 int16_t getPlantActuator()
 {
 	return A1_Temp;
 }
-
 /*get the Plant Load Cell Value*/
 int getPlantLoad()
 {
@@ -1313,24 +1235,26 @@ void Ethercat_Run()
 		bool lvdt_ok = Lvdt_Check();
 		if(!lvdt_ok)
 			{
-			    LVDT = ON_M;
-			    //printf("\n LVDT = %s Sensor is Not CONNECTED And Exitation current is = %0.3f mA\n",LVDT,lvdt_current_mA);
+			    LVDT = OFF_M;
+			    //STATE = STOP_STATE;
+			    //printf("\n LVDT = %s Sensor is Not CONNECTED And Exitation current is = %0.3f mA\n",lvdt_current_mA);
 			}
 		else		
 			{
-    			       LVDT = OFF_M;
-			      // printf("\n LVDT = %s LVDT Sensor is CONNECTED And Exitation current is = %0.3f mA\n",LVDT, lvdt_current_mA);
+    			       LVDT = ON_M;
+			      // printf("\n LVDT = %s LVDT Sensor is CONNECTED And Exitation current is = %0.3f mA\n",lvdt_current_mA);
 			}
 		 bool lc_ok = Lc_Check();
 		 if (!lc_ok)
 			{
     			     Load_Cell = OFF_M;
-    			     //printf("Load Cell = %s Physical Connection Lost!\n,",Load_Cell);
+			     //STATE = STOP_STATE;
+    			     //printf("Load Cell = %s Physical Connection Lost!\n,");
 			}
 	         else
 			{
     			     Load_Cell = ON_M;
-		            // printf("\n Load cell = %s Is Connected\n",Load_Cell);
+		            // printf("\n Load cell = %s Is Connected\n");
 			}
 		if(STATE != EMR_STATE)
 		{
@@ -1340,7 +1264,8 @@ void Ethercat_Run()
 		}
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 		EC_WRITE_S16(domain1_pd + ao3, V_to_raw(+10.0));
-		EC_WRITE_S16(domain1_pd + ao2,((float)(LVDT_VAL / LVDT_RESOLUTION)*3282));
+		EC_WRITE_S16(domain1_pd + ao2, (float)(getLVDTpos() * 3282.0f));
+		//EC_WRITE_S16(domain1_pd + ao2,((float)(LVDT_VAL / LVDT_RESOLUTION)*3282));
 		if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE || STATE == EMR_STATE)
 		{
 			IDLE_Ethercat_Check();
