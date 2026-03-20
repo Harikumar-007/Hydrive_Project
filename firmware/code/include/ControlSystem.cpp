@@ -2,6 +2,8 @@
 #include "../global_02.h"
 #include "EthercatManager.h"
 #include "GainCsv.h"
+#include "User_GainCsv.h"
+
 #include <queue>
 
 #define TIME 0.001
@@ -10,6 +12,7 @@
 
 // LUTReader lut;
 LUTReader lut_kp_pos, lut_ki_pos, lut_kp_neg, lut_ki_neg;
+UserGainReader GainLUT;
 
 struct timespec time_cs,tm_m,prev_tm_m,start_tm;
 
@@ -27,6 +30,10 @@ float kp_pos;
 float ki_pos;
 float kp_neg;
 float ki_neg;
+
+// Gain variable from user gain selection :
+float KP;
+float KI;
 
 // Set_point varying variables 
 
@@ -343,7 +350,7 @@ static double pos_integral = 0.0;
    double Position_PI(double ref)
    {
    static double kp = -0.18;
-   static double KI = -0.003;
+   static double ki = -0.003;
    static double prev_err = 0.0;
    static double integral = 0.0;
 
@@ -353,7 +360,7 @@ static double pos_integral = 0.0;
    integral += err * 0.001;
    double deriv = err - prev_err;
 
-   double out = kp * err + KI * integral;
+   double out = kp * err + ki * integral;
 //double out = valve_bias + (kp * err);
 
 // Anti-windup 
@@ -365,7 +372,7 @@ integral += err * 0.001;
 if (out > 1.0) 	out = 1.0;
 if (out < -1.0) out = -1.0;
 
-printf("Expected=%2.1f Actual=%2.1f Error=%2.1f KP=%.3f KI=%.3f \n", ref, act, err, kp ,KI);
+printf("Expected=%2.1f Actual=%2.1f Error=%2.1f kp=%.3f ki=%.3f \n", ref, act, err, kp ,ki);
 
 //printf("Constant PID::Expected=%8.3f Actual=%8.3f Error=%8.3f AO=%d\n", ref,(float)getLVDTpos(),err,out);
 prev_err = err;
@@ -510,18 +517,18 @@ float get_Ksp_Pos_Active() {
 }
 
 /*
-float get_Ksp_Pos_Active()
-{
-	float x = nModificatorIndex_Pos / 100.0f;
+   float get_Ksp_Pos_Active()
+   {
+   float x = nModificatorIndex_Pos / 100.0f;
 
-	float Ksp = 1.0f + 0.5f * x * (1 + fabs(x));
+   float Ksp = 1.0f + 0.5f * x * (1 + fabs(x));
 
-	if (Ksp < 0.5f) Ksp = 0.5f;
-	if (Ksp > 1.5f) Ksp = 1.5f;
+   if (Ksp < 0.5f) Ksp = 0.5f;
+   if (Ksp > 1.5f) Ksp = 1.5f;
 
-	return Ksp;
-}
-*/
+   return Ksp;
+   }
+   */
 
 //DELTA FUNCTION
 float calculate_delta(float amplitude)
@@ -625,7 +632,8 @@ int16_t LVDT_PID(float SV)
 
 	kp_pos = 0.055;
 	ki_pos = 0.00;
-	double out = kp_pos * error + ki_pos * integral;
+	//double out = kp_pos * error + ki_pos * integral;
+	double out = KP * error + KI * integral;
 
 	// Anti-windup
 	if (out > 10.0)
@@ -828,6 +836,45 @@ void SMOTH_STOP()
 		SendPosition(PID_Controller(0));
 		usleep(1000);
 	}
+}
+
+void GAIN_TABLE()
+{
+    UserGainReader userGainLUT;
+
+    std::string file = "/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/user_gain_multi_fixed.csv";
+    std::string section;
+    double input_gain = 0.0;
+
+    if (feedback_file == "Distance")
+    {
+        section = "LVDT gain";
+        user_gain = LVDT_User_gain;
+    }
+    else if (feedback_file == "Force")
+    {
+        section = "Loadcell gain";
+        input_gain = LC_User_gain;
+    }
+    else
+    {
+        std::cout << "Invalid feedback type\n";
+        return;
+    }
+
+    if (!userGainLUT.loadSection(file, section))
+    {
+        std::cout << "Failed to load section\n";
+        return;
+    }
+
+    if (!userGainLUT.getValues(input_gain, KP, KI))
+    {
+        std::cout << "Failed to get gain values\n";
+        return;
+    }
+
+    std::cout << "kp = " << KP << ", ki = " << KI << "\n";
 }
 
 void gain_update_val()
@@ -1158,26 +1205,9 @@ void REAL_Mode_Run(){
 		clock_gettime(CLOCK_MONOTONIC,&time_cs);
 		IDLE_pop_fill();
 		gain_update();
-		//printf("Gain Update\n");
 
-
-		if (!lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
-				!lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos") ||
-				!lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg") ||
-				!lut_ki_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "ki_neg"))
-		{
-			return;
-		}
-
-		kp_pos = lut_kp_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
-		ki_pos = lut_ki_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
-		kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
-		ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
-
-		//printf("\tkp_pos = %f\n", kp_pos);
-		//printf("\tki_pos = %f\n", ki_pos);
-		//printf("\tkp_neg = %f\n", kp_neg);
-		//printf("\tki_neg = %f\n", ki_neg);
+		//Get gain from user input :
+		GAIN_TABLE();
 
 		while(!CycleCompleted)
 		{
@@ -1227,6 +1257,8 @@ void REAL_Mode_Run(){
 					//	GAIN_UPDATE = false;
 					///}
 
+					// Get gain from user input :
+					GAIN_TABLE();
 
 					if(STATE != RUNNING_STATE)	break;
 					CS_LOGIC(CyFireCount);

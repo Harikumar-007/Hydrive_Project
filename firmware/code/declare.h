@@ -32,6 +32,9 @@ int			JOG_VALUE	=	0;
 int			PREV_JOG_VALUE	=	0;
 int64_t 		SampleTimeNS	=	0;
 float			LVDT_RESOLUTION	=	28555;
+float			user_gain	=	0.1;
+float			LVDT_User_gain	=	0.1;
+float			LC_User_gain	=	0.1;
 
 
 float 			PU_plus,PU_minus,PL_plus,PL_minus;

@@ -492,6 +492,21 @@ void MyCallback::action_parser(std::string json_val){
 				RUN_COUNTER_DATA = 0;
 			}
 		}
+
+		if(pair.first == "LVDT_User_gain")
+		{
+			if(pair.second != "")
+			{
+				user_gain = std::stof(pair.second);
+			}
+		}
+		if(pair.first == "LC_User_gain")
+		{
+			if(pair.second != "")
+			{
+				user_gain = std::stof(pair.second);
+			}
+		}
 	}
 
 	if(json_val == "gain_updated" || json_val == "\"gain_updated\"")

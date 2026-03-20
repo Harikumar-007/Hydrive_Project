@@ -191,6 +191,12 @@ extern  bool 	         	GAIN_UPDATE;
 extern  bool 		        SHUTDOWN;	
 extern 	bool 			PRESSURE;
 
+extern float			user_gain;
+extern float			LVDT_User_gain;
+extern float			LC_User_gain;
+
+
+
 extern boost::math::interpolators::cardinal_cubic_b_spline<float> spline_AC;
 
 extern STATE_t		        STATE;	
