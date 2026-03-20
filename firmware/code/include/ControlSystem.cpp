@@ -842,7 +842,7 @@ void GAIN_TABLE()
 {
     UserGainReader userGainLUT;
 
-    std::string file = "/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/user_gain_multi_fixed.csv";
+    std::string file = "/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/user_gain.csv";
     std::string section;
     double input_gain = 0.0;
 
