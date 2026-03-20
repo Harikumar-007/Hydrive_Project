@@ -622,10 +622,10 @@ int16_t LVDT_PID(float SV)
 
 	// Setpoint scaling
 	float Ksp = get_Ksp_Pos_Active();
-	std::cout<<"Ksp = "<<Ksp<<"\n";
+	//std::cout<<"Ksp = "<<Ksp<<"\n";
 	float adjusted_SV = SV * Ksp;
 	float error = adjusted_SV - Act;
-	std::cout<<"SV ="<<SV<<" adjusted_SV = "<<adjusted_SV<<"error ="<<error<<"\n";
+	//std::cout<<"SV ="<<SV<<" adjusted_SV = "<<adjusted_SV<<"error ="<<error<<"\n";
 
 	static float integral = 0.0;
 	integral += error * dt;
@@ -842,19 +842,21 @@ void GAIN_TABLE()
 {
     UserGainReader userGainLUT;
 
-    std::string file = "/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/user_gain.csv";
+    //std::string file = "/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/user_gain.csv";
+    std::string file = "/home/erl/Working/Develop/Hydrive_Firmware/firmware/code/include/user_gain.csv";
     std::string section;
-    double input_gain = 0.0;
 
     if (feedback_file == "Distance")
     {
         section = "LVDT gain";
         user_gain = LVDT_User_gain;
+	std::cout<<"LVDT_User_gain"<<LVDT_User_gain<<"\n";
+	
     }
     else if (feedback_file == "Force")
     {
         section = "Loadcell gain";
-        input_gain = LC_User_gain;
+        user_gain = LC_User_gain;
     }
     else
     {
@@ -868,7 +870,7 @@ void GAIN_TABLE()
         return;
     }
 
-    if (!userGainLUT.getValues(input_gain, KP, KI))
+    if (!userGainLUT.getValues(user_gain, KP, KI))
     {
         std::cout << "Failed to get gain values\n";
         return;
@@ -956,6 +958,7 @@ void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 }
 
 void gain_update(){
+	/*
 	std::ifstream file("/opt/yata_neri/Cycles/gain.txt");
 	if (!file.is_open())
 	{
@@ -980,6 +983,7 @@ void gain_update(){
 	ki = parameters["ki"];
 	kd = parameters["kd"];
 	//printf("kp=%.3f ki=%.3f kd=%.3f\n", kp, ki, kd);
+	*/
 }
 
 
@@ -1183,7 +1187,7 @@ void REAL_Mode_Run(){
 		if (Motor == ON_M && Pressure == ON_M && STATE == IDLE_STATE)
 		{
 			recv_domain();
-			gain_update();
+			//gain_update();
 			//SetIDLEHoming(LVDT_PID(0));
 			double v_cmd = Position_PI(0);
 			SetIDLEHoming(Voltage_to_raw(v_cmd));
@@ -1204,7 +1208,7 @@ void REAL_Mode_Run(){
 		//std::cout<<"OUT OF FIRING COUNT------------------------------------------------------\n";
 		clock_gettime(CLOCK_MONOTONIC,&time_cs);
 		IDLE_pop_fill();
-		gain_update();
+		//gain_update();
 
 		//Get gain from user input :
 		GAIN_TABLE();
@@ -1235,6 +1239,7 @@ void REAL_Mode_Run(){
 					//if (GAIN_UPDATE)
 					//{
 
+					/*
 					if (       !lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos")
 							|| !lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos")
 							|| !lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg")
@@ -1247,6 +1252,7 @@ void REAL_Mode_Run(){
 					ki_pos = lut_ki_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
 					kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
 					ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
+					*/
 					/*
 					   printf("\tkp_pos = %f\n", kp_pos);
 					   printf("\tki_pos = %f\n", ki_pos);

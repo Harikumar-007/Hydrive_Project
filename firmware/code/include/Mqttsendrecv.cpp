@@ -46,6 +46,31 @@ static std::map<std::string, std::string> convertJsonToKeyValue(const std::strin
 	return keyValuePairs;
 }
 #endif
+
+std::map<std::string, std::string> parseLooseFormat(const std::string& input)
+{
+    std::map<std::string, std::string> result;
+
+    if (input.size() >= 2 && input.front() == '{' && input.back() == '}')
+    {
+        std::string content = input.substr(1, input.size() - 2);
+
+        size_t colonPos = content.find(':');
+        if (colonPos != std::string::npos)
+        {
+            std::string key = content.substr(0, colonPos);
+            std::string value = content.substr(colonPos + 1);
+
+            key.erase(remove_if(key.begin(), key.end(), ::isspace), key.end());
+            value.erase(remove_if(value.begin(), value.end(), ::isspace), value.end());
+
+            result[key] = value;
+        }
+    }
+
+    return result;
+}
+
 static std::map<std::string, std::string> convertJsonToKeyValue(const std::string& jsonString) {
 	std::map<std::string, std::string> keyValuePairs;
 	size_t pos = 0;
@@ -367,7 +392,7 @@ void Mqttsendrecv::running_status() {
 		if(data != prev_data)
 		{
 			client_.publish("Running-status", data);
-			std::cout<<"RUN_COUNTER:: " << std::to_string(RUN_COUNTER_DATA)<<std::endl;
+			//std::cout<<"RUN_COUNTER:: " << std::to_string(RUN_COUNTER_DATA)<<std::endl;
 			prev_data = data;
 		}
 	}
@@ -492,22 +517,26 @@ void MyCallback::action_parser(std::string json_val){
 				RUN_COUNTER_DATA = 0;
 			}
 		}
+		if(pair.first.find("LVDT_User_gain") != std::string::npos)
+		{
+			printf("msg got\n");
+			if(pair.second != "")
+			{
+				LVDT_User_gain = std::stof(pair.second);
+				std::cout<<"LVDT_User_gain "<<LVDT_User_gain<<"\n";
+			}
+		}
+		if(pair.first.find("LC_User_gain") != std::string::npos)
+		{
+			if(pair.second != "")
+			{
+				LC_User_gain = std::stof(pair.second);
+				std::cout<<"LC_User_gain "<<LC_User_gain<<"\n";
+			}
+		}
 
-		if(pair.first == "LVDT_User_gain")
-		{
-			if(pair.second != "")
-			{
-				user_gain = std::stof(pair.second);
-			}
-		}
-		if(pair.first == "LC_User_gain")
-		{
-			if(pair.second != "")
-			{
-				user_gain = std::stof(pair.second);
-			}
-		}
 	}
+		
 
 	if(json_val == "gain_updated" || json_val == "\"gain_updated\"")
 	{
