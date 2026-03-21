@@ -292,6 +292,8 @@ static std::string alarm_to_str(Alarm_t alarm_code)
 			return "FOR003";
 		case FOR004:
 			return "FOR004";
+	        case TEM001:
+    			return "TEM001";
 	}
 	return "";
 }
@@ -524,6 +526,8 @@ void MyCallback::action_parser(std::string json_val){
 			{
 				LVDT_User_gain = std::stof(pair.second);
 				std::cout<<"LVDT_User_gain "<<LVDT_User_gain<<"\n";
+				//GAIN_UPDATE = true;
+				//std::cout << "MQTT RECEIVED GAIN JSON: " << json_val << std::endl;
 			}
 		}
 		if(pair.first.find("LC_User_gain") != std::string::npos)

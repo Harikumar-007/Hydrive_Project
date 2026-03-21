@@ -842,8 +842,8 @@ void GAIN_TABLE()
 {
     UserGainReader userGainLUT;
 
-    //std::string file = "/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/user_gain.csv";
-    std::string file = "/home/erl/Working/Develop/Hydrive_Firmware/firmware/code/include/user_gain.csv";
+    std::string file = "/home/erl/Hydrive_003/Hydrive_Firmware/firmware/code/include/user_gain.csv";
+    //std::string file = "/home/erl/Working/Develop/Hydrive_Firmware/firmware/code/include/user_gain.csv";
     std::string section;
 
     if (feedback_file == "Distance")

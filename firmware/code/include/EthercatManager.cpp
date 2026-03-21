@@ -182,6 +182,7 @@ static ec_sync_info_t el3356_syncs[] = {
 /********************************** PDO CONFIG *****************************************/
 
 const ec_pdo_entry_reg_t domain_regs[] = {
+
 /*************** SLAVE 1 — EL1409 — Digital Inputs ***************/
 	{0, 1, 0x00000002, 0x05813052, 0x6000, 0x01, &ch1_inp, 0},
 
@@ -256,7 +257,7 @@ bool ethercat_slaves_check()
 
 	printf("Detected %d EtherCAT slaves\n", ms.slaves_responding);
 
-	if (ms.slaves_responding != 8) {
+	if (ms.slaves_responding != 11) {
 		printf("EC002 → Slave count mismatch! (expected 11)\n");
 		Alarm_code = EC002;
 		ProcessAlarm();
@@ -282,9 +283,7 @@ bool ethercat_slaves_check()
 		status = OK;
 		return true;
 	};
-
 	bool ok = true;
-
 	ok &= check(0, 0x044c2c52, EK1100_Status,  "EK1100");
 	ok &= check(1, 0x05813052, EL1409_Status,  "EL1409");
 	ok &= check(2, 0x13ed3052, EL5101_Status,  "EL5101");
@@ -296,7 +295,6 @@ bool ethercat_slaves_check()
 	ok &= check(8, 0x07d83052, EL2008_2_Status, "EL2008 (2)");
 	ok &= check(9, 0x25283052, EL9512_Status,  "EL9512");
 	ok &= check(10, 0x0d1c3052, EL3356_Status, "EL3356");
-
 	if (!ok) {
 		printf("EC002: Topology check FAILED\n");
 		Alarm_code = EC002;
