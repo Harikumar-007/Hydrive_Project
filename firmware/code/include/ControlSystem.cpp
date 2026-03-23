@@ -40,6 +40,9 @@ float KI;
 // ===== Auto Gain =====
 int nModificatorIndex_Pos = 0;
 
+int nModificatorIndex_Pos_Pos = 0;
+int nModificatorIndex_Pos_Neg = 0;
+
 // ===== Peak Detection =====
 float peak_max = -1e9;
 float peak_min =  1e9;
@@ -508,9 +511,17 @@ return ao;
 
 // KSP_Function
 
-float get_Ksp_Pos_Active() {
-	float x = nModificatorIndex_Pos / 100.0f;
-	float Ksp = 1.0f + 0.5f * x * fabs(x); 
+float get_Ksp_Pos_Pos() {
+	float x = nModificatorIndex_Pos_Pos / 50.0f;
+	float Ksp = 1.0f + 1.5f * x * fabs(x); 
+	if (Ksp < 0.5f) Ksp = 0.5f;
+	if (Ksp > 1.5f) Ksp = 1.5f;
+	return Ksp;
+}
+
+float get_Ksp_Pos_Neg() {
+	float x = nModificatorIndex_Pos_Neg / 50.0f;
+	float Ksp = 1.0f + 1.5f * x * fabs(x); 
 	if (Ksp < 0.5f) Ksp = 0.5f;
 	if (Ksp > 1.5f) Ksp = 1.5f;
 	return Ksp;
@@ -535,24 +546,23 @@ float calculate_delta(float amplitude)
 {
 	float d = 0.05f * amplitude;
 
-	if (d < 0.05f)
-		return 0.05f;
-	else if (d < 0.2f)
-		return 0.2f;
-	else
-		return d;
+	if (d < 0.1f)
+		d = 0.1f;
+
+	return d;
 }
 
 int get_step(float error_mag)
 {
-	if (error_mag > 2.0f) return 5;
-	if (error_mag > 1.0f) return 3;
-	if (error_mag > 0.2f) return 1;
-	if (error_mag > 0.05f) return 1;
+	if (error_mag > 2.0f) return 8;
+	if (error_mag > 1.0f) return 5;
+	if (error_mag > 0.2f) return 3;
+	if (error_mag > 0.05f) return 2;
 	return 0;
 }
 
 //Auto_gain_update
+
 void auto_gain_update_dual(float peak_max, float peak_min)
 {
 	float sp = Total_Amp;
@@ -561,28 +571,94 @@ void auto_gain_update_dual(float peak_max, float peak_min)
 	float pos_peak = peak_max;
 	float neg_peak = fabs(peak_min);
 
+	// POSITIVE side
+	float error_pos = fabs(sp - pos_peak);
+	int step_pos = get_step(error_pos);
+
 	if (pos_peak < (sp - delta))
-	{
-		nModificatorIndex_Pos += 2;
-	}
+		nModificatorIndex_Pos_Pos += step_pos;
 	else if (pos_peak > (sp + delta))
-	{
-		nModificatorIndex_Pos -= 2;
-	}
+		nModificatorIndex_Pos_Pos -= step_pos;
+
+	// NEGATIVE side
+	float error_neg = fabs(sp - neg_peak);
+	int step_neg = get_step(error_neg);
 
 	if (neg_peak < (sp - delta))
-	{
-		nModificatorIndex_Pos += 2;
-	}
+		nModificatorIndex_Pos_Neg += step_neg;
 	else if (neg_peak > (sp + delta))
+		nModificatorIndex_Pos_Neg -= step_neg;
+	std::cout<<"nModificatorIndex_Pos_Pos = "<<nModificatorIndex_Pos_Pos<<" nModificatorIndex_Pos_Neg = "<<nModificatorIndex_Pos_Neg<<"\n";
+
+	// Clamp
+	if (nModificatorIndex_Pos_Pos > 100) nModificatorIndex_Pos_Pos = 100;
+	if (nModificatorIndex_Pos_Pos < -100) nModificatorIndex_Pos_Pos = -100;
+
+	if (nModificatorIndex_Pos_Neg > 100) nModificatorIndex_Pos_Neg = 100;
+	if (nModificatorIndex_Pos_Neg < -100) nModificatorIndex_Pos_Neg = -100;
+}
+
+/*
+void auto_gain_update_dual(float peak_max, float peak_min)
+{
+	float sp = Total_Amp;
+	float delta = calculate_delta(sp);
+
+	float pos_peak = peak_max;
+	float neg_peak = fabs(peak_min);
+
+	// Calculate error
+	float error_pos = fabs(sp - pos_peak);
+	float error_neg = fabs(sp - neg_peak);
+	float error_mag = fmax(error_pos, error_neg);
+
+	int step = get_step(error_mag);
+	std::cout<<" step = "<<step;
+
+	// Decide direction
+	if (pos_peak < (sp - delta) || neg_peak < (sp - delta))
 	{
-		nModificatorIndex_Pos -= 2;
+		nModificatorIndex_Pos += step;
+	}
+	else if (pos_peak > (sp + delta) || neg_peak > (sp + delta))
+	{
+		nModificatorIndex_Pos -= step;
 	}
 
 	// Clamp
 	if (nModificatorIndex_Pos > 100) nModificatorIndex_Pos = 100;
 	if (nModificatorIndex_Pos < -100) nModificatorIndex_Pos = -100;
 }
+*/
+
+/*
+void auto_gain_update_dual(float peak_max, float peak_min)
+{
+	float sp = Total_Amp;
+	float delta = calculate_delta(sp);
+
+	float pos_peak = peak_max;
+	float neg_peak = fabs(peak_min);
+
+	int update = 0;
+
+	if (pos_peak < (sp - delta) || neg_peak < (sp - delta))
+	{
+		update = +2;
+	}
+	else if (pos_peak > (sp + delta) || neg_peak > (sp + delta))
+	{
+		update = -2;
+	}
+
+	nModificatorIndex_Pos += update;
+
+	// Clamp
+	if (nModificatorIndex_Pos > 100) nModificatorIndex_Pos = 100;
+	if (nModificatorIndex_Pos < -100) nModificatorIndex_Pos = -100;
+}
+
+*/
 
 //Peak detection
 void update_peak(float value)
@@ -621,11 +697,20 @@ int16_t LVDT_PID(float SV)
 	update_peak(Act);
 
 	// Setpoint scaling
-	float Ksp = get_Ksp_Pos_Active();
-	//std::cout<<"Ksp = "<<Ksp<<"\n";
+	//float Ksp = get_Ksp_Pos_Active();
+
+	float Ksp;
+
+	if (SV >= 0)
+		Ksp = get_Ksp_Pos_Pos();
+	else
+		Ksp = get_Ksp_Pos_Neg();
+
 	float adjusted_SV = SV * Ksp;
+
+	//std::cout<<"Ksp = "<<Ksp<<"\n";
 	float error = adjusted_SV - Act;
-	//std::cout<<"SV ="<<SV<<" adjusted_SV = "<<adjusted_SV<<"error ="<<error<<"\n";
+	std::cout<<"SV =" <<SV <<" adjusted_SV = " <<adjusted_SV <<" error = " <<error <<" Ksp = " <<Ksp <<" Act" <<Act <<"\n";
 
 	static float integral = 0.0;
 	integral += error * dt;
@@ -633,7 +718,8 @@ int16_t LVDT_PID(float SV)
 	kp_pos = 0.055;
 	ki_pos = 0.00;
 	//double out = kp_pos * error + ki_pos * integral;
-	double out = KP * error + KI * integral;
+	double out = kp_pos * error + ki_pos * integral;
+	std::cout<<"KP"<<KP<<"\n";
 
 	// Anti-windup
 	if (out > 10.0)
@@ -842,7 +928,8 @@ void GAIN_TABLE()
 {
     UserGainReader userGainLUT;
 
-    std::string file = "/home/erl/Hydrive_003/Hydrive_Firmware/firmware/code/include/user_gain.csv";
+    
+    std::string file = "/home/erl/Hydrive_testing/Hydrive_Firmware/firmware/code/include/user_gain.csv";
     //std::string file = "/home/erl/Working/Develop/Hydrive_Firmware/firmware/code/include/user_gain.csv";
     std::string section;
 
@@ -850,7 +937,7 @@ void GAIN_TABLE()
     {
         section = "LVDT gain";
         user_gain = LVDT_User_gain;
-	std::cout<<"LVDT_User_gain"<<LVDT_User_gain<<"\n";
+	//std::cout<<"LVDT_User_gain"<<LVDT_User_gain<<"\n";
 	
     }
     else if (feedback_file == "Force")
@@ -876,7 +963,7 @@ void GAIN_TABLE()
         return;
     }
 
-    std::cout << "kp = " << KP << ", ki = " << KI << "\n";
+    //std::cout << "kp = " << KP << ", ki = " << KI << "\n";
 }
 
 void gain_update_val()
@@ -958,7 +1045,7 @@ void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 }
 
 void gain_update(){
-	/*
+	
 	std::ifstream file("/opt/yata_neri/Cycles/gain.txt");
 	if (!file.is_open())
 	{
@@ -983,7 +1070,6 @@ void gain_update(){
 	ki = parameters["ki"];
 	kd = parameters["kd"];
 	//printf("kp=%.3f ki=%.3f kd=%.3f\n", kp, ki, kd);
-	*/
 }
 
 
@@ -1187,7 +1273,7 @@ void REAL_Mode_Run(){
 		if (Motor == ON_M && Pressure == ON_M && STATE == IDLE_STATE)
 		{
 			recv_domain();
-			//gain_update();
+			gain_update();
 			//SetIDLEHoming(LVDT_PID(0));
 			double v_cmd = Position_PI(0);
 			SetIDLEHoming(Voltage_to_raw(v_cmd));
@@ -1208,7 +1294,7 @@ void REAL_Mode_Run(){
 		//std::cout<<"OUT OF FIRING COUNT------------------------------------------------------\n";
 		clock_gettime(CLOCK_MONOTONIC,&time_cs);
 		IDLE_pop_fill();
-		//gain_update();
+		gain_update();
 
 		//Get gain from user input :
 		GAIN_TABLE();
