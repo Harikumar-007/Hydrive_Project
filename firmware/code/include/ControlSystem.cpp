@@ -891,7 +891,7 @@ int16_t LVDT_PID(float SV)
 
         reset_peak();
     }
-
+    std::cout<<"SV =" <<SV <<" adjusted_SV = " <<adjusted_SV <<" error = " <<error <<" Ksp = " <<Ksp <<" Act = " <<Act <<"mm kp = "<<kp<<" ki = "<<ki <<"\n";
     return Voltage_to_raw(out);
 }
 
