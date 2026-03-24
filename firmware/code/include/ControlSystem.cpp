@@ -710,15 +710,14 @@ int16_t LVDT_PID(float SV)
 
 	//std::cout<<"Ksp = "<<Ksp<<"\n";
 	float error = adjusted_SV - Act;
-	std::cout<<"SV =" <<SV <<" adjusted_SV = " <<adjusted_SV <<" error = " <<error <<" Ksp = " <<Ksp <<" Act" <<Act <<"\n";
 
 	static float integral = 0.0;
 	integral += error * dt;
 
 	kp_pos = 0.055;
 	ki_pos = 0.00;
-	//double out = kp_pos * error + ki_pos * integral;
 	double out = kp_pos * error + ki_pos * integral;
+	//double out = kp_pos * error + ki_pos * integral;
 	std::cout<<"KP"<<KP<<"\n";
 
 	// Anti-windup
@@ -750,6 +749,7 @@ int16_t LVDT_PID(float SV)
 		reset_peak();
 	}
 
+	std::cout<<"SV =" <<SV <<" adjusted_SV = " <<adjusted_SV <<" error = " <<error <<" Ksp = " <<Ksp <<" Act = " <<Act <<" kp = "<<kp<<" ki = "<<ki <<"\n";
 	return Voltage_to_raw(out);
 }
 
@@ -1033,7 +1033,9 @@ void CS_LOGIC(int FireCount){
 void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 {
 	Time[mqtt_buf][no_count] = ((float)time_cs.tv_sec - (start_tm.tv_sec)) + ((float)time_cs.tv_nsec/(1'000'000'000) - (float)start_tm.tv_nsec/(1'000'000'000));
-	Angle[mqtt_buf][no_count] = (float)getLVDTpos();
+	
+	Angle[mqtt_buf][no_count] = EMAmovingAverage(((float)getLVDTpos()),0.5)
+	//Angle[mqtt_buf][no_count] = (float)getLVDTpos();
 	//Displacement[mqtt_buf][no_count] = CV_Angle[BufferIndex][CyFireCount];
 
 	d_dt.push(CV_Angle[BufferIndex][CyFireCount]);
@@ -1351,6 +1353,7 @@ void REAL_Mode_Run(){
 
 					// Get gain from user input :
 					GAIN_TABLE();
+					gain_update();
 
 					if(STATE != RUNNING_STATE)	break;
 					CS_LOGIC(CyFireCount);
