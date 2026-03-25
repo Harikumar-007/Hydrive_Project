@@ -400,6 +400,7 @@ double Position_PI(double ref)
 	double pos = getLVDTpos();
 	double err = ref - pos;
 
+	/*
 	if(fabs(err) < 0.05)
 	{
 		err = 0.0;
@@ -408,6 +409,17 @@ double Position_PI(double ref)
 	{
 		err = err - 0.05 * (err > 0 ? 1 : -1);
 	}
+	*/
+
+	/*
+	if (err > 0.15f)
+		err = err - 0.15f;
+	else if (err < -0.15f)
+		err = err + 0.15f;
+	else
+		err = 0.0f;
+*/
+
 
 	/* velocity estimation */
 	double vel = (pos - prev_pos) / 0.001;
@@ -727,9 +739,9 @@ float calculate_delta(float amplitude)
 
 int get_step(float error_mag)
 {
-    if (error_mag > 2.0f) return 8;
-    if (error_mag > 1.0f) return 5;
-    if (error_mag > 0.2f) return 3;
+    if (error_mag > 2.0f) return 15;
+    if (error_mag > 1.0f) return 10;
+    if (error_mag > 0.2f) return 5;
     if (error_mag > 0.05f) return 1;
     return 0;
 }
@@ -1176,13 +1188,13 @@ void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 	
 	if (Wave_type == "square" || Wave_type == "constant"){
 
-		float LVDT_ROUNDED = std::trunc((EMAmovingAverage(((float)getLVDTpos()),0.1)) * 10.0f) / 10.0f;
+		float LVDT_ROUNDED = std::trunc((EMAmovingAverage(((float)getLVDTpos()),0.01)) * 10.0f) / 10.0f;
 		Angle[mqtt_buf][no_count] = LVDT_ROUNDED;
-		std::cout<<"RAW_mm = "<<(EMAmovingAverage(((float)getLVDTpos()),0.1))<<" "<<"LVDT_ROUNDED = "<<LVDT_ROUNDED<<"\n";
+		std::cout<<"RAW_mm = "<<(EMAmovingAverage(((float)getLVDTpos()),0.01))<<" "<<"LVDT_ROUNDED = "<<LVDT_ROUNDED<<"\n";
 	}
 	else {
 		Angle[mqtt_buf][no_count] = EMAmovingAverage(((float)getLVDTpos()),0.05);
-		std::cout<<"sine mm = "<<EMAmovingAverage(((float)getLVDTpos()),0.05)<<"\n";
+		//std::cout<<"sine mm = "<<EMAmovingAverage(((float)getLVDTpos()),0.05)<<"\n";
 	}
 	//Angle[mqtt_buf][no_count] = (float)getLVDTpos();
 	//Displacement[mqtt_buf][no_count] = CV_Angle[BufferIndex][CyFireCount];
