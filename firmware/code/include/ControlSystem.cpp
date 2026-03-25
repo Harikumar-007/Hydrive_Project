@@ -424,7 +424,7 @@ double Position_PI(double ref)
 
 	prev_pos = pos;
 
-	//printf("Constant :: Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp, ki);
+	printf("Constant :: Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp, ki);
 	return out;
 }
 
@@ -891,7 +891,7 @@ int16_t LVDT_PID(float SV)
 
         reset_peak();
     }
-    std::cout<<"SV =" <<SV <<" adjusted_SV = " <<adjusted_SV <<" error = " <<error <<" Ksp = " <<Ksp <<" Act = " <<Act <<"mm kp = "<<kp<<" ki = "<<ki <<"\n";
+    //std::cout<<"SV =" <<SV <<" adjusted_SV = " <<adjusted_SV <<" error = " <<error <<" Ksp = " <<Ksp <<" Act = " <<Act <<"mm kp = "<<kp<<" ki = "<<ki <<"\n";
     return Voltage_to_raw(out);
 }
 
@@ -1174,7 +1174,16 @@ void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 {
 	Time[mqtt_buf][no_count] = ((float)time_cs.tv_sec - (start_tm.tv_sec)) + ((float)time_cs.tv_nsec/(1'000'000'000) - (float)start_tm.tv_nsec/(1'000'000'000));
 	
-	Angle[mqtt_buf][no_count] = EMAmovingAverage(((float)getLVDTpos()),0.05);
+	if (Wave_type == "square" || Wave_type == "constant"){
+
+		float LVDT_ROUNDED = std::trunc((EMAmovingAverage(((float)getLVDTpos()),0.1)) * 10.0f) / 10.0f;
+		Angle[mqtt_buf][no_count] = LVDT_ROUNDED;
+		std::cout<<"RAW_mm = "<<(EMAmovingAverage(((float)getLVDTpos()),0.1))<<" "<<"LVDT_ROUNDED = "<<LVDT_ROUNDED<<"\n";
+	}
+	else {
+		Angle[mqtt_buf][no_count] = EMAmovingAverage(((float)getLVDTpos()),0.05);
+		std::cout<<"sine mm = "<<EMAmovingAverage(((float)getLVDTpos()),0.05)<<"\n";
+	}
 	//Angle[mqtt_buf][no_count] = (float)getLVDTpos();
 	//Displacement[mqtt_buf][no_count] = CV_Angle[BufferIndex][CyFireCount];
 

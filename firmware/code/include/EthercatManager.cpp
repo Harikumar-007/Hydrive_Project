@@ -437,7 +437,7 @@ bool Lvdt_Check()
 float getLVDTpos(){
 
 	LVDT_VAL = ((EC_READ_S32(domain1_pd + lvdt_pos)) - LVDT_HOMING_POS);
-	printf(" Raw=%d Actual=%.1f\n",(EC_READ_S32(domain1_pd + lvdt_pos)),((LVDT_VAL*LVDT_SCALE) * (-1)));
+	//printf(" Raw=%d Actual=%.1f\n",(EC_READ_S32(domain1_pd + lvdt_pos)),((LVDT_VAL*LVDT_SCALE) * (-1)));
 	return (LVDT_VAL*LVDT_SCALE) * (-1) ;
 
 	//return (EC_READ_S32(domain1_pd + lvdt_pos) * LVDT_SCALE) + LVDT_OFFSET;
