@@ -9,11 +9,14 @@
 #define TIME 0.001
 #define ERROR_DISTANCE -00.00
 #define valve_bias -0.00
+#define DYNAMIC_GAIN
 
 // ================== USER CONFIG ==================
 #define SS_BUFFER_SIZE 20
-
 #define SETTLE_SAMPLES 50
+
+#define ERROR_TOL 0.05f          // tighter tolerance
+#define AMP_CHANGE_TOL 0.5f     // detect change (10 → 11 mm)
 
 // LUTReader lut;
 LUTReader lut_kp_pos, lut_ki_pos, lut_kp_neg, lut_ki_neg;
@@ -41,6 +44,8 @@ float KP;
 float KI;
 
 // Set_point varying variables 
+float gain_boost_pos = 1.5f;
+float gain_boost_neg = 2.5f;
 
 // ===== Auto Gain =====
 int nModificatorIndex_Pos = 0;
@@ -48,9 +53,19 @@ int nModificatorIndex_Pos = 0;
 int nModificatorIndex_Pos_Pos = 0;
 int nModificatorIndex_Pos_Neg = 0;
 
+// for ksp 
+float prev_amp = 0;
+
+int pos_locked = 0;
+int neg_locked = 0;
+
+int pos_good_count = 0;
+int neg_good_count = 0;
+
 // ===== Peak Detection =====
 float peak_max = -1e9;
 float peak_min =  1e9;
+float time_in_half_cycle = 0;
 
 // ===== Timing =====
 int sample_count = 0;
@@ -739,23 +754,57 @@ float calculate_delta(float amplitude)
 
 int get_step(float error_mag)
 {
-    if (error_mag > 2.0f) return 15;
-    if (error_mag > 1.0f) return 10;
-    if (error_mag > 0.2f) return 5;
-    if (error_mag > 0.05f) return 1;
+    if (error_mag > 2.5f) return 45;
+    if (error_mag > 2.0f) return 36;
+    if (error_mag > 1.0f) return 27;
+    if (error_mag > 0.2f) return 20;
+    if (error_mag > 0.05f) return 7;
     return 0;
+}
+
+int calculate_index(float error, float SV)
+{
+    if (SV == 0) return 0;
+   float freq_scale = Frequency_Hz;
+    
+    
+    float x = 0.0;
+    if (error > 0)
+    {
+	    x = sqrtf(fabs(error) / (1.5f * fabs(SV))) * freq_scale;
+    }else{
+	    x = sqrtf(fabs(error) / (1.5f * fabs(SV))) * freq_scale;
+    }
+
+    // x = sqrtf((gain_boost_neg * fabs(error) / (1.5f * fabs(SV))));
+    //float x = sqrtf(fabs(error) / (1.5f * fabs(SV)));
+
+    int index = (int)(x * 100.0f);
+
+    // sign
+    if (error < 0)	index = -index;
+
+
+
+    // clamp
+    if (index > 100) 	index = 100;
+    if (index < -100) 	index = -100;
+
+    printf("\tx= %f index= %d\n",x,index);
+    return index;
 }
 
 void update_peak(float value)
 {
-    if (value > peak_max) peak_max = value;
-    if (value < peak_min) peak_min = value;
+	if (value > peak_max) peak_max = value;
+	if (value < peak_min) peak_min = value;
 }
 
 void reset_peak()
 {
     peak_max = -1e9;
     peak_min =  1e9;
+    time_in_half_cycle = 0;
 }
 
 // ================== STEADY STATE ==================
@@ -783,6 +832,94 @@ float get_avg(float *buffer)
 }
 
 // ================== AUTO GAIN ==================
+
+void auto_gain_update_dual(float pos_val, float neg_val)
+{
+    float sp = Total_Amp;
+    // ================= AMPLITUDE CHANGE DETECTION =================
+    if (fabs(sp - prev_amp) > AMP_CHANGE_TOL)
+    {
+        pos_locked = 0;
+        neg_locked = 0;
+
+        pos_good_count = 0;
+        neg_good_count = 0;
+
+        prev_amp = sp;
+    }
+
+    // ================= POSITIVE SIDE =================
+    float error_pos = sp - pos_val;
+
+    if (!pos_locked)
+    {
+        if (fabs(error_pos) <= ERROR_TOL)
+        {
+            pos_good_count++;
+
+            if (pos_good_count >= 2)
+            {
+                pos_locked = 1;
+		printf("\t pos ksp locked\n");
+            }
+        }
+        else
+        {
+            pos_good_count = 0;
+
+            int index = calculate_index(error_pos, sp);
+
+            // smooth update 
+            float alpha = 0.5f;
+            nModificatorIndex_Pos_Pos =
+                (1 - alpha) * nModificatorIndex_Pos_Pos + alpha * index;
+        }
+    }
+
+    // ================= NEGATIVE SIDE =================
+    float error_neg = sp - fabs(neg_val);
+
+    if (!neg_locked)
+    {
+        if (fabs(error_neg) <= ERROR_TOL)
+        {
+            neg_good_count++;
+
+            if (neg_good_count >= 2)
+            {
+                neg_locked = 1;
+		printf("\t neg ksp locked\n");
+            }
+        }
+        else
+        {
+            neg_good_count = 0;
+
+            int index = calculate_index(error_neg, sp);
+
+            float alpha = 0.5f;
+            nModificatorIndex_Pos_Neg =
+                (1 - alpha) * nModificatorIndex_Pos_Neg + alpha * index;
+        }
+    }
+
+    // ================= SAFETY UNLOCK =================
+    if (pos_locked && fabs(error_pos) > 2 * ERROR_TOL)
+    {
+        pos_locked = 0;
+        pos_good_count = 0;
+	printf("\t pos ksp unlocked for safety\n");
+    }
+
+    if (neg_locked && fabs(error_neg) > 2 * ERROR_TOL)
+    {
+        neg_locked = 0;
+        neg_good_count = 0;
+	printf("\t neg ksp unlocked for safety\n");
+    }
+}
+
+/*
 void auto_gain_update_dual(float pos_val, float neg_val)
 {
     float sp = Total_Amp;
@@ -814,6 +951,7 @@ void auto_gain_update_dual(float pos_val, float neg_val)
     if (nModificatorIndex_Pos_Neg > 100) nModificatorIndex_Pos_Neg = 100;
     if (nModificatorIndex_Pos_Neg < -100) nModificatorIndex_Pos_Neg = -100;
 }
+*/
 
 // ================== PID ==================
 int16_t LVDT_PID(float SV)
@@ -842,7 +980,9 @@ int16_t LVDT_PID(float SV)
 
     // ===== KSP =====
     float Ksp = (SV >= 0) ? get_Ksp_Pos_Pos() : get_Ksp_Pos_Neg();
-    float adjusted_SV = SV * Ksp;
+    float freq_boost = 1.0f + 0.3f * (Frequency_Hz - 1.0f);
+    
+    float adjusted_SV = SV * (Ksp * freq_boost);
 
     float error = adjusted_SV - Act;
 
@@ -1188,7 +1328,7 @@ void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 	
 	if (Wave_type == "square" || Wave_type == "constant"){
 
-		float LVDT_ROUNDED = std::trunc((EMAmovingAverage(((float)getLVDTpos()),0.01)) * 10.0f) / 10.0f;
+		float LVDT_ROUNDED = std::round((EMAmovingAverage(((float)getLVDTpos()),0.01)) * 100.0f) / 100.0f;
 		Angle[mqtt_buf][no_count] = LVDT_ROUNDED;
 		std::cout<<"RAW_mm = "<<(EMAmovingAverage(((float)getLVDTpos()),0.01))<<" "<<"LVDT_ROUNDED = "<<LVDT_ROUNDED<<"\n";
 	}
@@ -1232,6 +1372,8 @@ void gain_update(){
 	kp = parameters["kp"];
 	ki = parameters["ki"];
 	kd = parameters["kd"];
+	gain_boost_pos = parameters["gain_boost_pos"];
+	gain_boost_neg = parameters["gain_boost_neg"];
 	//printf("kp=%.3f ki=%.3f kd=%.3f\n", kp, ki, kd);
 }
 
@@ -1512,9 +1654,6 @@ void REAL_Mode_Run(){
 					//	GAIN_UPDATE = false;
 					///}
 
-					// Get gain from user input :
-					GAIN_TABLE();
-					gain_update();
 
 					if(STATE != RUNNING_STATE)	break;
 					CS_LOGIC(CyFireCount);
@@ -1593,6 +1732,19 @@ void REAL_Mode_Run(){
 				clock_gettime(CLOCK_MONOTONIC,&end_tm);
 				//check_states();
 				if(LIMITER_MODE)	Limit_Checker(CyFireCount,min_mm,max_mm);
+					// Get gain from user input :
+#ifdef DYNAMIC_GAIN
+if((((Total_Amp + ST_) - max_mm) > 0.5) || (((Total_Amp*(-1) + ST_) - min_mm) > 0.5)) 
+{
+	//Additional of few gain values
+	//Pos Kp Addition is :: ((Total_Amp + ST_) - max_mm)/10
+	//Neg Kp Addition is :: ((Total_Amp*(-1) + ST_) - min_mm)/10
+	std::cout<< "pos Kp is ::"<< (Frequency_Hz/10 + ((Total_Amp + ST_) - max_mm)/10)<<"Neg Kp is ::"<< (Frequency_Hz/10 + ((Total_Amp*(-1) + ST_) - min_mm)/10)<<"\n";
+}
+
+#endif
+					GAIN_TABLE();
+					gain_update();
 			}
 
 			else {
