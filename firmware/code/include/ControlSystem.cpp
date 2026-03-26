@@ -496,234 +496,16 @@ double interpolation_func(double X)
 	return return_val;
 }
 
-
-
-/* Working PID */
-/*
-   int16_t LVDT_PID(float SV)
-   {
-   static int first_call = 1;
-   static struct timespec start_ts;
-   struct timespec now_ts;
-
-   if (first_call)
-   {
-   clock_gettime(CLOCK_MONOTONIC, &start_ts);
-   first_call = 0;
-   }
-   clock_gettime(CLOCK_MONOTONIC, &now_ts);
-   double elapsed = (now_ts.tv_sec - start_ts.tv_sec) + (now_ts.tv_nsec - start_ts.tv_nsec) / 1e9;
-
-   float Act = (float)getLVDTpos();
-   float error = SV - Act;
-   static double integral = 0.0;
-   float dt = 0.001f;
-//integral += error;
-integral += error * 0.001;
-total_error = total_error + error;
-diff_error = error - prev_error;
-prev_error = error;
-
-//double out = kp * error + ki * integral + kd * diff_error;
-
-//double out = kp_pos * error;
-double out = kp_pos * error + ki_pos * integral;
-
-if (out > 10.0) out = 10.0;
-if (out < -10.0) out = -10.0;
-int16_t ao = Voltage_to_raw(out);
-
-//printf("time=%.6f waveform ::Expected=%8.3f Actual=%8.3f  Error=%8.3f AO=%d Kp_gain=%.3f\n",elapsed,SV,Act,error,ao,kp_pos);
-return ao;
-}
-*/
-
-// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
-/* Set_point varying method control system  */
-
-// KSP_Function
-/*
-float get_Ksp_Pos_Pos() {
-	float x = nModificatorIndex_Pos_Pos / 100.0f;
-	float Ksp = 1.0f + 1.5f * x * fabs(x); 
-	if (Ksp < 0.5f) Ksp = 0.5f;
-	if (Ksp > 1.5f) Ksp = 1.5f;
-	return Ksp;
-}
-
-float get_Ksp_Pos_Neg() {
-	float x = nModificatorIndex_Pos_Neg / 100.0f;
-	float Ksp = 1.0f + 1.5f * x * fabs(x); 
-	if (Ksp < 0.5f) Ksp = 0.5f;
-	if (Ksp > 1.5f) Ksp = 1.5f;
-	return Ksp;
-}
-
-//DELTA FUNCTION
-float calculate_delta(float amplitude)
-{
-	float d = 0.05f * amplitude;
-
-	if (d < 0.1f)
-		d = 0.1f;
-
-	return d;
-}
-
-int get_step(float error_mag)
-{
-	if (error_mag > 2.0f) return 8;
-	if (error_mag > 1.0f) return 5;
-	if (error_mag > 0.2f) return 3;
-	if (error_mag > 0.05f) return 1;
-	return 0;
-}
-
-//Auto_gain_update
-
-void auto_gain_update_dual(float peak_max, float peak_min)
-{
-    float sp = Total_Amp;
-    float delta = calculate_delta(sp);
-
-    float pos_peak = peak_max;
-    float neg_peak = fabs(peak_min);
-
-    // POSITIVE
-    float error_pos = sp - pos_peak;
-
-    if (fabs(error_pos) > delta)
-    {
-        int step_pos = get_step(fabs(error_pos));
-
-        if (error_pos > 0)
-            nModificatorIndex_Pos_Pos += step_pos;
-        else
-            nModificatorIndex_Pos_Pos -= step_pos;
-    }
-
-    // NEGATIVE
-    float error_neg = sp - neg_peak;
-
-    if (fabs(error_neg) > delta)
-    {
-        int step_neg = get_step(fabs(error_neg));
-
-        if (error_neg > 0)
-            nModificatorIndex_Pos_Neg += step_neg;
-        else
-            nModificatorIndex_Pos_Neg -= step_neg;
-    }
-
-    if (nModificatorIndex_Pos_Pos > 100) nModificatorIndex_Pos_Pos = 100;
-    if (nModificatorIndex_Pos_Pos < -100) nModificatorIndex_Pos_Pos = -100;
-
-    if (nModificatorIndex_Pos_Neg > 100) nModificatorIndex_Pos_Neg = 100;
-    if (nModificatorIndex_Pos_Neg < -100) nModificatorIndex_Pos_Neg = -100;
-}
-
-
-//Peak detection
-void update_peak(float value)
-{
-	if (value > peak_max) peak_max = value;
-	if (value < peak_min) peak_min = value;
-}
-
-void reset_peak()
-{
-	peak_max = -1e9;
-	peak_min =  1e9;
-}
-
-int16_t LVDT_PID(float SV)
-{
-	static int first_call = 1;
-	static struct timespec prev_ts;
-	struct timespec now_ts;
-
-	if (first_call)
-	{
-		clock_gettime(CLOCK_MONOTONIC, &prev_ts);
-		first_call = 0;
-	}
-
-	clock_gettime(CLOCK_MONOTONIC, &now_ts);
-
-	double dt = (now_ts.tv_sec - prev_ts.tv_sec) + (now_ts.tv_nsec - prev_ts.tv_nsec) / 1e9;
-
-	prev_ts = now_ts;
-
-	float Act = (float)getLVDTpos();
-
-	// Peak tracking
-	update_peak(Act);
-
-	// Setpoint scaling
-	// float Ksp = get_Ksp_Pos_Active();
-
-	float Ksp;
-
-	if (SV >= 0)
-		Ksp = get_Ksp_Pos_Pos();
-	else
-		Ksp = get_Ksp_Pos_Neg();
-
-	float adjusted_SV = SV * Ksp;
-
-	//std::cout<<"Ksp = "<<Ksp<<"\n";
-	float error = adjusted_SV - Act;
-
-	static float integral = 0.0;
-	integral += error * dt;
-
-	//kp_pos = 0.055;
-	//ki_pos = 0.00;
-	double out = kp * error + ki * integral;
-	//double out = kp_pos * error + ki_pos * integral;
-	//std::cout<<"KP"<<KP<<"\n";
-
-	// Anti-windup
-	if (out > 10.0)
-	{
-		out = 10.0;
-		integral -= error * dt;
-	}
-	if (out < -10.0)
-	{
-		out = -10.0;
-		integral -= error * dt;
-	}
-
-	// ===== Cycle detection with zero crossing =====
-	static float prev_sv = 0.0f;
-	int zero_cross = 0;
-
-	if (prev_sv < 0.0f && SV >= 0.0f)
-	{
-		zero_cross = 1;
-	}
-
-	prev_sv = SV;
-
-	if (zero_cross)
-	{
-		auto_gain_update_dual(peak_max, peak_min);
-		reset_peak();
-	}
-
-	//std::cout<<"SV =" <<SV <<" adjusted_SV = " <<adjusted_SV <<" error = " <<error <<" Ksp = " <<Ksp <<" Act = " <<Act <<" kp = "<<kp<<" ki = "<<ki <<"\n";
-	return Voltage_to_raw(out);
-}
-
-// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
-*/
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 float ss_pos_buffer[SS_BUFFER_SIZE] = {0};
 float ss_neg_buffer[SS_BUFFER_SIZE] = {0};
 
 int ss_pos_index = 0;
 int ss_neg_index = 0;
+
+// Ksp lookup: index -100 -> 0.5, index 0 -> 1.0, index +100 -> 1.5
+// Doc Slide 7: Ksp = Ksp_base(1.0) x aKpKiModificator[nModificatorIndex]
 
 float get_Ksp_Pos_Pos() {
     float x = nModificatorIndex_Pos_Pos / 100.0f;
@@ -745,59 +527,21 @@ float get_Ksp_Pos_Neg() {
     return Ksp;
 }
 
+// Doc Slide 9: Position control
+// if 5% of amplitude <= 1mm -> delta = 1mm
+// if 5% of amplitude >  1mm -> delta = 5% of amplitude
+
 float calculate_delta(float amplitude)
 {
     float d = 0.05f * amplitude;
-    if (d < 0.1f) d = 0.1f;
+    if (d < 1.0f) d = 1.0f;
     return d;
-}
-
-int get_step(float error_mag)
-{
-    if (error_mag > 2.5f) return 45;
-    if (error_mag > 2.0f) return 36;
-    if (error_mag > 1.0f) return 27;
-    if (error_mag > 0.2f) return 20;
-    if (error_mag > 0.05f) return 7;
-    return 0;
-}
-
-int calculate_index(float error, float SV)
-{
-    if (SV == 0) return 0;
-   float freq_scale = Frequency_Hz;
-    
-    
-    float x = 0.0;
-    if (error > 0)
-    {
-	    x = sqrtf(fabs(error) / (1.5f * fabs(SV))) * freq_scale;
-    }else{
-	    x = sqrtf(fabs(error) / (1.5f * fabs(SV))) * freq_scale;
-    }
-
-    // x = sqrtf((gain_boost_neg * fabs(error) / (1.5f * fabs(SV))));
-    //float x = sqrtf(fabs(error) / (1.5f * fabs(SV)));
-
-    int index = (int)(x * 100.0f);
-
-    // sign
-    if (error < 0)	index = -index;
-
-
-
-    // clamp
-    if (index > 100) 	index = 100;
-    if (index < -100) 	index = -100;
-
-    printf("\tx= %f index= %d\n",x,index);
-    return index;
 }
 
 void update_peak(float value)
 {
-	if (value > peak_max) peak_max = value;
-	if (value < peak_min) peak_min = value;
+    if (value > peak_max) peak_max = value;
+    if (value < peak_min) peak_min = value;
 }
 
 void reset_peak()
@@ -807,35 +551,21 @@ void reset_peak()
     time_in_half_cycle = 0;
 }
 
-// ================== STEADY STATE ==================
-void update_steady_state(float value, float SV)
-{
-    if (SV > 0)
-    {
-        ss_pos_buffer[ss_pos_index++] = value;
-        if (ss_pos_index >= SS_BUFFER_SIZE) ss_pos_index = 0;
-    }
-    else
-    {
-        ss_neg_buffer[ss_neg_index++] = value;
-        if (ss_neg_index >= SS_BUFFER_SIZE) ss_neg_index = 0;
-    }
-}
-
-float get_avg(float *buffer)
-{
-    float sum = 0;
-    for (int i = 0; i < SS_BUFFER_SIZE; i++)
-        sum += buffer[i];
-
-    return sum / SS_BUFFER_SIZE;
-}
-
 // ================== AUTO GAIN ==================
+
+// Doc Slide 8: Original logic
+// if peak < (setpoint amplitude - delta) -> nModifierIndex += 1
+// if peak > (setpoint amplitude + delta) -> nModifierIndex -= 1
+// New logic adds:
+//   - Frequency-dependent adjustment rate
+//   - Damping near zero-crossing (update only at zero-cross)
+//   - Amplitude-dependent delta (calculate_delta)
 
 void auto_gain_update_dual(float pos_val, float neg_val)
 {
     float sp = Total_Amp;
+    float delta = calculate_delta(sp);
+
     // ================= AMPLITUDE CHANGE DETECTION =================
     if (fabs(sp - prev_amp) > AMP_CHANGE_TOL)
     {
@@ -848,206 +578,154 @@ void auto_gain_update_dual(float pos_val, float neg_val)
         prev_amp = sp;
     }
 
-    // ================= POSITIVE SIDE =================
-    float error_pos = sp - pos_val;
+    // Frequency-dependent adjustment rate (doc Slide 8: new logic point 1)
+    // Higher frequency -> larger step per update
+    int step = (int)(Frequency_Hz);
+    if (step < 1) step = 1;
 
+    // ================= POSITIVE SIDE =================
     if (!pos_locked)
     {
-        if (fabs(error_pos) <= ERROR_TOL)
+        if (pos_val < sp - delta)
         {
-            pos_good_count++;
-
-            if (pos_good_count >= 2)
-            {
-                pos_locked = 1;
-		printf("\t pos ksp locked\n");
-            }
+            // peak too low -> increase index
+            nModificatorIndex_Pos_Pos += step;
+            if (nModificatorIndex_Pos_Pos > 100) nModificatorIndex_Pos_Pos = 100;
+            printf("\t pos index++ = %d\n", nModificatorIndex_Pos_Pos);
+        }
+        else if (pos_val > sp + delta)
+        {
+            // peak too high -> decrease index
+            nModificatorIndex_Pos_Pos -= step;
+            if (nModificatorIndex_Pos_Pos < -100) nModificatorIndex_Pos_Pos = -100;
+            printf("\t pos index-- = %d\n", nModificatorIndex_Pos_Pos);
         }
         else
         {
-            pos_good_count = 0;
-
-            int index = calculate_index(error_pos, sp);
-
-            // smooth update 
-            float alpha = 0.5f;
-            nModificatorIndex_Pos_Pos =
-                (1 - alpha) * nModificatorIndex_Pos_Pos + alpha * index;
+            pos_good_count++;
+            if (pos_good_count >= 2)
+            {
+                pos_locked = 1;
+                printf("\t pos ksp locked\n");
+            }
         }
     }
 
     // ================= NEGATIVE SIDE =================
-    float error_neg = sp - fabs(neg_val);
-
     if (!neg_locked)
     {
-        if (fabs(error_neg) <= ERROR_TOL)
+        if (fabs(neg_val) < sp - delta)
         {
-            neg_good_count++;
-
-            if (neg_good_count >= 2)
-            {
-                neg_locked = 1;
-		printf("\t neg ksp locked\n");
-            }
+            // peak too low -> increase index
+            nModificatorIndex_Pos_Neg += step;
+            if (nModificatorIndex_Pos_Neg > 100) nModificatorIndex_Pos_Neg = 100;
+            printf("\t neg index++ = %d\n", nModificatorIndex_Pos_Neg);
+        }
+        else if (fabs(neg_val) > sp + delta)
+        {
+            // peak too high -> decrease index
+            nModificatorIndex_Pos_Neg -= step;
+            if (nModificatorIndex_Pos_Neg < -100) nModificatorIndex_Pos_Neg = -100;
+            printf("\t neg index-- = %d\n", nModificatorIndex_Pos_Neg);
         }
         else
         {
-            neg_good_count = 0;
-
-            int index = calculate_index(error_neg, sp);
-
-            float alpha = 0.5f;
-            nModificatorIndex_Pos_Neg =
-                (1 - alpha) * nModificatorIndex_Pos_Neg + alpha * index;
+            neg_good_count++;
+            if (neg_good_count >= 2)
+            {
+                neg_locked = 1;
+                printf("\t neg ksp locked\n");
+            }
         }
     }
 
     // ================= SAFETY UNLOCK =================
-    if (pos_locked && fabs(error_pos) > 2 * ERROR_TOL)
+    if (pos_locked && fabs(pos_val - sp) > 2 * delta)
     {
         pos_locked = 0;
         pos_good_count = 0;
-	printf("\t pos ksp unlocked for safety\n");
+        printf("\t pos ksp unlocked for safety\n");
     }
 
-    if (neg_locked && fabs(error_neg) > 2 * ERROR_TOL)
+    if (neg_locked && fabs(fabs(neg_val) - sp) > 2 * delta)
     {
         neg_locked = 0;
         neg_good_count = 0;
-	printf("\t neg ksp unlocked for safety\n");
+        printf("\t neg ksp unlocked for safety\n");
     }
 }
 
-/*
-void auto_gain_update_dual(float pos_val, float neg_val)
-{
-    float sp = Total_Amp;
-    float delta = calculate_delta(sp);
 
-    float pos = pos_val;
-    float neg = fabs(neg_val);
-
-    float error_pos = sp - pos;
-    if (fabs(error_pos) > delta)
-    {
-        int step = get_step(fabs(error_pos));
-        if (error_pos > 0) nModificatorIndex_Pos_Pos += step;
-        else nModificatorIndex_Pos_Pos -= step;
-    }
-
-    float error_neg = sp - neg;
-    if (fabs(error_neg) > delta)
-    {
-        int step = get_step(fabs(error_neg));
-        if (error_neg > 0) nModificatorIndex_Pos_Neg += step;
-        else nModificatorIndex_Pos_Neg -= step;
-    }
-
-    // LIMITS
-    if (nModificatorIndex_Pos_Pos > 100) nModificatorIndex_Pos_Pos = 100;
-    if (nModificatorIndex_Pos_Pos < -100) nModificatorIndex_Pos_Pos = -100;
-
-    if (nModificatorIndex_Pos_Neg > 100) nModificatorIndex_Pos_Neg = 100;
-    if (nModificatorIndex_Pos_Neg < -100) nModificatorIndex_Pos_Neg = -100;
-}
-*/
-
-// ================== PID ==================
 int16_t LVDT_PID(float SV)
 {
     static int first_call = 1;
+
     static struct timespec prev_ts;
+
     struct timespec now_ts;
 
     if (first_call)
+
     {
+
         clock_gettime(CLOCK_MONOTONIC, &prev_ts);
+
         first_call = 0;
+
     }
 
     clock_gettime(CLOCK_MONOTONIC, &now_ts);
 
-    double dt = (now_ts.tv_sec - prev_ts.tv_sec) +
-                (now_ts.tv_nsec - prev_ts.tv_nsec) / 1e9;
+    double dt = (now_ts.tv_sec - prev_ts.tv_sec) + (now_ts.tv_nsec - prev_ts.tv_nsec) / 1e9;
 
     prev_ts = now_ts;
 
     float Act = getLVDTpos();
 
     // ===== PEAK TRACK =====
-    update_peak(Act);
+
+    update_peak(Act, SV);
 
     // ===== KSP =====
+    // Doc Slide 6: Adjusted Setpoint = Original Setpoint x Ksp
+
     float Ksp = (SV >= 0) ? get_Ksp_Pos_Pos() : get_Ksp_Pos_Neg();
-    float freq_boost = 1.0f + 0.3f * (Frequency_Hz - 1.0f);
-    
-    float adjusted_SV = SV * (Ksp * freq_boost);
+
+    float adjusted_SV = SV * Ksp;
 
     float error = adjusted_SV - Act;
 
     static float integral = 0.0;
+
     integral += error * dt;
 
-    double out = kp * error + ki * integral;
+    // Doc Slide 6: feedforward term (Ksp x Original Setpoint) added to PID output
+    double out = kp * error + ki * integral + (Ksp * SV);
 
     // ===== ANTI-WINDUP =====
+
     if (out > 10.0) { out = 10.0; integral -= error * dt; }
     if (out < -10.0){ out = -10.0; integral -= error * dt; }
 
-    // ===== PHASE-BASED SAMPLING FOR SQUARE =====
-    static float prev_sv = 0;
-    static float time_since_step = 0;
-
-    time_since_step += dt;
-
-    // Detect step change
-    if (fabs(SV - prev_sv) > 0.01f)
-    {
-	    time_since_step = 0;
-    }
-
-    prev_sv = SV;
-
-    // Use frequency to get half cycle
-    float half_cycle = 1.0f / (2.0f * Frequency_Hz);
-
-    // Sample near steady region (70%–90% of half cycle)
-    if (Wave_type == "square")
-    {
-	    if (time_since_step > 0.7f * half_cycle &&
-			    time_since_step < 0.9f * half_cycle)
-	    {
-		    update_steady_state(Act, SV);
-	    }
-    }
-
     // ===== ZERO CROSS =====
-    static float prev_sv_sign = 0;
-    int zero_cross = (prev_sv_sign < 0 && SV >= 0);
-    prev_sv_sign = SV;
+    // Doc Slide 8 new logic: update nModifierIndex at zero-crossing (damping near zero-crossing)
 
+    static float prev_sv_sign = 0;
+
+    int zero_cross = (prev_sv_sign < 0 && SV >= 0);
+
+    prev_sv_sign = SV;
     if (zero_cross)
     {
-        if ((Wave_type == "sine")  || (Wave_type == "triangle"))
-        {
-            auto_gain_update_dual(peak_max, peak_min);
-        }
-        else if (Wave_type == "square")
-        {
-            float pos_ss = get_avg(ss_pos_buffer);
-            float neg_ss = get_avg(ss_neg_buffer);
-
-            auto_gain_update_dual(pos_ss, -neg_ss);
-        }
-
+        auto_gain_update_dual(peak_max, peak_min);
         reset_peak();
     }
     //std::cout<<"SV =" <<SV <<" adjusted_SV = " <<adjusted_SV <<" error = " <<error <<" Ksp = " <<Ksp <<" Act = " <<Act <<"mm kp = "<<kp<<" ki = "<<ki <<"\n";
     return Voltage_to_raw(out);
 }
 
-// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 
 
 int16_t LC_PID(float SV)
