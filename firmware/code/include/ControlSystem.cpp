@@ -549,7 +549,7 @@ static float get_Ksp_Pos_Pos(void)
 
 static float get_Ksp_Pos_Neg(void)
 {
-    std::cout<<"Ksp_neg ="<<KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 100]<<"\n";
+    //std::cout<<"Ksp_neg ="<<KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 100]<<"\n";
     return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 100];
 }
 
@@ -978,7 +978,7 @@ int16_t LVDT_PID(float SV)
     /* ── Zero-crossing detection ──────────────────────────── */
     static float prev_sv_sign = 0.0f;
     int zero_cross = (prev_sv_sign < 0.0f && SV >= 0.0f);
-    printf("SV=%.3f prev_sign=%.3f zero_cross=%d\n",  SV, prev_sv_sign, zero_cross);
+    //printf("SV=%.3f prev_sign=%.3f zero_cross=%d\n",  SV, prev_sv_sign, zero_cross);
     prev_sv_sign = SV;
 
     if (zero_cross)
