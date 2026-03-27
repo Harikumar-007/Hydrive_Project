@@ -225,12 +225,12 @@ const ec_pdo_entry_reg_t domain_regs[] = {
 
 	/*************** SLAVE 6 — EL5072 — LVDT / Inductive Sensor ***************/
 	/* TxPDO (Position + Status) */
-	{0, 6, 0x00000002, 0x13d03052, 0x6001, 0x01, &lvdt_pos, 0},
-	{0, 6, 0x00000002, 0x13d03052, 0x6011, 0x01, &lvdt_pos_ch2, 0},
+	{0, 7, 0x00000002, 0x13d03052, 0x6001, 0x01, &lvdt_pos, 0},
+	{0, 7, 0x00000002, 0x13d03052, 0x6011, 0x01, &lvdt_pos_ch2, 0},
 
 	/* RxPDO (Set Position) */
-	{0, 6, 0x00000002, 0x13d03052, 0x7000, 0x01, &lvdt_send, 0},
-	{0, 6, 0x00000002, 0x13d03052, 0x7000, 0x11, &lvdt_set, 0},
+	{0, 7, 0x00000002, 0x13d03052, 0x7000, 0x01, &lvdt_send, 0},
+	{0, 7, 0x00000002, 0x13d03052, 0x7000, 0x11, &lvdt_set, 0},
 
 	/******************* SLAVE 7 EL6001 *******************/
 	/*
@@ -241,11 +241,11 @@ const ec_pdo_entry_reg_t domain_regs[] = {
 	   {0, 7, 0x00000002, 0x17713052, 0x1600, 0x05, &rs422_rx_byte2,   0},  // Third
 	   */
 	/*************** SLAVE 8 — EL2008 — Digital Output #2 ***************/
-	{0, 8, 0x00000002, 0x07d83052, 0x7000, 0x01, &Servo_pin, 0},
+	{0, 6, 0x00000002, 0x07d83052, 0x7000, 0x01, &Servo_pin, 0},
 
 	/*************** SLAVE 10 — EL3356 — Load Cell ***************/
-	{0, 10, 0x00000002, 0x0d1c3052, 0x6000, 0x11, &load_cell_val, 0},
-	{0, 10, 0x00000002, 0x0d1c3052, 0x6000, 0x01, &load_cell_status, 0},
+	{0, 9, 0x00000002, 0x0d1c3052, 0x6000, 0x11, &load_cell_val, 0},
+	{0, 9, 0x00000002, 0x0d1c3052, 0x6000, 0x01, &load_cell_status, 0},
 	{}
 };
 
@@ -257,7 +257,7 @@ bool ethercat_slaves_check()
 
 	printf("Detected %d EtherCAT slaves\n", ms.slaves_responding);
 
-	if (ms.slaves_responding != 11) {
+	if (ms.slaves_responding != 10) {
 		printf("EC002 → Slave count mismatch! (expected 11)\n");
 		Alarm_code = EC002;
 		ProcessAlarm();
@@ -290,11 +290,11 @@ bool ethercat_slaves_check()
 	ok &= check(3, 0x10263052, EL4134_Status,  "EL4134");
 	ok &= check(4, 0x0bc03052, EL3008_Status,  "EL3008");
 	ok &= check(5, 0x07d83052, EL2008_1_Status, "EL2008 (1)");
-	ok &= check(6, 0x13d03052, EL5072_Status,  "EL5072");
-	ok &= check(7, 0x17713052, EL6001_Status,  "EL6001");
-	ok &= check(8, 0x07d83052, EL2008_2_Status, "EL2008 (2)");
-	ok &= check(9, 0x25283052, EL9512_Status,  "EL9512");
-	ok &= check(10, 0x0d1c3052, EL3356_Status, "EL3356");
+	ok &= check(7, 0x13d03052, EL5072_Status,  "EL5072");
+	//ok &= check(7, 0x17713052, EL6001_Status,  "EL6001");
+	ok &= check(6, 0x07d83052, EL2008_2_Status, "EL2008 (2)");
+	ok &= check(8, 0x25283052, EL9512_Status,  "EL9512");
+	ok &= check(9, 0x0d1c3052, EL3356_Status, "EL3356");
 	if (!ok) {
 		printf("EC002: Topology check FAILED\n");
 		Alarm_code = EC002;
@@ -528,7 +528,7 @@ int init_ethercat()
 	}
 	/******************EL3356 SDO Configs**************/
 	ec_slave_config_t *sc_lc;
-	sc_lc = ecrt_master_slave_config( master,0,10, 0x00000002, 0x0d1c3052); 
+	sc_lc = ecrt_master_slave_config( master,0,9, 0x00000002, 0x0d1c3052); 
 	if (!sc_lc) {
 		printf("EL3356 slave config failed\n");
 		//return -1;
@@ -548,7 +548,7 @@ int init_ethercat()
 	printf("EL3356 EXT_REF monitoring enabled\n");
 		/******** LVDT SDO MONITORING ********/
 	ec_slave_config_t *sc_lvdt;
-	sc_lvdt = ecrt_master_slave_config(master, 0, 6, 0x00000002, 0x13d03052);
+	sc_lvdt = ecrt_master_slave_config(master, 0, 7, 0x00000002, 0x13d03052);
 	if (!sc_lvdt)
 		{
     			printf("EL5072 slave config failed\n");

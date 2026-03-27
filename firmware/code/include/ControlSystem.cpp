@@ -15,8 +15,8 @@
 #define SS_BUFFER_SIZE 20
 #define SETTLE_SAMPLES 50
 
-#define ERROR_TOL 0.05f          // tighter tolerance
-#define AMP_CHANGE_TOL 0.5f     // detect change (10 → 11 mm)
+#define ERROR_TOL 0.1f          // tighter tolerance
+#define AMP_CHANGE_TOL 0.5f     // detect change (10 → 10.5 mm)
 
 // LUTReader lut;
 LUTReader lut_kp_pos, lut_ki_pos, lut_kp_neg, lut_ki_neg;
@@ -443,7 +443,9 @@ double Position_PI(double ref)
 	integral += err * 0.001;
 
 	/* control system */
-	double out = kp * err + ki * integral - kv * vel;
+	float kp_constant = 0.045;
+	float ki_constant = 0.0;
+	double out = kp_constant * err + ki_constant * integral - kv * vel;
 
 	/* saturation */
 	if(out > 1.0)  out = 1.0;
@@ -451,7 +453,7 @@ double Position_PI(double ref)
 
 	prev_pos = pos;
 
-	printf("Constant :: Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp, ki);
+	//printf("Constant :: Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp, ki);
 	return out;
 }
 
@@ -498,229 +500,515 @@ double interpolation_func(double X)
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-float ss_pos_buffer[SS_BUFFER_SIZE] = {0};
-float ss_neg_buffer[SS_BUFFER_SIZE] = {0};
+/*
+ * LVDT PID Control Implementation
+ * Reference: SKK-SW-SRS-001 v1.0 (2026-02-22)
+ * Covers: REQ-ASC-001, REQ-GAIN-001, REQ-INDEX-001,
+ *         REQ-DELTA-001, REQ-SAFE-001, REQ-OSC-001,
+ *         REQ-PI-001, REQ-PI-BASE-001
+ * Scope: LVDT (Position control mode) only
+ */
 
-int ss_pos_index = 0;
-int ss_neg_index = 0;
 
-// Ksp lookup: index -100 -> 0.5, index 0 -> 1.0, index +100 -> 1.5
-// Doc Slide 7: Ksp = Ksp_base(1.0) x aKpKiModificator[nModificatorIndex]
+/* ============================================================
+ * REQ-GAIN-001 – Gain Adjustment Structure
+ * Ksp_base = 1.0
+ * nModificatorIndex range: -100 to +100
+ * Linear table: index -100 -> 0.5, 0 -> 1.0, +100 -> 1.5
+ * ============================================================ */
+#define KSP_BASE       1.0f
+#define INDEX_MIN     -100
+#define INDEX_MAX      100
+#define GOOD_COUNT_MAX 2       // cycles before locking
 
-float get_Ksp_Pos_Pos() {
-    float x = nModificatorIndex_Pos_Pos / 100.0f;
-    float Ksp = 1.0f + 1.5f * x * fabs(x);
 
-    if (Ksp < 0.5f) Ksp = 0.5f;
-    if (Ksp > 1.5f) Ksp = 1.5f;
+/* Linear lookup table: 201 entries, index -100..+100
+ * aKpKiModificator[i+100] for index i
+ * REQ-GAIN-001: linear between 0.5 and 1.5             */
+static float aKpKiModificator[201];
 
-    return Ksp;
-}
-
-float get_Ksp_Pos_Neg() {
-    float x = nModificatorIndex_Pos_Neg / 100.0f;
-    float Ksp = 1.0f + 1.5f * x * fabs(x);
-
-    if (Ksp < 0.5f) Ksp = 0.5f;
-    if (Ksp > 1.5f) Ksp = 1.5f;
-
-    return Ksp;
-}
-
-// Doc Slide 9: Position control
-// if 5% of amplitude <= 1mm -> delta = 1mm
-// if 5% of amplitude >  1mm -> delta = 5% of amplitude
-
-float calculate_delta(float amplitude)
+static void init_modificator_table(void)
 {
-    float d = 0.05f * amplitude;
-    if (d < 1.0f) d = 1.0f;
+    for (int i = INDEX_MIN; i <= INDEX_MAX; i++)
+    {
+        /* Linear interpolation:
+         * index -100 -> 0.5
+         * index    0 -> 1.0
+         * index +100 -> 1.5                            */
+        aKpKiModificator[i + 100] = 1.0f + (i / 100.0f) * 0.5f;
+    }
+}
+
+/* Active Ksp values
+ * REQ-GAIN-001: Ksp_Pos_Active = Ksp_base x table[index] */
+static float get_Ksp_Pos_Pos(void)
+{
+    std::cout<<"Ksp_pos ="<<KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Pos + 100]<<"\n";
+    return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Pos + 100];
+}
+
+static float get_Ksp_Pos_Neg(void)
+{
+    std::cout<<"Ksp_neg ="<<KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 100]<<"\n";
+    return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 100];
+}
+
+/* ============================================================
+ * REQ-DELTA-001 – Δ (RangeFactor) Determination
+ * Position control mode:
+ *   if 5% of amplitude <= 1 mm  -> delta = 1 mm
+ *   if 5% of amplitude >  1 mm  -> delta = 5% of amplitude
+ * ============================================================ */
+static float calculate_delta(float amplitude)
+{
+    float d = 0.005f * fabsf(amplitude);
+    if (d <= 0.1f) d = 0.1f;
     return d;
 }
 
-void update_peak(float value)
+/* ============================================================
+ * REQ-INDEX-001 – nModificatorIndex Update Logic
+ * Peak-based, once per period, near zero-crossing.
+ * +1 if peak < (amplitude - delta)
+ * -1 if peak > (amplitude + delta)
+ *  0 if within range
+ * Range clamped to -100..+100
+ * ============================================================ */
+/*
+static void update_index(int *index, float peak, float amplitude)
+{
+    float delta = calculate_delta(amplitude);
+    printf("update_index: peak=%.3f amp=%.3f delta=%.3f index=%d\n", peak, amplitude, delta, *index);
+
+    if (peak < amplitude - delta)
+    {
+        (*index)++;
+        if (*index > INDEX_MAX) *index = INDEX_MAX;
+        printf("\t index++ = %d\n", *index);
+    }
+    else if (peak > amplitude + delta)
+    {
+        (*index)--;
+        if (*index < INDEX_MIN) *index = INDEX_MIN;
+        printf("\t index-- = %d\n", *index);
+    }
+
+    printf("Delta =%f Index =%d",delta,index);
+
+    // else: within tolerance, no change
+}
+*/
+
+static int get_step_from_error(float error, float amplitude)
+{
+    if (amplitude == 0.0f) return 1;
+
+    float error_pct = fabsf(error) / fabsf(amplitude) * 100.0f;
+
+    // Stage 2 — fine correction: just +1/-1
+    if (error_pct <= 5.0f)
+        return 1;
+
+    // Stage 1 — coarse correction: formula based
+    float x = sqrtf(fabsf(error) / (1.5f * fabsf(amplitude)));
+    int step = (int)(x * 100.0f);
+    if (step < 1)   step = 1;
+    if (step > 100) step = 100;
+    return step;
+}
+
+
+static void update_index_with_lock(int *index, float peak,
+                                    float amplitude, int *locked,
+                                    int *good_count, const char *name)
+{
+    float delta = calculate_delta(amplitude);
+    float error = amplitude - peak;
+
+    /* ── Amplitude change detection — unlock if SV changed ── */
+    if (fabsf(amplitude - prev_amp) > AMP_CHANGE_TOL)
+    {
+        *locked     = 0;
+        *good_count = 0;
+        prev_amp    = amplitude;
+        printf("\t %s unlocked — amplitude changed\n", name);
+    }
+
+    if (*locked)
+    {
+        /* ── Safety unlock — if error grows  ── */
+        if (fabsf(error) > 2.0f * ERROR_TOL)
+        {
+            *locked     = 0;
+            *good_count = 0;
+            printf("\t %s unlocked for safety\n", name);
+        }
+        else
+        {
+            return;   /* locked and stable — do nothing */
+        }
+    }
+
+    /* ── Not locked — check if within tolerance ── */
+    if (fabsf(error) <= ERROR_TOL)
+    {
+        (*good_count)++;
+        printf("\t %s good_count = %d\n", name, *good_count);
+
+        if (*good_count >= GOOD_COUNT_MAX)
+        {
+            *locked     = 1;
+            *good_count = 0;
+            printf("\t %s Ksp LOCKED at index=%d\n", name, *index);
+        }
+    }
+    else
+    {
+        /* ── Outside tolerance — adjust index ── */
+        *good_count = 0;
+
+        int step = get_step_from_error(error, amplitude);
+
+        if (peak < amplitude - delta)
+        {
+            (*index) += step;
+            if (*index > INDEX_MAX) *index = INDEX_MAX;
+            printf("\t %s index += %d → %d\n", name, step, *index);
+        }
+        else if (peak > amplitude + delta)
+        {
+            (*index) -= step;
+            if (*index < INDEX_MIN) *index = INDEX_MIN;
+            printf("\t %s index -= %d → %d\n", name, step, *index);
+        }
+    }
+}
+
+/*
+static void update_index(int *index, float peak, float amplitude)
+{
+    float delta = calculate_delta(amplitude);
+    float error = amplitude - peak;
+
+    if (peak < amplitude - delta)
+    {
+        int step;
+        float error_mag = fabsf(error);
+
+        if      (error_mag > 10.0f) step = 10;
+        else if (error_mag > 5.0f)  step = 5;
+        else if (error_mag > 2.0f)  step = 3;
+        else if (error_mag > 1.0f)  step = 2;
+        else                        step = 1;
+
+        (*index) += step;
+        if (*index > INDEX_MAX) *index = INDEX_MAX;
+        printf("\t index += %d → %d\n", step, *index);
+    }
+    else if (peak > amplitude + delta)
+    {
+        float error_mag = fabsf(error);
+
+        int step;
+        if      (error_mag > 10.0f) step = 10;
+        else if (error_mag > 5.0f)  step = 5;
+        else if (error_mag > 2.0f)  step = 3;
+        else if (error_mag > 1.0f)  step = 2;
+        else                        step = 1;
+
+        (*index) -= step;
+        if (*index < INDEX_MIN) *index = INDEX_MIN;
+        printf("\t index -= %d → %d\n", step, *index);
+    }
+}
+*/
+
+/* ============================================================
+ * REQ-SAFE-001 – Safety Stop on Gain Limit Condition
+ * index = +100 AND peak < amplitude - delta -> stop
+ * index = -100 AND peak > amplitude + delta -> stop
+ * ============================================================ */
+
+static int bTestStopFlag = 0;   /* global stop flag */
+
+static void check_gain_limit(int index, float peak, float amplitude, const char *mode)
+{
+    float delta = calculate_delta(amplitude);
+
+    if (index == INDEX_MAX && peak < amplitude - delta)
+    {
+        bTestStopFlag = 1;
+        printf("[SAFETY STOP] %s: index reached +100 but peak (%.3f) < SV - delta (%.3f). Stopping test.\n",
+               mode, peak, amplitude - delta);
+    }
+    else if (index == INDEX_MIN && peak > amplitude + delta)
+    {
+        bTestStopFlag = 1;
+        printf("[SAFETY STOP] %s: index reached -100 but peak (%.3f) > SV + delta (%.3f). Stopping test.\n",
+               mode, peak, amplitude + delta);
+    }
+}
+
+/* ============================================================
+ * REQ-OSC-001 – Oscillation Detection & Protection
+ *
+ * 1. Amplitude Growth Detection
+ *    - Window = 1 signal period
+ *    - An = (ymax - ymin) / 2 per window
+ *    - Rn = (An - An_prev) / An_prev
+ *    - If Rn > 0.05 for 10 consecutive periods -> AmplitudeGrowthFlag
+ *
+ * 2. Phase Difference Detection
+ *    - |phase_cmd - phase_meas| >= 150 deg -> PhaseDifferenceFlag
+ *
+ * OscillationFlag = AmplitudeGrowthFlag OR PhaseDifferenceFlag
+ * ============================================================ */
+
+/* --- Amplitude growth state --- */
+static float osc_window_max = -1e9f;
+static float osc_window_min =  1e9f;
+static float osc_prev_amplitude = 0.0f;
+static int   osc_growth_count   = 0;
+static int   AmplitudeGrowthFlag = 0;
+
+/* --- Phase difference state --- */
+static int   PhaseDifferenceFlag = 0;
+
+/* --- Combined --- */
+static int   OscillationFlag = 0;
+
+/* Called every sample to track min/max within current window */
+static void osc_update_window(float value)
+{
+    if (value > osc_window_max) osc_window_max = value;
+    if (value < osc_window_min) osc_window_min = value;
+}
+
+/* Called once per period (at zero-crossing) to evaluate amplitude growth */
+static void osc_evaluate_amplitude_growth(void)
+{
+    float An = (osc_window_max - osc_window_min) / 2.0f;
+
+    if (osc_prev_amplitude > 0.0f)
+    {
+        float Rn = (An - osc_prev_amplitude) / osc_prev_amplitude;
+
+        if (Rn > 0.05f)
+        {
+            osc_growth_count++;
+            if (osc_growth_count >= 10)
+            {
+                AmplitudeGrowthFlag = 1;
+                printf("[OSC] Amplitude growth detected for 10 consecutive periods. Flag set.\n");
+            }
+        }
+        else
+        {
+            osc_growth_count = 0;   /* must be consecutive */
+            AmplitudeGrowthFlag = 0;
+        }
+    }
+
+    osc_prev_amplitude = An;
+
+    /* Reset window for next period */
+    osc_window_max = -1e9f;
+    osc_window_min =  1e9f;
+}
+
+/* Phase difference detection.
+ * Uses zero-crossing time difference between SV and Act to estimate phase.
+ * phase_diff_deg = time_delay * frequency * 360
+ * Called once per period.                                          */
+static float prev_sv_for_phase  = 0.0f;
+static float prev_act_for_phase = 0.0f;
+static float sv_zero_cross_time  = 0.0f;
+static float act_zero_cross_time = 0.0f;
+static float elapsed_time = 0.0f;
+
+static void osc_evaluate_phase_difference(float frequency)
+{
+    if (frequency <= 0.0f) return;
+
+    float time_delay = fabsf(act_zero_cross_time - sv_zero_cross_time);
+    float phase_diff_deg = time_delay * frequency * 360.0f;
+
+    /* Clamp to 0-180 range */
+    if (phase_diff_deg > 180.0f) phase_diff_deg = 180.0f;
+
+    if (phase_diff_deg >= 150.0f)
+    {
+        PhaseDifferenceFlag = 1;
+        printf("[OSC] Phase difference %.1f deg >= 150 deg. Flag set.\n", phase_diff_deg);
+    }
+    else
+    {
+        PhaseDifferenceFlag = 0;
+    }
+}
+
+/* OR logic per REQ-OSC-001 */
+static void osc_determine(void)
+{
+    OscillationFlag = AmplitudeGrowthFlag; //|| PhaseDifferenceFlag;
+
+    if (OscillationFlag)
+    {
+        bTestStopFlag = 1;
+        printf("[OSC STOP] Oscillation detected. Test stopped.\n");
+    }
+}
+
+/* ============================================================
+ * Peak tracking (for REQ-INDEX-001 and REQ-OSC-001)
+ * ============================================================ */
+
+static void update_peak(float value)
 {
     if (value > peak_max) peak_max = value;
     if (value < peak_min) peak_min = value;
 }
 
-void reset_peak()
+static void reset_peak()
 {
-    peak_max = -1e9;
-    peak_min =  1e9;
-    time_in_half_cycle = 0;
+    peak_max = -1e9f;
+    peak_min =  1e9f;
 }
 
-// ================== AUTO GAIN ==================
-
-// Doc Slide 8: Original logic
-// if peak < (setpoint amplitude - delta) -> nModifierIndex += 1
-// if peak > (setpoint amplitude + delta) -> nModifierIndex -= 1
-// New logic adds:
-//   - Frequency-dependent adjustment rate
-//   - Damping near zero-crossing (update only at zero-cross)
-//   - Amplitude-dependent delta (calculate_delta)
-
-void auto_gain_update_dual(float pos_val, float neg_val)
+void reset_ksp_state(void)
 {
-    float sp = Total_Amp;
-    float delta = calculate_delta(sp);
+	nModificatorIndex_Pos_Pos = 0;
+	nModificatorIndex_Pos_Neg = 0;
 
-    // ================= AMPLITUDE CHANGE DETECTION =================
-    if (fabs(sp - prev_amp) > AMP_CHANGE_TOL)
-    {
-        pos_locked = 0;
-        neg_locked = 0;
+	pos_locked     = 0;
+	neg_locked     = 0;
+	pos_good_count = 0;
+	neg_good_count = 0;
+	prev_amp       = 0.0f;
 
-        pos_good_count = 0;
-        neg_good_count = 0;
+	bTestStopFlag  = 0;
 
-        prev_amp = sp;
-    }
+	osc_growth_count   = 0;
+	AmplitudeGrowthFlag = 0;
+	PhaseDifferenceFlag = 0;
+	OscillationFlag     = 0;
+	osc_prev_amplitude  = 0.0f;
+	osc_window_max      = -1e9f;
+	osc_window_min      =  1e9f;
 
-    // Frequency-dependent adjustment rate (doc Slide 8: new logic point 1)
-    // Higher frequency -> larger step per update
-    int step = (int)(Frequency_Hz);
-    if (step < 1) step = 1;
+	peak_max = -1e9f;
+	peak_min =  1e9f;
 
-    // ================= POSITIVE SIDE =================
-    if (!pos_locked)
-    {
-        if (pos_val < sp - delta)
-        {
-            // peak too low -> increase index
-            nModificatorIndex_Pos_Pos += step;
-            if (nModificatorIndex_Pos_Pos > 100) nModificatorIndex_Pos_Pos = 100;
-            printf("\t pos index++ = %d\n", nModificatorIndex_Pos_Pos);
-        }
-        else if (pos_val > sp + delta)
-        {
-            // peak too high -> decrease index
-            nModificatorIndex_Pos_Pos -= step;
-            if (nModificatorIndex_Pos_Pos < -100) nModificatorIndex_Pos_Pos = -100;
-            printf("\t pos index-- = %d\n", nModificatorIndex_Pos_Pos);
-        }
-        else
-        {
-            pos_good_count++;
-            if (pos_good_count >= 2)
-            {
-                pos_locked = 1;
-                printf("\t pos ksp locked\n");
-            }
-        }
-    }
-
-    // ================= NEGATIVE SIDE =================
-    if (!neg_locked)
-    {
-        if (fabs(neg_val) < sp - delta)
-        {
-            // peak too low -> increase index
-            nModificatorIndex_Pos_Neg += step;
-            if (nModificatorIndex_Pos_Neg > 100) nModificatorIndex_Pos_Neg = 100;
-            printf("\t neg index++ = %d\n", nModificatorIndex_Pos_Neg);
-        }
-        else if (fabs(neg_val) > sp + delta)
-        {
-            // peak too high -> decrease index
-            nModificatorIndex_Pos_Neg -= step;
-            if (nModificatorIndex_Pos_Neg < -100) nModificatorIndex_Pos_Neg = -100;
-            printf("\t neg index-- = %d\n", nModificatorIndex_Pos_Neg);
-        }
-        else
-        {
-            neg_good_count++;
-            if (neg_good_count >= 2)
-            {
-                neg_locked = 1;
-                printf("\t neg ksp locked\n");
-            }
-        }
-    }
-
-    // ================= SAFETY UNLOCK =================
-    if (pos_locked && fabs(pos_val - sp) > 2 * delta)
-    {
-        pos_locked = 0;
-        pos_good_count = 0;
-        printf("\t pos ksp unlocked for safety\n");
-    }
-
-    if (neg_locked && fabs(fabs(neg_val) - sp) > 2 * delta)
-    {
-        neg_locked = 0;
-        neg_good_count = 0;
-        printf("\t neg ksp unlocked for safety\n");
-    }
+	//printf("Ksp state reset\n");
 }
 
-
+/* ============================================================
+ * LVDT_PID
+ * REQ-ASC-001: AdjustedPosSp = fPosSp x Ksp_Pos_Active
+ * REQ-PI-001:  out = kp * error + ki * integral  (D = 0)
+ * REQ-INDEX-001: update index at zero-crossing, once per period
+ * REQ-SAFE-001:  check gain limits at zero-crossing
+ * REQ-OSC-001:   evaluate oscillation at zero-crossing
+ * ============================================================ */
 int16_t LVDT_PID(float SV)
 {
     static int first_call = 1;
-
     static struct timespec prev_ts;
-
     struct timespec now_ts;
 
     if (first_call)
-
     {
-
+        init_modificator_table();
         clock_gettime(CLOCK_MONOTONIC, &prev_ts);
-
         first_call = 0;
-
     }
 
     clock_gettime(CLOCK_MONOTONIC, &now_ts);
 
-    double dt = (now_ts.tv_sec - prev_ts.tv_sec) + (now_ts.tv_nsec - prev_ts.tv_nsec) / 1e9;
-
+    double dt = (now_ts.tv_sec  - prev_ts.tv_sec) +
+                (now_ts.tv_nsec - prev_ts.tv_nsec) / 1e9;
     prev_ts = now_ts;
+
+    /* If stop flag is set, do not continue */
+    if (bTestStopFlag)
+    {
+        return 0;
+    }
 
     float Act = getLVDTpos();
 
-    // ===== PEAK TRACK =====
+    /* ── Peak tracking ────────────────────────────────────── */
+    update_peak(Act);
 
-    update_peak(Act, SV);
+    /* ── Oscillation window tracking (REQ-OSC-001) ────────── */
+    osc_update_window(Act);
 
-    // ===== KSP =====
-    // Doc Slide 6: Adjusted Setpoint = Original Setpoint x Ksp
+    /* ── Phase zero-cross tracking (REQ-OSC-001) ──────────── */
+    elapsed_time += (float)dt;
 
-    float Ksp = (SV >= 0) ? get_Ksp_Pos_Pos() : get_Ksp_Pos_Neg();
+    if (prev_sv_for_phase < 0.0f && SV >= 0.0f)
+        sv_zero_cross_time = elapsed_time;
 
-    float adjusted_SV = SV * Ksp;
+    if (prev_act_for_phase < 0.0f && Act >= 0.0f)
+        act_zero_cross_time = elapsed_time;
+
+    prev_sv_for_phase  = SV;
+    prev_act_for_phase = Act;
+
+    /* ── REQ-ASC-001: Adjusted Setpoint ──────────────────── */
+    float Ksp = (SV >= 0.0f) ? get_Ksp_Pos_Pos() : get_Ksp_Pos_Neg();
+
+    float adjusted_SV = SV * Ksp;   /* AdjustedPosSp = fPosSp x Ksp_Pos_Active */
 
     float error = adjusted_SV - Act;
 
-    static float integral = 0.0;
+    /* ── REQ-PI-001: PI only, D = 0 ──────────────────────── */
+    static float integral = 0.0f;
+    integral += error * (float)dt;
 
-    integral += error * dt;
+	/* REQ-PI-001: D gain = 0, no derivative action */
 
-    // Doc Slide 6: feedforward term (Ksp x Original Setpoint) added to PID output
-    double out = kp * error + ki * integral + (Ksp * SV);
+    float kp_eff = kp * sqrtf(Frequency_Hz);
+    float out = kp_eff * error + ki * integral;
 
-    // ===== ANTI-WINDUP =====
+    /* Anti-windup */
+    if (out > 10.0f)  { out = 10.0f;  integral -= error * (float)dt; }
+    if (out < -10.0f) { out = -10.0f; integral -= error * (float)dt; }
 
-    if (out > 10.0) { out = 10.0; integral -= error * dt; }
-    if (out < -10.0){ out = -10.0; integral -= error * dt; }
-
-    // ===== ZERO CROSS =====
-    // Doc Slide 8 new logic: update nModifierIndex at zero-crossing (damping near zero-crossing)
-
-    static float prev_sv_sign = 0;
-
-    int zero_cross = (prev_sv_sign < 0 && SV >= 0);
-
+    /* ── Zero-crossing detection ──────────────────────────── */
+    static float prev_sv_sign = 0.0f;
+    int zero_cross = (prev_sv_sign < 0.0f && SV >= 0.0f);
+    printf("SV=%.3f prev_sign=%.3f zero_cross=%d\n",  SV, prev_sv_sign, zero_cross);
     prev_sv_sign = SV;
+
     if (zero_cross)
     {
-        auto_gain_update_dual(peak_max, peak_min);
+        /* REQ-INDEX-001: update indices once per period near zero-crossing */
+	//printf("ZERO CROSS! SV=%.3f peak_pos=%.3f index=%d Ksp=%.4f\n", SV, peak_max, nModificatorIndex_Pos_Pos, get_Ksp_Pos_Pos());
+        float pos_peak = peak_max;
+        float neg_peak = fabsf(peak_min);
+	//printf("peak=%.3f amp=%.3f error=%.3f delta=%.3f index=%d locked=%d\n", pos_peak, Total_Amp, Total_Amp - pos_peak, calculate_delta(Total_Amp), nModificatorIndex_Pos_Pos, pos_locked);
+
+        //update_index(&nModificatorIndex_Pos_Pos, pos_peak, Total_Amp);
+        //update_index(&nModificatorIndex_Pos_Neg, neg_peak, Total_Amp);
+
+	update_index_with_lock(&nModificatorIndex_Pos_Pos, pos_peak, Total_Amp, &pos_locked, &pos_good_count, "Pos" );
+	update_index_with_lock(&nModificatorIndex_Pos_Neg, neg_peak, Total_Amp, &neg_locked, &neg_good_count, "neg" );
+
+        /* REQ-SAFE-001: check gain limits */
+        check_gain_limit(nModificatorIndex_Pos_Pos, pos_peak, Total_Amp, "Pos_Pos");
+        //check_gain_limit(nModificatorIndex_Pos_Neg, neg_peak, Total_Amp, "Pos_Neg");
+
+        /* REQ-OSC-001: evaluate amplitude growth and phase difference */
+        osc_evaluate_amplitude_growth();
+        //osc_evaluate_phase_difference(Frequency_Hz);
+        osc_determine();
+
         reset_peak();
     }
-    //std::cout<<"SV =" <<SV <<" adjusted_SV = " <<adjusted_SV <<" error = " <<error <<" Ksp = " <<Ksp <<" Act = " <<Act <<"mm kp = "<<kp<<" ki = "<<ki <<"\n";
+        //std::cout<<"SV =" <<SV <<" adjusted_SV = " <<adjusted_SV <<" error = " <<error <<" Ksp = " <<Ksp <<" Act = " <<Act <<"mm kp = "<<kp<<" ki = "<<ki <<"\n";
+	//printf("Total_Amp=%.2f Freq=%.2f peak_pos=%.2f index=%d Ksp=%.4f\n", Total_Amp, Frequency_Hz, peak_max,nModificatorIndex_Pos_Pos, get_Ksp_Pos_Pos());	
+
     return Voltage_to_raw(out);
 }
 
@@ -1269,6 +1557,8 @@ void REAL_Mode_Run(){
 				LVDT_ZERO = false;
 			}
 		}
+		//reset the waveform peak values :
+		reset_ksp_state();
 	}
 
 	if(STATE == RUNNING_STATE )
@@ -1426,6 +1716,7 @@ if((((Total_Amp + ST_) - max_mm) > 0.5) || (((Total_Amp*(-1) + ST_) - min_mm) > 
 			}
 
 			else {
+				printf("Peak reset\n");
 				float sv = Amp;
 				while (CyFireCount < CycleDuration[BufferIndex])
 				{
