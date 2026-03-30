@@ -624,7 +624,7 @@ static void update_index_with_lock(int *index, float peak,
 {
     float delta = calculate_delta(amplitude);
     float error = amplitude - peak;
-    static int skip_next = 0;
+    //static int skip_next = 0;
 
 
     /* ── Amplitude change detection — unlock if SV changed ── */
@@ -632,7 +632,7 @@ static void update_index_with_lock(int *index, float peak,
     {
         *locked     = 0;
         *good_count = 0;
-	skip_next   = 0;
+	//skip_next   = 0;
         prev_amp    = amplitude;
         printf("\t %s unlocked — amplitude changed\n", name);
     }
@@ -669,12 +669,14 @@ static void update_index_with_lock(int *index, float peak,
     {
         /* ── Outside tolerance — adjust index ── */
 	*good_count = 0;
+	/*
 	if (skip_next)
 	{
-	    skip_next = 0;
+	    //skip_next = 0;
 	    printf("\t %s skip cycle (waiting for actuator)\n", name);
 	    return;
 	}
+	*/
 
         int step = get_step_from_error(error, amplitude);
 
@@ -682,14 +684,14 @@ static void update_index_with_lock(int *index, float peak,
         {
             (*index) += step;
             if (*index > INDEX_MAX) *index = INDEX_MAX;
-	    skip_next = 1;
+	    //skip_next = 1;
             printf("\t %s index += %d → %d\n", name, step, *index);
         }
         else if (peak > amplitude + delta)
         {
             (*index) -= step;
             if (*index < INDEX_MIN) *index = INDEX_MIN;
-	    skip_next = 1;
+	    //skip_next = 1;
             printf("\t %s index -= %d → %d\n", name, step, *index);
         }
     }
