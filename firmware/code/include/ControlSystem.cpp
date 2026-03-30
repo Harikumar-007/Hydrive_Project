@@ -517,15 +517,15 @@ double interpolation_func(double X)
  * Linear table: index -100 -> 0.5, 0 -> 1.0, +100 -> 1.5
  * ============================================================ */
 #define KSP_BASE       1.0f
-#define INDEX_MIN     -100
-#define INDEX_MAX      100
+#define INDEX_MIN     -150
+#define INDEX_MAX      150
 #define GOOD_COUNT_MAX 2       // cycles before locking
 
 
 /* Linear lookup table: 201 entries, index -100..+100
  * aKpKiModificator[i+100] for index i
  * REQ-GAIN-001: linear between 0.5 and 1.5             */
-static float aKpKiModificator[201];
+static float aKpKiModificator[301];
 
 static void init_modificator_table(void)
 {
@@ -535,7 +535,7 @@ static void init_modificator_table(void)
          * index -100 -> 0.5
          * index    0 -> 1.0
          * index +100 -> 1.5                            */
-        aKpKiModificator[i + 100] = 1.0f + (i / 100.0f) * 0.5f;
+        aKpKiModificator[i + 150] = 1.0f + (i / 100.0f) * 0.5f;
     }
 }
 
@@ -543,14 +543,14 @@ static void init_modificator_table(void)
  * REQ-GAIN-001: Ksp_Pos_Active = Ksp_base x table[index] */
 static float get_Ksp_Pos_Pos(void)
 {
-    std::cout<<"Ksp_pos ="<<KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Pos + 100]<<"\n";
-    return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Pos + 100];
+    std::cout<<"Ksp_pos ="<<KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Pos + 150]<<"\n";
+    return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Pos + 150];
 }
 
 static float get_Ksp_Pos_Neg(void)
 {
-    //std::cout<<"Ksp_neg ="<<KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 100]<<"\n";
-    return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 100];
+    //std::cout<<"Ksp_neg ="<<KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 150]<<"\n";
+    return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 150];
 }
 
 /* ============================================================
@@ -624,12 +624,15 @@ static void update_index_with_lock(int *index, float peak,
 {
     float delta = calculate_delta(amplitude);
     float error = amplitude - peak;
+    static int skip_next = 0;
+
 
     /* ── Amplitude change detection — unlock if SV changed ── */
     if (fabsf(amplitude - prev_amp) > AMP_CHANGE_TOL)
     {
         *locked     = 0;
         *good_count = 0;
+	skip_next   = 0;
         prev_amp    = amplitude;
         printf("\t %s unlocked — amplitude changed\n", name);
     }
@@ -665,7 +668,13 @@ static void update_index_with_lock(int *index, float peak,
     else
     {
         /* ── Outside tolerance — adjust index ── */
-        *good_count = 0;
+	*good_count = 0;
+	if (skip_next)
+	{
+	    skip_next = 0;
+	    printf("\t %s skip cycle (waiting for actuator)\n", name);
+	    return;
+	}
 
         int step = get_step_from_error(error, amplitude);
 
@@ -673,12 +682,14 @@ static void update_index_with_lock(int *index, float peak,
         {
             (*index) += step;
             if (*index > INDEX_MAX) *index = INDEX_MAX;
+	    skip_next = 1;
             printf("\t %s index += %d → %d\n", name, step, *index);
         }
         else if (peak > amplitude + delta)
         {
             (*index) -= step;
             if (*index < INDEX_MIN) *index = INDEX_MIN;
+	    skip_next = 1;
             printf("\t %s index -= %d → %d\n", name, step, *index);
         }
     }
@@ -969,7 +980,8 @@ int16_t LVDT_PID(float SV)
 	/* REQ-PI-001: D gain = 0, no derivative action */
 
     float kp_eff = kp * sqrtf(Frequency_Hz);
-    float out = kp_eff * error + ki * integral;
+    float ki_eff = ki * Frequency_Hz;
+    float out = kp_eff * error + ki_eff * integral;
 
     /* Anti-windup */
     if (out > 10.0f)  { out = 10.0f;  integral -= error * (float)dt; }
