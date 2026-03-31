@@ -624,10 +624,20 @@ void IDLE_Ethercat_Check()
 		di_out = 4;
 		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+
+		if(Digi_Input.dg.MOTOR_ON_SW || Digi_Input.dg.Pressure_up_SW){
+			Alarm_code = EMR001;
+			ProcessAlarm();
+			std::cout<<"EMR Need restart\n";
+		}
+		else {
+			Alarm_code = NONE;
+			ProcessAlarm();
+		}
 		//printf("STATE = EMR_STATE\n");
 	}
 	if (fault_emr) {
-		printf("FAULT EMR is Pressed or Other EMR state\n");
+		//printf("FAULT EMR is Pressed or Other EMR state\n");
 		STATE = EMR_STATE;
 		// STOP EVERYTHING
 		Motor        = OFF_M;
@@ -666,6 +676,17 @@ void IDLE_Ethercat_Check()
 		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
 		di_out = 4;
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
+
+		if(Digi_Input.dg.MOTOR_ON_SW || Digi_Input.dg.Pressure_up_SW){
+			Alarm_code = EMR001;
+			ProcessAlarm();
+			std::cout<<"EMR Need restart\n";
+		}
+		else {
+			Alarm_code = NONE;
+			ProcessAlarm();
+		}
+
 		//EC_WRITE_S16(domain1_pd + ao3, V_to_raw(0.0));
 		return;
 	}

@@ -294,6 +294,10 @@ static std::string alarm_to_str(Alarm_t alarm_code)
 			return "FOR004";
 	        case TEM001:
     			return "TEM001";
+
+			//EMR STATE
+		case EMR001:
+    			return "EMR001";
 	}
 	return "";
 }
@@ -417,6 +421,7 @@ void MyCallback::action_parser(std::string json_val){
 			}
 			if(pair.second == "stop" && STATE != EMR_STATE)
 			{
+
 				STATE = STOP_STATE;
 			}
 		}
