@@ -39,6 +39,7 @@ float			LC_User_gain	=	0.1;
 
 float 			PU_plus,PU_minus,PL_plus,PL_minus;
 int 			Pos_UL,Pos_LL;
+float			Val_UL,Val_LL;
 
 TIME_SEQUENCE_t		TIME_SEQUENCE	=	TEN_THOUSAND_US;
 RUNNING_MODE_t		RUNNING_MODE 	= 	PLANT_MODEL;

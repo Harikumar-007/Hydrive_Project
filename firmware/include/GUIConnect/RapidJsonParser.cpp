@@ -330,6 +330,8 @@ int GUIConnect::ParseJsonUpdateBuffer(int bufIndex, uint8_t SubCycleID,std::vect
 		Pos_UL=maxPos;
 		std::cout << "Min value of Y data is: " << minVal <<"Position is ::"<<minPos<<"\n";
 		Pos_LL=minPos;
+		Val_UL=maxVal;
+		Val_LL=minVal;
 	}
 	return 0; 
 }

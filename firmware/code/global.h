@@ -224,6 +224,7 @@ extern std::string 		Wave_type;
 extern float			Frequency_Hz;
 extern float 			PU_plus,PU_minus,PL_plus,PL_minus;
 extern int 			Pos_UL,Pos_LL;
+extern float			Val_UL,Val_LL;
 extern int 			LIMIT_COUNT;
 
 extern std::string feedback_file;

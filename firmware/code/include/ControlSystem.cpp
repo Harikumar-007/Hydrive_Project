@@ -72,6 +72,8 @@ int sample_count = 0;
 int samples_per_cycle = 1000;
 
 
+float prev_amp_pos = 0.0f;
+float prev_amp_neg = 0.0f;
 
 
 struct timespec threadAddTimespecByNs(struct timespec ts, int64_t ns)
@@ -620,80 +622,61 @@ static int get_step_from_error(float error, float amplitude)
 
 static void update_index_with_lock(int *index, float peak,
                                     float amplitude, int *locked,
-                                    int *good_count, const char *name)
+                                    int *good_count, float *prev_amp_local,
+                                    const char *name)
 {
     float delta = calculate_delta(amplitude);
     float error = amplitude - peak;
-    //static int skip_next = 0;
 
-
-    /* ── Amplitude change detection — unlock if SV changed ── */
-    if (fabsf(amplitude - prev_amp) > AMP_CHANGE_TOL)
+    /* amplitude change detection */
+    if (fabsf(amplitude - *prev_amp_local) > AMP_CHANGE_TOL)
     {
-        *locked     = 0;
-        *good_count = 0;
-	//skip_next   = 0;
-        prev_amp    = amplitude;
+        *locked         = 0;
+        *good_count     = 0;
+        *prev_amp_local = amplitude;
         printf("\t %s unlocked — amplitude changed\n", name);
     }
 
     if (*locked)
     {
-        /* ── Safety unlock — if error grows  ── */
         if (fabsf(error) > 2.0f * ERROR_TOL)
         {
             *locked     = 0;
             *good_count = 0;
             printf("\t %s unlocked for safety\n", name);
         }
-        else
-        {
-            return;   /* locked and stable — do nothing */
-        }
+        else return;
     }
 
-    /* ── Not locked — check if within tolerance ── */
+    /* within tolerance */
     if (fabsf(error) <= ERROR_TOL)
     {
         (*good_count)++;
-        printf("\t %s good_count = %d\n", name, *good_count);
-
+        printf("\t %s good_count=%d\n", name, *good_count);
         if (*good_count >= GOOD_COUNT_MAX)
         {
             *locked     = 1;
             *good_count = 0;
-            printf("\t %s Ksp LOCKED at index=%d\n", name, *index);
+            printf("\t %s LOCKED at index=%d\n", name, *index);
         }
+        return;
     }
-    else
+
+    /* outside tolerance — adjust */
+    *good_count = 0;
+    int step = get_step_from_error(error, amplitude);
+
+    if (fabsf(peak) < fabsf(amplitude) - delta)
     {
-        /* ── Outside tolerance — adjust index ── */
-	*good_count = 0;
-	/*
-	if (skip_next)
-	{
-	    //skip_next = 0;
-	    printf("\t %s skip cycle (waiting for actuator)\n", name);
-	    return;
-	}
-	*/
-
-        int step = get_step_from_error(error, amplitude);
-
-        if (peak < amplitude - delta)
-        {
-            (*index) += step;
-            if (*index > INDEX_MAX) *index = INDEX_MAX;
-	    //skip_next = 1;
-            printf("\t %s index += %d → %d\n", name, step, *index);
-        }
-        else if (peak > amplitude + delta)
-        {
-            (*index) -= step;
-            if (*index < INDEX_MIN) *index = INDEX_MIN;
-	    //skip_next = 1;
-            printf("\t %s index -= %d → %d\n", name, step, *index);
-        }
+        (*index) += step;
+        if (*index > INDEX_MAX) *index = INDEX_MAX;
+        printf("\t %s index += %d → %d\n", name, step, *index);
+    }
+    else if (fabsf(peak) > fabsf(amplitude) + delta)
+    {
+        (*index) -= step;
+        if (*index < INDEX_MIN) *index = INDEX_MIN;
+        printf("\t %s index -= %d → %d\n", name, step, *index);
     }
 }
 
@@ -890,29 +873,29 @@ static void reset_peak()
 
 void reset_ksp_state(void)
 {
-	nModificatorIndex_Pos_Pos = 0;
-	nModificatorIndex_Pos_Neg = 0;
+    nModificatorIndex_Pos_Pos = 0;
+    nModificatorIndex_Pos_Neg = 0;
 
-	pos_locked     = 0;
-	neg_locked     = 0;
-	pos_good_count = 0;
-	neg_good_count = 0;
-	prev_amp       = 0.0f;
+    pos_locked     = 0;
+    neg_locked     = 0;
+    pos_good_count = 0;
+    neg_good_count = 0;
 
-	bTestStopFlag  = 0;
+    prev_amp_pos   = 0.0f;
+    prev_amp_neg   = 0.0f;
 
-	osc_growth_count   = 0;
-	AmplitudeGrowthFlag = 0;
-	PhaseDifferenceFlag = 0;
-	OscillationFlag     = 0;
-	osc_prev_amplitude  = 0.0f;
-	osc_window_max      = -1e9f;
-	osc_window_min      =  1e9f;
+    bTestStopFlag  = 0;
 
-	peak_max = -1e9f;
-	peak_min =  1e9f;
+    osc_growth_count    = 0;
+    AmplitudeGrowthFlag = 0;
+    PhaseDifferenceFlag = 0;
+    OscillationFlag     = 0;
+    osc_prev_amplitude  = 0.0f;
+    osc_window_max      = -1e9f;
+    osc_window_min      =  1e9f;
 
-	//printf("Ksp state reset\n");
+    peak_max = -1e9f;
+    peak_min =  1e9f;
 }
 
 /* ============================================================
@@ -969,9 +952,9 @@ int16_t LVDT_PID(float SV)
     prev_act_for_phase = Act;
 
     /* ── REQ-ASC-001: Adjusted Setpoint ──────────────────── */
-    float Ksp = (SV >= 0.0f) ? get_Ksp_Pos_Pos() : get_Ksp_Pos_Neg();
+    float Ksp = (SV >= ST_) ? get_Ksp_Pos_Pos() : get_Ksp_Pos_Neg();
 
-    float adjusted_SV = SV * Ksp;   /* AdjustedPosSp = fPosSp x Ksp_Pos_Active */
+    float adjusted_SV = ST_ + (SV - ST_) * Ksp;   /* AdjustedPosSp = fPosSp x Ksp_Pos_Active */
 
     float error = adjusted_SV - Act;
 
@@ -991,37 +974,38 @@ int16_t LVDT_PID(float SV)
 
     /* ── Zero-crossing detection ──────────────────────────── */
     static float prev_sv_sign = 0.0f;
-    int zero_cross = (prev_sv_sign < 0.0f && SV >= 0.0f);
+    int zero_cross = (prev_sv_sign < ST_ && SV >= ST_);
     //printf("SV=%.3f prev_sign=%.3f zero_cross=%d\n",  SV, prev_sv_sign, zero_cross);
     prev_sv_sign = SV;
 
     if (zero_cross)
     {
-        /* REQ-INDEX-001: update indices once per period near zero-crossing */
-	//printf("ZERO CROSS! SV=%.3f peak_pos=%.3f index=%d Ksp=%.4f\n", SV, peak_max, nModificatorIndex_Pos_Pos, get_Ksp_Pos_Pos());
-        float pos_peak = peak_max;
-        float neg_peak = fabsf(peak_min);
-	//printf("peak=%.3f amp=%.3f error=%.3f delta=%.3f index=%d locked=%d\n", pos_peak, Total_Amp, Total_Amp - pos_peak, calculate_delta(Total_Amp), nModificatorIndex_Pos_Pos, pos_locked);
+	    /* REQ-INDEX-001: update indices once per period near zero-crossing */
+	    //printf("ZERO CROSS! SV=%.3f peak_pos=%.3f index=%d Ksp=%.4f\n", SV, peak_max, nModificatorIndex_Pos_Pos, get_Ksp_Pos_Pos());
+	    float pos_peak = peak_max;
+	    float neg_peak = peak_min;
+	    //printf("peak=%.3f amp=%.3f error=%.3f delta=%.3f index=%d locked=%d\n", pos_peak, Total_Amp, Total_Amp - pos_peak, calculate_delta(Total_Amp), nModificatorIndex_Pos_Pos, pos_locked);
 
-        //update_index(&nModificatorIndex_Pos_Pos, pos_peak, Total_Amp);
-        //update_index(&nModificatorIndex_Pos_Neg, neg_peak, Total_Amp);
+	    //update_index(&nModificatorIndex_Pos_Pos, pos_peak, Total_Amp);
+	    //update_index(&nModificatorIndex_Pos_Neg, neg_peak, Total_Amp);
 
-	update_index_with_lock(&nModificatorIndex_Pos_Pos, pos_peak, Total_Amp, &pos_locked, &pos_good_count, "Pos" );
-	update_index_with_lock(&nModificatorIndex_Pos_Neg, neg_peak, Total_Amp, &neg_locked, &neg_good_count, "neg" );
+	    update_index_with_lock(&nModificatorIndex_Pos_Pos, pos_peak, Val_UL, &pos_locked, &pos_good_count, &prev_amp_pos, "Pos");
+	    update_index_with_lock(&nModificatorIndex_Pos_Neg, neg_peak, Val_LL, &neg_locked, &neg_good_count, &prev_amp_neg, "Neg");
 
-        /* REQ-SAFE-001: check gain limits */
-        check_gain_limit(nModificatorIndex_Pos_Pos, pos_peak, Total_Amp, "Pos_Pos");
-        //check_gain_limit(nModificatorIndex_Pos_Neg, neg_peak, Total_Amp, "Pos_Neg");
 
-        /* REQ-OSC-001: evaluate amplitude growth and phase difference */
-        osc_evaluate_amplitude_growth();
-        //osc_evaluate_phase_difference(Frequency_Hz);
-        osc_determine();
+	    /* REQ-SAFE-001: check gain limits */
+	    check_gain_limit(nModificatorIndex_Pos_Pos, pos_peak, Val_UL, "Pos_Pos");
+	    check_gain_limit(nModificatorIndex_Pos_Neg, neg_peak, Val_LL, "Pos_Neg");
 
-        reset_peak();
+	    /* REQ-OSC-001: evaluate amplitude growth and phase difference */
+	    osc_evaluate_amplitude_growth();
+	    //osc_evaluate_phase_difference(Frequency_Hz);
+	    osc_determine();
+
+	    reset_peak();
     }
         //std::cout<<"SV =" <<SV <<" adjusted_SV = " <<adjusted_SV <<" error = " <<error <<" Ksp = " <<Ksp <<" Act = " <<Act <<"mm kp = "<<kp<<" ki = "<<ki <<"\n";
-	//printf("Total_Amp=%.2f Freq=%.2f peak_pos=%.2f index=%d Ksp=%.4f\n", Total_Amp, Frequency_Hz, peak_max,nModificatorIndex_Pos_Pos, get_Ksp_Pos_Pos());	
+	printf("Total_Amp=%.2f Freq=%.2f peak_pos=%.2f index=%d Ksp=%.4f\n", Total_Amp, Frequency_Hz, peak_max,nModificatorIndex_Pos_Pos, get_Ksp_Pos_Pos());	
 
     return Voltage_to_raw(out);
 }
