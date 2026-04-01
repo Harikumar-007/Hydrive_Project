@@ -29,6 +29,9 @@ float kp = 0.04,ki=0.001, kd=0.00,DT=0.00;
 float kff = 0.05f;
 float ff_gain = 0.0009f;
 
+float kp_constant = 0.045;
+float ki_constant = 0.0;
+
 static bool initialized = false;
 static double current_ema = 0;
 
@@ -424,18 +427,25 @@ double Position_PI(double ref)
 	integral += err * 0.001;
 
 	/* control system */
-	float kp_constant = 0.045;
-	float ki_constant = 0.0;
+
+
+	if(fabs(err) > 3){
+		ki_constant = 0.00;
+		printf("const err > 2 Ki  deactivated with %f,%f\n",ki_constant,err);
+	}
+	else {
+		//printf("const err < 2 Ki  activated with %f,%f\n",ki_constant,err);
+	}
 	//double out = kp_constant * err + ki_constant * integral - kv * vel;
 	double out = kp_constant * err + ki_constant * integral;
 
 	/* saturation */
-	if(out > 5.0)  out = 5.0;
-	if(out < -5.0) out = -5.0;
+	if(out > 1.0)  out = 1.0;
+	if(out < -1.0) out = -1.0;
 
 	prev_pos = pos;
 
-	//printf("Constant :: Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp, ki);
+	printf("Constant :: Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp_constant, ki_constant);
 	return out;
 }
 
@@ -1273,6 +1283,13 @@ void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 	if (Wave_type == "square" || Wave_type == "constant"){
 
 		float LVDT_ROUNDED = std::round((EMAmovingAverage(((float)getLVDTpos()),0.01)) * 100.0f) / 100.0f;
+		float error = Amp - LVDT_ROUNDED;
+		// Deadband
+		if (fabs(error) < 0.2f)
+		{
+			printf("Deadband\n");
+			LVDT_ROUNDED = Amp;
+		}
 		Angle[mqtt_buf][no_count] = LVDT_ROUNDED;
 		std::cout<<"RAW_mm = "<<(EMAmovingAverage(((float)getLVDTpos()),0.01))<<" "<<"LVDT_ROUNDED = "<<LVDT_ROUNDED<<"\n";
 	}
@@ -1318,6 +1335,11 @@ void gain_update(){
 	kd = parameters["kd"];
 	gain_boost_pos = parameters["gain_boost_pos"];
 	gain_boost_neg = parameters["gain_boost_neg"];
+
+	kp_constant = parameters["kp_constant"];
+	ki_constant = parameters["ki_constant"];
+
+	//printf("kp_cons =%f ki_cons =%f\n",kp_constant,ki_constant);
 	//printf("kp=%.3f ki=%.3f kd=%.3f\n", kp, ki, kd);
 }
 
