@@ -29,6 +29,7 @@ float kp = 0.04,ki=0.001, kd=0.00,DT=0.00;
 float kff = 0.05f;
 float ff_gain = 0.0009f;
 
+
 float kp_constant = 0.045;
 float ki_constant = 0.0;
 
@@ -429,12 +430,15 @@ double Position_PI(double ref)
 	/* control system */
 
 
-	if(fabs(err) > 3){
-		ki_constant = 0.00;
-		printf("const err > 2 Ki  deactivated with %f,%f\n",ki_constant,err);
+	kp_constant = 0.045;
+	if(fabs(err) < 2){
+		ki_constant = 0.0004;
+		//printf("const err < 2 Ki  activated with %f, error =%f\n",ki_constant,err);
 	}
 	else {
-		//printf("const err < 2 Ki  activated with %f,%f\n",ki_constant,err);
+		integral = 0;
+		ki_constant = 0.00;
+		//printf("const err > 2 Ki  deactivated with %f, error =%f\n",ki_constant,err);
 	}
 	//double out = kp_constant * err + ki_constant * integral - kv * vel;
 	double out = kp_constant * err + ki_constant * integral;
@@ -445,7 +449,7 @@ double Position_PI(double ref)
 
 	prev_pos = pos;
 
-	printf("Constant :: Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp_constant, ki_constant);
+	//printf("Constant :: Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp_constant, ki_constant);
 	return out;
 }
 
@@ -1336,8 +1340,8 @@ void gain_update(){
 	gain_boost_pos = parameters["gain_boost_pos"];
 	gain_boost_neg = parameters["gain_boost_neg"];
 
-	kp_constant = parameters["kp_constant"];
-	ki_constant = parameters["ki_constant"];
+	//kp_constant = parameters["kp_constant"];
+	//ki_constant = parameters["ki_constant"];
 
 	//printf("kp_cons =%f ki_cons =%f\n",kp_constant,ki_constant);
 	//printf("kp=%.3f ki=%.3f kd=%.3f\n", kp, ki, kd);
@@ -1523,7 +1527,7 @@ void REAL_Mode_Run(){
 
 	if(STATE == BIAS_STATE)
 	{
-		Position_PI(ST_);
+		Position_PI(idle_st);
 		printf("BIAS STATE\n");
 		/*
 		   for(int temp=1;temp<=1000;temp++)
@@ -1540,13 +1544,19 @@ void REAL_Mode_Run(){
 		//printf("Expected ::%f|| Output::%f || Actual ::%f \n",SV ,(0.85*error)*3276.7f,(EMAmovingAverage(((float)getLVDTpos()),0.0001) - ERROR_DISTANCE));
 		//printf("LVDT_VALUE ::%f \n",(EMAmovingAverage(((float)getLVDTpos()),0.01) - ERROR_DISTANCE));
 		//kp = -0.25,
+
+
+		idle_st   = GUIConnect_obj.GetST_FromJson();
 		RUN_COUNTER_DATA = 0;
+		//std::cout<<"ST_"<<idle_st<<"\n";
+
+		//std::cout<<"ST_"<<ST_<<"\n";
 		if (Motor == ON_M && Pressure == ON_M && STATE == IDLE_STATE)
 		{
 			recv_domain();
 			gain_update();
 			//SetIDLEHoming(LVDT_PID(0));
-			double v_cmd = Position_PI(ST_);
+			double v_cmd = Position_PI(idle_st);
 			SetIDLEHoming(Voltage_to_raw(v_cmd));
 			send_domain();
 		}else{	
@@ -1575,7 +1585,6 @@ void REAL_Mode_Run(){
 		while(!CycleCompleted)
 		{
 			//sending = true;
-			if(STATE != RUNNING_STATE)	break;
 			int no_count = 0;
 			int CyFireCount = 1;
 			struct timespec start_tm,end_tm;
@@ -1592,38 +1601,8 @@ void REAL_Mode_Run(){
 
 				while(CyFireCount < CycleDuration[BufferIndex])
 				{
-					//kp = (-1)*(Frequency_Hz/10.0f); 
-					//std::cout<<"\t\tkp"<<kp<<"\n";
-
-					//if (GAIN_UPDATE)
-					//{
-
-					/*
-					if (       !lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos")
-							|| !lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos")
-							|| !lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg")
-							|| !lut_ki_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "ki_neg"))
-					{
-						return;
-					}
-
-					kp_pos = lut_kp_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
-					ki_pos = lut_ki_pos.getInterpolatedValue(Total_Amp, Frequency_Hz);
-					kp_neg = lut_kp_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
-					ki_neg = lut_ki_neg.getInterpolatedValue(Total_Amp, Frequency_Hz);
-					*/
-					/*
-					   printf("\tkp_pos = %f\n", kp_pos);
-					   printf("\tki_pos = %f\n", ki_pos);
-					   printf("\tkp_neg = %f\n", kp_neg);
-					   printf("\tki_neg = %f\n", ki_neg);
-					   */
-
-					//	GAIN_UPDATE = false;
-					///}
-
-
-					if (STATE == EMR_STATE) break;
+					if(CyFireCount < (CycleDuration[BufferIndex] - 1))	printf("Ending the Cycle loop now\n");
+					if (STATE == EMR_STATE) 	break;
 					CS_LOGIC(CyFireCount);
 					float sv = CV_Angle[BufferIndex][CyFireCount];
 					if (feedback_file == "Distance")
@@ -1667,15 +1646,12 @@ void REAL_Mode_Run(){
 					{
 						if (actual_mm < prev_mm)
 						{
-							if (actual_mm < min_mm)
-								min_mm = actual_mm;
+							if (actual_mm < min_mm)		min_mm = actual_mm;
 						}
 						else if (actual_mm > prev_mm)
 						{
-							if (actual_mm > max_mm)
-								max_mm = actual_mm;
+							if (actual_mm > max_mm)		max_mm = actual_mm;
 						}
-
 						prev_mm = actual_mm;
 					}
 
@@ -1697,6 +1673,48 @@ void REAL_Mode_Run(){
 					}
 					CyFireCount++;
 				}
+
+				if(STATE != RUNNING_STATE){
+					static float prev_pos_stop = 0.0f;
+					int temp_iter = 0;
+					printf("CyFireCount :: %d ||Complete Duration :: %d \n",CyFireCount, CycleDuration[BufferIndex]);
+
+					while (STATE != RUNNING_STATE)
+					{
+						printf("Inside cycle strop state\n");
+						float curr_pos = (float)getLVDTpos();
+
+						if (prev_pos_stop < ST_ && curr_pos >= ST_)
+						{
+							printf("ST_ Reached = %.3f, stopping test\n", ST_);
+							break;
+						}
+
+						prev_pos_stop = curr_pos;
+						temp_iter++;
+						usleep(1000);
+					}
+
+					prev_pos_stop = 0.0f;
+				}
+
+				/*
+				int temp_iter = 0;
+				while(STATE != RUNNING_STATE)
+				{
+					temp_iter++;
+					if(temp_iter >1000)
+					{
+						break;
+					}
+					Position_PI(ST_);
+					if(std::abs(ST_ - EMAmovingAverage(((float)getLVDTpos()),0.01)) < 2)
+					{
+						break;
+					}
+					usleep(1000);	
+				}
+				*/
 				if(STATE != RUNNING_STATE)	break;
 				clock_gettime(CLOCK_MONOTONIC,&end_tm);
 				//check_states();

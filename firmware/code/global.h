@@ -213,6 +213,7 @@ extern bool 			COUNTER_START	;
 extern bool 			COUNTER_RUNNING	;
 extern bool 			SINGLE_BUF	;
 extern float 			ST_;
+extern float			idle_st; 
 
 extern bool 			LVDT_ZERO;
 extern bool			LC_ZERO;

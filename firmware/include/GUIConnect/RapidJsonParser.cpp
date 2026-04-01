@@ -182,6 +182,45 @@ int GUIConnect::ParseSignals(int patternMaxCount)
 }
 
 
+float GUIConnect::GetST_FromJson()
+{
+	//std::string fileName = "/home/erl/ERL/Hydrive/Json/Signal_Data/" + feedback_file + ".json";
+	std::string fileName = "/home/erl/ERL/Hydrive/Json/Signal_Data/Distance.json";
+
+	FILE* fp = fopen(fileName.c_str(), "rb");
+	if (!fp)
+	{
+		printf("GetST_FromJson: unable to open file\n");
+		return 0.0f;
+	}
+
+	char readBuffer[65536];
+	rapidjson::FileReadStream is(fp, readBuffer, sizeof(readBuffer));
+
+	rapidjson::Document doc;
+	doc.ParseStream(is);
+	fclose(fp);
+
+	if (doc.HasParseError())
+	{
+		printf("GetST_FromJson: JSON parse error\n");
+		return 0.0f;
+	}
+
+	if (doc.HasMember("metadata") && doc["metadata"].IsObject())
+	{
+		const rapidjson::Value& meta = doc["metadata"];
+		if (meta.HasMember("ST") && meta["ST"].IsNumber())
+		{
+			float st = meta["ST"].GetFloat();
+			//printf("GetST_FromJson: ST_ = %.3f\n", st);
+			return st;
+		}
+	}
+
+	printf("GetST_FromJson: ST not found, returning 0\n");
+	return 0.0f;
+}
 
 
 int GUIConnect::ParseJsonUpdateBuffer(int bufIndex, uint8_t SubCycleID,std::vector<float> *CV_Angle_v) 

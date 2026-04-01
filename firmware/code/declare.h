@@ -17,6 +17,8 @@ float Total_Amp =0;
 float ST_=0;
 float Amp = 0;
 
+float idle_st = 0.0f;
+
 bool 			BIAS_MODE	=	false;
 bool    		EXECUTE		=	true;
 bool 	         	GAIN_UPDATE	=	false;

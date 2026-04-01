@@ -501,7 +501,7 @@ void MyCallback::action_parser(std::string json_val){
 			}
 		}
 
-		if((pair.first == "Updated"||pair.first == "update" )&& STATE == RUNNING_STATE)
+		if((pair.first == "Updated"||pair.first == "update" ) && STATE == RUNNING_STATE)
 		{
 			if(pair.second == "Distance" || pair.second == "Force")
 			{

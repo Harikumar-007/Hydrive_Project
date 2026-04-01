@@ -13,7 +13,11 @@ void parse_the_cycles(int Signal){
 	int Cycle = 0;
 	while(Cycle < masterCycle.wavePatternSC[Signal].subCycleMax)
 	{
-		if(STATE != LEARNING_STATE && STATE != RUNNING_STATE)	break;
+		std::cout<<"STATE = "<<STATE<<"\n";
+		if(STATE != LEARNING_STATE && STATE != RUNNING_STATE){
+			std::cout<<"STATE = "<<STATE<<"\n";
+			break;
+		}
 		if(release_one){
 			memset((*(CV_Angle + 0)), 0, (sizeof(CV_Angle) / 2));
 			//memset((*(LC_Force + 0)), 0, (sizeof(LC_Force) / 2));
@@ -63,7 +67,8 @@ void parse_the_cycles(int Signal){
 
 void JsonUpdateRunTime()
 {
-			std::vector<float> buff_02_cv;
+	std::vector<float> buff_02_cv;
+	std::cout<<"BufferIndex = "<<BufferIndex<<"\n";
 	if(BufferIndex == 0)
 	{
 		printf("updating bufindex 1\n");
@@ -79,7 +84,7 @@ void JsonUpdateRunTime()
 
 
 void GUI_RUN_MAIN(){
-	if(STATE == LEARNING_STATE )
+	if(STATE == LEARNING_STATE)
 	{
 			std::vector<float> buff_02_cv;
 			GUIConnect_obj.ParseJsonUpdateBuffer(0, 1,&buff_02_cv);

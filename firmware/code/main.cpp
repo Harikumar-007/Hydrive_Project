@@ -194,8 +194,8 @@ int main(){
 		if(JSON_UPDATED)
 		{
 			std::cout<<"updating JSON now\n";
-			JSON_UPDATED = false;
 			JsonUpdateRunTime();
+			JSON_UPDATED = false;
 		}
 		static uint64_t last_print = 0;
 		uint64_t now = get_time_ns();

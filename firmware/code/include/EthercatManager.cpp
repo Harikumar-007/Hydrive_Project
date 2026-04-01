@@ -1300,6 +1300,8 @@ void Ethercat_Run()
 		}
 		if (STATE != RUNNING_STATE){
 			//std::cout<<"\tSTATE == LEARNING_STATE\n";
+			idle_st   = GUIConnect_obj.GetST_FromJson();
+			RUN_COUNTER_DATA = 0;
 			gain_update();
 			Position_PI(ST_);
 		}

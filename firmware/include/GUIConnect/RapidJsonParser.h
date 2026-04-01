@@ -48,5 +48,6 @@ class GUIConnect
 		int ParseMasterCycle();
 		int ParseSignals(int patternMaxCount);
 		int ReadLimitJSON();
+		float GetST_FromJson();
 };
 #endif
