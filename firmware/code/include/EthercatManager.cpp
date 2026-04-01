@@ -1301,7 +1301,7 @@ void Ethercat_Run()
 		if (STATE != RUNNING_STATE){
 			//std::cout<<"\tSTATE == LEARNING_STATE\n";
 			gain_update();
-			Position_PI(0);
+			Position_PI(ST_);
 		}
 		if (STATE == STOP_STATE)
 		{

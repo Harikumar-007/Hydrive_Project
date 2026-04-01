@@ -417,27 +417,6 @@ double Position_PI(double ref)
 	double pos = getLVDTpos();
 	double err = ref - pos;
 
-	/*
-	if(fabs(err) < 0.05)
-	{
-		err = 0.0;
-	}
-	else
-	{
-		err = err - 0.05 * (err > 0 ? 1 : -1);
-	}
-	*/
-
-	/*
-	if (err > 0.15f)
-		err = err - 0.15f;
-	else if (err < -0.15f)
-		err = err + 0.15f;
-	else
-		err = 0.0f;
-*/
-
-
 	/* velocity estimation */
 	double vel = (pos - prev_pos) / 0.001;
 
@@ -447,11 +426,12 @@ double Position_PI(double ref)
 	/* control system */
 	float kp_constant = 0.045;
 	float ki_constant = 0.0;
-	double out = kp_constant * err + ki_constant * integral - kv * vel;
+	//double out = kp_constant * err + ki_constant * integral - kv * vel;
+	double out = kp_constant * err + ki_constant * integral;
 
 	/* saturation */
-	if(out > 1.0)  out = 1.0;
-	if(out < -1.0) out = -1.0;
+	if(out > 5.0)  out = 5.0;
+	if(out < -5.0) out = -5.0;
 
 	prev_pos = pos;
 
@@ -1521,7 +1501,7 @@ void REAL_Mode_Run(){
 
 	if(STATE == BIAS_STATE)
 	{
-		Position_PI(0);
+		Position_PI(ST_);
 		printf("BIAS STATE\n");
 		/*
 		   for(int temp=1;temp<=1000;temp++)
@@ -1544,7 +1524,7 @@ void REAL_Mode_Run(){
 			recv_domain();
 			gain_update();
 			//SetIDLEHoming(LVDT_PID(0));
-			double v_cmd = Position_PI(0);
+			double v_cmd = Position_PI(ST_);
 			SetIDLEHoming(Voltage_to_raw(v_cmd));
 			send_domain();
 		}else{	
@@ -1621,7 +1601,7 @@ void REAL_Mode_Run(){
 					///}
 
 
-					if(STATE != RUNNING_STATE)	break;
+					if (STATE == EMR_STATE) break;
 					CS_LOGIC(CyFireCount);
 					float sv = CV_Angle[BufferIndex][CyFireCount];
 					if (feedback_file == "Distance")
@@ -1695,6 +1675,7 @@ void REAL_Mode_Run(){
 					}
 					CyFireCount++;
 				}
+				if(STATE != RUNNING_STATE)	break;
 				clock_gettime(CLOCK_MONOTONIC,&end_tm);
 				//check_states();
 				if(LIMITER_MODE)	Limit_Checker(CyFireCount,min_mm,max_mm);
@@ -1712,14 +1693,13 @@ if((((Total_Amp + ST_) - max_mm) > 0.5) || (((Total_Amp*(-1) + ST_) - min_mm) > 
 					GAIN_TABLE();
 					gain_update();
 			}
-
 			else {
 				printf("Peak reset\n");
 				float sv = Amp;
 				while (CyFireCount < CycleDuration[BufferIndex])
 				{
-					if (STATE != RUNNING_STATE) break;
 
+					if(STATE != RUNNING_STATE)	break;
 					CS_LOGIC_CONSTANT(sv);
 					if(LVDT_ZERO)
 					{
