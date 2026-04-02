@@ -531,18 +531,18 @@ int init_ethercat()
 	sc_lc = ecrt_master_slave_config( master,0,9, 0x00000002, 0x0d1c3052); 
 	if (!sc_lc) {
 		printf("EL3356 slave config failed\n");
-		//return -1;
+		return -1;
 	}
 	if (ecrt_slave_config_pdos(sc_lc, EC_END, el3356_syncs)) {
 		printf("EL3356 PDO config failed\n");
-		//return -1;
+		return -1;
 	}
 	printf("EL3356 PDO configured\n");
 	 /******** LOAD CELL SDO CHECK ********/
 	lc_ext_ref_req = ecrt_slave_config_create_sdo_request(sc_lc, 0xA000, 0x13, 1);
 	if (!lc_ext_ref_req) {
     		printf("Failed to create LoadCell SDO request\n");
-    		//return -1;
+    		return -1;
 		}
 	ecrt_sdo_request_timeout(lc_ext_ref_req, 500);
 	printf("EL3356 EXT_REF monitoring enabled\n");
@@ -552,13 +552,13 @@ int init_ethercat()
 	if (!sc_lvdt)
 		{
     			printf("EL5072 slave config failed\n");
-    			//return -1;
+    			return -1;
 		}
 	lvdt_current_req = ecrt_slave_config_create_sdo_request(sc_lvdt, 0x9000, 0x19, 4);
 	if (!lvdt_current_req)
 		{
    			 printf("Failed to create LVDT current SDO request\n");
-    			 //return -1;
+    			 return -1;
 		}
 	ecrt_sdo_request_timeout(lvdt_current_req, 500);
 		/* First read request */
@@ -568,7 +568,7 @@ int init_ethercat()
 	if (ecrt_domain_reg_pdo_entry_list(domain1, domain_regs)) {
 		printf("Domain Failed\n");
 		fprintf(stderr, "Domain PDO entry registration failed!\n");
-		//return -1;
+		return -1;
 	}else{
 		printf("Domain done\n");
 	}
@@ -579,7 +579,7 @@ int init_ethercat()
 		fprintf(stderr, "Failed to activate master!\n");
 		Alarm_code = EC001;
 		ProcessAlarm();
-		//return -1;
+		return -1;
 	}else{
 		printf("master Activate done\n");
 	}
@@ -589,7 +589,7 @@ int init_ethercat()
 	if (!domain1_pd) {
 		printf("Failed to get domain data pointer!\n");
 		fprintf(stderr, "Failed to get domain data pointer!\n");
-		//return -1;
+		return -1;
 	}else{
 		printf("Domain Data done\n");
 	}
@@ -1182,6 +1182,31 @@ void check_states()
 	check_master_state();
 	check_slave_config_states();
 }
+void Temperature()
+{
+    int16_t raw = EC_READ_S16(domain1_pd + ai1);
+    if (raw < 23050) raw = 23050;
+    if (raw > 28050) raw = 28050;
+    float temperature = -20.0f + ((raw - 23050.0f) * 100.0f / 5000.0f);
+    temperature = roundf(temperature * 10.0f) / 10.0f;
+    float voltage = (float)raw * 10.0f / 32767.0f;
+    CURRENT_TEMPERATURE = temperature;
+    //printf("Temp Sensor → Raw: %6d | Voltage: %7.3f V | Temp: %6.1f °C\n",raw, voltage, temperature);
+
+	if (temperature >= 55.0f && Oil_Temperature == OFF_M)
+	{
+    		Oil_Temperature = ON_M;
+    		STATE = EMR_STATE;
+   		 SET_EMR = true;
+		printf("\n HIGH TEMP → EMR\n");
+	}
+      else if (temperature < 53.0f && Oil_Temperature == ON_M)
+	{
+    		Oil_Temperature = OFF_M;
+    		printf("\n Temp normal\n");
+	}
+}
+
 int16_t gettemperature()
 {
 	return A0_Temp;
@@ -1230,7 +1255,7 @@ bool Lc_Check()
     /* ---------- FINAL FAULT CHECK ---------- */
     if (is_error || data_invalid || loadcell_ext_ref_fault)
     {
-        //return false;
+        return false;
     }
     return true;
 }
@@ -1292,6 +1317,7 @@ void Ethercat_Run()
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 		EC_WRITE_S16(domain1_pd + ao3, V_to_raw(+10.0));
 		Lvdt_to_Bnc();
+		Temperature();
 		//EC_WRITE_S16(domain1_pd + ao2, (float)(getLVDTpos() * 3282.0f));
 		//EC_WRITE_S16(domain1_pd + ao2,((float)(LVDT_VAL / LVDT_RESOLUTION)*3282));
 		if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE || STATE == EMR_STATE)

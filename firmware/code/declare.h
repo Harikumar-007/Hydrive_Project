@@ -16,7 +16,7 @@ float LVDT_OUT ;
 float Total_Amp =0; 
 float ST_=0;
 float Amp = 0;
-
+float  CURRENT_TEMPERATURE= 0.0f;
 float idle_st = 0.0f;
 
 bool 			BIAS_MODE	=	false;

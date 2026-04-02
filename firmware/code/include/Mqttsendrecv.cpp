@@ -323,6 +323,7 @@ void Mqttsendrecv::device_status()
 		"\",\"Oil-Filter\":\""+ machine_to_str(Oil_Filter) +
 		"\",\"Oil-Level\":\""+ machine_to_str(Oil_Level) +
 		"\",\"Oil-Temperature\":\""+ machine_to_str(Oil_Temperature) +
+		"\",\"Temperature_Value\":\""+ std::to_string(CURRENT_TEMPERATURE) +
 		"\",\"Oil-Current\":\""+ machine_to_str(Oil_Current) +
 		"\",\"Alarm\":\""+ emr_updater() +
 		"\",\"EMR\":\""+ emr_updater() +

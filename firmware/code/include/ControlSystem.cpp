@@ -1538,92 +1538,165 @@ void SAFETY_CHECK(float actual_mm)
 		STATE = EMR_STATE;
 	}
 }
-/*************** Sensors and output validation ****************/
-/*bool Sensor_trigger(float SV)
-  {
-  static float prev_lvdt = 0.0f;
-  static float prev_load = 0.0f;
-  static float prev_ref  = 0.0f;
-  static int stuck_counter = 0;
-  static bool first_run_check = true;
-  float lvdt = getLVDTpos();
-  float load = getLoad();
-  float ref  = SV;
+bool SENSOR_SAFETY_CHECK(float SV)
+{
+    static float prev_lvdt = 0.0f;
+    static float prev_load = 0.0f;
+    static float prev_ref  = 0.0f;
 
-// ---------- 1. sensor validity ---------- 
-if (!std::isfinite(lvdt) || !std::isfinite(load))
-{
-printf("Sensor invalid value\n");
-return false;
-}
----------- 2. range check ---------- 
-if (lvdt < -55.0f || lvdt > 55.0f)
-{
-ProcessAlarm();
-printf("LVDT out of range: %f\n", lvdt);
-return false;
-}
-if (load < -20.0f || load > 20.0f)
-{
-ProcessAlarm();
-printf("Loadcell out of range: %f\n", load);
-return false;
-}
-//---------- 3. sudden jump detection ---------- 
-float lvdt_jump = std::fabs(lvdt - prev_lvdt);
-float load_jump = std::fabs(load - prev_load);
-if (first_run_check) {
-first_run_check = false;
-} else {
-if (lvdt_jump > 3.0f)
-{
-ProcessAlarm();
-printf("LVDT spike detected: %f\n", lvdt_jump);
-return false;
-}
-if (load_jump > 3.0f)
-{
-ProcessAlarm();
-printf("Loadcell spike detected: %f\n", load_jump);
-return false;
-}
-}
----------- 4. tracking sanity ---------- 
-float tracking_error = std::fabs(ref - lvdt);
-if (tracking_error > 3.0f)
-{
-ProcessAlarm();
-printf("Tracking error too large: %f\n", tracking_error);
-return false;
-}
-//  ---------- 5. stuck sensor detection ---------- 
-if(Wave_type != "constant"){
-if (std::fabs(ref - prev_ref) > 0.5f)   // reference moved
-{
-if (std::fabs(lvdt - prev_lvdt) < 0.01f)
-{
-stuck_counter++;
+    // Safety counters
+    static int runaway_counter = 0;
+    static int massive_error_counter = 0;
 
-if (stuck_counter > 3000) // 3 seconds
-{
-STATE = EMR_STATE;
-printf("LVDT sensor stuck\n");
-return false;
-}
-}
-else{
-	stuck_counter = 0;
-}
-}
-}
-// ---------- update previous values ---------- 
-prev_lvdt = lvdt;
-prev_load = load;
-prev_ref  = ref;
+    // Windowed Stuck Check Variables
+    static float min_lvdt_window = 0.0f;
+    static float max_lvdt_window = 0.0f;
+    static float min_sv_window = 0.0f;
+    static float max_sv_window = 0.0f;
+    static int window_timer = 0;
 
-return true;
-}*/
+    // Grace Period Variables
+    static int test_active_counter = 0;
+    static STATE_t prev_tracked_state = IDLE_STATE;
 
+    float lvdt = getLVDTpos();
+    float load = getLoad();
+    float ref  = SV;
+
+   /* if (end_of_cycle) {
+        if (Wave_type != "constant") {
+            float lvdt_travel = max_lvdt_window - min_lvdt_window;
+            float sv_travel = max_sv_window - min_sv_window;
+
+            if (sv_travel > 2.0f && lvdt_travel < 0.5f) {
+                Alarm_code = POS003;
+                ProcessAlarm();
+                printf("[EMR TRIGGERED] Actuator STUCK! SV Travel: %.2f, LVDT Travel: %.2f\n", sv_travel, lvdt_travel);
+                return false;
+            }
+
+            // Reset the window variables
+            min_lvdt_window = lvdt;
+            max_lvdt_window = lvdt;
+            min_sv_window = ref;
+            max_sv_window = ref;
+        }
+        return true;
+    }*/
+
+    // ---------- 0. State Tracking & Grace Period Reset ----------
+    if (STATE == RUNNING_STATE && prev_tracked_state != RUNNING_STATE) {
+        test_active_counter = 0;
+        massive_error_counter = 0;
+        runaway_counter = 0;
+       window_timer = 0;
+        min_lvdt_window = lvdt;
+        max_lvdt_window = lvdt;
+        min_sv_window = ref;
+        max_sv_window = ref;
+    }
+    prev_tracked_state = STATE;
+
+    if (STATE == RUNNING_STATE) {
+        test_active_counter++;
+    }
+
+    //  EXACT 1-CYCLE MATH: Calculates how many milliseconds are in one wave
+    int loops_for_one_cycle = 1000;
+    if (Frequency_Hz > 0.01f) {
+        loops_for_one_cycle = (int)(1000.0f / Frequency_Hz);
+    }
+
+    // ---------- 1. Out of Bounds Checks (NEVER BYPASSED) ----------
+   /* if (lvdt < -52.0f || lvdt > 52.0f) {
+        Alarm_code = POS002;
+        ProcessAlarm();
+        printf("[EMR TRIGGERED] LVDT out of bounds: %f\n", lvdt);
+        return false;
+    }*/
+
+    static bool first_run_check = true;
+    if (first_run_check) {
+        first_run_check = false;
+        prev_lvdt = lvdt;
+        prev_load = load;
+        prev_ref  = ref;
+        return true;
+    }
+
+    float error = ref - lvdt;
+    float error_magnitude = std::fabs(error);
+    float lvdt_velocity = lvdt - prev_lvdt;
+
+    // ---------- 2. Massive Tracking Error ----------
+    if (error_magnitude > 25.0f) {
+        massive_error_counter++;
+        if (massive_error_counter > 100) {
+            //  Wait until EXACTLY 1 cycle is finished before triggering
+            if (test_active_counter > loops_for_one_cycle) {
+                Alarm_code = POS004;
+                ProcessAlarm();
+                printf("[EMR TRIGGERED] Massive tracking error: %.2f mm\n", error_magnitude);
+                return false;
+            }
+        }
+    } else {
+        massive_error_counter = 0;
+    }
+
+    // ---------- 3. Directional Runaway RAMP  (NEVER BYPASSED) ----------
+    if (error_magnitude > 5.0f) {
+        if ((error > 0.0f && lvdt_velocity < -0.005f) || (error < 0.0f && lvdt_velocity > 0.005f)) {
+            runaway_counter++;
+            if (runaway_counter > 300) {
+                Alarm_code = POS004;
+                ProcessAlarm();
+                printf("[EMR TRIGGERED] Actuator Runaway! Err: %.2f\n", error);
+                return false;
+            }
+        } else {
+            runaway_counter = 0;
+        }
+    } else {
+        runaway_counter = 0;
+    }
+
+    // ---------- 4. Stuck Actuator Check (Exact 1-Cycle Analysis) ----------
+   if (Wave_type != "constant") {
+        window_timer++;
+
+        if (lvdt < min_lvdt_window) min_lvdt_window = lvdt;
+        if (lvdt > max_lvdt_window) max_lvdt_window = lvdt;
+        if (ref < min_sv_window) min_sv_window = ref;
+        if (ref > max_sv_window) max_sv_window = ref;
+
+        //  Evaluate exactly at the end of 1 full cycle
+        if (window_timer >= loops_for_one_cycle) {
+            float lvdt_travel = max_lvdt_window - min_lvdt_window;
+            float sv_travel = max_sv_window - min_sv_window;
+
+            if (sv_travel > 2.0f && lvdt_travel < 0.5f) {
+                Alarm_code = POS003;
+                ProcessAlarm();
+                printf("[EMR TRIGGERED] Actuator STUCK! SV Travel: %.2f, LVDT Travel: %.2f\n", sv_travel, lvdt_travel);
+                return false;
+            }
+
+            // Reset the window variables
+            window_timer = 0;
+            min_lvdt_window = lvdt;
+            max_lvdt_window = lvdt;
+            min_sv_window = ref;
+            max_sv_window = ref;
+        }
+    }
+
+    // Update static variables for the next cycle
+    prev_lvdt = lvdt;
+    prev_load = load;
+    prev_ref  = ref;
+    return true;
+}
 
 // ---------------- HELPER: ARRAY TO STRING ----------------
 std::string array_to_string(float arr[][SIZE], int mqtt_buf)
@@ -1789,6 +1862,7 @@ void REAL_Mode_Run(){
 					idle_st = ST_;
 					CS_LOGIC(CyFireCount);
 					float sv = CV_Angle[BufferIndex][CyFireCount];
+					SENSOR_SAFETY_CHECK(sv);
 					if (feedback_file == "Distance")
 					{
 						float actual_mm = ((float)getLVDT()/3275.0f) * 5.0f;
@@ -1812,11 +1886,8 @@ void REAL_Mode_Run(){
 					}
 					float actual_mm = (float)getLVDTpos();
 					SAFETY_CHECK(actual_mm);
-					/*if (!Sensor_trigger(sv))
-					  {
-					//Position_PI(0);
-					ProcessAlarm();
-					}*/
+					SENSOR_SAFETY_CHECK(sv);
+					
 					/* ---- First sample initialization ---- */
 					if (first_sample)
 					{
@@ -1918,6 +1989,14 @@ if((((Total_Amp + ST_) - max_mm) > 0.5) || (((Total_Amp*(-1) + ST_) - min_mm) > 
 				{
 
 					if(STATE != RUNNING_STATE)	break;
+					
+					if (!SENSOR_SAFETY_CHECK(sv))
+					  {
+   						STATE = EMR_STATE;
+    						//ProcessAlarm();
+				                break;   // EXIT LOOP
+					   }
+					   
 					CS_LOGIC_CONSTANT(sv);
 					if(LVDT_ZERO)
 					{
@@ -1927,7 +2006,10 @@ if((((Total_Amp + ST_) - max_mm) > 0.5) || (((Total_Amp*(-1) + ST_) - min_mm) > 
 					}
 
 					float actual_mm = (float)getLVDTpos();
+
 					SAFETY_CHECK(actual_mm);
+					SENSOR_SAFETY_CHECK(sv);
+
 					/*if (!Sensor_trigger(sv))
 					  {
 					//Position_PI(0);

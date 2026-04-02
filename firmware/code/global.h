@@ -222,7 +222,7 @@ extern bool 		        LIMITER;
 extern bool 		        LIMITER_MODE;
 
 extern std::string 		Wave_type;
-
+extern float CURRENT_TEMPERATURE;
 extern float			Frequency_Hz;
 extern float 			PU_plus,PU_minus,PL_plus,PL_minus;
 extern int 			Pos_UL,Pos_LL;
