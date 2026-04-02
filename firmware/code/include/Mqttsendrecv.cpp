@@ -345,6 +345,7 @@ void Mqttsendrecv::device_status()
 		"\",\"EL9512\":\""+ beckhoff_to_str(EL9512_Status) +
 		"\",\"EL3356\":\""+ beckhoff_to_str(EL3356_Status) +
                 "\",\"LC_Value\":\"" + std::to_string(getLoad()) +
+                "\",\"ST\":\"" + std::to_string(idle_st) +
 		"\"}";
 
 		client_.publish("sensors/status", devicestatus);
