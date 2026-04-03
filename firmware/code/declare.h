@@ -39,6 +39,13 @@ float			LVDT_User_gain	=	0.1;
 float			LC_User_gain	=	0.1;
 
 
+
+
+bool			DIS_LU_PLUS 	= 	false;
+bool			DIS_PU_PLUS 	= 	false;
+bool			DIS_LU_MINUS 	= 	false;
+bool			DIS_PU_MINUS 	= 	false;
+
 float 			PU_plus,PU_minus,PL_plus,PL_minus;
 int 			Pos_UL,Pos_LL;
 float			Val_UL,Val_LL;

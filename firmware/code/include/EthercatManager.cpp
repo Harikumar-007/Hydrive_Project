@@ -30,7 +30,8 @@
 //#define LOAD_CELL_N_PER_COUNT 0.00909f
 
 //#define LOAD_CELL_ZERO_OFFSET 118
-#define LOAD_CELL_N_PER_COUNT 0.008844996659f
+// #define LOAD_CELL_N_PER_COUNT 0.008844996659f// For ser
+#define LOAD_CELL_N_PER_COUNT 2.3529f 
 /***************************************************************************/
 
 #define RESOLUTION	3250
@@ -1261,9 +1262,11 @@ bool Lc_Check()
 }
 float getLoad()
 {
-	LC_Raw    = EC_READ_S32(domain1_pd + load_cell_val);
-	return ((float)(LC_Raw - LOAD_CELL_ZERO_OFFSET)) * LOAD_CELL_N_PER_COUNT;
-
+//	return ((float)(LC_Raw - LOAD_CELL_ZERO_OFFSET)) * LOAD_CELL_N_PER_COUNT;
+	//int32_t raw = EC_READ_S32(domain1_pd + load_cell_val);
+        //float force = ((float)(raw - LOAD_CELL_ZERO_OFFSET)) * LOAD_CELL_N_PER_COUNT;
+	//printf(" Load cell value is  = %f \n",roundf((EC_READ_S32(domain1_pd + load_cell_val)*9.81*2) * 100.0f) / (100.0f*1000.0f));
+        return (float)(roundf((EC_READ_S32(domain1_pd + load_cell_val)*9.81*2) * 100.0f) / (100.0f*1000.0f));
 }
 
 /*float getLoad_N()

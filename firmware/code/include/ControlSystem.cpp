@@ -45,6 +45,7 @@ float wave_integral = 0.0f;
 static bool initialized = false;
 static double current_ema = 0;
 
+static int first_call = 1;
 int16_t Raw_voltage = 0;
 
 float kp_pos;
@@ -457,8 +458,9 @@ double Position_PI(double ref)
 	if(out < -1.0) out = -1.0;
 
 	prev_pos = pos;
+	//getLoad();
 
-	printf("Constant :: Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp_constant, ki_constant);
+	//printf("Constant :: Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp_constant, ki_constant);
 	return out;
 }
 
@@ -534,28 +536,28 @@ static float aKpKiModificator[301];
 
 static void init_modificator_table(void)
 {
-    for (int i = INDEX_MIN; i <= INDEX_MAX; i++)
-    {
-        /* Linear interpolation:
-         * index -100 -> 0.5
-         * index    0 -> 1.0
-         * index +100 -> 1.5                            */
-        aKpKiModificator[i + 150] = 1.0f + (i / 100.0f) * 0.5f;
-    }
+	for (int i = INDEX_MIN; i <= INDEX_MAX; i++)
+	{
+		/* Linear interpolation:
+		 * index -100 -> 0.5
+		 * index    0 -> 1.0
+		 * index +100 -> 1.5                            */
+		aKpKiModificator[i + 150] = 1.0f + (i / 100.0f) * 0.5f;
+	}
 }
 
 /* Active Ksp values
  * REQ-GAIN-001: Ksp_Pos_Active = Ksp_base x table[index] */
 static float get_Ksp_Pos_Pos(void)
 {
-    std::cout<<"Ksp_pos ="<<KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Pos + 150]<<"\n";
-    return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Pos + 150];
+	//std::cout<<"Ksp_pos ="<<KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Pos + 150]<<"\n";
+	return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Pos + 150];
 }
 
 static float get_Ksp_Pos_Neg(void)
 {
-    //std::cout<<"Ksp_neg ="<<KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 150]<<"\n";
-    return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 150];
+	//std::cout<<"Ksp_neg ="<<KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 150]<<"\n";
+	return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 150];
 }
 
 /* ============================================================
@@ -566,9 +568,9 @@ static float get_Ksp_Pos_Neg(void)
  * ============================================================ */
 static float calculate_delta(float amplitude)
 {
-    float d = 0.005f * fabsf(amplitude);
-    if (d <= 0.1f) d = 0.1f;
-    return d;
+	float d = 0.005f * fabsf(amplitude);
+	if (d <= 0.1f) d = 0.1f;
+	return d;
 }
 
 /* ============================================================
@@ -580,244 +582,244 @@ static float calculate_delta(float amplitude)
  * Range clamped to -100..+100
  * ============================================================ */
 /*
-static void update_index(int *index, float peak, float amplitude)
-{
-    float delta = calculate_delta(amplitude);
-    printf("update_index: peak=%.3f amp=%.3f delta=%.3f index=%d\n", peak, amplitude, delta, *index);
+   static void update_index(int *index, float peak, float amplitude)
+   {
+   float delta = calculate_delta(amplitude);
+   printf("update_index: peak=%.3f amp=%.3f delta=%.3f index=%d\n", peak, amplitude, delta, *index);
 
-    if (peak < amplitude - delta)
-    {
-        (*index)++;
-        if (*index > INDEX_MAX) *index = INDEX_MAX;
-        printf("\t index++ = %d\n", *index);
-    }
-    else if (peak > amplitude + delta)
-    {
-        (*index)--;
-        if (*index < INDEX_MIN) *index = INDEX_MIN;
-        printf("\t index-- = %d\n", *index);
-    }
+   if (peak < amplitude - delta)
+   {
+   (*index)++;
+   if (*index > INDEX_MAX) *index = INDEX_MAX;
+   printf("\t index++ = %d\n", *index);
+   }
+   else if (peak > amplitude + delta)
+   {
+   (*index)--;
+   if (*index < INDEX_MIN) *index = INDEX_MIN;
+   printf("\t index-- = %d\n", *index);
+   }
 
-    printf("Delta =%f Index =%d",delta,index);
+   printf("Delta =%f Index =%d",delta,index);
 
-    // else: within tolerance, no change
+// else: within tolerance, no change
 }
 */
 
 /*
+   static int get_step_from_error(float error, float amplitude)
+   {
+   if (amplitude == 0.0f) return 1;
+
+   float error_pct = fabsf(error) / fabsf(amplitude) * 100.0f;
+
+// Stage 2 — fine correction: just +1/-1
+if (error_pct <= 5.0f)
+return 1;
+
+// Stage 1 — coarse correction: formula based
+float x = sqrtf(fabsf(error) / (1.5f * fabsf(amplitude)));
+int step = (int)(x * 100.0f);
+if (step < 1)   step = 1;
+if (step > 100) step = 100;
+std::cout<<"step ="<<step<<"\n";
+return step;
+}
+*/
+
 static int get_step_from_error(float error, float amplitude)
 {
-    if (amplitude == 0.0f) return 1;
+	if (amplitude == 0.0f) return 1;
 
-    float error_pct = fabsf(error) / fabsf(amplitude) * 100.0f;
+	float error_pct = fabsf(error) / fabsf(amplitude) * 100.0f;
 
-    // Stage 2 — fine correction: just +1/-1
-    if (error_pct <= 5.0f)
-        return 1;
+	// Stage 2 — fine correction:
+	if (error_pct <= 5.0f)
+		return 1;
 
-    // Stage 1 — coarse correction: formula based
-    float x = sqrtf(fabsf(error) / (1.5f * fabsf(amplitude)));
-    int step = (int)(x * 100.0f);
-    if (step < 1)   step = 1;
-    if (step > 100) step = 100;
-    std::cout<<"step ="<<step<<"\n";
-    return step;
-}
-*/
-
-static int get_step_from_error(float error, float amplitude)
-{
-    if (amplitude == 0.0f) return 1;
-
-    float error_pct = fabsf(error) / fabsf(amplitude) * 100.0f;
-
-    // Stage 2 — fine correction:
-    if (error_pct <= 5.0f)
-        return 1;
-
-    // Stage 1 — coarse correction: formula based
-    float x = sqrtf(fabsf(error) / (1.5f * fabsf(amplitude)));
-    int step = (int)(x * 100.0f);
-    if (step < 1)   step = 1;
-    if (step > 10)   step = 10;
-    std::cout<<"step ="<<step<<"\n";
-    return step;
+	// Stage 1 — coarse correction: formula based
+	float x = sqrtf(fabsf(error) / (1.5f * fabsf(amplitude)));
+	int step = (int)(x * 100.0f);
+	if (step < 1)   step = 1;
+	if (step > 10)   step = 10;
+	std::cout<<"step ="<<step<<"\n";
+	return step;
 }
 
 /*
-static void update_index_with_lock(int *index, float peak,
-                                    float amplitude, int *locked,
-                                    int *good_count, float *prev_amp_local,
-                                    const char *name)
+   static void update_index_with_lock(int *index, float peak,
+   float amplitude, int *locked,
+   int *good_count, float *prev_amp_local,
+   const char *name)
+   {
+   float delta = calculate_delta(amplitude);
+   float error = amplitude - peak;
+
+// amplitude change detection 
+if (fabsf(amplitude - *prev_amp_local) > AMP_CHANGE_TOL)
 {
-    float delta = calculate_delta(amplitude);
-    float error = amplitude - peak;
+ *locked         = 0;
+ *good_count     = 0;
+ *prev_amp_local = amplitude;
+ printf("\t %s unlocked — amplitude changed\n", name);
+ }
 
-    // amplitude change detection 
-    if (fabsf(amplitude - *prev_amp_local) > AMP_CHANGE_TOL)
-    {
-        *locked         = 0;
-        *good_count     = 0;
-        *prev_amp_local = amplitude;
-        printf("\t %s unlocked — amplitude changed\n", name);
-    }
+ if (*locked)
+ {
+ if (fabsf(error) > 2.0f * ERROR_TOL)
+ {
+ *locked     = 0;
+ *good_count = 0;
+ printf("\t %s unlocked for safety\n", name);
+ }
+ else return;
+ }
 
-    if (*locked)
-    {
-        if (fabsf(error) > 2.0f * ERROR_TOL)
-        {
-            *locked     = 0;
-            *good_count = 0;
-            printf("\t %s unlocked for safety\n", name);
-        }
-        else return;
-    }
+// within tolerance 
+if (fabsf(error) <= ERROR_TOL)
+{
+(*good_count)++;
+printf("\t %s good_count=%d\n", name, *good_count);
+if (*good_count >= GOOD_COUNT_MAX)
+{
+ *locked     = 1;
+ *good_count = 0;
+ printf("\t %s LOCKED at index=%d\n", name, *index);
+ }
+ return;
+ }
 
-    // within tolerance 
-    if (fabsf(error) <= ERROR_TOL)
-    {
-        (*good_count)++;
-        printf("\t %s good_count=%d\n", name, *good_count);
-        if (*good_count >= GOOD_COUNT_MAX)
-        {
-            *locked     = 1;
-            *good_count = 0;
-            printf("\t %s LOCKED at index=%d\n", name, *index);
-        }
-        return;
-    }
+// outside tolerance — adjust 
+ *good_count = 0;
+ int step = get_step_from_error(error, amplitude);
 
-    // outside tolerance — adjust 
-    *good_count = 0;
-    int step = get_step_from_error(error, amplitude);
-
-    if (fabsf(peak) < fabsf(amplitude) - delta)
-    {
-        (*index) += step;
-        if (*index > INDEX_MAX) *index = INDEX_MAX;
-        printf("\t %s index += %d → %d\n", name, step, *index);
-    }
-    else if (fabsf(peak) > fabsf(amplitude) + delta)
-    {
-        (*index) -= step;
-        if (*index < INDEX_MIN) *index = INDEX_MIN;
-        printf("\t %s index -= %d → %d\n", name, step, *index);
-    }
-}
-*/
+ if (fabsf(peak) < fabsf(amplitude) - delta)
+ {
+ (*index) += step;
+ if (*index > INDEX_MAX) *index = INDEX_MAX;
+ printf("\t %s index += %d → %d\n", name, step, *index);
+ }
+ else if (fabsf(peak) > fabsf(amplitude) + delta)
+ {
+ (*index) -= step;
+ if (*index < INDEX_MIN) *index = INDEX_MIN;
+ printf("\t %s index -= %d → %d\n", name, step, *index);
+ }
+ }
+ */
 
 static void update_index_with_lock(int *index, float peak,
-                                    float amplitude, int *locked,
-                                    int *good_count, float *prev_amp_local,
-                                    const char *name)
+		float amplitude, int *locked,
+		int *good_count, float *prev_amp_local,
+		const char *name)
 {
-    float delta = calculate_delta(amplitude);
-    float error = fabsf(amplitude - ST_) - fabsf(peak - ST_);
-    static int cycles_since_amp_change = 0;
+	float delta = calculate_delta(amplitude);
+	float error = fabsf(amplitude - ST_) - fabsf(peak - ST_);
+	static int cycles_since_amp_change = 0;
 
-    /* amplitude change detection */
-    if (fabsf(amplitude - *prev_amp_local) > AMP_CHANGE_TOL)
-    {
-        *locked                 = 0;
-        *good_count             = 0;
-        *prev_amp_local         = amplitude;
-        *index                  = 0;
-        cycles_since_amp_change = 0;
-        printf("\t %s index reset — amplitude changed\n", name);
-    }
+	/* amplitude change detection */
+	if (fabsf(amplitude - *prev_amp_local) > AMP_CHANGE_TOL)
+	{
+		*locked                 = 0;
+		*good_count             = 0;
+		*prev_amp_local         = amplitude;
+		*index                  = 0;
+		cycles_since_amp_change = 0;
+		printf("\t %s index reset — amplitude changed\n", name);
+	}
 
-    cycles_since_amp_change++;
+	cycles_since_amp_change++;
 
-    if (*locked)
-    {
-        if (fabsf(error) > 2.0f * ERROR_TOL)
-        {
-            *locked     = 0;
-            *good_count = 0;
-            printf("\t %s unlocked for safety\n", name);
-        }
-        else return;
-    }
+	if (*locked)
+	{
+		if (fabsf(error) > 2.0f * ERROR_TOL)
+		{
+			*locked     = 0;
+			*good_count = 0;
+			printf("\t %s unlocked for safety\n", name);
+		}
+		else return;
+	}
 
-    /* within tolerance */
-    if (fabsf(error) <= ERROR_TOL)
-    {
-        (*good_count)++;
-        if (*good_count >= GOOD_COUNT_MAX)
-        {
-            *locked     = 1;
-            *good_count = 0;
-            printf("\t %s LOCKED at index=%d\n", name, *index);
-        }
-        return;
-    }
+	/* within tolerance */
+	if (fabsf(error) <= ERROR_TOL)
+	{
+		(*good_count)++;
+		if (*good_count >= GOOD_COUNT_MAX)
+		{
+			*locked     = 1;
+			*good_count = 0;
+			printf("\t %s LOCKED at index=%d\n", name, *index);
+		}
+		return;
+	}
 
-    /* outside tolerance — adjust */
-    *good_count = 0;
+	/* outside tolerance — adjust */
+	*good_count = 0;
 
-    int max_step;
-    if      (cycles_since_amp_change <= 3) max_step = 1;
-    else if (cycles_since_amp_change <= 8) max_step = 3;
-    else                                   max_step = 5;
+	int max_step;
+	if      (cycles_since_amp_change <= 3) max_step = 1;
+	else if (cycles_since_amp_change <= 8) max_step = 3;
+	else                                   max_step = 5;
 
-    int step = get_step_from_error(fabsf(error), fabsf(amplitude - ST_));
-    if (step > max_step) step = max_step;
+	int step = get_step_from_error(fabsf(error), fabsf(amplitude - ST_));
+	if (step > max_step) step = max_step;
 
-    float dist_target = fabsf(amplitude - ST_);
-    float dist_actual = fabsf(peak - ST_);
+	float dist_target = fabsf(amplitude - ST_);
+	float dist_actual = fabsf(peak - ST_);
 
-    if (dist_actual < dist_target - delta)
-    {
-        (*index) += step;
-        if (*index > INDEX_MAX) *index = INDEX_MAX;
-        printf("\t %s index += %d → %d\n", name, step, *index);
-    }
-    else if (dist_actual > dist_target + delta)
-    {
-        (*index) -= step;
-        if (*index < INDEX_MIN) *index = INDEX_MIN;
-        printf("\t %s index -= %d → %d\n", name, step, *index);
-    }
+	if (dist_actual < dist_target - delta)
+	{
+		(*index) += step;
+		if (*index > INDEX_MAX) *index = INDEX_MAX;
+		printf("\t %s index += %d → %d\n", name, step, *index);
+	}
+	else if (dist_actual > dist_target + delta)
+	{
+		(*index) -= step;
+		if (*index < INDEX_MIN) *index = INDEX_MIN;
+		printf("\t %s index -= %d → %d\n", name, step, *index);
+	}
 }
 
 /*
-static void update_index(int *index, float peak, float amplitude)
-{
-    float delta = calculate_delta(amplitude);
-    float error = amplitude - peak;
+   static void update_index(int *index, float peak, float amplitude)
+   {
+   float delta = calculate_delta(amplitude);
+   float error = amplitude - peak;
 
-    if (peak < amplitude - delta)
-    {
-        int step;
-        float error_mag = fabsf(error);
+   if (peak < amplitude - delta)
+   {
+   int step;
+   float error_mag = fabsf(error);
 
-        if      (error_mag > 10.0f) step = 10;
-        else if (error_mag > 5.0f)  step = 5;
-        else if (error_mag > 2.0f)  step = 3;
-        else if (error_mag > 1.0f)  step = 2;
-        else                        step = 1;
+   if      (error_mag > 10.0f) step = 10;
+   else if (error_mag > 5.0f)  step = 5;
+   else if (error_mag > 2.0f)  step = 3;
+   else if (error_mag > 1.0f)  step = 2;
+   else                        step = 1;
 
-        (*index) += step;
-        if (*index > INDEX_MAX) *index = INDEX_MAX;
-        printf("\t index += %d → %d\n", step, *index);
-    }
-    else if (peak > amplitude + delta)
-    {
-        float error_mag = fabsf(error);
+   (*index) += step;
+   if (*index > INDEX_MAX) *index = INDEX_MAX;
+   printf("\t index += %d → %d\n", step, *index);
+   }
+   else if (peak > amplitude + delta)
+   {
+   float error_mag = fabsf(error);
 
-        int step;
-        if      (error_mag > 10.0f) step = 10;
-        else if (error_mag > 5.0f)  step = 5;
-        else if (error_mag > 2.0f)  step = 3;
-        else if (error_mag > 1.0f)  step = 2;
-        else                        step = 1;
+   int step;
+   if      (error_mag > 10.0f) step = 10;
+   else if (error_mag > 5.0f)  step = 5;
+   else if (error_mag > 2.0f)  step = 3;
+   else if (error_mag > 1.0f)  step = 2;
+   else                        step = 1;
 
-        (*index) -= step;
-        if (*index < INDEX_MIN) *index = INDEX_MIN;
-        printf("\t index -= %d → %d\n", step, *index);
-    }
-}
-*/
+   (*index) -= step;
+   if (*index < INDEX_MIN) *index = INDEX_MIN;
+   printf("\t index -= %d → %d\n", step, *index);
+   }
+   }
+   */
 
 /* ============================================================
  * REQ-SAFE-001 – Safety Stop on Gain Limit Condition
@@ -829,20 +831,20 @@ static int bTestStopFlag = 0;   /* global stop flag */
 
 static void check_gain_limit(int index, float peak, float amplitude, const char *mode)
 {
-    float delta = calculate_delta(amplitude);
+	float delta = calculate_delta(amplitude);
 
-    if (index == INDEX_MAX && peak < amplitude - delta)
-    {
-        bTestStopFlag = 1;
-        printf("[SAFETY STOP] %s: index reached +100 but peak (%.3f) < SV - delta (%.3f). Stopping test.\n",
-               mode, peak, amplitude - delta);
-    }
-    else if (index == INDEX_MIN && peak > amplitude + delta)
-    {
-        bTestStopFlag = 1;
-        printf("[SAFETY STOP] %s: index reached -100 but peak (%.3f) > SV + delta (%.3f). Stopping test.\n",
-               mode, peak, amplitude + delta);
-    }
+	if (index == INDEX_MAX && peak < amplitude - delta)
+	{
+		bTestStopFlag = 1;
+		printf("[SAFETY STOP] %s: index reached +100 but peak (%.3f) < SV - delta (%.3f). Stopping test.\n",
+				mode, peak, amplitude - delta);
+	}
+	else if (index == INDEX_MIN && peak > amplitude + delta)
+	{
+		bTestStopFlag = 1;
+		printf("[SAFETY STOP] %s: index reached -100 but peak (%.3f) > SV + delta (%.3f). Stopping test.\n",
+				mode, peak, amplitude + delta);
+	}
 }
 
 /* ============================================================
@@ -876,40 +878,40 @@ static int   OscillationFlag = 0;
 /* Called every sample to track min/max within current window */
 static void osc_update_window(float value)
 {
-    if (value > osc_window_max) osc_window_max = value;
-    if (value < osc_window_min) osc_window_min = value;
+	if (value > osc_window_max) osc_window_max = value;
+	if (value < osc_window_min) osc_window_min = value;
 }
 
 /* Called once per period (at zero-crossing) to evaluate amplitude growth */
 static void osc_evaluate_amplitude_growth(void)
 {
-    float An = (osc_window_max - osc_window_min) / 2.0f;
+	float An = (osc_window_max - osc_window_min) / 2.0f;
 
-    if (osc_prev_amplitude > 0.0f)
-    {
-        float Rn = (An - osc_prev_amplitude) / osc_prev_amplitude;
+	if (osc_prev_amplitude > 0.0f)
+	{
+		float Rn = (An - osc_prev_amplitude) / osc_prev_amplitude;
 
-        if (Rn > 0.05f)
-        {
-            osc_growth_count++;
-            if (osc_growth_count >= 10)
-            {
-                AmplitudeGrowthFlag = 1;
-                printf("[OSC] Amplitude growth detected for 10 consecutive periods. Flag set.\n");
-            }
-        }
-        else
-        {
-            osc_growth_count = 0;   /* must be consecutive */
-            AmplitudeGrowthFlag = 0;
-        }
-    }
+		if (Rn > 0.05f)
+		{
+			osc_growth_count++;
+			if (osc_growth_count >= 10)
+			{
+				AmplitudeGrowthFlag = 1;
+				printf("[OSC] Amplitude growth detected for 10 consecutive periods. Flag set.\n");
+			}
+		}
+		else
+		{
+			osc_growth_count = 0;   /* must be consecutive */
+			AmplitudeGrowthFlag = 0;
+		}
+	}
 
-    osc_prev_amplitude = An;
+	osc_prev_amplitude = An;
 
-    /* Reset window for next period */
-    osc_window_max = -1e9f;
-    osc_window_min =  1e9f;
+	/* Reset window for next period */
+	osc_window_max = -1e9f;
+	osc_window_min =  1e9f;
 }
 
 /* Phase difference detection.
@@ -924,35 +926,35 @@ static float elapsed_time = 0.0f;
 
 static void osc_evaluate_phase_difference(float frequency)
 {
-    if (frequency <= 0.0f) return;
+	if (frequency <= 0.0f) return;
 
-    float time_delay = fabsf(act_zero_cross_time - sv_zero_cross_time);
-    float phase_diff_deg = time_delay * frequency * 360.0f;
+	float time_delay = fabsf(act_zero_cross_time - sv_zero_cross_time);
+	float phase_diff_deg = time_delay * frequency * 360.0f;
 
-    /* Clamp to 0-180 range */
-    if (phase_diff_deg > 180.0f) phase_diff_deg = 180.0f;
+	/* Clamp to 0-180 range */
+	if (phase_diff_deg > 180.0f) phase_diff_deg = 180.0f;
 
-    if (phase_diff_deg >= 150.0f)
-    {
-        PhaseDifferenceFlag = 1;
-        printf("[OSC] Phase difference %.1f deg >= 150 deg. Flag set.\n", phase_diff_deg);
-    }
-    else
-    {
-        PhaseDifferenceFlag = 0;
-    }
+	if (phase_diff_deg >= 150.0f)
+	{
+		PhaseDifferenceFlag = 1;
+		printf("[OSC] Phase difference %.1f deg >= 150 deg. Flag set.\n", phase_diff_deg);
+	}
+	else
+	{
+		PhaseDifferenceFlag = 0;
+	}
 }
 
 /* OR logic per REQ-OSC-001 */
 static void osc_determine(void)
 {
-    OscillationFlag = AmplitudeGrowthFlag; //|| PhaseDifferenceFlag;
+	OscillationFlag = AmplitudeGrowthFlag; //|| PhaseDifferenceFlag;
 
-    if (OscillationFlag)
-    {
-        bTestStopFlag = 1;
-        printf("[OSC STOP] Oscillation detected. Test stopped.\n");
-    }
+	if (OscillationFlag)
+	{
+		bTestStopFlag = 1;
+		printf("[OSC STOP] Oscillation detected. Test stopped.\n");
+	}
 }
 
 /* ============================================================
@@ -961,43 +963,43 @@ static void osc_determine(void)
 
 static void update_peak(float value)
 {
-    if (value > peak_max) peak_max = value;
-    if (value < peak_min) peak_min = value;
+	if (value > peak_max) peak_max = value;
+	if (value < peak_min) peak_min = value;
 }
 
 static void reset_peak()
 {
-    peak_max = -1e9f;
-    peak_min =  1e9f;
+	peak_max = -1e9f;
+	peak_min =  1e9f;
 }
 
 void reset_ksp_state(void)
 {
-    nModificatorIndex_Pos_Pos = 0;
-    nModificatorIndex_Pos_Neg = 0;
+	nModificatorIndex_Pos_Pos = 0;
+	nModificatorIndex_Pos_Neg = 0;
 
-    pos_locked     = 0;
-    neg_locked     = 0;
-    pos_good_count = 0;
-    neg_good_count = 0;
+	pos_locked     = 0;
+	neg_locked     = 0;
+	pos_good_count = 0;
+	neg_good_count = 0;
 
-    prev_amp_pos   = 0.0f;
-    prev_amp_neg   = 0.0f;
+	prev_amp_pos   = 0.0f;
+	prev_amp_neg   = 0.0f;
 
-    bTestStopFlag  = 0;
+	bTestStopFlag  = 0;
 
-    osc_growth_count    = 0;
-    AmplitudeGrowthFlag = 0;
-    PhaseDifferenceFlag = 0;
-    OscillationFlag     = 0;
-    osc_prev_amplitude  = 0.0f;
-    osc_window_max      = -1e9f;
-    osc_window_min      =  1e9f;
+	osc_growth_count    = 0;
+	AmplitudeGrowthFlag = 0;
+	PhaseDifferenceFlag = 0;
+	OscillationFlag     = 0;
+	osc_prev_amplitude  = 0.0f;
+	osc_window_max      = -1e9f;
+	osc_window_min      =  1e9f;
 
-    peak_max = -1e9f;
-    peak_min =  1e9f;
-    
-    wave_integral = 0.0;
+	peak_max = -1e9f;
+	peak_min =  1e9f;
+
+	wave_integral = 0.0;
 }
 
 /* ============================================================
@@ -1010,105 +1012,104 @@ void reset_ksp_state(void)
  * ============================================================ */
 int16_t LVDT_PID(float SV)
 {
-    static int first_call = 1;
-    static struct timespec prev_ts;
-    struct timespec now_ts;
+	static struct timespec prev_ts;
+	struct timespec now_ts;
 
-    if (first_call)
-    {
-        init_modificator_table();
-        clock_gettime(CLOCK_MONOTONIC, &prev_ts);
-        first_call = 0;
-    }
+	if (first_call)
+	{
+		init_modificator_table();
+		clock_gettime(CLOCK_MONOTONIC, &prev_ts);
+		first_call = 0;
+	}
 
-    clock_gettime(CLOCK_MONOTONIC, &now_ts);
+	clock_gettime(CLOCK_MONOTONIC, &now_ts);
 
-    double dt = (now_ts.tv_sec  - prev_ts.tv_sec) +
-                (now_ts.tv_nsec - prev_ts.tv_nsec) / 1e9;
-    prev_ts = now_ts;
+	double dt = (now_ts.tv_sec  - prev_ts.tv_sec) +
+		(now_ts.tv_nsec - prev_ts.tv_nsec) / 1e9;
+	prev_ts = now_ts;
 
-    /* If stop flag is set, do not continue */
-    if (bTestStopFlag)
-    {
-        return 0;
-    }
+	/* If stop flag is set, do not continue */
+	if (bTestStopFlag)
+	{
+		return 0;
+	}
 
-    float Act = getLVDTpos();
+	float Act = getLVDTpos();
 
-    /* ── Peak tracking ────────────────────────────────────── */
-    update_peak(Act);
+	/* ── Peak tracking ────────────────────────────────────── */
+	update_peak(Act);
 
-    /* ── Oscillation window tracking (REQ-OSC-001) ────────── */
-    osc_update_window(Act);
+	/* ── Oscillation window tracking (REQ-OSC-001) ────────── */
+	osc_update_window(Act);
 
-    /* ── Phase zero-cross tracking (REQ-OSC-001) ──────────── */
-    elapsed_time += (float)dt;
+	/* ── Phase zero-cross tracking (REQ-OSC-001) ──────────── */
+	elapsed_time += (float)dt;
 
-    if (prev_sv_for_phase < 0.0f && SV >= 0.0f)
-        sv_zero_cross_time = elapsed_time;
+	if (prev_sv_for_phase < 0.0f && SV >= 0.0f)
+		sv_zero_cross_time = elapsed_time;
 
-    if (prev_act_for_phase < 0.0f && Act >= 0.0f)
-        act_zero_cross_time = elapsed_time;
+	if (prev_act_for_phase < 0.0f && Act >= 0.0f)
+		act_zero_cross_time = elapsed_time;
 
-    prev_sv_for_phase  = SV;
-    prev_act_for_phase = Act;
+	prev_sv_for_phase  = SV;
+	prev_act_for_phase = Act;
 
-    /* ── REQ-ASC-001: Adjusted Setpoint ──────────────────── */
-    float Ksp = (SV >= ST_) ? get_Ksp_Pos_Pos() : get_Ksp_Pos_Neg();
+	/* ── REQ-ASC-001: Adjusted Setpoint ──────────────────── */
+	float Ksp = (SV >= ST_) ? get_Ksp_Pos_Pos() : get_Ksp_Pos_Neg();
 
-    float adjusted_SV = ST_ + (SV - ST_) * Ksp;   /* AdjustedPosSp = fPosSp x Ksp_Pos_Active */
+	float adjusted_SV = ST_ + (SV - ST_) * Ksp;   /* AdjustedPosSp = fPosSp x Ksp_Pos_Active */
 
-    float error = adjusted_SV - Act;
+	float error = adjusted_SV - Act;
 
-    /* ── REQ-PI-001: PI only, D = 0 ──────────────────────── */
-    wave_integral += error * (float)dt;
+	/* ── REQ-PI-001: PI only, D = 0 ──────────────────────── */
+	wave_integral += error * 0.001;
 
 	/* REQ-PI-001: D gain = 0, no derivative action */
 
-    float kp_eff = kp * sqrtf(Frequency_Hz);
-    float ki_eff = ki * Frequency_Hz;
-    float out = kp_eff * error + ki_eff * wave_integral;
+	float kp_eff = kp * sqrtf(Frequency_Hz);
+	float ki_eff = ki * Frequency_Hz;
+	float out = kp_eff * error + ki_eff * wave_integral;
 
-    /* Anti-windup */
-    if (out > 10.0f)  { out = 10.0f;  wave_integral -= error * (float)dt; }
-    if (out < -10.0f) { out = -10.0f; wave_integral -= error * (float)dt; }
+	/* Anti-windup */
+	if (out > 10.0f)  { out = 10.0f;  wave_integral -= error * (float)dt; }
+	if (out < -10.0f) { out = -10.0f; wave_integral -= error * (float)dt; }
 
-    /* ── Zero-crossing detection ──────────────────────────── */
-    static float prev_sv_sign = 0.0f;
-    int zero_cross = (prev_sv_sign < ST_ && SV >= ST_);
-    //printf("SV=%.3f prev_sign=%.3f zero_cross=%d\n",  SV, prev_sv_sign, zero_cross);
-    prev_sv_sign = SV;
+	/* ── Zero-crossing detection ──────────────────────────── */
+	static float prev_sv_sign = 0.0f;
+	int zero_cross = (prev_sv_sign < ST_ && SV >= ST_);
+	//printf("SV=%.3f prev_sign=%.3f zero_cross=%d\n",  SV, prev_sv_sign, zero_cross);
+	prev_sv_sign = SV;
 
-    if (zero_cross)
-    {
-	    /* REQ-INDEX-001: update indices once per period near zero-crossing */
-	    //printf("ZERO CROSS! SV=%.3f peak_pos=%.3f index=%d Ksp=%.4f\n", SV, peak_max, nModificatorIndex_Pos_Pos, get_Ksp_Pos_Pos());
-	    float pos_peak = peak_max;
-	    float neg_peak = peak_min;
-	    //printf("peak=%.3f amp=%.3f error=%.3f delta=%.3f index=%d locked=%d\n", pos_peak, Total_Amp, Total_Amp - pos_peak, calculate_delta(Total_Amp), nModificatorIndex_Pos_Pos, pos_locked);
+	if (zero_cross)
+	{
+		/* REQ-INDEX-001: update indices once per period near zero-crossing */
+		//printf("ZERO CROSS! SV=%.3f peak_pos=%.3f index=%d Ksp=%.4f\n", SV, peak_max, nModificatorIndex_Pos_Pos, get_Ksp_Pos_Pos());
+		float pos_peak = peak_max;
+		float neg_peak = peak_min;
+		//printf("peak=%.3f amp=%.3f error=%.3f delta=%.3f index=%d locked=%d\n", pos_peak, Total_Amp, Total_Amp - pos_peak, calculate_delta(Total_Amp), nModificatorIndex_Pos_Pos, pos_locked);
 
-	    //update_index(&nModificatorIndex_Pos_Pos, pos_peak, Total_Amp);
-	    //update_index(&nModificatorIndex_Pos_Neg, neg_peak, Total_Amp);
+		//update_index(&nModificatorIndex_Pos_Pos, pos_peak, Total_Amp);
+		//update_index(&nModificatorIndex_Pos_Neg, neg_peak, Total_Amp);
 
-	    update_index_with_lock(&nModificatorIndex_Pos_Pos, pos_peak, Val_UL, &pos_locked, &pos_good_count, &prev_amp_pos, "Pos");
-	    update_index_with_lock(&nModificatorIndex_Pos_Neg, neg_peak, Val_LL, &neg_locked, &neg_good_count, &prev_amp_neg, "Neg");
+		update_index_with_lock(&nModificatorIndex_Pos_Pos, pos_peak, Val_UL, &pos_locked, &pos_good_count, &prev_amp_pos, "Pos");
+		update_index_with_lock(&nModificatorIndex_Pos_Neg, neg_peak, Val_LL, &neg_locked, &neg_good_count, &prev_amp_neg, "Neg");
 
 
-	    /* REQ-SAFE-001: check gain limits */
-	    check_gain_limit(nModificatorIndex_Pos_Pos, pos_peak, Val_UL, "Pos_Pos");
-	    check_gain_limit(nModificatorIndex_Pos_Neg, neg_peak, Val_LL, "Pos_Neg");
+		/* REQ-SAFE-001: check gain limits */
+		check_gain_limit(nModificatorIndex_Pos_Pos, pos_peak, Val_UL, "Pos_Pos");
+		check_gain_limit(nModificatorIndex_Pos_Neg, neg_peak, Val_LL, "Pos_Neg");
 
-	    /* REQ-OSC-001: evaluate amplitude growth and phase difference */
-	    osc_evaluate_amplitude_growth();
-	    //osc_evaluate_phase_difference(Frequency_Hz);
-	    osc_determine();
+		/* REQ-OSC-001: evaluate amplitude growth and phase difference */
+		osc_evaluate_amplitude_growth();
+		//osc_evaluate_phase_difference(Frequency_Hz);
+		osc_determine();
 
-	    reset_peak();
-    }
-        //std::cout<<"SV =" <<SV <<" adjusted_SV = " <<adjusted_SV <<" error = " <<error <<" Ksp = " <<Ksp <<" Act = " <<Act <<"mm kp = "<<kp<<" ki = "<<ki <<"\n";
-	printf("Total_Amp=%.2f Freq=%.2f peak_pos=%.2f index=%d Ksp=%.4f\n", Total_Amp, Frequency_Hz, peak_max,nModificatorIndex_Pos_Pos, get_Ksp_Pos_Pos());	
+		reset_peak();
+	}
+	//std::cout<<"SV =" <<SV <<"out ="<<out<<" adjusted_SV = " <<adjusted_SV <<" error = " <<error <<" Ksp = " <<Ksp <<" Act = " <<Act <<"mm kp = "<<kp<<" ki = "<<ki;
+	//printf("Total_Amp=%.2f Freq=%.2f peak_pos=%.2f index=%d Ksp=%.4f\n", Total_Amp, Frequency_Hz, peak_max,nModificatorIndex_Pos_Pos, get_Ksp_Pos_Pos());	
 
-    return Voltage_to_raw(out);
+	return Voltage_to_raw(out);
 }
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1285,42 +1286,42 @@ void SMOTH_STOP()
 
 void GAIN_TABLE()
 {
-    UserGainReader userGainLUT;
-    std::string file = "/home/erl/Hydrive_testing/Hydrive_Firmware/firmware/code/include/user_gain.csv";
-    //std::string file = "/home/erl/Working/Develop/Hydrive_Firmware/firmware/code/include/user_gain.csv";
-    std::string section;
+	UserGainReader userGainLUT;
+	std::string file = "/home/erl/Hydrive_testing/Hydrive_Firmware/firmware/code/include/user_gain.csv";
+	//std::string file = "/home/erl/Working/Develop/Hydrive_Firmware/firmware/code/include/user_gain.csv";
+	std::string section;
 
-    if (feedback_file == "Distance")
-    {
-        section = "LVDT gain";
-        user_gain = LVDT_User_gain;
-	//std::cout<<"LVDT_User_gain"<<LVDT_User_gain<<"\n";
-	
-    }
-    else if (feedback_file == "Force")
-    {
-        section = "Loadcell gain";
-        user_gain = LC_User_gain;
-    }
-    else
-    {
-        std::cout << "Invalid feedback type\n";
-        return;
-    }
+	if (feedback_file == "Distance")
+	{
+		section = "LVDT gain";
+		user_gain = LVDT_User_gain;
+		//std::cout<<"LVDT_User_gain"<<LVDT_User_gain<<"\n";
 
-    if (!userGainLUT.loadSection(file, section))
-    {
-        std::cout << "Failed to load section\n";
-        return;
-    }
+	}
+	else if (feedback_file == "Force")
+	{
+		section = "Loadcell gain";
+		user_gain = LC_User_gain;
+	}
+	else
+	{
+		std::cout << "Invalid feedback type\n";
+		return;
+	}
 
-    if (!userGainLUT.getValues(user_gain, KP, KI))
-    {
-        std::cout << "Failed to get gain values\n";
-        return;
-    }
+	if (!userGainLUT.loadSection(file, section))
+	{
+		std::cout << "Failed to load section\n";
+		return;
+	}
 
-    //std::cout << "kp = " << KP << ", ki = " << KI << "\n";
+	if (!userGainLUT.getValues(user_gain, KP, KI))
+	{
+		std::cout << "Failed to get gain values\n";
+		return;
+	}
+
+	//std::cout << "kp = " << KP << ", ki = " << KI << "\n";
 }
 
 void gain_update_val()
@@ -1390,7 +1391,7 @@ void CS_LOGIC(int FireCount){
 void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 {
 	Time[mqtt_buf][no_count] = ((float)time_cs.tv_sec - (start_tm.tv_sec)) + ((float)time_cs.tv_nsec/(1'000'000'000) - (float)start_tm.tv_nsec/(1'000'000'000));
-	
+
 	if (Wave_type == "square" || Wave_type == "constant"){
 
 		float LVDT_ROUNDED = std::round((EMAmovingAverage(((float)getLVDTpos()),0.01)) * 100.0f) / 100.0f;
@@ -1402,24 +1403,18 @@ void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 			LVDT_ROUNDED = Amp;
 		}
 		Angle[mqtt_buf][no_count] = LVDT_ROUNDED;
-		std::cout<<"RAW_mm = "<<(EMAmovingAverage(((float)getLVDTpos()),0.01))<<" "<<"LVDT_ROUNDED = "<<LVDT_ROUNDED<<"\n";
 	}
 	else {
 		Angle[mqtt_buf][no_count] = EMAmovingAverage(((float)getLVDTpos()),0.05);
-		//std::cout<<"sine mm = "<<EMAmovingAverage(((float)getLVDTpos()),0.05)<<"\n";
 	}
-	//Angle[mqtt_buf][no_count] = (float)getLVDTpos();
-	//Displacement[mqtt_buf][no_count] = CV_Angle[BufferIndex][CyFireCount];
-
 	d_dt.push(CV_Angle[BufferIndex][CyFireCount]);
 	Displacement[mqtt_buf][no_count] = d_dt.front();d_dt.pop();
 
-	float currentVal = getLoad();
-	Force[mqtt_buf][no_count] = (currentVal > 0) ? currentVal : 0;
+	Force[mqtt_buf][no_count] = getLoad();
 }
 
 void gain_update(){
-	
+
 	std::ifstream file("/opt/yata_neri/Cycles/gain.txt");
 	if (!file.is_open())
 	{
@@ -1459,7 +1454,7 @@ static const int FZ_TABLE[] = {
 };
 
 static const int SIZE_TABLE[] = {
-	60, 65, 65, 65, 64, 53, 52, 51, 50, 49, 48, 48, 48, 48, 48
+	60, 65, 62, 65, 64, 53, 52, 51, 50, 49, 48, 48, 48, 48, 48
 };
 
 static constexpr int TABLE_LEN = sizeof(FZ_TABLE) / sizeof(FZ_TABLE[0]);
@@ -1504,26 +1499,92 @@ void updateQueueSize(std::queue<float>& q, int freq)
 
 void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 {
-	//positive upper limit lower limit
-	if (max_mm < PL_plus || max_mm > PU_plus)
-	{
-		LIMT_COUNTER_DATA++;
-	}
-	if (min_mm < PL_minus || min_mm > PU_minus)
-	{
-		LIMT_COUNTER_DATA++;
-	}
-
 	if(LIMIT_COUNT < LIMT_COUNTER_DATA)
 	{
-		LIMT_COUNTER_DATA = 0;
 		std::cout<<"Limit Count::"<<LIMIT_COUNT<<"LIMIT_COUNTER_DATA"<<LIMT_COUNTER_DATA<<"\n";
+		LIMT_COUNTER_DATA = 0;
 		LIMITER_IP = ON_M;
 		std::cout<<" inside EMR_STATE"<<"\n";
 		STATE = EMR_STATE;
 		push_log("[LIMIT_EXCEEDED] The internal Limiter Counter exceeded the threshold of " + std::to_string(LIMIT_COUNT) + " cycles.");
 
 	}
+	std::cout<<"LIMT_COUNTER_DATA"<<LIMT_COUNTER_DATA<<"\n";
+	printf("[Limit_Checker] Curr_pos=%d | min_mm=%.3f | max_mm=%.3f | PU_plus=%.3f | PU_minus=%.3f | PL_plus=%.3f | PL_minus=%.3f | DIS_PU_PLUS=%d | DIS_PU_MINUS=%d | DIS_LU_PLUS=%d | DIS_LU_MINUS=%d | LIMT_COUNTER_DATA=%d | LIMIT_COUNT=%d\n",
+    Curr_pos, min_mm, max_mm, PU_plus, PU_minus, PL_plus, PL_minus,
+    DIS_PU_PLUS, DIS_PU_MINUS, DIS_LU_PLUS, DIS_LU_MINUS,
+    LIMT_COUNTER_DATA, LIMIT_COUNT);
+	//positive upper limit lower limit
+#if 0
+	if (max_mm < PL_plus || max_mm > PU_plus)
+	{
+		printf("\tUpper limit \n");
+		LIMT_COUNTER_DATA++;
+	}
+	if (min_mm < PL_minus || min_mm > PU_minus)
+	{
+		printf("\tLower limit \n");
+		LIMT_COUNTER_DATA++;
+	}
+#endif
+	// ── All 4 active → check all 4, still +1 max ─────────────────────────────
+	if (DIS_PU_PLUS && DIS_PU_MINUS && DIS_LU_PLUS && DIS_LU_MINUS)
+	{
+		if (max_mm > PU_plus || min_mm > PU_minus || max_mm < PL_plus || min_mm < PL_minus)
+		{
+			printf("\tAll limits combined exceeded\n");
+			LIMT_COUNTER_DATA++;
+		}
+		return;
+	}
+
+	// ── PU pair ───────────────────────────────────────────────────────────────
+	if (DIS_PU_PLUS && DIS_PU_MINUS)
+	{
+		if (max_mm > PU_plus || min_mm > PU_minus)
+		{
+			printf("\tPU combined limit exceeded\n");
+			LIMT_COUNTER_DATA++;
+		}
+		// No return — fall through to LU checks
+	}
+	else
+	{
+		if (DIS_PU_PLUS && max_mm > PU_plus)
+		{
+			printf("\tPU+ limit exceeded\n");
+			LIMT_COUNTER_DATA++;
+		}
+		else if (DIS_PU_MINUS && min_mm > PU_minus)
+		{
+			printf("\tPU- limit exceeded\n");
+			LIMT_COUNTER_DATA++;
+		}
+	}
+
+	// ── LU pair ───────────────────────────────────────────────────────────────
+	if (DIS_LU_PLUS && DIS_LU_MINUS)
+	{
+		if (max_mm < PL_plus || min_mm < PL_minus)
+		{
+			printf("\tLU combined limit exceeded\n");
+			LIMT_COUNTER_DATA++;
+		}
+	}
+	else
+	{
+		if (DIS_LU_PLUS && max_mm < PL_plus)
+		{
+			printf("\tLU+ limit exceeded\n");
+			LIMT_COUNTER_DATA++;
+		}
+		else if (DIS_LU_MINUS && min_mm < PL_minus)
+		{
+			printf("\tLU- limit exceeded\n");
+			LIMT_COUNTER_DATA++;
+		}
+	}
+
 
 }
 
@@ -1534,243 +1595,243 @@ void SAFETY_CHECK(float actual_mm)
 	{
 		//ENTER_EMR();
 		//Position_PI(0);
-		std::cout<<"\tactual_mm"<<actual_mm<<"/n";
+		std::cout<<"\tactual_mm"<<actual_mm<<"\n";
 		STATE = EMR_STATE;
 	}
 }
 bool SENSOR_SAFETY_CHECK(float SV)
 {
-    static float prev_lvdt = 0.0f;
-    static float prev_load = 0.0f;
-    static float prev_ref  = 0.0f;
+	static float prev_lvdt = 0.0f;
+	static float prev_load = 0.0f;
+	static float prev_ref  = 0.0f;
 
-    // Safety counters
-    static int runaway_counter = 0;
-    static int massive_error_counter = 0;
+	// Safety counters
+	static int runaway_counter = 0;
+	static int massive_error_counter = 0;
 
-    // Windowed Stuck Check Variables
-    static float min_lvdt_window = 0.0f;
-    static float max_lvdt_window = 0.0f;
-    static float min_sv_window = 0.0f;
-    static float max_sv_window = 0.0f;
-    static int window_timer = 0;
+	// Windowed Stuck Check Variables
+	static float min_lvdt_window = 0.0f;
+	static float max_lvdt_window = 0.0f;
+	static float min_sv_window = 0.0f;
+	static float max_sv_window = 0.0f;
+	static int window_timer = 0;
 
-    // Grace Period Variables
-    static int test_active_counter = 0;
-    static STATE_t prev_tracked_state = IDLE_STATE;
+	// Grace Period Variables
+	static int test_active_counter = 0;
+	static STATE_t prev_tracked_state = IDLE_STATE;
 
-    float lvdt = getLVDTpos();
-    float load = getLoad();
-    float ref  = SV;
+	float lvdt = getLVDTpos();
+	float load = getLoad();
+	float ref  = SV;
 
-   /* if (end_of_cycle) {
-        if (Wave_type != "constant") {
-            float lvdt_travel = max_lvdt_window - min_lvdt_window;
-            float sv_travel = max_sv_window - min_sv_window;
+	/* if (end_of_cycle) {
+	   if (Wave_type != "constant") {
+	   float lvdt_travel = max_lvdt_window - min_lvdt_window;
+	   float sv_travel = max_sv_window - min_sv_window;
 
-            if (sv_travel > 2.0f && lvdt_travel < 0.5f) {
-                Alarm_code = POS003;
-                ProcessAlarm();
-                printf("[EMR TRIGGERED] Actuator STUCK! SV Travel: %.2f, LVDT Travel: %.2f\n", sv_travel, lvdt_travel);
-                return false;
-            }
+	   if (sv_travel > 2.0f && lvdt_travel < 0.5f) {
+	   Alarm_code = POS003;
+	   ProcessAlarm();
+	   printf("[EMR TRIGGERED] Actuator STUCK! SV Travel: %.2f, LVDT Travel: %.2f\n", sv_travel, lvdt_travel);
+	   return false;
+	   }
 
-            // Reset the window variables
-            min_lvdt_window = lvdt;
-            max_lvdt_window = lvdt;
-            min_sv_window = ref;
-            max_sv_window = ref;
-        }
-        return true;
-    }*/
+	// Reset the window variables
+	min_lvdt_window = lvdt;
+	max_lvdt_window = lvdt;
+	min_sv_window = ref;
+	max_sv_window = ref;
+	}
+	return true;
+	}*/
 
-    // ---------- 0. State Tracking & Grace Period Reset ----------
-    if (STATE == RUNNING_STATE && prev_tracked_state != RUNNING_STATE) {
-        test_active_counter = 0;
-        massive_error_counter = 0;
-        runaway_counter = 0;
-       window_timer = 0;
-        min_lvdt_window = lvdt;
-        max_lvdt_window = lvdt;
-        min_sv_window = ref;
-        max_sv_window = ref;
-    }
-    prev_tracked_state = STATE;
+	// ---------- 0. State Tracking & Grace Period Reset ----------
+	if (STATE == RUNNING_STATE && prev_tracked_state != RUNNING_STATE) {
+		test_active_counter = 0;
+		massive_error_counter = 0;
+		runaway_counter = 0;
+		window_timer = 0;
+		min_lvdt_window = lvdt;
+		max_lvdt_window = lvdt;
+		min_sv_window = ref;
+		max_sv_window = ref;
+	}
+	prev_tracked_state = STATE;
 
-    if (STATE == RUNNING_STATE) {
-        test_active_counter++;
-    }
+	if (STATE == RUNNING_STATE) {
+		test_active_counter++;
+	}
 
-    //  EXACT 1-CYCLE MATH: Calculates how many milliseconds are in one wave
-    int loops_for_one_cycle = 1000;
-    if (Frequency_Hz > 0.01f) {
-        loops_for_one_cycle = (int)(1000.0f / Frequency_Hz);
-    }
+	//  EXACT 1-CYCLE MATH: Calculates how many milliseconds are in one wave
+	int loops_for_one_cycle = 1000;
+	if (Frequency_Hz > 0.01f) {
+		loops_for_one_cycle = (int)(1000.0f / Frequency_Hz);
+	}
 
-    // ---------- 1. Out of Bounds Checks (NEVER BYPASSED) ----------
-   /* if (lvdt < -52.0f || lvdt > 52.0f) {
-        Alarm_code = POS002;
-        ProcessAlarm();
-        printf("[EMR TRIGGERED] LVDT out of bounds: %f\n", lvdt);
-        return false;
-    }*/
+	// ---------- 1. Out of Bounds Checks (NEVER BYPASSED) ----------
+	/* if (lvdt < -52.0f || lvdt > 52.0f) {
+	   Alarm_code = POS002;
+	   ProcessAlarm();
+	   printf("[EMR TRIGGERED] LVDT out of bounds: %f\n", lvdt);
+	   return false;
+	   }*/
 
-    static bool first_run_check = true;
-    if (first_run_check) {
-        first_run_check = false;
-        prev_lvdt = lvdt;
-        prev_load = load;
-        prev_ref  = ref;
-        return true;
-    }
+	static bool first_run_check = true;
+	if (first_run_check) {
+		first_run_check = false;
+		prev_lvdt = lvdt;
+		prev_load = load;
+		prev_ref  = ref;
+		return true;
+	}
 
-    float error = ref - lvdt;
-    float error_magnitude = std::fabs(error);
-    float lvdt_velocity = lvdt - prev_lvdt;
+	float error = ref - lvdt;
+	float error_magnitude = std::fabs(error);
+	float lvdt_velocity = lvdt - prev_lvdt;
 
-    // ---------- 2. Massive Tracking Error ----------
-    if (error_magnitude > 25.0f) {
-        massive_error_counter++;
-        if (massive_error_counter > 100) {
-            //  Wait until EXACTLY 1 cycle is finished before triggering
-            if (test_active_counter > loops_for_one_cycle) {
-                Alarm_code = POS004;
-                ProcessAlarm();
-                printf("[EMR TRIGGERED] Massive tracking error: %.2f mm\n", error_magnitude);
-                return false;
-            }
-        }
-    } else {
-        massive_error_counter = 0;
-    }
+	// ---------- 2. Massive Tracking Error ----------
+	/* if (error_magnitude > 25.0f) {
+	   massive_error_counter++;
+	   if (massive_error_counter > 100) {
+	//  Wait until EXACTLY 1 cycle is finished before triggering
+	if (test_active_counter > loops_for_one_cycle) {
+	Alarm_code = POS004;
+	ProcessAlarm();
+	printf("[EMR TRIGGERED] Massive tracking error: %.2f mm\n", error_magnitude);
+	return false;
+	}
+	}
+	} else {
+	massive_error_counter = 0;
+	}
 
-    // ---------- 3. Directional Runaway RAMP  (NEVER BYPASSED) ----------
-    if (error_magnitude > 5.0f) {
-        if ((error > 0.0f && lvdt_velocity < -0.005f) || (error < 0.0f && lvdt_velocity > 0.005f)) {
-            runaway_counter++;
-            if (runaway_counter > 300) {
-                Alarm_code = POS004;
-                ProcessAlarm();
-                printf("[EMR TRIGGERED] Actuator Runaway! Err: %.2f\n", error);
-                return false;
-            }
-        } else {
-            runaway_counter = 0;
-        }
-    } else {
-        runaway_counter = 0;
-    }
+	// ---------- 3. Directional Runaway RAMP  (NEVER BYPASSED) ----------
+	if (error_magnitude > 5.0f) {
+	if ((error > 0.0f && lvdt_velocity < -0.005f) || (error < 0.0f && lvdt_velocity > 0.005f)) {
+	runaway_counter++;
+	if (runaway_counter > 300) {
+	Alarm_code = POS004;
+	ProcessAlarm();
+	printf("[EMR TRIGGERED] Actuator Runaway! Err: %.2f\n", error);
+	return false;
+	}
+	} else {
+	runaway_counter = 0;
+	}
+	} else {
+	runaway_counter = 0;
+	}*/
 
-    // ---------- 4. Stuck Actuator Check (Exact 1-Cycle Analysis) ----------
-   if (Wave_type != "constant") {
-        window_timer++;
+	// ---------- 4. Stuck Actuator Check (Exact 1-Cycle Analysis) ----------
+	if (Wave_type != "constant") {
+		window_timer++;
 
-        if (lvdt < min_lvdt_window) min_lvdt_window = lvdt;
-        if (lvdt > max_lvdt_window) max_lvdt_window = lvdt;
-        if (ref < min_sv_window) min_sv_window = ref;
-        if (ref > max_sv_window) max_sv_window = ref;
+		if (lvdt < min_lvdt_window) min_lvdt_window = lvdt;
+		if (lvdt > max_lvdt_window) max_lvdt_window = lvdt;
+		if (ref < min_sv_window) min_sv_window = ref;
+		if (ref > max_sv_window) max_sv_window = ref;
 
-        //  Evaluate exactly at the end of 1 full cycle
-        if (window_timer >= loops_for_one_cycle) {
-            float lvdt_travel = max_lvdt_window - min_lvdt_window;
-            float sv_travel = max_sv_window - min_sv_window;
+		//  Evaluate exactly at the end of 1 full cycle
+		if (window_timer >= loops_for_one_cycle) {
+			float lvdt_travel = max_lvdt_window - min_lvdt_window;
+			float sv_travel = max_sv_window - min_sv_window;
 
-            if (sv_travel > 2.0f && lvdt_travel < 0.5f) {
-                Alarm_code = POS003;
-                ProcessAlarm();
-                printf("[EMR TRIGGERED] Actuator STUCK! SV Travel: %.2f, LVDT Travel: %.2f\n", sv_travel, lvdt_travel);
-                return false;
-            }
+			if (sv_travel > 2.0f && lvdt_travel < 0.5f) {
+				Alarm_code = POS003;
+				ProcessAlarm();
+				printf("[EMR TRIGGERED] Actuator STUCK! SV Travel: %.2f, LVDT Travel: %.2f\n", sv_travel, lvdt_travel);
+				return false;
+			}
 
-            // Reset the window variables
-            window_timer = 0;
-            min_lvdt_window = lvdt;
-            max_lvdt_window = lvdt;
-            min_sv_window = ref;
-            max_sv_window = ref;
-        }
-    }
+			// Reset the window variables
+			window_timer = 0;
+			min_lvdt_window = lvdt;
+			max_lvdt_window = lvdt;
+			min_sv_window = ref;
+			max_sv_window = ref;
+		}
+	}
 
-    // Update static variables for the next cycle
-    prev_lvdt = lvdt;
-    prev_load = load;
-    prev_ref  = ref;
-    return true;
+	// Update static variables for the next cycle
+	prev_lvdt = lvdt;
+	prev_load = load;
+	prev_ref  = ref;
+	return true;
 }
 
 // ---------------- HELPER: ARRAY TO STRING ----------------
 std::string array_to_string(float arr[][SIZE], int mqtt_buf)
 {
-    std::ostringstream oss;
-    for (int i = 0; i < SIZE; i++)
-    {
-        oss << arr[mqtt_buf][i];
-        if (i != SIZE - 1)
-            oss << ",";
-    }
-    return oss.str();
+	std::ostringstream oss;
+	for (int i = 0; i < SIZE; i++)
+	{
+		oss << arr[mqtt_buf][i];
+		if (i != SIZE - 1)
+			oss << ",";
+	}
+	return oss.str();
 }
 
 // ---------------- BUILD JSON ----------------
 std::string build_json(int mqtt_buf)
 {
-    std::string string_time = array_to_string(StTime, mqtt_buf);
-    std::string SV         = array_to_string(StAngle, mqtt_buf);
-    std::string Torque     = array_to_string(StDisplacement, mqtt_buf);
+	std::string string_time = array_to_string(StTime, mqtt_buf);
+	std::string SV         = array_to_string(StAngle, mqtt_buf);
+	std::string Torque     = array_to_string(StDisplacement, mqtt_buf);
 
-    std::string str_pub = "{"
-        "\"time\":[" + string_time + "],"
-        "\"wave_1\":[" + SV + "],"
-        "\"wave_2\":[" + Torque + "],"
-        "\"wave_3\":[" + SV + "]"
-    "}";
+	std::string str_pub = "{"
+		"\"time\":[" + string_time + "],"
+		"\"wave_1\":[" + SV + "],"
+		"\"wave_2\":[" + Torque + "],"
+		"\"wave_3\":[" + SV + "]"
+		"}";
 
-    return str_pub;
+	return str_pub;
 }
 
 // ---------------- MQTT PUBLISH ----------------
 void publish_mqtt(const std::string &json)
 {
-    std::string cmd = "mosquitto_pub -t \"wave/data\" -m \"";
+	std::string cmd = "mosquitto_pub -t \"wave/data\" -m \"";
 
-    // Escape quotes
-    for (char c : json)
-    {
-        if (c == '"')
-            cmd += "\\\"";
-        else
-            cmd += c;
-    }
+	// Escape quotes
+	for (char c : json)
+	{
+		if (c == '"')
+			cmd += "\\\"";
+		else
+			cmd += c;
+	}
 
-    cmd += "\"";
+	cmd += "\"";
 
-    std::cout << "CMD:\n" << cmd << "\n\n";
+	//std::cout << "CMD:\n" << cmd << "\n\n";
 
-    exec(cmd.c_str());
+	exec(cmd.c_str());
 }
 
 // ---------------- YOUR DATA FUNCTION ----------------
 void load_data_to_mqtt_buffer_st(int mqtt_buf, int no_count)
 {
-    // Dummy data (replace with your real signals)
-    clock_gettime(CLOCK_MONOTONIC,&time_cs);
-    StTime[mqtt_buf][no_count] = ((float)time_cs.tv_sec - (start_tm.tv_sec)) + ((float)time_cs.tv_nsec/(1'000'000'000) - (float)start_tm.tv_nsec/(1'000'000'000));
+	// Dummy data (replace with your real signals)
+	clock_gettime(CLOCK_MONOTONIC,&time_cs);
+	StTime[mqtt_buf][no_count] = ((float)time_cs.tv_sec - (start_tm.tv_sec)) + ((float)time_cs.tv_nsec/(1'000'000'000) - (float)start_tm.tv_nsec/(1'000'000'000));
 
-    float LVDT_ROUNDED = std::round(EMAmovingAverage(((float)getLVDTpos()),0.01) * 100.0f) / 100.0f;
+	float LVDT_ROUNDED = std::round(EMAmovingAverage(((float)getLVDTpos()),0.01) * 100.0f) / 100.0f;
 
-    float Amp = 5.0f;
-    float error = Amp - LVDT_ROUNDED;
+	float Amp = 5.0f;
+	float error = Amp - LVDT_ROUNDED;
 
-    // Deadband
-    if (fabs(error) < 0.2f)
-    {
-        LVDT_ROUNDED = Amp;
-    }
+	// Deadband
+	if (fabs(error) < 0.2f)
+	{
+		LVDT_ROUNDED = Amp;
+	}
 
-    StAngle[mqtt_buf][no_count] = LVDT_ROUNDED;
-    d_dt.push(0);
-    StDisplacement[mqtt_buf][no_count] = d_dt.front();d_dt.pop();
-    std::cout << "Sample[" << no_count << "] = " << LVDT_ROUNDED << "\n";
+	StAngle[mqtt_buf][no_count] = LVDT_ROUNDED;
+	d_dt.push(0);
+	StDisplacement[mqtt_buf][no_count] = d_dt.front();d_dt.pop();
+	//std::cout << "Sample[" << no_count << "] = " << LVDT_ROUNDED << "\n";
 }
 
 void REAL_Mode_Run(){
@@ -1825,6 +1886,8 @@ void REAL_Mode_Run(){
 		}
 		//reset the waveform peak values :
 		reset_ksp_state();
+
+		first_call = 1;
 	}
 
 	if(STATE == RUNNING_STATE )
@@ -1834,6 +1897,8 @@ void REAL_Mode_Run(){
 		clock_gettime(CLOCK_MONOTONIC,&time_cs);
 		IDLE_pop_fill();
 		gain_update();
+		first_call = 1;
+
 
 		//Get gain from user input :
 		GAIN_TABLE();
@@ -1857,7 +1922,7 @@ void REAL_Mode_Run(){
 
 				while(CyFireCount < CycleDuration[BufferIndex])
 				{
-					if(CyFireCount < (CycleDuration[BufferIndex] - 1))	printf("Ending the Cycle loop now\n");
+					if(CyFireCount < (CycleDuration[BufferIndex] - 1))	//printf("Ending the Cycle loop now\n");
 					if (STATE == EMR_STATE) 	break;
 					idle_st = ST_;
 					CS_LOGIC(CyFireCount);
@@ -1887,7 +1952,7 @@ void REAL_Mode_Run(){
 					float actual_mm = (float)getLVDTpos();
 					SAFETY_CHECK(actual_mm);
 					SENSOR_SAFETY_CHECK(sv);
-					
+
 					/* ---- First sample initialization ---- */
 					if (first_sample)
 					{
@@ -1937,12 +2002,12 @@ void REAL_Mode_Run(){
 					while (STATE != RUNNING_STATE)
 					{
 						clock_gettime(CLOCK_MONOTONIC,&time_cs);
-						printf("Inside cycle strop state\n");
+						//printf("Inside cycle strop state\n");
 						if(temp_iter%10 == 9)
 						{
 							std::string json = build_json(mqtt_buf);
 							publish_mqtt(json);
-							temp_iter = 0;
+							//temp_iter = 0;
 						}
 
 						load_data_to_mqtt_buffer_st(mqtt_buf, temp_iter%10);
@@ -1963,24 +2028,24 @@ void REAL_Mode_Run(){
 					prev_pos_stop = 0.0f;
 				}	
 
-		
+
 				if(STATE != RUNNING_STATE)	break;
 				clock_gettime(CLOCK_MONOTONIC,&end_tm);
 				//check_states();
 				if(LIMITER_MODE)	Limit_Checker(CyFireCount,min_mm,max_mm);
-					// Get gain from user input :
+				// Get gain from user input :
 #ifdef DYNAMIC_GAIN
-if((((Total_Amp + ST_) - max_mm) > 0.5) || (((Total_Amp*(-1) + ST_) - min_mm) > 0.5)) 
-{
-	//Additional of few gain values
-	//Pos Kp Addition is :: ((Total_Amp + ST_) - max_mm)/10
-	//Neg Kp Addition is :: ((Total_Amp*(-1) + ST_) - min_mm)/10
-	std::cout<< "pos Kp is ::"<< (Frequency_Hz/10 + ((Total_Amp + ST_) - max_mm)/10)<<"Neg Kp is ::"<< (Frequency_Hz/10 + ((Total_Amp*(-1) + ST_) - min_mm)/10)<<"\n";
-}
+				if((((Total_Amp + ST_) - max_mm) > 0.5) || (((Total_Amp*(-1) + ST_) - min_mm) > 0.5)) 
+				{
+					//Additional of few gain values
+					//Pos Kp Addition is :: ((Total_Amp + ST_) - max_mm)/10
+					//Neg Kp Addition is :: ((Total_Amp*(-1) + ST_) - min_mm)/10
+					std::cout<< "pos Kp is ::"<< (Frequency_Hz/10 + ((Total_Amp + ST_) - max_mm)/10)<<"Neg Kp is ::"<< (Frequency_Hz/10 + ((Total_Amp*(-1) + ST_) - min_mm)/10)<<"\n";
+				}
 
 #endif
-					GAIN_TABLE();
-					gain_update();
+				GAIN_TABLE();
+				gain_update();
 			}
 			else {
 				printf("Peak reset\n");
@@ -1989,14 +2054,13 @@ if((((Total_Amp + ST_) - max_mm) > 0.5) || (((Total_Amp*(-1) + ST_) - min_mm) > 
 				{
 
 					if(STATE != RUNNING_STATE)	break;
-					
 					if (!SENSOR_SAFETY_CHECK(sv))
-					  {
-   						STATE = EMR_STATE;
-    						//ProcessAlarm();
-				                break;   // EXIT LOOP
-					   }
-					   
+					{
+						STATE = EMR_STATE;
+						//ProcessAlarm();
+						break;   // EXIT LOOP
+					}
+
 					CS_LOGIC_CONSTANT(sv);
 					if(LVDT_ZERO)
 					{
@@ -2042,6 +2106,7 @@ if((((Total_Amp + ST_) - max_mm) > 0.5) || (((Total_Amp*(-1) + ST_) - min_mm) > 
 			//LIMT_COUNTER_DATA++;
 			(mqtt_buf == 0)? mqtt_buf = 1:mqtt_buf = 0;
 			//std::cout<<"OUT OF FIRING COUNT------------------------------------------------------\n";
+
 			if(COUNTER_START && !COUNTER_RUNNING)
 			{
 				COUNTER_RUNNING   = true;
@@ -2051,10 +2116,10 @@ if((((Total_Amp + ST_) - max_mm) > 0.5) || (((Total_Amp*(-1) + ST_) - min_mm) > 
 			if(COUNTER_RUNNING)
 			{
 				RUN_COUNTER_DATA++;
-				//std::cout<<"\tRUN_COUNTER_DATA"<<RUN_COUNTER_DATA<<"/n";
+				std::cout<<"\tRUN_COUNTER_DATA"<<RUN_COUNTER_DATA<<"/n";
 				if(RUN_COUNTER_DATA == FINAL_COUNT_DATA || STATE == STOP_STATE )
 				{
-					//std::cout<<"\tRUN_COUNTER_DATA"<<RUN_COUNTER_DATA<<"/n";
+					std::cout<<"\tRUN_COUNTER_DATA"<<RUN_COUNTER_DATA<<"/n";
 					COUNTER_RUNNING	= false;
 				}
 			}

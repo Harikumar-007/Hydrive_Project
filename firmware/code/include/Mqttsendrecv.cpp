@@ -467,6 +467,43 @@ void MyCallback::action_parser(std::string json_val){
 				LVDT_ZERO	=	true;
 			}
 		}
+		if(pair.first == "dis_pu_minus")
+		{
+			if(pair.second == "")
+			{
+				DIS_PU_MINUS = false;
+			}else{
+				DIS_PU_MINUS = true;
+			}
+		}
+		if(pair.first == "dis_lu_plus")
+		{
+			if(pair.second == "")
+			{
+				DIS_LU_PLUS = false;
+			}else{
+				DIS_LU_PLUS = true;
+			}
+		}
+		if(pair.first == "dis_pu_plus")
+		{
+			if(pair.second == "")
+			{
+				DIS_PU_PLUS = false;
+			}else{
+				DIS_PU_PLUS = true;
+			}
+		}
+		if(pair.first == "dis_lu_minus")
+		{
+			if(pair.second == "")
+			{
+				DIS_LU_MINUS = false;
+			}else{
+
+				DIS_LU_MINUS = true;
+			}
+		}
 		
 		if(pair.first == "lc_data")
 		{
@@ -516,14 +553,14 @@ void MyCallback::action_parser(std::string json_val){
 			if(pair.second == "True")
 			{
 				COUNTER_START = true;
-				RUN_COUNTER_DATA = 0;
+				//RUN_COUNTER_DATA = 0;
 			}
 			if(pair.second == "False")
 			{
 				std::cout<<"Counter False\n";
 				COUNTER_START = false;
 				COUNTER_RUNNING = false;
-				RUN_COUNTER_DATA = 0;
+				//RUN_COUNTER_DATA = 0;
 			}
 		}
 		if(pair.first.find("LVDT_User_gain") != std::string::npos)

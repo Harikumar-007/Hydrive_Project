@@ -199,6 +199,13 @@ extern float			LC_User_gain;
 
 
 
+extern bool			DIS_LU_PLUS;
+extern bool			DIS_PU_PLUS;
+extern bool			DIS_LU_MINUS;
+extern bool			DIS_PU_MINUS;
+
+
+
 extern boost::math::interpolators::cardinal_cubic_b_spline<float> spline_AC;
 
 extern STATE_t		        STATE;	
