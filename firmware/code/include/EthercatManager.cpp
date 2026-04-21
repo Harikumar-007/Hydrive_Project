@@ -1198,7 +1198,7 @@ void Temperature()
 	{
     		Oil_Temperature = ON_M;
     		STATE = EMR_STATE;
-   		 SET_EMR = true;
+   		//SET_EMR = true;
 		printf("\n HIGH TEMP → EMR\n");
 	}
       else if (temperature < 53.0f && Oil_Temperature == ON_M)

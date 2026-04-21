@@ -641,7 +641,7 @@ static int get_step_from_error(float error, float amplitude)
 	float x = sqrtf(fabsf(error) / (1.5f * fabsf(amplitude)));
 	int step = (int)(x * 100.0f);
 	if (step < 1)   step = 1;
-	if (step > 10)   step = 10;
+	if (step > 10)   step = 30;
 	std::cout<<"step ="<<step<<"\n";
 	return step;
 }

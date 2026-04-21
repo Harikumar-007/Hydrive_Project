@@ -186,8 +186,9 @@ std::string ethercat_to_str(EtherCAT_t ethcat)
 }
 
 std::string emr_updater(){
-	if(STATE == EMR_STATE)
-	{
+	if(STATE == EMR_STATE && (Oil_Filter != ON_M && Oil_Level != ON_M && Oil_Temperature != ON_M && Oil_Current != ON_M &&Error_SW != ON_M))
+	{ 
+		printf("EMR\n");
 		return "ON";
 	}
 	else
@@ -347,6 +348,7 @@ void Mqttsendrecv::device_status()
 		"\",\"EL3356\":\""+ beckhoff_to_str(EL3356_Status) +
                 "\",\"LC_Value\":\"" + std::to_string(getLoad()) +
                 "\",\"ST\":\"" + std::to_string(idle_st) +
+		 "\",\"DY\":\"" + std::to_string(Amp) +
 		"\"}";
 
 		client_.publish("sensors/status", devicestatus);
