@@ -786,22 +786,34 @@ void IDLE_Ethercat_Check()
 		EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
 		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
 	}
-	if(MOTOR_OFF_SIG && STATE == EMR_STATE){
+	//if(MOTOR_OFF_SIG && (STATE == IDLE_STATE || STATE == EMR_STATE)){
+	if(MOTOR_OFF_SIG){
 
 		MOTOR_OFF_SIG = false;
 		STATE = IDLE_STATE;
 		digi_out = (digi_out & (~252));  // clear bits 2..7
-		di_out &= ~32;
-		di_out &= ~16;
-		di_out &= ~64;
-		di_out &= ~128;
-		printf("\n ....................splenoid 2 & 1 after pressure up and Motor off state..............\n");
-		printf("RST EMR\n");
-		Oil_Filter     = OFF_M;
-		Oil_Level      = OFF_M;
-		Oil_Temperature= OFF_M;
-		Oil_Current    = OFF_M;
-		Error_SW       = OFF_M;
+			
+		digi_out = 0;
+		digi_out &= ~1;        
+		di_out 	 &= ~64;
+	        di_out   &= ~16;	
+		printf("Motor off \n");
+
+		digi_out &= ~2;     // bit1 = 1
+		di_out   &= ~128;
+		di_out   &= ~32;
+		printf("Pressure off \n");
+
+		//printf("\n ....................splenoid 2 & 1 after pressure up and Motor off state..............\n");
+		printf("RST || Idle state\n");
+
+		Motor 		= OFF_M;
+		Pressure	= OFF_M;
+		Oil_Filter     	= OFF_M;
+		Oil_Level      	= OFF_M;
+		Oil_Temperature	= OFF_M;
+		Oil_Current    	= OFF_M;
+		Error_SW       	= OFF_M;
 
 		EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
 		di_out = 4;
