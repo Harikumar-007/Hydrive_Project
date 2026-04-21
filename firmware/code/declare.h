@@ -40,7 +40,7 @@ float			LC_User_gain	=	0.1;
 
 
 
-
+bool                    PV_Status       =       0;
 bool			DIS_LU_PLUS 	= 	false;
 bool			DIS_PU_PLUS 	= 	false;
 bool			DIS_LU_MINUS 	= 	false;

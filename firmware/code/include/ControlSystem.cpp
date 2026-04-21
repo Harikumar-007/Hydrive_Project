@@ -2121,7 +2121,9 @@ void REAL_Mode_Run(){
 				{
 					std::cout<<"\tRUN_COUNTER_DATA"<<RUN_COUNTER_DATA<<"/n";
 					COUNTER_RUNNING	= false;
+					PV_Status	= 1;
 				}
+				else PV_Status	= 0;
 			}
 
 			if(UpdatedBuffindex)

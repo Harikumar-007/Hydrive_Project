@@ -348,8 +348,11 @@ void Mqttsendrecv::device_status()
 		"\",\"EL3356\":\""+ beckhoff_to_str(EL3356_Status) +
                 "\",\"LC_Value\":\"" + std::to_string(getLoad()) +
                 "\",\"ST\":\"" + std::to_string(idle_st) +
-		 "\",\"DY\":\"" + std::to_string(Amp) +
-		"\"}";
+		"\",\"DY\":\"" + std::to_string(Amp) +
+		//"\",\"PV_Count\":\""+ PV_Status +
+		 "\",\"PV_Count\":\"" + std::to_string(PV_Status) +
+
+		 "\"}";
 
 		client_.publish("sensors/status", devicestatus);
 }
@@ -562,6 +565,7 @@ void MyCallback::action_parser(std::string json_val){
 				std::cout<<"Counter False\n";
 				COUNTER_START = false;
 				COUNTER_RUNNING = false;
+				//PV_Status = 0;
 				//RUN_COUNTER_DATA = 0;
 			}
 		}
