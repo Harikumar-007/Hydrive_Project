@@ -248,7 +248,7 @@ double getValue(int mm, int hz)
 
 
 
-constexpr double LUT_LC[51][11] = {
+/*constexpr double LUT_LC[51][11] = {
 	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 0 N
 	{NAN, -0.4, -0.6, -0.821, -1.1, -0.789, NAN, NAN, NAN, NAN, NAN}, // 1 N
 	{NAN, -0.514, -0.699, -0.891, -1.1, NAN, NAN, NAN, NAN, NAN, NAN}, // 2 N
@@ -300,10 +300,23 @@ constexpr double LUT_LC[51][11] = {
 	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 48 N
 	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 49 N
 	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN} // 50 N
+};*/
+constexpr double LUT_LC[11][16] = {
+	{NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN}, // 0 KN
+	{NAN, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1}, // 1 KN
+	{NAN, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1}, // 2 KN
+	{NAN, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1}, // 3 KN
+	{NAN, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1}, // 4 KN
+	{NAN, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1}, // 5 KN
+	{NAN, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1}, // 6 KN
+	{NAN, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1}, // 7 KN
+	{NAN, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1}, // 8 KN
+	{NAN, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1}, // 9 KN
+	{NAN, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1}  // 10 KN
 };
 
 double getLCValue(int force, int hz) {
-	if (force < 0 || force > 50 || hz < 0 || hz > 10)
+	if (force < 0 || force > 10 || hz < 0 || hz > 10)
 		return NAN;
 	// std::cout << "\t" << "Force = " << force << "N, Hz = " << hz<< ", Gain = " << LUT_LC[force][hz] << "\n";
 	return LUT_LC[force][hz];
@@ -1114,9 +1127,223 @@ int16_t LVDT_PID(float SV)
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+// ===== Force Control Variables =====
+float wave_integral_lc = 0.0f;
+int first_call_lc = 1;
+struct timespec prev_ts_lc;
+float prev_sv_sign_lc = 0.0f;
+float peak_max_lc = -1e9f;
+float peak_min_lc =  1e9f;
+int nModificatorIndex_LC_Pos = 0;
+int nModificatorIndex_LC_Neg = 0;
+int lc_pos_locked = 0;
+int lc_neg_locked = 0;
+int lc_pos_good_count = 0;
+int lc_neg_good_count = 0;
+float prev_amp_lc_pos = 0.0f;
+float prev_amp_lc_neg = 0.0f;
 
+float osc_window_max_lc = -1e9f;
+float osc_window_min_lc =  1e9f;
+float osc_prev_amplitude_lc = 0.0f;
+int   osc_growth_count_lc   = 0;
+float prev_sv_for_phase_lc = 0.0f;
+float prev_act_for_phase_lc = 0.0f;
+float sv_zero_cross_time_lc = 0.0f;
+float act_zero_cross_time_lc = 0.0f;
+float elapsed_time_lc = 0.0f;
+
+static void update_peak_lc(float value)
+{
+	if (value > peak_max_lc) peak_max_lc = value;
+	if (value < peak_min_lc) peak_min_lc = value;
+}
+
+static void reset_peak_lc(void)
+{
+	peak_max_lc = -1e9f;
+	peak_min_lc =  1e9f;
+}
+
+static void osc_update_window_lc(float value)
+{
+	if (value > osc_window_max_lc) osc_window_max_lc = value;
+	if (value < osc_window_min_lc) osc_window_min_lc = value;
+}
+
+static void osc_evaluate_amplitude_growth_lc(void)
+{
+	float An = (osc_window_max_lc - osc_window_min_lc) / 2.0f;
+
+	if (osc_prev_amplitude_lc > 0.0f)
+	{
+		float Rn = (An - osc_prev_amplitude_lc) / osc_prev_amplitude_lc;
+
+		if (Rn >= 0.02f)
+		{
+			osc_growth_count_lc++;
+			if (osc_growth_count_lc >= 10)
+			{
+				AmplitudeGrowthFlag = 1;
+			}
+		}
+		else
+		{
+			osc_growth_count_lc = 0;
+		}
+	}
+	osc_prev_amplitude_lc = An;
+
+	osc_window_max_lc = -1e9f;
+	osc_window_min_lc =  1e9f;
+}
+
+static void osc_determine_lc(void)
+{
+	if (AmplitudeGrowthFlag || PhaseDifferenceFlag)
+		OscillationFlag = 1;
+	else
+		OscillationFlag = 0;
+}
+
+static float get_Ksp_LC_Pos(void)
+{
+	return KSP_BASE * aKpKiModificator[nModificatorIndex_LC_Pos + 150];
+}
+
+static float get_Ksp_LC_Neg(void)
+{
+	return KSP_BASE * aKpKiModificator[nModificatorIndex_LC_Neg + 150];
+}
 
 int16_t LC_PID(float SV)
+{
+      /*	float act   = getLoad();  // Return the Kilo newton value in ECATman.cpp
+	float error = SV - act; */
+	struct timespec now_ts;
+
+	if (first_call_lc)
+	{
+		init_modificator_table();
+		clock_gettime(CLOCK_MONOTONIC, &prev_ts_lc);
+		first_call_lc = 0;
+	}
+
+	clock_gettime(CLOCK_MONOTONIC, &now_ts);
+
+	double dt = (now_ts.tv_sec  - prev_ts_lc.tv_sec) +
+		(now_ts.tv_nsec - prev_ts_lc.tv_nsec) / 1e9;
+	prev_ts_lc = now_ts;
+
+	if (bTestStopFlag)
+	{
+		return 0;
+	}
+
+	float Act = getLoad(); // Force feedback in KN
+
+	update_peak_lc(Act);
+	osc_update_window_lc(Act);
+
+	elapsed_time_lc += (float)dt;
+
+	if (prev_sv_for_phase_lc < 0.0f && SV >= 0.0f)
+		sv_zero_cross_time_lc = elapsed_time_lc;
+
+	if (prev_act_for_phase_lc < 0.0f && Act >= 0.0f)
+		act_zero_cross_time_lc = elapsed_time_lc;
+
+	prev_sv_for_phase_lc  = SV;
+	prev_act_for_phase_lc = Act;
+
+	float Ksp = (SV >= ST_) ? get_Ksp_LC_Pos() : get_Ksp_LC_Neg();
+	float adjusted_SV = ST_ + (SV - ST_) * Ksp;
+
+	float error = adjusted_SV - Act;
+	float deadband = fabs(SV) * 0.01f;
+	if (deadband < 0.005f) {
+		deadband = 0.005f;   // For the Little Load values deadband
+	}
+
+	if (fabs(error) < deadband) {
+		error = 0.0f;
+	}
+	/*static double integral = 0.0;
+	//integral += error;
+	total_error = total_error + error;
+	diff_error = error - prev_error;
+	prev_error = error;
+	//double out = kp * error + ki * integral + kd * diff_error;*/
+	wave_integral_lc += error * 0.001; // dt is approx 1ms
+	double new_kp = getLCValue((int)Total_Amp, (int)Frequency_Hz);
+	if (!isnan(new_kp))
+	{
+		kp = new_kp;
+	}
+	else
+	{
+		//kp = -0.761;
+		kp = -0.1;
+	}
+	
+	// Base integral gain for 10KN force control to remove steady state error
+	float lc_ki = -0.01;
+	/*integral += error * 0.001; // dt is 1ms
+	// Integral anti-windup (limits integral contribution to 10V)
+	if (integral > 10.0) integral = 10.0;
+	if (integral < -10.0) integral = -10.0;
+	//double out = kp * error;
+	double out = kp * error + lc_ki * integral;*/
+	float kp_eff = kp * sqrtf(Frequency_Hz);
+	float ki_eff = lc_ki * Frequency_Hz;
+
+	//kp_eff = 0.05;
+	//ki_eff =0;
+	float out = kp_eff * error + ki_eff * wave_integral_lc;
+
+	// Anti-windup
+	if (out > 10.0f)  { out = 10.0f;  wave_integral_lc -= error * (float)dt; }
+	if (out < -10.0f) { out = -10.0f; wave_integral_lc -= error * (float)dt; }
+
+	int zero_cross = (prev_sv_sign_lc < ST_ && SV >= ST_);
+	prev_sv_sign_lc = SV;
+	if (zero_cross)
+	{
+		float pos_peak = peak_max_lc;
+		float neg_peak = peak_min_lc;
+
+		update_index_with_lock(&nModificatorIndex_LC_Pos, pos_peak, Val_UL, &lc_pos_locked, &lc_pos_good_count, &prev_amp_lc_pos, "LC_Pos");
+		update_index_with_lock(&nModificatorIndex_LC_Neg, neg_peak, Val_LL, &lc_neg_locked, &lc_neg_good_count, &prev_amp_lc_neg, "LC_Neg");
+
+		check_gain_limit(nModificatorIndex_LC_Pos, pos_peak, Val_UL, "LC_Pos_Pos");
+		check_gain_limit(nModificatorIndex_LC_Neg, neg_peak, Val_LL, "LC_Pos_Neg");
+
+		osc_evaluate_amplitude_growth_lc();
+		osc_determine_lc();
+
+		reset_peak_lc();
+	}
+	if (feedback_file == "Force")
+	{
+		float pos = getLVDTpos();
+
+		// Do not allow actuator to move below 0 mm
+		if (pos <= 0.0f)
+		{
+			// If positive voltage causes negative motion,
+			// block that direction
+			if (out > 0.0f)
+				out = 0.0f;
+		}
+	}
+	if (out > 10.0) out = 10.0;
+	if (out < -10.0) out = -10.0;
+	printf("Exp:%.2f Act:%.2f Out:%.2f\n",SV,Act,out);
+	return  Voltage_to_raw(out);
+
+}
+
+/*int16_t LC_PID(float SV)
 {
 	float act   = getLoad();
 	float error = SV - act; 
@@ -1155,7 +1382,7 @@ int16_t LC_PID(float SV)
 	int16_t ao = Voltage_to_raw(out);
 	return ao;
 
-}
+}*/
 /*
    int16_t LC_PID(float SV_N)
    {
@@ -1591,11 +1818,20 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 void SAFETY_CHECK(float actual_mm)
 {
 	//if((actual_mm < -11.5f) || (actual_mm > 11.5f))
-	if((actual_mm < -52.0f) || (actual_mm > 52.f))
+	if((actual_mm < -48.0f) || (actual_mm > 48.f))
 	{
 		//ENTER_EMR();
 		//Position_PI(0);
 		std::cout<<"\tactual_mm"<<actual_mm<<"\n";
+		STATE = EMR_STATE;
+	}
+}
+void FORCE_SAFETY_CHECK(float actual_kn)
+{
+	if(actual_kn >= 4.25f || actual_kn <= -4.25f)
+	{
+		std::cout<<"\tForce Exceeds above 4.5 is danger  (4.5 KN)! actual_kn = "<<actual_kn<<"\n";
+		Alarm_code = FOR002;
 		STATE = EMR_STATE;
 	}
 }
@@ -1951,6 +2187,9 @@ void REAL_Mode_Run(){
 					}
 					float actual_mm = (float)getLVDTpos();
 					SAFETY_CHECK(actual_mm);
+					if (feedback_file == "Force") {
+						FORCE_SAFETY_CHECK((float)getLoad());
+					}
 					SENSOR_SAFETY_CHECK(sv);
 
 					/* ---- First sample initialization ---- */
