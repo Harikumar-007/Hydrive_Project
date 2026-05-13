@@ -157,7 +157,7 @@ static bool last_lvdt_state = false;
 
 static ec_pdo_entry_info_t el3356_pdo_entries[] = {
 	{0x6000, 0x01, 16},   // Status word
-	{0x6000, 0x11, 32},   // Measured value (signed)
+	{0x6000, 0x12, 32},   // Measured value (signed)
 };
 
 static ec_pdo_info_t el3356_pdos[] = {
@@ -245,7 +245,7 @@ const ec_pdo_entry_reg_t domain_regs[] = {
 	{0, 6, 0x00000002, 0x07d83052, 0x7000, 0x01, &Servo_pin, 0},
 
 	/*************** SLAVE 10 — EL3356 — Load Cell ***************/
-	{0, 9, 0x00000002, 0x0d1c3052, 0x6000, 0x11, &load_cell_val, 0},
+	{0, 9, 0x00000002, 0x0d1c3052, 0x6000, 0x12, &load_cell_val, 0},
 	{0, 9, 0x00000002, 0x0d1c3052, 0x6000, 0x01, &load_cell_status, 0},
 	{}
 };
@@ -1277,8 +1277,15 @@ float getLoad()
 //	return ((float)(LC_Raw - LOAD_CELL_ZERO_OFFSET)) * LOAD_CELL_N_PER_COUNT;
 	//int32_t raw = EC_READ_S32(domain1_pd + load_cell_val);
         //float force = ((float)(raw - LOAD_CELL_ZERO_OFFSET)) * LOAD_CELL_N_PER_COUNT;
+	//printf(" Load cell value is  = %d \n",((EC_READ_S32(domain1_pd + load_cell_val)*1)));
+	
 	//printf(" Load cell value is  = %f \n",roundf((EC_READ_S32(domain1_pd + load_cell_val)*9.81*2) * 100.0f) / (100.0f*1000.0f));
-        return (float)(roundf((EC_READ_S32(domain1_pd + load_cell_val)*9.81*2) * 100.0f) / (100.0f*1000.0f));
+	//return (float)(roundf((EC_READ_S32(domain1_pd + load_cell_val)*9.81*2) * 100.0f) / (100.0f*1000.0f));
+
+	//std::cout <<" Load cell value is  =  "<<(float)((float)((EC_READ_S32(domain1_pd + load_cell_val)) *(-1.0f) ))<<"\n";
+	float Load_val = (float)EC_READ_S32(domain1_pd + load_cell_val);
+	printf("Loadval:%.2f\n",Load_val);
+        return (float)((float)(EC_READ_S32(domain1_pd + load_cell_val)))*(-1.0f);
 }
 
 /*float getLoad_N()

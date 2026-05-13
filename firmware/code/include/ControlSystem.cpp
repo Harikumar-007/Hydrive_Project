@@ -1216,10 +1216,11 @@ static float get_Ksp_LC_Neg(void)
 	return KSP_BASE * aKpKiModificator[nModificatorIndex_LC_Neg + 150];
 }
 
+/*
 int16_t LC_PID(float SV)
 {
-      /*	float act   = getLoad();  // Return the Kilo newton value in ECATman.cpp
-	float error = SV - act; */
+      //	float act   = getLoad();  // Return the Kilo newton value in ECATman.cpp
+	float error = SV - act;
 	struct timespec now_ts;
 
 	if (first_call_lc)
@@ -1268,12 +1269,12 @@ int16_t LC_PID(float SV)
 	if (fabs(error) < deadband) {
 		error = 0.0f;
 	}
-	/*static double integral = 0.0;
+	//static double integral = 0.0;
 	//integral += error;
 	total_error = total_error + error;
 	diff_error = error - prev_error;
 	prev_error = error;
-	//double out = kp * error + ki * integral + kd * diff_error;*/
+	//double out = kp * error + ki * integral + kd * diff_error;
 	wave_integral_lc += error * 0.001; // dt is approx 1ms
 	double new_kp = getLCValue((int)Total_Amp, (int)Frequency_Hz);
 	if (!isnan(new_kp))
@@ -1288,12 +1289,12 @@ int16_t LC_PID(float SV)
 	
 	// Base integral gain for 10KN force control to remove steady state error
 	float lc_ki = -0.01;
-	/*integral += error * 0.001; // dt is 1ms
+	//integral += error * 0.001; // dt is 1ms
 	// Integral anti-windup (limits integral contribution to 10V)
 	if (integral > 10.0) integral = 10.0;
 	if (integral < -10.0) integral = -10.0;
 	//double out = kp * error;
-	double out = kp * error + lc_ki * integral;*/
+	double out = kp * error + lc_ki * integral;
 	float kp_eff = kp * sqrtf(Frequency_Hz);
 	float ki_eff = lc_ki * Frequency_Hz;
 
@@ -1342,6 +1343,7 @@ int16_t LC_PID(float SV)
 	return  Voltage_to_raw(out);
 
 }
+*/
 
 /*int16_t LC_PID(float SV)
 {
@@ -1383,95 +1385,48 @@ int16_t LC_PID(float SV)
 	return ao;
 
 }*/
-/*
-   int16_t LC_PID(float SV_N)
-   {
-   static float integral = 0.0f;
-   static float prev_error = 0.0f;
 
-   float actual = getLoad() * 9.81f;
+int16_t LC_PID(float SV_N)
+{
+	static float integral = 0.0f;
+	static float prev_error = 0.0f;
 
-   float error = SV_N - actual;
-   if (fabs(error) < 0.2f) {
-   error = 0.0f;
-   }
-   float kp_lc = -0.01;
-   float ki_lc = 0.0;
-   float kd_lc = 0.0;
+	float actual = getLoad();
 
-   integral += error * DT;
+	float error = SV_N - actual;
+	/*
+	if (fabs(error) < 0.2f) {
+		error = 0.0f;
+	}
+	*/
+	float kp_lc = 0.01;
+	float ki_lc = 0.00;
+	float kd_lc = 0.0;
 
-   const float I_MAX = 10.0f;
-   if (integral > I_MAX) integral = I_MAX;
-   if (integral < -I_MAX) integral = -I_MAX;
+	integral += error * 0.01;
 
-   float derivative = (error - prev_error) / DT;
-   prev_error = error;
+	const float I_MAX = 10.0f;
 
-   float out_v = kp_lc * error + ki_lc * integral + kd_lc * derivative;
-   std::cout<<"\tout_v"<<out_v<<"\n";
+	if (integral > I_MAX) integral = I_MAX;
+	if (integral < -I_MAX) integral = -I_MAX;
 
-   if (out_v > 10.0f) out_v = 10.0f;
-   if (out_v < -10.0f) out_v = -10.0f;
+	float derivative = (error - prev_error) / 0.01;
+	prev_error = error;
 
-//int16_t ao_raw = Voltage_to_raw(out_v);
-int16_t ao_raw = Voltage_to_raw(0);
+	float out_v = kp_lc * error + ki_lc * integral + kd_lc * derivative;
+	//std::cout<<"\tout_v"<<out_v<<"\n";
 
-printf("LC_PID: SV=%.1f N | Actual=%.1f N | Err=%.1f N | Out=%.3f V | Raw=%d\n", SV_N, actual, error, out_v, ao_raw);
-return ao_raw;
-//return 0;
+	if (out_v > 10.0f) out_v = 10.0f;
+	if (out_v < -10.0f) out_v = -10.0f;
+
+	int16_t ao_raw = Voltage_to_raw(out_v);
+
+	printf("LC_PID: SV=%.1f N | Actual=%.1f N | Err=%.1f N | Out=%.3f V | Raw=%d\n", SV_N, actual, error, out_v, ao_raw);
+
+	return ao_raw;
 }
-*/
 
-/*
-   int16_t LVDT_PID(float SV)
-   {
-   static float integral  = 0.0f;
-   static float prev_pos  = 0.0f;
-   static float prev_ref  = 0.0f;
-   static float dpos_filt = 0.0f;
 
-   const float dt = 0.001f;
-
-// * ---- sine reference parameters (MUST MATCH GENERATOR) ---- 
-const float A = 5.0f;
-const float f = 2.0f;
-const float ref_vel_max = A * 2.0f * 3.1415926f * f;
-
-float pos   = (float)getLVDTpos();
-float error = SV - pos;
-
-// * ---- integral ---- 
-integral += error * dt;
-if (integral > 20.0f)  integral = 20.0f;
-if (integral < -20.0f) integral = -20.0f;
-
-// ---- derivative on measurement ---- 
-float dpos = (pos - prev_pos) / dt;
-
-// LPF 
-const float alpha = 0.1f;
-dpos_filt = alpha * dpos + (1.0f - alpha) * dpos_filt;
-
-// ---- velocity feed-forward (NORMALIZED) ---- 
-float ref_vel = (SV - prev_ref) / dt;
-//	float ff = kff * (ref_vel / ref_vel_max);
-float ff = kff * (ref_vel / ref_vel_max) * ff_gain;
-
-// ---- control output ---- 
-float out = kp  * error + ki  * integral - kd  * dpos_filt + ff;
-
-if (out > 10.0f)  out = 10.0f;
-if (out < -10.0f) out = -10.0f;
-
-prev_pos = pos;
-prev_ref = SV;
-
-printf("\nExpected=%8.3f Actual=%8.3f Error=%8.3f AO=%f\n", SV,pos,error,out);
-
-return Voltage_to_raw(out);
-}
-*/
 float Ceiling_limit(float value)
 {
 	return roundf(value * 100.0f) / 100.0f;
@@ -1636,6 +1591,7 @@ void load_data_to_mqtt_buffer(int mqtt_buf,int no_count,int CyFireCount)
 	}
 	d_dt.push(CV_Angle[BufferIndex][CyFireCount]);
 	Displacement[mqtt_buf][no_count] = d_dt.front();d_dt.pop();
+	//Displacement[mqtt_buf][no_count] = CV_Angle[BufferIndex][CyFireCount];
 
 	Force[mqtt_buf][no_count] = getLoad();
 }
@@ -1828,7 +1784,7 @@ void SAFETY_CHECK(float actual_mm)
 }
 void FORCE_SAFETY_CHECK(float actual_kn)
 {
-	if(actual_kn >= 4.25f || actual_kn <= -4.25f)
+	if(actual_kn >= 14.25f || actual_kn <= -14.25f)
 	{
 		std::cout<<"\tForce Exceeds above 4.5 is danger  (4.5 KN)! actual_kn = "<<actual_kn<<"\n";
 		Alarm_code = FOR002;
