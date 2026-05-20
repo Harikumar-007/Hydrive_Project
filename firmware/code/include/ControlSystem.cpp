@@ -1399,31 +1399,31 @@ int16_t LC_PID(float SV_N)
 		error = 0.0f;
 	}
 	*/
-	float kp_lc = 0.01;
-	float ki_lc = 0.00;
+	float kp_lc = 0.15;
+	float ki_lc = 0.01;
 	float kd_lc = 0.0;
 
-	integral += error * 0.01;
+	integral += error * DT;
 
-	const float I_MAX = 10.0f;
-
+	const float I_MAX = 5.0f;
 	if (integral > I_MAX) integral = I_MAX;
 	if (integral < -I_MAX) integral = -I_MAX;
 
-	float derivative = (error - prev_error) / 0.01;
+	float derivative = (error - prev_error) / DT;
 	prev_error = error;
 
-	float out_v = kp_lc * error + ki_lc * integral + kd_lc * derivative;
-	//std::cout<<"\tout_v"<<out_v<<"\n";
+	printf("kp_lc:%.2f,error:%.2f\n out:%.2f\n",kp_lc,error,kp_lc*error);
+	float out_v = kp_lc * error + ki_lc * integral ; //+ kd_lc * derivative;
 
 	if (out_v > 10.0f) out_v = 10.0f;
 	if (out_v < -10.0f) out_v = -10.0f;
 
 	int16_t ao_raw = Voltage_to_raw(out_v);
+	//int16_t ao_raw = Voltage_to_raw(0);
 
 	printf("LC_PID: SV=%.1f N | Actual=%.1f N | Err=%.1f N | Out=%.3f V | Raw=%d\n", SV_N, actual, error, out_v, ao_raw);
-
 	return ao_raw;
+	//return 0;
 }
 
 
@@ -1431,19 +1431,6 @@ float Ceiling_limit(float value)
 {
 	return roundf(value * 100.0f) / 100.0f;
 }
-
-/*
-   int16_t LC_PID(float SV)
-   {
-//std::cout<<"SV ::"<<SV;
-SV = Ceiling_limit((SV/10)*3275);
-float error = SV - getLoad();
-total_error =total_error + error;
-diff_error = error - prev_error;
-prev_error =error; 
-return (kp*error + ki*total_error*DT + kd*diff_error/DT);
-}
-*/
 
 int16_t PID_Controller(float SV)
 {
@@ -2119,7 +2106,7 @@ void REAL_Mode_Run(){
 					idle_st = ST_;
 					CS_LOGIC(CyFireCount);
 					float sv = CV_Angle[BufferIndex][CyFireCount];
-					SENSOR_SAFETY_CHECK(sv);
+					//SENSOR_SAFETY_CHECK(sv);
 					if (feedback_file == "Distance")
 					{
 						float actual_mm = ((float)getLVDT()/3275.0f) * 5.0f;
@@ -2142,11 +2129,13 @@ void REAL_Mode_Run(){
 						}
 					}
 					float actual_mm = (float)getLVDTpos();
+					/*
 					SAFETY_CHECK(actual_mm);
 					if (feedback_file == "Force") {
 						FORCE_SAFETY_CHECK((float)getLoad());
 					}
-					SENSOR_SAFETY_CHECK(sv);
+					*/
+					//SENSOR_SAFETY_CHECK(sv);
 
 					/* ---- First sample initialization ---- */
 					if (first_sample)
@@ -2209,7 +2198,7 @@ void REAL_Mode_Run(){
 						float curr_pos = (float)getLVDTpos();
 
 						if (STATE == EMR_STATE) 	break;
-						if(temp_iter >= 2000)		break;
+						if(temp_iter >= 100)		break;
 						if (prev_pos_stop < ST_ && curr_pos >= ST_)
 						{
 							printf("ST_ Reached = %.3f, stopping test\n", ST_);
@@ -2249,12 +2238,14 @@ void REAL_Mode_Run(){
 				{
 
 					if(STATE != RUNNING_STATE)	break;
+					/*
 					if (!SENSOR_SAFETY_CHECK(sv))
 					{
 						STATE = EMR_STATE;
 						//ProcessAlarm();
 						break;   // EXIT LOOP
 					}
+					*/
 
 					CS_LOGIC_CONSTANT(sv);
 					if(LVDT_ZERO)
@@ -2267,7 +2258,7 @@ void REAL_Mode_Run(){
 					float actual_mm = (float)getLVDTpos();
 
 					SAFETY_CHECK(actual_mm);
-					SENSOR_SAFETY_CHECK(sv);
+					//SENSOR_SAFETY_CHECK(sv);
 
 					/*if (!Sensor_trigger(sv))
 					  {

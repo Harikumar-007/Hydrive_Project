@@ -127,6 +127,7 @@ static unsigned int lvdt_send        = 0;
 static unsigned int lvdt_set         = 0;
 
 static unsigned int load_cell_val    = 0;  // EL3356 Load Cell Value
+static unsigned int load_cell_float_val  = 0;  // EL3356 Load Cell Value
 static unsigned int load_cell_status = 0;
 static int32_t 	    LC_Raw           = 0;
 static uint16_t     LC_Status        = 0;
@@ -157,13 +158,17 @@ static bool last_lvdt_state = false;
 
 static ec_pdo_entry_info_t el3356_pdo_entries[] = {
 	{0x6000, 0x01, 16},   // Status word
-	{0x6000, 0x12, 32},   // Measured value (signed)
+	{0x6000, 0x11, 32},   // Measured value (signed int)
+	{0x6000, 0x12, 32},   // FLOAT value
 };
 
 static ec_pdo_info_t el3356_pdos[] = {
 	{0x1a00, 1, &el3356_pdo_entries[0]}, // Status PDO
-	{0x1a01, 1, &el3356_pdo_entries[1]}, // Value PDO
+	{0x1a01, 1, &el3356_pdo_entries[1]}, // INT Value PDO
+	{0x1a02, 1, &el3356_pdo_entries[2]}, // FLOAT PDO
+
 };
+
 /* -------- Load Cell Monitoring -------- */
 
 static ec_sdo_request_t *lc_ext_ref_req = NULL;
@@ -172,11 +177,12 @@ static bool loadcell_ext_ref_fault = false;
 static uint32_t lc_cycle_counter = 0;
 #define LC_SDO_CHECK_INTERVAL 500   // 500 ms (thread = 1 ms)
 static bool last_lc_state = false;
+
 static ec_sync_info_t el3356_syncs[] = {
-	{0, EC_DIR_OUTPUT, 0, NULL, EC_WD_DISABLE}, // SM0 Mailbox OUT
-	{1, EC_DIR_INPUT,  0, NULL, EC_WD_DISABLE}, // SM1 Mailbox IN
-	{2, EC_DIR_OUTPUT, 0, NULL, EC_WD_DISABLE}, // SM2 RxPDO (unused)
-	{3, EC_DIR_INPUT,  2, el3356_pdos, EC_WD_DISABLE}, // SM3 TxPDO
+	{0, EC_DIR_OUTPUT, 0, NULL, EC_WD_DISABLE}, 		// SM0 Mailbox OUT
+	{1, EC_DIR_INPUT,  0, NULL, EC_WD_DISABLE}, 		// SM1 Mailbox IN
+	{2, EC_DIR_OUTPUT, 0, NULL, EC_WD_DISABLE}, 		// SM2 RxPDO (unused)
+	{3, EC_DIR_INPUT,  3, el3356_pdos, EC_WD_DISABLE}, 	// SM3 TxPDO
 	{0xff}
 };  // EL3356 Sync manager
 
@@ -245,8 +251,9 @@ const ec_pdo_entry_reg_t domain_regs[] = {
 	{0, 6, 0x00000002, 0x07d83052, 0x7000, 0x01, &Servo_pin, 0},
 
 	/*************** SLAVE 10 — EL3356 — Load Cell ***************/
-	{0, 9, 0x00000002, 0x0d1c3052, 0x6000, 0x12, &load_cell_val, 0},
+	{0, 9, 0x00000002, 0x0d1c3052, 0x6000, 0x11, &load_cell_val, 0},
 	{0, 9, 0x00000002, 0x0d1c3052, 0x6000, 0x01, &load_cell_status, 0},
+	{0, 9, 0x00000002, 0x0d1c3052, 0x6000, 0x12, &load_cell_float_val, 0},
 	{}
 };
 
@@ -1274,18 +1281,11 @@ bool Lc_Check()
 }
 float getLoad()
 {
-//	return ((float)(LC_Raw - LOAD_CELL_ZERO_OFFSET)) * LOAD_CELL_N_PER_COUNT;
-	//int32_t raw = EC_READ_S32(domain1_pd + load_cell_val);
-        //float force = ((float)(raw - LOAD_CELL_ZERO_OFFSET)) * LOAD_CELL_N_PER_COUNT;
-	//printf(" Load cell value is  = %d \n",((EC_READ_S32(domain1_pd + load_cell_val)*1)));
-	
-	//printf(" Load cell value is  = %f \n",roundf((EC_READ_S32(domain1_pd + load_cell_val)*9.81*2) * 100.0f) / (100.0f*1000.0f));
-	//return (float)(roundf((EC_READ_S32(domain1_pd + load_cell_val)*9.81*2) * 100.0f) / (100.0f*1000.0f));
-
-	//std::cout <<" Load cell value is  =  "<<(float)((float)((EC_READ_S32(domain1_pd + load_cell_val)) *(-1.0f) ))<<"\n";
-	float Load_val = (float)EC_READ_S32(domain1_pd + load_cell_val);
-	printf("Loadval:%.2f\n",Load_val);
-        return (float)((float)(EC_READ_S32(domain1_pd + load_cell_val)))*(-1.0f);
+	float f_value = *((float *)(domain1_pd + load_cell_float_val));;
+	float LC_OUT = (f_value * -1.0f) ;
+	float  filtered_lc_val = Dist_EMAmovingAverage(LC_OUT,0.5);
+	//printf("LC_OUT:%.2f filtered_lc_val:%.2f\n",LC_OUT,filtered_lc_val);
+	return filtered_lc_val;
 }
 
 /*float getLoad_N()
