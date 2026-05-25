@@ -6,6 +6,8 @@
 
 #include <queue>
 
+#define LC_DT 0.01f
+
 #define TIME 0.001
 #define ERROR_DISTANCE -00.00
 #define valve_bias -0.00
@@ -795,44 +797,6 @@ static void update_index_with_lock(int *index, float peak,
 	}
 }
 
-/*
-   static void update_index(int *index, float peak, float amplitude)
-   {
-   float delta = calculate_delta(amplitude);
-   float error = amplitude - peak;
-
-   if (peak < amplitude - delta)
-   {
-   int step;
-   float error_mag = fabsf(error);
-
-   if      (error_mag > 10.0f) step = 10;
-   else if (error_mag > 5.0f)  step = 5;
-   else if (error_mag > 2.0f)  step = 3;
-   else if (error_mag > 1.0f)  step = 2;
-   else                        step = 1;
-
-   (*index) += step;
-   if (*index > INDEX_MAX) *index = INDEX_MAX;
-   printf("\t index += %d → %d\n", step, *index);
-   }
-   else if (peak > amplitude + delta)
-   {
-   float error_mag = fabsf(error);
-
-   int step;
-   if      (error_mag > 10.0f) step = 10;
-   else if (error_mag > 5.0f)  step = 5;
-   else if (error_mag > 2.0f)  step = 3;
-   else if (error_mag > 1.0f)  step = 2;
-   else                        step = 1;
-
-   (*index) -= step;
-   if (*index < INDEX_MIN) *index = INDEX_MIN;
-   printf("\t index -= %d → %d\n", step, *index);
-   }
-   }
-   */
 
 /* ============================================================
  * REQ-SAFE-001 – Safety Stop on Gain Limit Condition
@@ -1101,9 +1065,6 @@ int16_t LVDT_PID(float SV)
 		float neg_peak = peak_min;
 		//printf("peak=%.3f amp=%.3f error=%.3f delta=%.3f index=%d locked=%d\n", pos_peak, Total_Amp, Total_Amp - pos_peak, calculate_delta(Total_Amp), nModificatorIndex_Pos_Pos, pos_locked);
 
-		//update_index(&nModificatorIndex_Pos_Pos, pos_peak, Total_Amp);
-		//update_index(&nModificatorIndex_Pos_Neg, neg_peak, Total_Amp);
-
 		update_index_with_lock(&nModificatorIndex_Pos_Pos, pos_peak, Val_UL, &pos_locked, &pos_good_count, &prev_amp_pos, "Pos");
 		update_index_with_lock(&nModificatorIndex_Pos_Neg, neg_peak, Val_LL, &neg_locked, &neg_good_count, &prev_amp_neg, "Neg");
 
@@ -1216,134 +1177,107 @@ static float get_Ksp_LC_Neg(void)
 	return KSP_BASE * aKpKiModificator[nModificatorIndex_LC_Neg + 150];
 }
 
-/*
+
+
 int16_t LC_PID(float SV)
 {
-      //	float act   = getLoad();  // Return the Kilo newton value in ECATman.cpp
-	float error = SV - act;
-	struct timespec now_ts;
+    if (first_call_lc)
+    {
+        init_modificator_table();
+        first_call_lc = 0;
+    }
 
-	if (first_call_lc)
-	{
-		init_modificator_table();
-		clock_gettime(CLOCK_MONOTONIC, &prev_ts_lc);
-		first_call_lc = 0;
-	}
+    if (bTestStopFlag)
+    {
+        return 0;
+    }
 
-	clock_gettime(CLOCK_MONOTONIC, &now_ts);
+    /* Tunable gains — adjust manually */
+    float kp = 0.20f;
+    float ki = 0.0f;
 
-	double dt = (now_ts.tv_sec  - prev_ts_lc.tv_sec) +
-		(now_ts.tv_nsec - prev_ts_lc.tv_nsec) / 1e9;
-	prev_ts_lc = now_ts;
+    float Act = getLoad();   // kN
 
-	if (bTestStopFlag)
-	{
-		return 0;
-	}
+    /* ── Peak tracking ────────────────────────────────────── */
+    update_peak_lc(Act);
 
-	float Act = getLoad(); // Force feedback in KN
+    /* ── Oscillation window tracking ──────────────────────── */
+    osc_update_window_lc(Act);
 
-	update_peak_lc(Act);
-	osc_update_window_lc(Act);
+    /* ── Phase zero-cross tracking ────────────────────────── */
+    elapsed_time_lc += LC_DT;
 
-	elapsed_time_lc += (float)dt;
+    if (prev_sv_for_phase_lc  < 0.0f && SV  >= 0.0f)
+        sv_zero_cross_time_lc  = elapsed_time_lc;
+    if (prev_act_for_phase_lc < 0.0f && Act >= 0.0f)
+        act_zero_cross_time_lc = elapsed_time_lc;
 
-	if (prev_sv_for_phase_lc < 0.0f && SV >= 0.0f)
-		sv_zero_cross_time_lc = elapsed_time_lc;
+    prev_sv_for_phase_lc  = SV;
+    prev_act_for_phase_lc = Act;
 
-	if (prev_act_for_phase_lc < 0.0f && Act >= 0.0f)
-		act_zero_cross_time_lc = elapsed_time_lc;
+    /* ── Adjusted setpoint via Ksp ────────────────────────── */
+    float Ksp         = (SV >= ST_) ? get_Ksp_LC_Pos() : get_Ksp_LC_Neg();
+    float adjusted_SV = ST_ + (SV - ST_) * Ksp;
 
-	prev_sv_for_phase_lc  = SV;
-	prev_act_for_phase_lc = Act;
+    float error = adjusted_SV - Act;
 
-	float Ksp = (SV >= ST_) ? get_Ksp_LC_Pos() : get_Ksp_LC_Neg();
-	float adjusted_SV = ST_ + (SV - ST_) * Ksp;
+    /* ── PI (D = 0) ───────────────────────────────────────── */
+    wave_integral_lc += error * LC_DT;
 
-	float error = adjusted_SV - Act;
-	float deadband = fabs(SV) * 0.01f;
-	if (deadband < 0.005f) {
-		deadband = 0.005f;   // For the Little Load values deadband
-	}
+    float kp_eff = kp ;//* sqrtf(Frequency_Hz);
+    float ki_eff = ki ;//* Frequency_Hz;
 
-	if (fabs(error) < deadband) {
-		error = 0.0f;
-	}
-	//static double integral = 0.0;
-	//integral += error;
-	total_error = total_error + error;
-	diff_error = error - prev_error;
-	prev_error = error;
-	//double out = kp * error + ki * integral + kd * diff_error;
-	wave_integral_lc += error * 0.001; // dt is approx 1ms
-	double new_kp = getLCValue((int)Total_Amp, (int)Frequency_Hz);
-	if (!isnan(new_kp))
-	{
-		kp = new_kp;
-	}
-	else
-	{
-		//kp = -0.761;
-		kp = -0.1;
-	}
-	
-	// Base integral gain for 10KN force control to remove steady state error
-	float lc_ki = -0.01;
-	//integral += error * 0.001; // dt is 1ms
-	// Integral anti-windup (limits integral contribution to 10V)
-	if (integral > 10.0) integral = 10.0;
-	if (integral < -10.0) integral = -10.0;
-	//double out = kp * error;
-	double out = kp * error + lc_ki * integral;
-	float kp_eff = kp * sqrtf(Frequency_Hz);
-	float ki_eff = lc_ki * Frequency_Hz;
+    float out = kp_eff * error + ki_eff * wave_integral_lc;
 
-	//kp_eff = 0.05;
-	//ki_eff =0;
-	float out = kp_eff * error + ki_eff * wave_integral_lc;
+    /* Anti-windup */
+    if (out >  10.0f) { out =  10.0f; wave_integral_lc -= error * LC_DT; }
+    if (out < -10.0f) { out = -10.0f; wave_integral_lc -= error * LC_DT; }
 
-	// Anti-windup
-	if (out > 10.0f)  { out = 10.0f;  wave_integral_lc -= error * (float)dt; }
-	if (out < -10.0f) { out = -10.0f; wave_integral_lc -= error * (float)dt; }
+    /* ── Zero-crossing detection ──────────────────────────── */
+    int zero_cross = (prev_sv_sign_lc < ST_ && SV >= ST_);
+    prev_sv_sign_lc = SV;
 
-	int zero_cross = (prev_sv_sign_lc < ST_ && SV >= ST_);
-	prev_sv_sign_lc = SV;
-	if (zero_cross)
-	{
-		float pos_peak = peak_max_lc;
-		float neg_peak = peak_min_lc;
+    if (zero_cross)
+{
+    float pos_peak = peak_max_lc;
+    float neg_peak = peak_min_lc;
 
-		update_index_with_lock(&nModificatorIndex_LC_Pos, pos_peak, Val_UL, &lc_pos_locked, &lc_pos_good_count, &prev_amp_lc_pos, "LC_Pos");
-		update_index_with_lock(&nModificatorIndex_LC_Neg, neg_peak, Val_LL, &lc_neg_locked, &lc_neg_good_count, &prev_amp_lc_neg, "LC_Neg");
+    printf("\n=== ZERO CROSS ===\n");
+    printf("  POS: peak=%.3f | target=%.3f | index_before=%d | locked=%d | good_count=%d\n",
+           pos_peak, Val_UL, nModificatorIndex_LC_Pos, lc_pos_locked, lc_pos_good_count);
+    printf("  NEG: peak=%.3f | target=%.3f | index_before=%d | locked=%d | good_count=%d\n",
+           neg_peak, Val_LL, nModificatorIndex_LC_Neg, lc_neg_locked, lc_neg_good_count);
 
-		check_gain_limit(nModificatorIndex_LC_Pos, pos_peak, Val_UL, "LC_Pos_Pos");
-		check_gain_limit(nModificatorIndex_LC_Neg, neg_peak, Val_LL, "LC_Pos_Neg");
+    update_index_with_lock(&nModificatorIndex_LC_Pos, pos_peak, Val_UL,
+                           &lc_pos_locked, &lc_pos_good_count,
+                           &prev_amp_lc_pos, "LC_Pos");
+    update_index_with_lock(&nModificatorIndex_LC_Neg, neg_peak, Val_LL,
+                           &lc_neg_locked, &lc_neg_good_count,
+                           &prev_amp_lc_neg, "LC_Neg");
 
-		osc_evaluate_amplitude_growth_lc();
-		osc_determine_lc();
+    printf("  POS: index_after=%d | locked=%d | good_count=%d\n",
+           nModificatorIndex_LC_Pos, lc_pos_locked, lc_pos_good_count);
+    printf("  NEG: index_after=%d | locked=%d | good_count=%d\n",
+           nModificatorIndex_LC_Neg, lc_neg_locked, lc_neg_good_count);
 
-		reset_peak_lc();
-	}
-	if (feedback_file == "Force")
-	{
-		float pos = getLVDTpos();
+    check_gain_limit(nModificatorIndex_LC_Pos, pos_peak, Val_UL, "LC_Pos_Pos");
+    check_gain_limit(nModificatorIndex_LC_Neg, neg_peak, Val_LL, "LC_Pos_Neg");
 
-		// Do not allow actuator to move below 0 mm
-		if (pos <= 0.0f)
-		{
-			// If positive voltage causes negative motion,
-			// block that direction
-			if (out > 0.0f)
-				out = 0.0f;
-		}
-	}
-	if (out > 10.0) out = 10.0;
-	if (out < -10.0) out = -10.0;
-	printf("Exp:%.2f Act:%.2f Out:%.2f\n",SV,Act,out);
-	return  Voltage_to_raw(out);
+    printf("  Ksp_Pos=%.4f | Ksp_Neg=%.4f\n",
+           get_Ksp_LC_Pos(), get_Ksp_LC_Neg());
+    printf("==================\n\n");
 
+    osc_evaluate_amplitude_growth_lc();
+    osc_determine_lc();
+
+    reset_peak_lc();
 }
-*/
+
+    //printf("Exp:%.3f | Act:%.3f | Err:%.3f | Out:%.3f\n", SV, Act, error, out);
+
+    return Voltage_to_raw(out);
+}
+
 
 /*int16_t LC_PID(float SV)
 {
@@ -1386,6 +1320,54 @@ int16_t LC_PID(float SV)
 
 }*/
 
+/*
+int16_t LC_PID(float SV_N)
+{
+    static float integral    = 0.0f;
+    static float prev_error  = 0.0f;
+    static float prev_SV     = 0.0f;
+    static float filt_d      = 0.0f;
+    static float filt_SV_dot = 0.0f;
+    static float DT	     = 0.01f;
+
+    float kp_lc  = 0.10f;
+    float ki_lc  = 0.000f;
+    float kd_lc  = 0.000f;
+    float kff_lc = 0.01f;
+    float kb      = 0.1f;
+
+    // Compute feed-forward from incoming SV
+    float raw_SV_dot = (SV_N - prev_SV) / DT;
+    filt_SV_dot = 0.7f * filt_SV_dot + 0.3f * raw_SV_dot;
+    prev_SV = SV_N;
+
+    float actual = getLoad();
+    float error  = SV_N - actual;
+
+    // PID output BEFORE clamp
+    float raw_deriv = (error - prev_error) / DT;
+    filt_d = 0.7f * filt_d + 0.3f * raw_deriv;
+    prev_error = error;
+
+    float out_unclipped = kp_lc * error + ki_lc * integral + kd_lc * filt_d + kff_lc * filt_SV_dot;
+
+    float out_v = fmaxf(-10.0f, fminf(10.0f, out_unclipped));
+
+    // ✅ Back-calculation anti-windup
+    // When saturating, this bleeds the integral back instead of letting it grow
+    float windup_error = out_v - out_unclipped;
+    integral += (error + kb * windup_error) * DT;
+
+    printf("SV=%.3f | Act=%.3f | Err=%.3f | SVdot=%.3f | Out=%.3fV | Sat=%s\n",
+           SV_N, actual, error, filt_SV_dot, out_v,
+           (fabs(out_unclipped) > 10.0f) ? "YES" : "NO");
+
+    return Voltage_to_raw(out_v);
+}
+
+*/
+
+/*
 int16_t LC_PID(float SV_N)
 {
 	static float integral = 0.0f;
@@ -1394,12 +1376,12 @@ int16_t LC_PID(float SV_N)
 	float actual = getLoad();
 
 	float error = SV_N - actual;
-	/*
-	if (fabs(error) < 0.2f) {
-		error = 0.0f;
-	}
-	*/
-	float kp_lc = 0.15;
+
+	//if (fabs(error) < 0.2f) {
+	//	error = 0.0f;
+	//}
+	
+	float kp_lc = 0.20;
 	float ki_lc = 0.01;
 	float kd_lc = 0.0;
 
@@ -1425,6 +1407,7 @@ int16_t LC_PID(float SV_N)
 	return ao_raw;
 	//return 0;
 }
+*/
 
 
 float Ceiling_limit(float value)

@@ -1283,9 +1283,9 @@ float getLoad()
 {
 	float f_value = *((float *)(domain1_pd + load_cell_float_val));;
 	float LC_OUT = (f_value * -1.0f) ;
-	float  filtered_lc_val = Dist_EMAmovingAverage(LC_OUT,0.5);
+	//float  filtered_lc_val = Dist_EMAmovingAverage(LC_OUT,0.5);
 	//printf("LC_OUT:%.2f filtered_lc_val:%.2f\n",LC_OUT,filtered_lc_val);
-	return filtered_lc_val;
+	return LC_OUT;
 }
 
 /*float getLoad_N()
