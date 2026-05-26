@@ -478,6 +478,32 @@ double Position_PI(double ref)
 	//printf("Constant :: Ref=%.2f Pos=%.1f Err=%.1f Vel=%.3f Out=%.3f kp=%.3f ki=%.3f\n", ref, pos, err, vel, out, kp_constant, ki_constant);
 	return out;
 }
+double Force_PI(double ref)
+{
+    static double integral = 0.0;
+    static double prev_load = 0.0;
+
+    double load = getLoad();            // actual force in kN
+    double err  = ref - load;           // error in kN
+    integral += err * 0.001;            // DT = 1 ms
+    float kp_force = 0.2f;
+    float ki_force = 0.0f;
+    if (fabs(err) < 0.2)               // within 0.2 kN → activate ki
+    {
+        ki_force = 0.0004;
+    }
+    else
+    {
+        integral = 0.0;                 // reset integral when far from target
+        ki_force = 0.0;
+    }
+    double out = kp_force * err + ki_force * integral;
+    if (out >  10.0) out =  10.0;
+    if (out < -10.0) out = -10.0;
+    prev_load = load;
+    printf("Force_PI: Ref=%.3f kN | Act=%.3f kN | Err=%.3f kN | Out=%.3f V\n",ref, load, err, out);
+    return out;
+}
 
 double estimate_velocity(double pos, double dt)
 {
@@ -1535,14 +1561,23 @@ void gain_update_val()
 	printf("\tkp_neg = %f\n", kp_neg);
 	printf("\tki_neg = %f\n", ki_neg);
 }
-
-
-
 void CS_LOGIC_CONSTANT(int FireCount)
 {
 	recv_domain();
 	float sv = Amp;
-	double v_cmd = Position_PI(sv);
+	double v_cmd = 0.0f;
+	printf("[CS_LOGIC_CONSTANT] feedback_file=%s | sv(Amp)=%.3f | ST_=%.3f | getLoad()=%.3f kN | getLVDTpos()=%.2f mm\n",feedback_file.c_str(), sv, ST_, (float)getLoad(), (float)getLVDTpos());
+        if (feedback_file == "Distance")
+        {
+	   printf("Recieved the SV For Diatance in DIstance\n");
+           v_cmd = Position_PI(sv);     
+        }
+        else if (feedback_file == "Force")
+        {
+            printf("Recieved the SV For Force FIle  in Force \n");
+	    v_cmd = Force_PI(sv);           
+        }
+
 	SendPosition(Voltage_to_raw(v_cmd));
 	send_domain();
 
