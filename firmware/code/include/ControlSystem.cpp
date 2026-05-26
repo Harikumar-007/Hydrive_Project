@@ -486,7 +486,7 @@ double Force_PI(double ref)
     double load = getLoad();            // actual force in kN
     double err  = ref - load;           // error in kN
     integral += err * 0.001;            // DT = 1 ms
-    float kp_force = 0.2f;
+    float kp_force = 0.15f;
     float ki_force = 0.0f;
     if (fabs(err) < 0.2)               // within 0.2 kN → activate ki
     {
