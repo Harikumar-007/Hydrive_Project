@@ -1193,7 +1193,7 @@ int16_t LC_PID(float SV)
     }
 
     /* Tunable gains — adjust manually */
-    float kp = 0.20f;
+    float kp = 0.15f;
     float ki = 0.0f;
 
     float Act = getLoad();   // kN
@@ -1228,6 +1228,7 @@ int16_t LC_PID(float SV)
     float ki_eff = ki ;//* Frequency_Hz;
 
     float out = kp_eff * error + ki_eff * wave_integral_lc;
+    printf("Kp_eff :%.3f Ki_eff :%.3f\n",kp_eff, ki_eff);
 
     /* Anti-windup */
     if (out >  10.0f) { out =  10.0f; wave_integral_lc -= error * LC_DT; }
@@ -1243,25 +1244,21 @@ int16_t LC_PID(float SV)
     float neg_peak = peak_min_lc;
 
     printf("\n=== ZERO CROSS ===\n");
-    printf("  POS: peak=%.3f | target=%.3f | index_before=%d | locked=%d | good_count=%d\n",
-           pos_peak, Val_UL, nModificatorIndex_LC_Pos, lc_pos_locked, lc_pos_good_count);
-    printf("  NEG: peak=%.3f | target=%.3f | index_before=%d | locked=%d | good_count=%d\n",
-           neg_peak, Val_LL, nModificatorIndex_LC_Neg, lc_neg_locked, lc_neg_good_count);
+
+    printf("  POS: peak=%.3f | target=%.3f | index_before=%d | locked=%d | good_count=%d\n", pos_peak, Val_UL, nModificatorIndex_LC_Pos, lc_pos_locked, lc_pos_good_count);
+    //printf("  NEG: peak=%.3f | target=%.3f | index_before=%d | locked=%d | good_count=%d\n",neg_peak, Val_LL, nModificatorIndex_LC_Neg, lc_neg_locked, lc_neg_good_count);
 
     update_index_with_lock(&nModificatorIndex_LC_Pos, pos_peak, Val_UL,
                            &lc_pos_locked, &lc_pos_good_count,
                            &prev_amp_lc_pos, "LC_Pos");
-    update_index_with_lock(&nModificatorIndex_LC_Neg, neg_peak, Val_LL,
-                           &lc_neg_locked, &lc_neg_good_count,
-                           &prev_amp_lc_neg, "LC_Neg");
+    //update_index_with_lock(&nModificatorIndex_LC_Neg, neg_peak, Val_LL,&lc_neg_locked, &lc_neg_good_count,&prev_amp_lc_neg, "LC_Neg");
 
     printf("  POS: index_after=%d | locked=%d | good_count=%d\n",
            nModificatorIndex_LC_Pos, lc_pos_locked, lc_pos_good_count);
-    printf("  NEG: index_after=%d | locked=%d | good_count=%d\n",
-           nModificatorIndex_LC_Neg, lc_neg_locked, lc_neg_good_count);
+    //printf("  NEG: index_after=%d | locked=%d | good_count=%d\n", nModificatorIndex_LC_Neg, lc_neg_locked, lc_neg_good_count);
 
     check_gain_limit(nModificatorIndex_LC_Pos, pos_peak, Val_UL, "LC_Pos_Pos");
-    check_gain_limit(nModificatorIndex_LC_Neg, neg_peak, Val_LL, "LC_Pos_Neg");
+    //check_gain_limit(nModificatorIndex_LC_Neg, neg_peak, Val_LL, "LC_Pos_Neg");
 
     printf("  Ksp_Pos=%.4f | Ksp_Neg=%.4f\n",
            get_Ksp_LC_Pos(), get_Ksp_LC_Neg());
@@ -2089,7 +2086,7 @@ void REAL_Mode_Run(){
 					idle_st = ST_;
 					CS_LOGIC(CyFireCount);
 					float sv = CV_Angle[BufferIndex][CyFireCount];
-					//SENSOR_SAFETY_CHECK(sv);
+					SENSOR_SAFETY_CHECK(sv);
 					if (feedback_file == "Distance")
 					{
 						float actual_mm = ((float)getLVDT()/3275.0f) * 5.0f;
@@ -2105,7 +2102,7 @@ void REAL_Mode_Run(){
 						//float actual_force = ((float)getLoad()/3275.0f) * 10.0f;
 						float actual_force =((float)getLoad());
 						//printf(" Actual Force is = %f \n",actual_force);
-						if (fabsf(actual_force - sv) > 10.0f)
+						if (fabsf(actual_force - sv) > 40.0f)
 						{ 
 							//Alarm_code = POS004;
 							ProcessAlarm();//	 RaiseAlarm("FOR004");
@@ -2118,7 +2115,7 @@ void REAL_Mode_Run(){
 						FORCE_SAFETY_CHECK((float)getLoad());
 					}
 					*/
-					//SENSOR_SAFETY_CHECK(sv);
+					SENSOR_SAFETY_CHECK(sv);
 
 					/* ---- First sample initialization ---- */
 					if (first_sample)
@@ -2221,14 +2218,14 @@ void REAL_Mode_Run(){
 				{
 
 					if(STATE != RUNNING_STATE)	break;
-					/*
+					
 					if (!SENSOR_SAFETY_CHECK(sv))
 					{
 						STATE = EMR_STATE;
 						//ProcessAlarm();
 						break;   // EXIT LOOP
 					}
-					*/
+					
 
 					CS_LOGIC_CONSTANT(sv);
 					if(LVDT_ZERO)
@@ -2241,15 +2238,7 @@ void REAL_Mode_Run(){
 					float actual_mm = (float)getLVDTpos();
 
 					SAFETY_CHECK(actual_mm);
-					//SENSOR_SAFETY_CHECK(sv);
-
-					/*if (!Sensor_trigger(sv))
-					  {
-					//Position_PI(0);
-					ProcessAlarm();
-					//STATE = EMR_STATE;
-
-					}*/
+					SENSOR_SAFETY_CHECK(sv);
 					if (CyFireCount % 10 == 0 && CyFireCount != 0)
 					{
 						load_data_to_mqtt_buffer(mqtt_buf, no_count, CyFireCount);
