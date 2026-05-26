@@ -539,15 +539,15 @@ double interpolation_func(double X)
  * Linear table: index -100 -> 0.5, 0 -> 1.0, +100 -> 1.5
  * ============================================================ */
 #define KSP_BASE       1.0f
-#define INDEX_MIN     -150
-#define INDEX_MAX      150
+#define INDEX_MIN     -250
+#define INDEX_MAX      250
 #define GOOD_COUNT_MAX 2       // cycles before locking
 
 
 /* Linear lookup table: 201 entries, index -100..+100
  * aKpKiModificator[i+100] for index i
  * REQ-GAIN-001: linear between 0.5 and 1.5             */
-static float aKpKiModificator[301];
+static float aKpKiModificator[501];
 
 static void init_modificator_table(void)
 {
@@ -557,7 +557,7 @@ static void init_modificator_table(void)
 		 * index -100 -> 0.5
 		 * index    0 -> 1.0
 		 * index +100 -> 1.5                            */
-		aKpKiModificator[i + 150] = 1.0f + (i / 100.0f) * 0.5f;
+		aKpKiModificator[i + 250] = 1.0f + (i / 100.0f) * 0.5f;
 	}
 }
 
@@ -566,13 +566,13 @@ static void init_modificator_table(void)
 static float get_Ksp_Pos_Pos(void)
 {
 	//std::cout<<"Ksp_pos ="<<KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Pos + 150]<<"\n";
-	return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Pos + 150];
+	return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Pos + 250];
 }
 
 static float get_Ksp_Pos_Neg(void)
 {
 	//std::cout<<"Ksp_neg ="<<KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 150]<<"\n";
-	return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 150];
+	return KSP_BASE * aKpKiModificator[nModificatorIndex_Pos_Neg + 250];
 }
 
 /* ============================================================
@@ -659,6 +659,37 @@ static int get_step_from_error(float error, float amplitude)
 	if (step > 10)   step = 30;
 	std::cout<<"step ="<<step<<"\n";
 	return step;
+}
+
+static int get_step_from_error_force(float error, float amplitude)
+{
+    error = fabsf(error);
+    amplitude = fabsf(amplitude);
+
+    if (amplitude <= 0.01f)
+        return 1;
+
+    // Fine correction region
+    if (error < 0.15f)
+    {
+	printf("\tHi\n");
+        return 1;
+    }
+
+    // Coarse correction region
+    float error_ratio = error / amplitude;
+
+    int step = (int)(error_ratio * 20.0f);
+
+    // Clamp
+    if (step < 2)
+        step = 2;
+
+    if (step > 30)
+        step = 30;
+
+    std::cout << "FORCE Error = "<< error << " Step = " << step << "\n";
+    return step;
 }
 
 /*
@@ -775,9 +806,17 @@ static void update_index_with_lock(int *index, float peak,
 	int max_step;
 	if      (cycles_since_amp_change <= 3) max_step = 1;
 	else if (cycles_since_amp_change <= 8) max_step = 3;
-	else                                   max_step = 5;
+	else                                   max_step = 8;
 
-	int step = get_step_from_error(fabsf(error), fabsf(amplitude - ST_));
+	//int step = get_step_from_error(fabsf(error), fabsf(amplitude - ST_));
+	int step;
+	if (feedback_file == "Force"){
+		step = get_step_from_error_force(fabsf(error),fabsf(amplitude - ST_));
+	}
+	else{
+		step = get_step_from_error(fabsf(error),fabsf(amplitude - ST_));
+	}
+
 	if (step > max_step) step = max_step;
 
 	float dist_target = fabsf(amplitude - ST_);
@@ -1169,12 +1208,12 @@ static void osc_determine_lc(void)
 
 static float get_Ksp_LC_Pos(void)
 {
-	return KSP_BASE * aKpKiModificator[nModificatorIndex_LC_Pos + 150];
+	return KSP_BASE * aKpKiModificator[nModificatorIndex_LC_Pos + 250];
 }
 
 static float get_Ksp_LC_Neg(void)
 {
-	return KSP_BASE * aKpKiModificator[nModificatorIndex_LC_Neg + 150];
+	return KSP_BASE * aKpKiModificator[nModificatorIndex_LC_Neg + 250];
 }
 
 
@@ -1228,7 +1267,6 @@ int16_t LC_PID(float SV)
     float ki_eff = ki ;//* Frequency_Hz;
 
     float out = kp_eff * error + ki_eff * wave_integral_lc;
-    printf("Kp_eff :%.3f Ki_eff :%.3f\n",kp_eff, ki_eff);
 
     /* Anti-windup */
     if (out >  10.0f) { out =  10.0f; wave_integral_lc -= error * LC_DT; }
@@ -2204,7 +2242,7 @@ void REAL_Mode_Run(){
 					//Additional of few gain values
 					//Pos Kp Addition is :: ((Total_Amp + ST_) - max_mm)/10
 					//Neg Kp Addition is :: ((Total_Amp*(-1) + ST_) - min_mm)/10
-					std::cout<< "pos Kp is ::"<< (Frequency_Hz/10 + ((Total_Amp + ST_) - max_mm)/10)<<"Neg Kp is ::"<< (Frequency_Hz/10 + ((Total_Amp*(-1) + ST_) - min_mm)/10)<<"\n";
+					//std::cout<< "pos Kp is ::"<< (Frequency_Hz/10 + ((Total_Amp + ST_) - max_mm)/10)<<"Neg Kp is ::"<< (Frequency_Hz/10 + ((Total_Amp*(-1) + ST_) - min_mm)/10)<<"\n";
 				}
 
 #endif
