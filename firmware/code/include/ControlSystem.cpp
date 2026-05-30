@@ -1719,7 +1719,8 @@ void updateQueueSize(std::queue<float>& q, int freq)
 }
 
 
-void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
+//void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
+void Limit_Checker(int Curr_pos, float min_val, float max_val)
 {
 	if(LIMIT_COUNT < LIMT_COUNTER_DATA)
 	{
@@ -1732,10 +1733,7 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 
 	}
 	std::cout<<"LIMT_COUNTER_DATA"<<LIMT_COUNTER_DATA<<"\n";
-	printf("[Limit_Checker] Curr_pos=%d | min_mm=%.3f | max_mm=%.3f | PU_plus=%.3f | PU_minus=%.3f | PL_plus=%.3f | PL_minus=%.3f | DIS_PU_PLUS=%d | DIS_PU_MINUS=%d | DIS_LU_PLUS=%d | DIS_LU_MINUS=%d | LIMT_COUNTER_DATA=%d | LIMIT_COUNT=%d\n",
-    Curr_pos, min_mm, max_mm, PU_plus, PU_minus, PL_plus, PL_minus,
-    DIS_PU_PLUS, DIS_PU_MINUS, DIS_LU_PLUS, DIS_LU_MINUS,
-    LIMT_COUNTER_DATA, LIMIT_COUNT);
+	printf("[Limit_Checker] feedback=%s | min=%.3f | max=%.3f | ""PU+=%.3f PU-=%.3f PL+=%.3f PL-=%.3f | ""DIS_PU+=%d DIS_PU-=%d DIS_LU+=%d DIS_LU-=%d | ""count=%d/%d\n",feedback_file.c_str(), min_val, max_val,PU_plus, PU_minus, PL_plus, PL_minus,DIS_PU_PLUS, DIS_PU_MINUS, DIS_LU_PLUS, DIS_LU_MINUS,LIMT_COUNTER_DATA, LIMIT_COUNT);
 	//positive upper limit lower limit
 #if 0
 	if (max_mm < PL_plus || max_mm > PU_plus)
@@ -1752,7 +1750,7 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 	// ── All 4 active → check all 4, still +1 max ─────────────────────────────
 	if (DIS_PU_PLUS && DIS_PU_MINUS && DIS_LU_PLUS && DIS_LU_MINUS)
 	{
-		if (max_mm > PU_plus || min_mm > PU_minus || max_mm < PL_plus || min_mm < PL_minus)
+		if (max_val > PU_plus || min_val > PU_minus || max_val < PL_plus || min_val < PL_minus)
 		{
 			printf("\tAll limits combined exceeded\n");
 			LIMT_COUNTER_DATA++;
@@ -1763,7 +1761,7 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 	// ── PU pair ───────────────────────────────────────────────────────────────
 	if (DIS_PU_PLUS && DIS_PU_MINUS)
 	{
-		if (max_mm > PU_plus || min_mm > PU_minus)
+		if (max_val > PU_plus || min_val > PU_minus)
 		{
 			printf("\tPU combined limit exceeded\n");
 			LIMT_COUNTER_DATA++;
@@ -1772,12 +1770,12 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 	}
 	else
 	{
-		if (DIS_PU_PLUS && max_mm > PU_plus)
+		if (DIS_PU_PLUS && max_val > PU_plus)
 		{
 			printf("\tPU+ limit exceeded\n");
 			LIMT_COUNTER_DATA++;
 		}
-		else if (DIS_PU_MINUS && min_mm > PU_minus)
+		else if (DIS_PU_MINUS && min_val > PU_minus)
 		{
 			printf("\tPU- limit exceeded\n");
 			LIMT_COUNTER_DATA++;
@@ -1787,7 +1785,7 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 	// ── LU pair ───────────────────────────────────────────────────────────────
 	if (DIS_LU_PLUS && DIS_LU_MINUS)
 	{
-		if (max_mm < PL_plus || min_mm < PL_minus)
+		if (max_val < PL_plus || min_val < PL_minus)
 		{
 			printf("\tLU combined limit exceeded\n");
 			LIMT_COUNTER_DATA++;
@@ -1795,12 +1793,12 @@ void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
 	}
 	else
 	{
-		if (DIS_LU_PLUS && max_mm < PL_plus)
+		if (DIS_LU_PLUS && max_val < PL_plus)
 		{
 			printf("\tLU+ limit exceeded\n");
 			LIMT_COUNTER_DATA++;
 		}
-		else if (DIS_LU_MINUS && min_mm < PL_minus)
+		else if (DIS_LU_MINUS && min_val < PL_minus)
 		{
 			printf("\tLU- limit exceeded\n");
 			LIMT_COUNTER_DATA++;
@@ -2149,9 +2147,16 @@ void REAL_Mode_Run(){
 				//kp = getValue(Total_Amp , Frequency_Hz);
 				//std::cout<<"\tkp ="<<kp<<"\n";
 				updateQueueSize(d_dt, Frequency_Hz);
-				float prev_mm = 0.0f;
+				/*float prev_mm = 0.0f;
 				float min_mm  = 0.0f;
 				float max_mm  = 0.0f;
+				bool  first_sample = true;*/
+				float prev_mm  = 0.0f;
+				float min_mm   = 0.0f;
+				float max_mm   = 0.0f;
+				float prev_kn  = 0.0f;
+				float min_kn   = 0.0f;
+				float max_kn   = 0.0f;
 				bool  first_sample = true;
 
 				while(CyFireCount < CycleDuration[BufferIndex])
@@ -2194,10 +2199,18 @@ void REAL_Mode_Run(){
 					/* ---- First sample initialization ---- */
 					if (first_sample)
 					{
-						min_mm = actual_mm;
+						/*min_mm = actual_mm;
 						max_mm = actual_mm;
 						prev_mm = actual_mm;
-						first_sample = false;
+						first_sample = false;*/
+						min_mm      = actual_mm;
+   					        max_mm      = actual_mm;
+                                                prev_mm     = actual_mm;
+    						float actual_kn = getLoad();
+   						min_kn      = actual_kn;
+    						max_kn      = actual_kn;
+    						prev_kn     = actual_kn;
+    						first_sample = false;
 					}
 
 					else
@@ -2211,6 +2224,17 @@ void REAL_Mode_Run(){
 							if (actual_mm > max_mm)		max_mm = actual_mm;
 						}
 						prev_mm = actual_mm;
+						 // Force peaks
+    						float actual_kn = getLoad();
+    						if (actual_kn < prev_kn)
+    						{
+        					if (actual_kn < min_kn)  min_kn = actual_kn;
+    						}
+    						else if (actual_kn > prev_kn)
+    						{
+        					if (actual_kn > max_kn)  max_kn = actual_kn;
+    						}
+    						prev_kn = actual_kn;
 					}
 
 					if(CV_Angle[BufferIndex][CyFireCount] == 0)
@@ -2270,7 +2294,14 @@ void REAL_Mode_Run(){
 				if(STATE != RUNNING_STATE)	break;
 				clock_gettime(CLOCK_MONOTONIC,&end_tm);
 				//check_states();
-				if(LIMITER_MODE)	Limit_Checker(CyFireCount,min_mm,max_mm);
+				//if(LIMITER_MODE)	Limit_Checker(CyFireCount,min_mm,max_mm);
+				if (LIMITER_MODE)
+				{
+    				 if (feedback_file == "Force")
+                                 Limit_Checker(CyFireCount, min_kn, max_kn);
+                                 else
+                                  Limit_Checker(CyFireCount, min_mm, max_mm);
+                                 }
 				// Get gain from user input :
 #ifdef DYNAMIC_GAIN
 				if((((Total_Amp + ST_) - max_mm) > 0.5) || (((Total_Amp*(-1) + ST_) - min_mm) > 0.5)) 

@@ -175,7 +175,7 @@ std::string exec(const char *cmd);
 void MAIN_GAIN_CHECK();
 double Position_PI(double ref);
 void gain_update();
-
+void Limit_Checker(int Curr_pos, float min_val, float max_val);
 
 extern	bool			ethercat_need_restart;
 extern	bool			ethercat_running;
