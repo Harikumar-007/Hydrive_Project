@@ -517,6 +517,10 @@ void MyCallback::action_parser(std::string json_val){
 				printf("LC 0 set \n");
 				LC_ZERO	=	true;
 			}
+			else if(pair.second == "True" ||pair.second == "true")
+			{
+				El3356_tare();
+			}
 		}
 		if(pair.first == "stop_mode")
 		{

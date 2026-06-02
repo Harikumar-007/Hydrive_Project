@@ -1297,7 +1297,39 @@ float getLoad()
   constexpr float N_PER_COUNT = 9.80665f / 1100.0f;
   return raw * N_PER_COUNT;
   }*/
+void El3356_tare() {
+    if (STATE != IDLE_STATE || Load_Cell != ON_M) 
+    {
+        printf("[CALIBRATION] Rejected: Ensure system is IDLE and Load Cell is connected.\n");
+        return;
+    }
 
+    uint32_t abort_code;
+    int32_t raw_current_val = 0; 
+    int32_t raw_zero = 0;
+    size_t size = sizeof(int32_t);
+    printf("\n--- EL3356 RAW SENSOR TARE START ---\n");
+    if (ecrt_master_sdo_upload(master, 9, 0x8000, 0x22, (uint8_t *)&raw_current_val, 4, &size, &abort_code) >= 0)
+    {
+        printf(" Old Raw Tare: %d\n", raw_current_val);
+    }
+    ecrt_master_sdo_download(master, 9, 0x8000, 0x22, (uint8_t *)&raw_zero, 4, &abort_code);
+    usleep(50000); 
+
+    if (ecrt_master_sdo_upload(master, 9, 0x6000, 0x11, (uint8_t *)&raw_current_val, 4, &size, &abort_code) < 0)
+    {
+        printf("Failed to read raw sensor value.\n");
+        return;
+    }
+    printf(" Captured Raw Offset: %d\n", raw_current_val);
+
+    if (ecrt_master_sdo_download(master, 9, 0x8000, 0x22, (uint8_t *)&raw_current_val, 4, &abort_code) >= 0)
+    {
+        printf(" New Raw Tare Applied Successfully.\n");
+    }
+
+    printf("--- EL3356 ZERO OFFSET COMPLETE ---\n\n");
+}
 void Ethercat_Run()
 {
 	if (STATE == RUNNING_STATE ||STATE == IDLE_STATE || STATE == LOCK_STATE || STATE == EMR_STATE)

@@ -20,6 +20,7 @@ float getLoad();
 int getLVDT();
 
 
+void El3356_tare();
 void LVDT_Zero_Set();
 void LOADCELL_Zero_set();
 float getLVDTpos();

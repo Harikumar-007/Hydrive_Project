@@ -6,7 +6,7 @@
 
 #include <queue>
 
-#define LC_DT 0.01f
+#define LC_DT 0.001f
 
 #define TIME 0.001
 #define ERROR_DISTANCE -00.00
@@ -1265,7 +1265,7 @@ int16_t LC_PID(float SV){
 
 	/* Tunable gains — adjust manually */
 	float kp = 0.15f;
-	float ki = 0.0f;
+	float ki = 0.000f;
 
 	float Act = getLoad();   // kN
 
