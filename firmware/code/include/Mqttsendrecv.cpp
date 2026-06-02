@@ -420,6 +420,7 @@ void MyCallback::action_parser(std::string json_val){
 	for (const auto& pair : keyValuePairs)
 	{
 		std::cout << "Key: " << pair.first << ", Value: " << pair.second << std::endl;
+		
 		if(pair.first == "test_status")
 		{
 			if(pair.second == "start")
@@ -444,8 +445,44 @@ void MyCallback::action_parser(std::string json_val){
 			if(pair.second != "")
 			{
 				LIMIT_COUNT = std::stoi(pair.second);
+				printf("[DEBUG] New Limit Count Received: %d\n", LIMIT_COUNT);
 			}
 		}
+    		if(pair.first == "force_pu_plus")
+	       	{
+      			if(pair.second != "") PU_plus = std::stof(pair.second); 
+    		}
+    		if(pair.first == "force_pu_minus") 
+		{
+        		if(pair.second != "") PL_plus = std::stof(pair.second); 
+    		}
+    		if(pair.first == "force_lu_plus")
+	       	{
+        		if(pair.second != "") PU_minus = std::stof(pair.second); 
+    		}
+    		if(pair.first == "force_lu_minus")
+	       	{
+        		if(pair.second != "") PL_minus = std::stof(pair.second); 
+    		}
+
+	    	if(pair.first == "feedback" && pair.second == "Force")
+	       	{
+        	feedback_file = "Force";
+        	PU_plus = true;
+		PL_plus = true;
+                PU_minus = true;
+		PL_minus = true;
+
+		/*DIS_PU_PLUS = true;   // Enables the Limiter for the upper bound
+        	DIS_PU_MINUS = true;  // Enables the Limiter for the lower bound
+        	DIS_LU_PLUS = false;  // Disabled for no-spring setup
+        	DIS_LU_MINUS = false; // Disabled for no-spring setup*/
+    		}
+   		 if(pair.first == "limiter_status" && pair.second == "True")
+		 {
+        	  LIMITER = true;
+       		  LIMITER_MODE = true; 
+    		}
 		if(pair.first == "limiter_status")
 		{
 			if(pair.second != "")

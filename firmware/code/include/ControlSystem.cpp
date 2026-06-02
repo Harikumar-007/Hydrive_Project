@@ -1725,6 +1725,7 @@ void Limit_Checker(int Curr_pos, float min_val, float max_val)
 	if(LIMIT_COUNT < LIMT_COUNTER_DATA)
 	{
 		std::cout<<"Limit Count::"<<LIMIT_COUNT<<"LIMIT_COUNTER_DATA"<<LIMT_COUNTER_DATA<<"\n";
+		printf("[DEBUG] FORCE LIMITER STOP: Current %d >= Threshold %d\n", LIMT_COUNTER_DATA, LIMIT_COUNT);
 		LIMT_COUNTER_DATA = 0;
 		LIMITER_IP = ON_M;
 		std::cout<<" inside EMR_STATE"<<"\n";
