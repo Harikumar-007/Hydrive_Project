@@ -204,7 +204,10 @@ extern bool			DIS_PU_PLUS;
 extern bool			DIS_LU_MINUS;
 extern bool			DIS_PU_MINUS;
 extern bool                     PV_Status;
-
+extern bool 			FOR_PU_PLUS;
+extern bool 			FOR_PU_MINUS;
+extern bool 			FOR_LU_PLUS;
+extern bool 			FOR_LU_MINUS;
 
 extern boost::math::interpolators::cardinal_cubic_b_spline<float> spline_AC;
 

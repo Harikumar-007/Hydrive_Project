@@ -45,6 +45,10 @@ bool			DIS_LU_PLUS 	= 	false;
 bool			DIS_PU_PLUS 	= 	false;
 bool			DIS_LU_MINUS 	= 	false;
 bool			DIS_PU_MINUS 	= 	false;
+bool 			FOR_PU_PLUS  	=       false;
+bool 			FOR_PU_MINUS 	= 	false;
+bool 			FOR_LU_PLUS  	= 	false;
+bool 			FOR_LU_MINUS 	= 	false;
 
 float 			PU_plus,PU_minus,PL_plus,PL_minus;
 int 			Pos_UL,Pos_LL;

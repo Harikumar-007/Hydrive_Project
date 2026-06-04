@@ -238,7 +238,7 @@ std::string Limiter_ck()
 {
 	if(LIMITER_IP == ON_M){
 		return "True";
-	}else{
+	}else if(LIMITER_IP == OFF_M){
 		return "False";
 	}
 }
@@ -464,20 +464,15 @@ void MyCallback::action_parser(std::string json_val){
 	       	{
         		if(pair.second != "") PL_minus = std::stof(pair.second); 
     		}
-
-	    	if(pair.first == "feedback" && pair.second == "Force")
-	       	{
-        	feedback_file = "Force";
-        	PU_plus = true;
-		PL_plus = true;
-                PU_minus = true;
-		PL_minus = true;
-
-		/*DIS_PU_PLUS = true;   // Enables the Limiter for the upper bound
-        	DIS_PU_MINUS = true;  // Enables the Limiter for the lower bound
-        	DIS_LU_PLUS = false;  // Disabled for no-spring setup
-        	DIS_LU_MINUS = false; // Disabled for no-spring setup*/
-    		}
+		  if(pair.first == "feedback" && pair.second == "Force")
+       		 {
+            		feedback_file  = "Force";
+            		FOR_PU_PLUS    = true;   // ✅ enable upper positive limit check
+            		FOR_PU_MINUS   = true;   // ✅ enable upper negative limit check
+            		FOR_LU_PLUS    = false;  // set true if lower limit also needed
+            		FOR_LU_MINUS   = false;
+            		printf("[DEBUG] Force mode selected: FOR flags enabled\n");
+       		 }
    		 if(pair.first == "limiter_status" && pair.second == "True")
 		 {
         	  LIMITER = true;

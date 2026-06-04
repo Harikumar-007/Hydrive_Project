@@ -1265,7 +1265,7 @@ int16_t LC_PID(float SV){
 
 	/* Tunable gains — adjust manually */
 	float kp = 0.15f;
-	float ki = 0.000f;
+	float ki = 0.010f;
 
 	float Act = getLoad();   // kN
 
@@ -1339,137 +1339,6 @@ int16_t LC_PID(float SV){
 }
 
 
-/*int16_t LC_PID(float SV)
-{
-	float act   = getLoad();
-	float error = SV - act; 
-	static double integral = 0.0;
-	integral += error;
-	total_error = total_error + error;
-	diff_error = error - prev_error;
-	prev_error = error;
-	//double out = kp * error + ki * integral + kd * diff_error;
-	double new_kp = getLCValue((int)Total_Amp, (int)Frequency_Hz);
-	if (!isnan(new_kp))
-	{
-		kp = new_kp;
-	} 
-	else
-	{
-		kp = -0.761;
-	}
-
-	double out = kp * error;
-	if (feedback_file == "Force")
-	{
-		float pos = getLVDTpos();
-
-		// Do not allow actuator to move below 0 mm
-		if (pos <= 0.0f)
-		{
-			// If positive voltage causes negative motion,
-			// block that direction
-			if (out > 0.0f)
-				out = 0.0f;
-		}
-	}
-	if (out > 10.0) out = 10.0;
-	if (out < -10.0) out = -10.0;
-	int16_t ao = Voltage_to_raw(out);
-	return ao;
-
-}*/
-
-/*
-int16_t LC_PID(float SV_N)
-{
-    static float integral    = 0.0f;
-    static float prev_error  = 0.0f;
-    static float prev_SV     = 0.0f;
-    static float filt_d      = 0.0f;
-    static float filt_SV_dot = 0.0f;
-    static float DT	     = 0.01f;
-
-    float kp_lc  = 0.10f;
-    float ki_lc  = 0.000f;
-    float kd_lc  = 0.000f;
-    float kff_lc = 0.01f;
-    float kb      = 0.1f;
-
-    // Compute feed-forward from incoming SV
-    float raw_SV_dot = (SV_N - prev_SV) / DT;
-    filt_SV_dot = 0.7f * filt_SV_dot + 0.3f * raw_SV_dot;
-    prev_SV = SV_N;
-
-    float actual = getLoad();
-    float error  = SV_N - actual;
-
-    // PID output BEFORE clamp
-    float raw_deriv = (error - prev_error) / DT;
-    filt_d = 0.7f * filt_d + 0.3f * raw_deriv;
-    prev_error = error;
-
-    float out_unclipped = kp_lc * error + ki_lc * integral + kd_lc * filt_d + kff_lc * filt_SV_dot;
-
-    float out_v = fmaxf(-10.0f, fminf(10.0f, out_unclipped));
-
-    // ✅ Back-calculation anti-windup
-    // When saturating, this bleeds the integral back instead of letting it grow
-    float windup_error = out_v - out_unclipped;
-    integral += (error + kb * windup_error) * DT;
-
-    printf("SV=%.3f | Act=%.3f | Err=%.3f | SVdot=%.3f | Out=%.3fV | Sat=%s\n",
-           SV_N, actual, error, filt_SV_dot, out_v,
-           (fabs(out_unclipped) > 10.0f) ? "YES" : "NO");
-
-    return Voltage_to_raw(out_v);
-}
-
-*/
-
-/*
-int16_t LC_PID(float SV_N)
-{
-	static float integral = 0.0f;
-	static float prev_error = 0.0f;
-
-	float actual = getLoad();
-
-	float error = SV_N - actual;
-
-	//if (fabs(error) < 0.2f) {
-	//	error = 0.0f;
-	//}
-	
-	float kp_lc = 0.20;
-	float ki_lc = 0.01;
-	float kd_lc = 0.0;
-
-	integral += error * DT;
-
-	const float I_MAX = 5.0f;
-	if (integral > I_MAX) integral = I_MAX;
-	if (integral < -I_MAX) integral = -I_MAX;
-
-	float derivative = (error - prev_error) / DT;
-	prev_error = error;
-
-	printf("kp_lc:%.2f,error:%.2f\n out:%.2f\n",kp_lc,error,kp_lc*error);
-	float out_v = kp_lc * error + ki_lc * integral ; //+ kd_lc * derivative;
-
-	if (out_v > 10.0f) out_v = 10.0f;
-	if (out_v < -10.0f) out_v = -10.0f;
-
-	int16_t ao_raw = Voltage_to_raw(out_v);
-	//int16_t ao_raw = Voltage_to_raw(0);
-
-	printf("LC_PID: SV=%.1f N | Actual=%.1f N | Err=%.1f N | Out=%.3f V | Raw=%d\n", SV_N, actual, error, out_v, ao_raw);
-	return ao_raw;
-	//return 0;
-}
-*/
-
-
 float Ceiling_limit(float value)
 {
 	return roundf(value * 100.0f) / 100.0f;
@@ -1540,7 +1409,7 @@ void gain_update_val()
 {
 
 
-	if (		!lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
+	if (            !lut_kp_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "kp_pos") ||
 			!lut_ki_pos.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_pos.csv", "ki_pos") ||
 			!lut_kp_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "kp_neg") ||
 			!lut_ki_neg.loadCSVSection("/home/erl/hydraulic-demo-kit_003/Hydrive_Firmware/firmware/code/include/gains_neg.csv", "ki_neg"))
@@ -1560,6 +1429,7 @@ void gain_update_val()
 	printf("\tkp_neg = %f\n", kp_neg);
 	printf("\tki_neg = %f\n", ki_neg);
 }
+
 void CS_LOGIC_CONSTANT(int FireCount)
 {
 	recv_domain();
@@ -1720,7 +1590,7 @@ void updateQueueSize(std::queue<float>& q, int freq)
 
 
 //void Limit_Checker(int Curr_pos,float min_mm,float max_mm)
-void Limit_Checker(int Curr_pos, float min_val, float max_val)
+/*void Limit_Checker(int Curr_pos, float min_val, float max_val)
 {
 	if(LIMIT_COUNT < LIMT_COUNTER_DATA)
 	{
@@ -1807,6 +1677,106 @@ void Limit_Checker(int Curr_pos, float min_val, float max_val)
 	}
 
 
+}*/
+void Limit_Checker(int Curr_pos, float min_val, float max_val)
+{
+    // ── EMR Trigger Check ─────────────────────────────────────────────────────
+    if(LIMT_COUNTER_DATA >= LIMIT_COUNT)
+    {
+        std::cout << "Limit Count::" << LIMIT_COUNT << " LIMIT_COUNTER_DATA" << LIMT_COUNTER_DATA << "\n";
+        printf("[DEBUG] LIMITER STOP: Counter %d reached Threshold %d\n", LIMT_COUNTER_DATA, LIMIT_COUNT);
+        LIMT_COUNTER_DATA = 0;
+        LIMITER_IP = ON_M;
+        std::cout << " inside EMR_STATE" << "\n";
+        STATE = EMR_STATE;
+        push_log("[LIMIT_EXCEEDED] The internal Limiter Counter exceeded the threshold of " + std::to_string(LIMIT_COUNT) + " cycles.");
+        return;
+    }
+    LIMITER_IP = OFF_M;
+    printf("[Limit_Checker] feedback=%s | min=%.3f | max=%.3f | "
+           "PU+=%.3f PU-=%.3f PL+=%.3f PL-=%.3f | "
+           "count=%d/%d\n",
+           feedback_file.c_str(), min_val, max_val,
+           PU_plus, PU_minus, PL_plus, PL_minus,
+           LIMT_COUNTER_DATA, LIMIT_COUNT);
+
+    // ── Select correct flags based on feedback mode ───────────────────────────
+    bool PU_P, PU_M, LU_P, LU_M;
+
+    if (feedback_file == "Force")
+    {
+        PU_P = FOR_PU_PLUS;
+        PU_M = FOR_PU_MINUS;
+        LU_P = FOR_LU_PLUS;
+        LU_M = FOR_LU_MINUS;
+    }
+    else  // Distance
+    {
+        PU_P = DIS_PU_PLUS;
+        PU_M = DIS_PU_MINUS;
+        LU_P = DIS_LU_PLUS;
+        LU_M = DIS_LU_MINUS;
+    }
+
+    // ── All 4 active → check all 4, +1 max per cycle ─────────────────────────
+    if (PU_P && PU_M && LU_P && LU_M)
+    {
+        if (max_val > PU_plus || min_val < PU_minus || max_val < PL_plus || min_val > PL_minus)
+        {
+            printf("\tAll limits combined exceeded\n");
+            LIMT_COUNTER_DATA++;
+        }
+        return;
+    }
+
+    // ── PU pair ───────────────────────────────────────────────────────────────
+    if (PU_P && PU_M)
+    {
+        if (max_val > PU_plus || min_val < PU_minus)
+        {
+            printf("\tPU combined limit exceeded\n");
+            LIMT_COUNTER_DATA++;
+        }
+        // No return — fall through to LU checks
+    }
+    else
+    {
+        if (PU_P && max_val > PU_plus)
+        {
+            printf("\tPU+ limit exceeded | max_val=%.3f > PU_plus=%.3f\n", max_val, PU_plus);
+            LIMT_COUNTER_DATA++;
+        }
+        else if (PU_M && min_val < PU_minus)
+        {
+            printf("\tPU- limit exceeded | min_val=%.3f < PU_minus=%.3f\n", min_val, PU_minus);
+            LIMT_COUNTER_DATA++;
+        }
+    }
+
+    // ── LU pair ───────────────────────────────────────────────────────────────
+    if (LU_P && LU_M)
+    {
+        if (max_val < PL_plus || min_val > PL_minus)
+        {
+            printf("\tLU combined limit exceeded\n");
+            LIMT_COUNTER_DATA++;
+        }
+    }
+    else
+    {
+        if (LU_P && max_val < PL_plus)
+        {
+            printf("\tLU+ limit exceeded | max_val=%.3f < PL_plus=%.3f\n", max_val, PL_plus);
+            LIMT_COUNTER_DATA++;
+        }
+        else if (LU_M && min_val > PL_minus)
+        {
+            printf("\tLU- limit exceeded | min_val=%.3f > PL_minus=%.3f\n", min_val, PL_minus);
+            LIMT_COUNTER_DATA++;
+        }
+    }
+
+    std::cout << "LIMT_COUNTER_DATA after check: " << LIMT_COUNTER_DATA << "\n";
 }
 
 /*void SAFETY_CHECK(float actual_mm)

@@ -495,7 +495,7 @@ int init_ethercat()
 	Oil_Temperature	=	OFF_M;
 	Oil_Current	=	OFF_M;
 	Error_SW	=	OFF_M;
-	LIMITER_IP	=	OFF_M;
+	//LIMITER_IP	=	OFF_M;
 
 	std::ifstream infile(filename);
 	if (infile.is_open()) {
@@ -711,7 +711,7 @@ void IDLE_Ethercat_Check()
 		Motor    = OFF_M;
 		Pressure = OFF_M;
 		LIMT_COUNTER_DATA = 0;
-		LIMITER_IP      = OFF_M;
+		//LIMITER_IP      = OFF_M;
 		LIMITER         = false;
 		Oil_Filter      = OFF_M;
 		Oil_Level       = OFF_M;
@@ -990,7 +990,7 @@ void emr_checking_ethercat()
 			Oil_Current    = OFF_M;
 			Error_SW       = OFF_M;
 			LIMT_COUNTER_DATA = 0;
-			LIMITER_IP      = OFF_M;
+			//LIMITER_IP      = OFF_M;
 			EC_WRITE_U8(domain1_pd + ch5_out, digi_out);
 			di_out = 0;
 			EC_WRITE_U8(domain1_pd + Servo_pin, di_out);
